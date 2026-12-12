@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "From Week 2 ($560) to Week 4 ($450) the change is 450 - 560 = -110 dollars, a decrease of $110. Option 0 (-$110) gives this signed change. Option 1 ($110) gives only the size of the change without its direction, so it does not fully describe it. Options 2 and -70 do not match any pair of weeks' difference here."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "17dc3f9ef89798e65241c138e5653638",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

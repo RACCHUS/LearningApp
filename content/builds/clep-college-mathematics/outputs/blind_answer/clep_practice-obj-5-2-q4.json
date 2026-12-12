@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-2-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The rectangle has length 9 ft and area 54 ft², so its width is 54 ÷ 9 = 6 ft. Its perimeter is 2(9 + 6) = 30 ft. A square with the same perimeter has side 30 ÷ 4 = 7.5 ft, which is option 0. The other options are wrong: 15 ft is the square's perimeter divided by 2, not its side, and 6 ft and 30 ft do not follow from the perimeter."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b743d63f7062aab89e9a528026878f05",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

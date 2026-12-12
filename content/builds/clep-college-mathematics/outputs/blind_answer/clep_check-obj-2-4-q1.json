@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The joint probability P(works days and has a car) is the number of employees who do both divided by the total number of employees: 5/12. Option 0 is 5/12. Option 1, 5/7, is the conditional probability P(has a car | works days), not the joint probability asked for. Option 2, 10/12, and option 3, 15/12, are not supported by the data, and 15/12 is greater than 1, so it cannot be a probability."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0c3f81784733030cc5c1124feea49689",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

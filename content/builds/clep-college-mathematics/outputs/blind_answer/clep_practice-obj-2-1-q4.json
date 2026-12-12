@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-1-q4",
+  "output": {
+    "answer_index": 1,
+    "reason": "The 3 letters have repeats allowed, so there are 26 choices each, giving 26^3. The first digit cannot be 0, so it has 9 choices. The second digit is unrestricted, so it has 10 choices. The total is 26^3 × 9 × 10, which is option 1. Option 0 ignores the first-digit restriction, option 2 wrongly restricts the second digit, and option 3 wrongly removes repetition from the letters."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0771c36ffb7522ba8ce4c09147fcc28b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

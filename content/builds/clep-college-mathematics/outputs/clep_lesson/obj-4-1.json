@@ -1,0 +1,258 @@
+{
+  "item": "obj-4-1",
+  "output": {
+    "title": "Percents: Part, Percent and Whole",
+    "description": "Convert between percents, decimals and fractions, and solve the three kinds of percent problems: finding the part, the percent, or the whole.",
+    "emoji": "💯",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "percent",
+        "definition": "A percent is a number out of 100, written with the symbol %.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-1"
+      },
+      {
+        "term": "percent of an amount",
+        "definition": "The part you get by changing the percent to a decimal and multiplying by the whole.",
+        "concept_slug": "math-percent-of-amount"
+      },
+      {
+        "term": "part",
+        "definition": "The piece of the whole that the percent describes.",
+        "concept_slug": "math-what-percent"
+      },
+      {
+        "term": "whole",
+        "definition": "The full amount, which is 100% and the number that follows 'of'.",
+        "concept_slug": "math-whole-from-percent"
+      },
+      {
+        "term": "percent equation",
+        "definition": "The relationship part = percent × whole, with the percent written as a decimal.",
+        "concept_slug": "math-identify-percent-question"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What percent means",
+        "text": "**Percent** means 'per hundred'. So $45\\%$ means $45$ out of $100$, or $\\frac{45}{100}$.\n\n**Percent to decimal:** move the decimal point 2 places left (drop the % sign). $45\\% = 0.45$ and $7\\% = 0.07$ and $120\\% = 1.2$.\n\n**Percent to fraction:** write it over 100, then simplify. $45\\% = \\frac{45}{100} = \\frac{9}{20}$.\n\n**Decimal to percent:** move the point 2 places right and add %. $0.3 = 30\\%$ and $0.025 = 2.5\\%$.\n\n**Fraction to percent:** divide top by bottom to get a decimal, then convert. $\\frac{3}{8} = 0.375 = 37.5\\%$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Converting",
+        "text": "Write $35\\%$ as a decimal and fraction, and $\\frac{3}{5}$ as a percent.\n\n1. $35\\% = 0.35$.\n2. $35\\% = \\frac{35}{100} = \\frac{7}{20}$.\n3. $\\frac{3}{5} = 3 \\div 5 = 0.6$.\n4. $0.6 = 60\\%$.\n\nAnswer: $0.35$, $\\frac{7}{20}$, and $60\\%$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Finding a percent of an amount",
+        "text": "The **whole** is the full amount. The **part** is the piece you want. In math, 'of' means multiply.\n\n1. Change the percent to a decimal.\n2. Multiply it by the whole.\n\n$$\\text{part} = \\text{percent} \\times \\text{whole}$$"
+      },
+      {
+        "kind": "worked_example",
+        "title": "15% of 80",
+        "text": "1. $15\\% = 0.15$.\n2. $0.15 \\times 80 = 12$.\n\nOn the TI-30XS press: 0.15 × 80 enter. Answer: $12$."
+      },
+      {
+        "kind": "explanation",
+        "title": "What percent is one number of another",
+        "text": "To find the percent, divide the part by the whole, then change the decimal to a percent.\n\n1. Find the part and the whole (the whole follows 'of').\n2. Compute $\\text{part} \\div \\text{whole}$.\n3. Move the point 2 places right and add %.\n\n$$\\text{percent} = \\frac{\\text{part}}{\\text{whole}}$$"
+      },
+      {
+        "kind": "worked_example",
+        "title": "12 is what percent of 48",
+        "text": "1. Part is $12$, whole is $48$.\n2. $12 \\div 48 = 0.25$.\n3. $0.25 = 25\\%$.\n\nOn the TI-30XS press: 12 ÷ 48 enter. Answer: $25\\%$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Finding the whole",
+        "text": "If you know the part and the percent, solve $\\text{part} = \\text{percent} \\times \\text{whole}$ for the whole. Divide both sides by the percent (as a decimal).\n\n$$\\text{whole} = \\frac{\\text{part}}{\\text{percent}}$$"
+      },
+      {
+        "kind": "worked_example",
+        "title": "30 is 20% of what number",
+        "text": "1. $20\\% = 0.20$.\n2. $0.20 \\times \\text{whole} = 30$.\n3. $\\text{whole} = 30 \\div 0.20 = 150$.\n\nCheck: $0.20 \\times 150 = 30$. Answer: $150$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Deciding which question is asked",
+        "text": "Every percent problem has three pieces: part, percent, whole. One is missing. Find it.\n\n1. The percent has the % sign or the word 'percent'.\n2. The whole usually comes after 'of' or is the total, original or full amount.\n3. The part is the piece, share or amount compared to the whole.\n4. Missing part: multiply. Missing percent: part ÷ whole. Missing whole: part ÷ percent."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Word problem",
+        "text": "A worker saves $\\$180$ from a paycheck of $\\$900$. What percent is saved?\n\n1. Whole is the paycheck, $900$. Part is the savings, $180$. The percent is missing.\n2. $180 \\div 900 = 0.2$.\n3. $0.2 = 20\\%$.\n\nAnswer: $20\\%$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Sale at the store",
+        "text": "A jacket has a sale discount of $25\\%$ and you saved $\\$30$. What was the original price? The part is $30$, the percent is $0.25$, and the whole is missing. $30 \\div 0.25 = 120$. The original price was $\\$120$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Three percent questions",
+        "text": "| Missing | Example | Method |\n|---|---|---|\n| Part | What is 15% of 80? | $0.15 \\times 80$ |\n| Percent | 12 is what % of 48? | $12 \\div 48$, then convert to % |\n| Whole | 30 is 20% of what? | $30 \\div 0.20$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $5\\%$ as $0.5$. Move the point two places: $5\\% = 0.05$.\n- Dividing the whole by the part. For a percent, the part goes on top.\n- Multiplying to find the whole. When the whole is missing, divide the part by the percent.\n- Forgetting to convert to a percent at the end. $0.25$ is $25\\%$.\n- Mixing up part and whole. The whole follows 'of' or is the total."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Every percent problem is $\\text{part} = \\text{percent} \\times \\text{whole}$ with one piece missing. Work out which piece is missing, then multiply or divide to find it."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Percent means out of 100; move the decimal point 2 places to change between percent and decimal.\n- Percent of an amount: decimal × whole.\n- What percent: part ÷ whole, then convert to a percent.\n- Whole: part ÷ percent (as a decimal).\n- In word problems, identify the part, percent and whole first."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-1",
+        "prompt": "What is $6\\%$ written as a decimal?",
+        "options": [
+          "$0.6$",
+          "$0.06$",
+          "$6.0$",
+          "$0.006$"
+        ],
+        "correct_index": 1,
+        "explanation": "Percent means per hundred, so $6\\% = 6/100 = 0.06$. Choosing 0.6 moves the point only one place.",
+        "misconceptions": [
+          "Moved the decimal point only one place",
+          "Moved the point only one place and thought of it as 6 tenths",
+          "Moved the point three places"
+        ],
+        "verify": {
+          "expression": "Rational(6,100)",
+          "options": [
+            "Rational(6,10)",
+            "Rational(6,100)",
+            "6",
+            "Rational(6,1000)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-percent-of-amount",
+        "prompt": "What is $35\\%$ of $60$?",
+        "options": [
+          "$21$",
+          "$17.1$",
+          "$2.1$",
+          "$25$"
+        ],
+        "correct_index": 0,
+        "explanation": "$0.35 \\times 60 = 21$. Getting 2.1 comes from using 0.035 instead of 0.35.",
+        "misconceptions": [
+          "Added 35 and 60 digits wrongly",
+          "Misplaced the decimal point",
+          "Subtracted 35 from 60"
+        ],
+        "verify": {
+          "expression": "Rational(35,100)*60",
+          "options": [
+            "21",
+            "Rational(171,10)",
+            "Rational(21,10)",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-what-percent",
+        "prompt": "A student answered $18$ of $24$ questions correctly. What percent is that?",
+        "options": [
+          "$133\\%$",
+          "$25\\%$",
+          "$75\\%$",
+          "$18\\%$"
+        ],
+        "correct_index": 2,
+        "explanation": "$18 \\div 24 = 0.75 = 75\\%$. Choosing 133% comes from dividing the whole by the part.",
+        "misconceptions": [
+          "Divided the whole by the part",
+          "Found the percent that was missed",
+          "Used the part as the percent"
+        ],
+        "verify": {
+          "expression": "Rational(18,24)*100",
+          "options": [
+            "Rational(400,3)",
+            "25",
+            "75",
+            "18"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-whole-from-percent",
+        "prompt": "$45$ is $30\\%$ of what number?",
+        "options": [
+          "$13.5$",
+          "$135$",
+          "$150$",
+          "$75$"
+        ],
+        "correct_index": 2,
+        "explanation": "$45 \\div 0.30 = 150$. Choosing 13.5 comes from multiplying $45 \\times 0.30$ instead of dividing.",
+        "misconceptions": [
+          "Multiplied the part by the percent",
+          "Multiplied by 3 instead of dividing by 0.3",
+          "Subtracted 30 from 45 and added"
+        ],
+        "verify": {
+          "expression": "45/Rational(30,100)",
+          "options": [
+            "Rational(27,2)",
+            "135",
+            "150",
+            "75"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-percent-question",
+        "prompt": "A store has $\\$40$ in sales tax collected, which is $8\\%$ of its sales. What were the total sales?",
+        "options": [
+          "$\\$3.20$",
+          "$\\$32$",
+          "$\\$320$",
+          "$\\$500$"
+        ],
+        "correct_index": 3,
+        "explanation": "The whole is missing: $40 \\div 0.08 = 500$. Choosing 3.20 multiplies the part by the percent.",
+        "misconceptions": [
+          "Multiplied part by percent",
+          "Subtracted 8 from 40",
+          "Moved the decimal point wrongly in dividing"
+        ],
+        "verify": {
+          "expression": "40/Rational(8,100)",
+          "options": [
+            "Rational(16,5)",
+            "32",
+            "320",
+            "500"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "1986362109242664b71c4150ec3a010a",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

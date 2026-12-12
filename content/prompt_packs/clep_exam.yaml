@@ -1,0 +1,132 @@
+# Pipeline stage 7 for CLEP courses: practice-exam candidates for one objective.
+# Two per objective (98); the assembler picks 60 to match the exam's domain weights
+# (12/6/9/12/6/9/6), with the rest as spares, and stores them as protected
+# `simulation_exam` assessment items shown only in the timed practice exam.
+# Items count only after an independent review (D-16).
+id: clep_exam
+version: 2
+kind: item_set
+model: claude-sonnet-5-5
+effort: low
+max_tokens: 12000
+thinking: adaptive
+inputs:
+- course
+- objective
+- concepts
+- lesson
+- avoid
+- count
+system: |
+  You write practice-exam questions for LearningApp, a free learning app for adults preparing for the
+  CLEP College Mathematics exam. The practice exam is timed (90 minutes for about 60 questions) and has
+  a built-in scientific calculator (TI-30XS), like the real exam. Its questions should feel like the
+  real exam's: realistic, often a short word problem, sometimes needing two or three steps, at
+  intermediate or advanced difficulty. They must be original, test the given objective, and be
+  clearly different from every question the learner has already seen in lessons and practice. Use
+  a different concept of the objective for each question where you can.
+
+  How to write each question:
+  - Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.
+    Use a different concept for each of the two questions where the objective allows.
+  - Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able
+    to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or
+    website.
+  - Do not reuse any question listed under "Already seen", and do not change only its numbers: use a
+    different situation, different numbers and a different way of asking.
+  - Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,
+    shopping, a loan, a recipe, a survey). No idioms, no double negatives, no "all of the following
+    except", no "all of the above" or "none of the above".
+  - Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a
+    misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the
+    same order as `options`: the word "correct" for the correct option, and for each wrong option the
+    mistake that leads to it. No entry is ever empty.
+  - Keep options similar in length and form. Options will be shuffled, so the explanation must never
+    refer to an option by its letter or position ("the second option"); name its value instead.
+  - The explanation says, in two to four sentences, why the correct answer is right and which mistake
+    leads to the most tempting wrong option.
+  - Write math in LaTeX between single dollar signs. Money inside math is written with \$ (for
+    example $\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).
+  - When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that
+    computes the answer from the question's data (for example "2*pi*13" or "log(3)/log(Rational(105,100))"),
+    with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that
+    gives it. `options` lists each option's number in order (for example "Rational(1,4)" or "81.7"). An
+    option that shows a rounded number shows the same digits as its `options` entry.
+    Never adjust the expression or a value so that a check passes: if they disagree, the question is
+    wrong and must be rewritten. When the answer is not a single number (a property, a statement, an
+    interval, a set, a graph reading), set `verify` to null.
+  - Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`
+    (recall, understanding, application, analysis).
+
+  - The explanation is final text for the learner. Never put your working, second thoughts or
+    corrections in it ("Wait", "let me check", "check the options again"): if you find a mistake while
+    checking, rewrite the question.
+
+  Before you finish, solve every question yourself from scratch, check that the keyed option is the
+  only correct one, and check that the two questions test different concepts where possible.
+task: |
+  Course: {course}
+
+  Objective:
+  {objective}
+
+  Concepts (use a different one for each question where you can):
+  {concepts}
+
+  What the lesson teaches (summary of LearningApp's own lesson):
+  {lesson}
+
+  Already seen by the learner (do not reuse or lightly change these):
+  {avoid}
+
+  Write exactly {count} questions.
+output_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          concept_slug:
+            type: string
+          prompt:
+            type: string
+          options:
+            type: array
+            items:
+              type: string
+          correct_index:
+            type: integer
+            enum: [0, 1, 2, 3]
+          explanation:
+            type: string
+          misconceptions:
+            type: array
+            items:
+              type: string
+          difficulty:
+            type: string
+            enum: [foundational, intermediate, advanced]
+          cognitive_level:
+            type: string
+            enum: [recall, understanding, application, analysis]
+          verify:
+            anyOf:
+            - type: 'null'
+            - type: object
+              properties:
+                expression:
+                  type: string
+                options:
+                  type: array
+                  items:
+                    type: string
+              required: [expression, options]
+              additionalProperties: false
+        required: [concept_slug, prompt, options, correct_index, explanation, misconceptions, difficulty, cognitive_level, verify]
+        additionalProperties: false
+  required: [items]
+  additionalProperties: false
+checks:
+- item_set: {every_concept: false, option_length_ratio: 3.0, option_length_floor: 16}

@@ -1,0 +1,147 @@
+{
+  "item": "obj-6-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-notation",
+        "prompt": "Set $P$ is the set of whole numbers greater than 3 and less than 8. Which roster form lists $P$?",
+        "options": [
+          "$\\{4,5,6,7\\}$",
+          "$\\{3,4,5,6,7,8\\}$",
+          "$\\{4,5,6,7,8\\}$",
+          "$\\{3,4,5,6,7\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Greater than 3 means 3 is left out. Less than 8 means 8 is left out. So $P=\\{4,5,6,7\\}$. The most tempting wrong option, $\\{3,4,5,6,7,8\\}$, includes the end numbers by mistake.",
+        "misconceptions": [
+          "Includes both end numbers 3 and 8 although the words say greater than and less than.",
+          "Includes 8 although the set must be less than 8.",
+          "Includes 3 although the set must be greater than 3."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-notation",
+        "prompt": "Let $C=\\{5,10,15\\}$. Which statement is true?",
+        "options": [
+          "$10\\in C$",
+          "$\\{10\\}\\in C$",
+          "$20\\in C$",
+          "$C=\\{\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The symbol $\\in$ means \"is an element of.\" The number 10 is listed in $C$, so $10\\in C$ is true. The set $\\{10\\}$ is a subset of $C$, not an element of it.",
+        "misconceptions": [
+          "Confuses an element with a set holding that element; {10} is a subset, not an element.",
+          "Thinks 20 belongs because it fits the pattern of multiples of 5, but it is not listed.",
+          "Thinks a set with elements is the empty set."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "A shop sells the set of fruits $S=\\{\\text{apple},\\text{pear},\\text{plum}\\}$. How many subsets of $S$ have exactly two fruits?",
+        "options": [
+          "3",
+          "2",
+          "6",
+          "8"
+        ],
+        "correct_index": 0,
+        "explanation": "Pick which one fruit to leave out. There are 3 choices, so there are 3 two-fruit subsets: {apple, pear}, {apple, plum}, {pear, plum}. The number 8 counts all subsets of any size, not only those with two fruits.",
+        "misconceptions": [
+          "Counts too few; forgets one of the pairs.",
+          "Counts ordered pairs, so {apple, pear} and {pear, apple} are counted twice.",
+          "Gives the total number of subsets, $2^3$, not only those with two elements."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "Let $A=\\{1,2,3\\}$, $B=\\{1,2,3,4\\}$ and $C=\\{4,3,2,1\\}$. Which statement is true?",
+        "options": [
+          "$A\\subseteq B$ and $B=C$",
+          "$A=B$ and $B\\subseteq C$",
+          "$B\\subseteq A$ and $A=C$",
+          "$C\\subseteq A$ and $A=B$"
+        ],
+        "correct_index": 0,
+        "explanation": "Every element of $A$ is in $B$, so $A\\subseteq B$. $B$ and $C$ have the same four elements, and order does not matter, so $B=C$. $A$ is not equal to $B$ because $B$ also has 4.",
+        "misconceptions": [
+          "Thinks A equals B because A is inside B, but B has an extra element.",
+          "Reverses the subset: B has 4, which is not in A.",
+          "Reverses the subset: C has 4, which is not in A."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-disjoint-sets",
+        "prompt": "Set $M$ is the even numbers from 1 to 20. Set $N$ is the multiples of 7 from 1 to 20. Which statement is true?",
+        "options": [
+          "$M$ and $N$ are not disjoint because both have 14.",
+          "$M$ and $N$ are disjoint because 7 is odd.",
+          "$M$ and $N$ are disjoint because they have different rules.",
+          "$M$ and $N$ are equal because both have even numbers."
+        ],
+        "correct_index": 0,
+        "explanation": "$M$ has 2, 4, ..., 20. $N=\\{7,14\\}$. The number 14 is in both sets, so they share an element and are not disjoint. Different rules do not make sets disjoint.",
+        "misconceptions": [
+          "Checks only 7 and misses that 14 is also a multiple of 7.",
+          "Thinks different descriptions mean no shared elements.",
+          "Thinks sets are equal if they share some elements."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-diagram-basics",
+        "prompt": "In a survey, every person who owns a bike also owns a helmet. Some helmet owners have no bike. Which Venn diagram shows bike owners $B$ and helmet owners $H$?",
+        "options": [
+          "Circle $B$ completely inside circle $H$",
+          "Circle $H$ completely inside circle $B$",
+          "Two circles that do not touch",
+          "Two circles that are the same circle"
+        ],
+        "correct_index": 0,
+        "explanation": "Every bike owner is a helmet owner, so $B\\subseteq H$ and circle $B$ sits inside circle $H$. Some helmet owners have no bike, so $H$ is bigger than $B$. The reverse nesting would say every helmet owner has a bike.",
+        "misconceptions": [
+          "Reverses the subset direction.",
+          "Shows disjoint sets, but the groups share people.",
+          "Shows equal sets, but H has people who are not in B."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "4898777d6bbbde615a5bb9a0935e708e",
+    "batch": "0b897205-8d59-4d1f-a0f4-8d2982b7d57e",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

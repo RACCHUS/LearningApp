@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "No worker both bikes and drives, so sets B and C are disjoint. A Venn diagram for disjoint sets uses two separate circles that do not overlap or touch, inside the rectangle representing all 40 workers. Option 0 matches this. Option 1 shows overlap, option 2 shows nesting, and option 3 shows identical sets, so none of those fit."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a6c08d6b72ca9a38cd634e51423d0e01",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

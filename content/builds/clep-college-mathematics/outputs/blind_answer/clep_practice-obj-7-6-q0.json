@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "0.00000012 = 1.2 × 10^-7, since 1 × 10^-7 = 0.0000001 and the digit 2 sits one place further right. Option 3 (12 × 10^-8) has the same value but its coefficient 12 is not between 1 and 10, so it is not scientific notation. Options 1 and 2 have the wrong values."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1cd045f2decd6025817b52881273a6cf",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Without replacement, P(both white) = C(7,2)/C(12,2) = 21/66 = 7/22, which matches option 0. Option 2 (49/144) would be the with-replacement answer, and options 1 and 3 do not match any valid calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "40df3a7f7764e5e260626036e73b1779",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

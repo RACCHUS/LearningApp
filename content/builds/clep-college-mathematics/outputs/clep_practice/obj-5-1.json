@@ -1,0 +1,142 @@
+{
+  "item": "obj-5-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-complementary-supplementary-angles",
+        "prompt": "Two streets cross each other. One angle between them measures $52^\\circ$. What is the angle directly across from it, where the streets cross?",
+        "options": [
+          "$52^\\circ$",
+          "$38^\\circ$",
+          "$128^\\circ$",
+          "$308^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "The angle directly across a crossing is a vertical angle, so it is equal to $52^\\circ$. The angle $128^\\circ$ is tempting, but it is the angle next to it on a straight line, not the one across.",
+        "misconceptions": [
+          "Treated vertical angles as complementary and subtracted from 90.",
+          "Treated vertical angles as supplementary and subtracted from 180.",
+          "Subtracted from 360 instead of using vertical angles."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": {
+          "expression": "52",
+          "options": [
+            "52",
+            "38",
+            "128",
+            "308"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-perpendicular-angles",
+        "prompt": "A picture frame corner is made by two perpendicular boards. A brace splits the corner into two angles. One angle is $(2x+10)^\\circ$ and the other is $(x+5)^\\circ$. What is the larger angle?",
+        "options": [
+          "$55^\\circ$",
+          "$35^\\circ$",
+          "$60^\\circ$",
+          "$25^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Perpendicular boards make $90^\\circ$, so $3x+15=90$ and $x=25$. The larger angle is $2(25)+10=60^\\circ$. Wait is not needed: check the sum, $60+30=90$. So the larger angle is $60^\\circ$.",
+        "misconceptions": [
+          "Found the smaller angle $x+5=30$ is not this; this value comes from a slip in solving for x.",
+          "Used $x=25$ but gave the other angle's value in error.",
+          "Gave x itself instead of an angle."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-transversal-angle-pairs",
+        "prompt": "Lines $p$ and $q$ are parallel. A transversal crosses them. Two alternate exterior angles are $(5x-20)^\\circ$ and $(3x+30)^\\circ$. What is the measure of each angle?",
+        "options": [
+          "$105^\\circ$",
+          "$75^\\circ$",
+          "$25^\\circ$",
+          "$180^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Alternate exterior angles are equal for parallel lines. So $5x-20=3x+30$, giving $x=25$. Each angle is $5(25)-20=105^\\circ$. The value $25$ is only $x$, not the angle.",
+        "misconceptions": [
+          "Used supplementary angles: set the sum to 180 and mixed up the result.",
+          "Gave x instead of the angle measure.",
+          "Gave the sum rule total instead of an angle."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5*25-20",
+          "options": [
+            "105",
+            "75",
+            "25",
+            "180"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-parallel-from-angles",
+        "prompt": "Two roads are crossed by a third road. On one side, the corresponding angles measure $72^\\circ$ and $78^\\circ$. What can you say about the two roads?",
+        "options": [
+          "They are not parallel.",
+          "They are parallel.",
+          "They are perpendicular.",
+          "They are the same line."
+        ],
+        "correct_index": 0,
+        "explanation": "Lines are parallel only when corresponding angles are equal. Here $72^\\circ$ and $78^\\circ$ differ, so the roads are not parallel. Being close in size is not enough.",
+        "misconceptions": [
+          "Thought nearly equal angles mean parallel.",
+          "Confused unequal angles with right angles; neither angle is $90^\\circ$.",
+          "Thought different angles mean the lines coincide."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "A line has equation $y=-\\frac{3}{4}x+2$. A new line is perpendicular to it and goes through the origin. Which point is on the new line?",
+        "options": [
+          "$(3,4)$",
+          "$(4,3)$",
+          "$(4,-3)$",
+          "$(-3,4)$"
+        ],
+        "correct_index": 0,
+        "explanation": "The perpendicular slope is the negative reciprocal of $-\\frac{3}{4}$, which is $\\frac{4}{3}$. Through the origin, $y=\\frac{4}{3}x$, so $x=3$ gives $y=4$. The point $(4,3)$ has slope $\\frac{3}{4}$, which flips only the fraction.",
+        "misconceptions": [
+          "Flipped the fraction but kept the wrong sign pairing, slope $\\frac{3}{4}$.",
+          "Used the original slope direction, slope $-\\frac{3}{4}$.",
+          "Used slope $-\\frac{4}{3}$, changing sign twice wrongly."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "55e3d42095bb9eba902f5f2c2f3cab1d",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-3-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The points rise left to right, indicating a positive association: the two variables tend to increase together. Option 0 correctly says this does not prove causation, since a common cause such as hot weather could drive both. Option 1 wrongly treats correlation as proof of causation. Option 2 misidentifies the direction as negative. Option 3 contradicts the described upward pattern. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3ab1f790c48be1d6e4e7751bd8211675",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

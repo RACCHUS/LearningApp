@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Total pets = 0×3 + 1×4 + 2×3 = 10, and there are 10 families, so the mean is 10 ÷ 10 = 1. Option 0 (1) is correct; the other options (1.5, 0.9, 3.3) do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8f8c5e886397785fe8ffa9e748c4395c",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

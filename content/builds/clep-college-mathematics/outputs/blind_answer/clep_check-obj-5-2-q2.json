@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The area of a triangle is one half of base times height, so 1/2 × 9 m × 12 m = 54 m². Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "093ad948a76dd7796903157054b1445f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "item": "obj-2-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-joint-probability-from-data",
+        "prompt": "A store records 200 customers. The table shows who paid by card or cash, and who used a coupon.\n\nCoupon and card: 45. Coupon and cash: 25. No coupon and card: 75. No coupon and cash: 55.\n\nWhat is P(coupon and card)?",
+        "options": [
+          "$\\frac{45}{200}$",
+          "$\\frac{45}{70}$",
+          "$\\frac{45}{120}$",
+          "$\\frac{70}{200}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The cell for coupon and card is 45. Divide by the total of 200 customers to get $\\frac{45}{200}$. A common slip is to divide by the coupon total (70), which gives a different kind of probability.",
+        "misconceptions": [
+          "Divided by the number of coupon users instead of all customers.",
+          "Divided by the number of card users instead of all customers.",
+          "Used the total of all coupon users instead of the overlap cell."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "45/200",
+          "options": [
+            "45/200",
+            "45/70",
+            "45/120",
+            "70/200"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-addition-rule",
+        "prompt": "At a clinic, 30% of patients are over 60. 45% of patients have high blood pressure. 15% are over 60 and have high blood pressure. What percent are over 60 or have high blood pressure?",
+        "options": [
+          "60%",
+          "75%",
+          "45%",
+          "30%"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the two percents and subtract the overlap: 30 + 45 - 15 = 60. Patients in both groups were counted twice in the sum of 75, so the overlap must be removed.",
+        "misconceptions": [
+          "Added 30 and 45 and forgot to subtract the overlap.",
+          "Subtracted the overlap from only one group, or kept just the larger group.",
+          "Gave only the percent over 60."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "30+45-15",
+          "options": [
+            "60",
+            "75",
+            "45",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mutually-exclusive-events",
+        "prompt": "A bag has 20 marbles: 8 red, 7 blue and 5 green. One marble is drawn. What is P(red or green)?",
+        "options": [
+          "$\\frac{13}{20}$",
+          "$\\frac{12}{20}$",
+          "$\\frac{40}{20}$",
+          "$\\frac{13}{40}$"
+        ],
+        "correct_index": 0,
+        "explanation": "One marble cannot be both red and green, so the events are mutually exclusive. Just add: $\\frac{8}{20}+\\frac{5}{20}=\\frac{13}{20}$. Adding the denominators as well gives a wrong result.",
+        "misconceptions": [
+          "Subtracted an overlap that does not exist, or miscounted.",
+          "Multiplied or added the counts wrongly, giving more than 1.",
+          "Added the denominators along with the numerators."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(8+5)/20",
+          "options": [
+            "13/20",
+            "12/20",
+            "40/20",
+            "13/40"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-addition-rule",
+        "prompt": "In a group of 50 workers, 28 drive to work and 22 take the bus. Nobody does both. One worker is picked. Which is P(drive or bus)?",
+        "options": [
+          "$1$",
+          "$\\frac{28}{50}\\cdot\\frac{22}{50}$",
+          "$\\frac{28}{50}-\\frac{22}{50}$",
+          "$\\frac{22}{50}$"
+        ],
+        "correct_index": 0,
+        "explanation": "No one does both, so the overlap is 0. Add: $\\frac{28}{50}+\\frac{22}{50}=\\frac{50}{50}=1$. Multiplying or subtracting does not match the meaning of or.",
+        "misconceptions": [
+          "Multiplied the probabilities, which is not the rule for or.",
+          "Subtracted the probabilities instead of adding.",
+          "Used only one of the two groups."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-joint-probability-from-data",
+        "prompt": "In a survey of 80 adults, 35 said they read news online, 30 said they read print news, and 50 said they read at least one kind. How many read both, and what is P(both)?",
+        "options": [
+          "$\\frac{15}{80}$",
+          "$\\frac{50}{80}$",
+          "$\\frac{65}{80}$",
+          "$\\frac{5}{80}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use the addition rule backward: 50 = 35 + 30 - both, so both = 15. Then P(both) = $\\frac{15}{80}$. The sum 65 counts the overlap twice, which is the tempting wrong answer.",
+        "misconceptions": [
+          "Used the number who read at least one kind.",
+          "Used the sum 35 + 30 without removing the double count.",
+          "Subtracted the wrong totals, such as 35 - 30."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(35+30-50)/80",
+          "options": [
+            "15/80",
+            "50/80",
+            "65/80",
+            "5/80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mutually-exclusive-events",
+        "prompt": "For two events, P(A)=0.3, P(B)=0.5 and P(A or B)=0.8. What does this show?",
+        "options": [
+          "A and B are mutually exclusive.",
+          "A and B must overlap by 0.2.",
+          "A and B are the same event.",
+          "P(A and B) is 0.8."
+        ],
+        "correct_index": 0,
+        "explanation": "Addition rule: 0.8 = 0.3 + 0.5 - P(A and B), so P(A and B) = 0. With no overlap, the events are mutually exclusive. The sum 0.8 equals the union only when nothing is shared.",
+        "misconceptions": [
+          "Subtracted 0.8 - 0.5 - 0.3 wrongly as 0.2.",
+          "Thought equal totals mean identical events.",
+          "Mixed up the union with the intersection."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "35fc2e085860b2b23a09b681645a37a6",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

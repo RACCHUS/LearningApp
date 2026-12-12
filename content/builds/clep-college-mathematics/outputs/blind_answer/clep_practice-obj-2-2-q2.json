@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-2-q2",
+  "output": {
+    "answer_index": 3,
+    "reason": "Choosing 2 different toppings from 6 is a combination, since the order of the toppings does not matter: C(6,2) = 6×5/2 = 15. Option 3 is 15. Option 0 (30) would count ordered pairs, which doesn't fit a pizza with two toppings, so only option 3 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a9273b6bef83f0e7145d02761a03592f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "item": "obj-6-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "A manager says: 'If you work 40 hours this week, then you get a bonus.' Which case makes the manager's statement false?",
+        "options": [
+          "Ana works 40 hours and gets no bonus.",
+          "Ben works 30 hours and gets a bonus.",
+          "Cy works 30 hours and gets no bonus.",
+          "Dee works 40 hours and gets a bonus."
+        ],
+        "correct_index": 0,
+        "explanation": "A conditional is false only when the hypothesis is true and the conclusion is false. Ana worked 40 hours, so the hypothesis is true, but she got no bonus. Many learners pick Cy, but when the hypothesis is false the promise is not broken.",
+        "misconceptions": [
+          "Thinks a conditional is false when the conclusion happens without the hypothesis.",
+          "Thinks a conditional is false when both parts are false.",
+          "Thinks a conditional is false when both parts are true."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "Which statement is true?",
+        "options": [
+          "If 5 is greater than 8, then 5 is even.",
+          "If 12 is even, then 12 is divisible by 5.",
+          "If 9 is odd, then 9 is divisible by 2.",
+          "If 7 is greater than 3, then 7 is even."
+        ],
+        "correct_index": 0,
+        "explanation": "In the first statement the hypothesis (5 is greater than 8) is false, so the conditional is true no matter what the conclusion is. The others each have a true hypothesis and a false conclusion, so they are false. The tempting mistake is to say a false conclusion always makes the statement false.",
+        "misconceptions": [
+          "Ignores that the hypothesis is true here, so a false conclusion makes it false.",
+          "Ignores that the hypothesis is true here, so a false conclusion makes it false.",
+          "Ignores that the hypothesis is true here, so a false conclusion makes it false."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "Original: 'If a car is parked here, then it has a permit.' Which statement is the contrapositive?",
+        "options": [
+          "If a car has no permit, then it is not parked here.",
+          "If a car has a permit, then it is parked here.",
+          "If a car is not parked here, then it has no permit.",
+          "If a car is not parked here, then it has a permit."
+        ],
+        "correct_index": 0,
+        "explanation": "The contrapositive swaps the parts and negates both: if not q, then not p. Here that gives 'no permit' leading to 'not parked here.' The converse (second option's idea) only swaps, and the inverse only negates.",
+        "misconceptions": [
+          "Swaps the parts without negating; this is the converse.",
+          "Negates both parts without swapping; this is the inverse.",
+          "Negates only the hypothesis and drops the negation of the conclusion."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "A conditional statement is true. Its converse is false. Which statement about its inverse must be true?",
+        "options": [
+          "The inverse is false.",
+          "The inverse is true.",
+          "The inverse has the same truth value as the contrapositive.",
+          "The inverse may be true or false."
+        ],
+        "correct_index": 0,
+        "explanation": "The inverse is equivalent to the converse, so it is also false. The contrapositive is equivalent to the original, so it is true, which differs from the inverse here. Thinking the inverse matches the original is a common slip.",
+        "misconceptions": [
+          "Thinks the inverse is equivalent to the original statement.",
+          "Thinks the inverse is equivalent to the contrapositive.",
+          "Thinks the inverse is unrelated to the converse."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "The statement 'If a shape is a rectangle, then it has four sides' is true. Which statement is both written correctly as the converse and false?",
+        "options": [
+          "If a shape has four sides, then it is a rectangle.",
+          "If a shape is not a rectangle, then it does not have four sides.",
+          "If a shape does not have four sides, then it is not a rectangle.",
+          "If a shape has four sides, then it is not a rectangle."
+        ],
+        "correct_index": 0,
+        "explanation": "The converse swaps the parts: if a shape has four sides, then it is a rectangle. It is false because a square-like kite or a trapezoid has four sides but is not a rectangle. The second option is the inverse and the third is the contrapositive, which is true.",
+        "misconceptions": [
+          "Writes the inverse instead of the converse.",
+          "Writes the contrapositive, which is true.",
+          "Negates only the conclusion after swapping."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "Which number is a counterexample to 'If a number is prime, then it is odd'?",
+        "options": [
+          "2",
+          "9",
+          "15",
+          "3"
+        ],
+        "correct_index": 0,
+        "explanation": "A counterexample must make the hypothesis true and the conclusion false. The number 2 is prime but even. The number 9 and 15 are odd and not prime, so the hypothesis fails for them.",
+        "misconceptions": [
+          "Picks an odd number that is not prime; the hypothesis is false.",
+          "Picks an odd number that is not prime; the hypothesis is false.",
+          "Picks a prime that is odd, so the conclusion is true."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "Jo says: 'All numbers that end in 5 are divisible by 10.' Which number shows Jo is wrong?",
+        "options": [
+          "25",
+          "30",
+          "40",
+          "12"
+        ],
+        "correct_index": 0,
+        "explanation": "A counterexample must end in 5 and not be divisible by 10. The number 25 does both. The numbers 30 and 40 are divisible by 10 but do not end in 5, and 12 fits neither part.",
+        "misconceptions": [
+          "Picks a number divisible by 10 that does not end in 5.",
+          "Picks a number divisible by 10 that does not end in 5.",
+          "Picks a number where both parts are false."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[2]: the explanation names an option by its place (options are reordered)",
+    "items[4]: the explanation names an option by its place (options are reordered)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "5e74bd7d0d20ef529bcb037b0831e297",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

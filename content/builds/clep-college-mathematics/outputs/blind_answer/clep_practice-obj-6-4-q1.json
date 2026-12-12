@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "C = {5, 10, 15} has 10 as an element, so 10 ∈ C is true. The other options are false: {10} is a subset of C but not an element of it, 20 is not in C, and C is not empty. Exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a699e9f317a5203aee86a805fc0a565d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

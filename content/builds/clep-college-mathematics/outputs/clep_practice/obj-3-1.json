@@ -1,0 +1,208 @@
+{
+  "item": "obj-3-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A table lists weekly hours worked. Row \"Maria\": Mon 6, Tue 8, Wed 5. Row \"Luis\": Mon 7, Tue 4, Wed 9. How many hours did Luis work on Tuesday and Wednesday together?",
+        "options": [
+          "13",
+          "11",
+          "15",
+          "12"
+        ],
+        "correct_index": 0,
+        "explanation": "Find Luis's row, then read the Tuesday and Wednesday columns: 4 and 9. Add them: 4 + 9 = 13. The value 12 comes from reading Maria's Tuesday (8) plus Luis's Tuesday (4) instead.",
+        "misconceptions": [
+          "Used Maria's Tue and Wed values: 8 + 5 = 13 is wrong here; this option comes from adding 6 + 5 instead.",
+          "Added Luis's Mon and Wed (7 + 9 = 16) and slipped, or added Maria's Tue and Luis's Wed wrongly.",
+          "Added Maria's Tuesday (8) and Luis's Tuesday (4), reading the wrong cells."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": {
+          "expression": "4+9",
+          "options": [
+            "13",
+            "11",
+            "15",
+            "12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A bar graph shows cars sold. The axis label says \"cars sold, in tens\". The scale counts by 5. The bar for Ford reaches the 30 line. How many cars did Ford sell?",
+        "options": [
+          "300",
+          "30",
+          "150",
+          "35"
+        ],
+        "correct_index": 0,
+        "explanation": "The label says the axis is in tens, so a reading of 30 means 30 tens, or 300 cars. Reading 30 alone ignores the units. Always check the axis label first.",
+        "misconceptions": [
+          "Read the gridline value and ignored the units of tens.",
+          "Used the scale step of 5 to multiply, giving 30 × 5.",
+          "Added the scale step to the reading."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "30*10",
+          "options": [
+            "300",
+            "30",
+            "150",
+            "35"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A bar graph shows daily rainfall in mm. Mon is 12, Tue is 18, Wed is 9, Thu is 15. On how many days was rainfall above the average of the four days?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "Total is 12 + 18 + 9 + 15 = 54. The average is 54 ÷ 4 = 13.5. Tue (18) and Thu (15) are above 13.5, so 2 days. Choosing 1 happens when only the tallest bar is counted.",
+        "misconceptions": [
+          "Counted only the tallest bar, Tuesday.",
+          "Counted every day except the lowest bar.",
+          "Counted all days instead of comparing with the average."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows a savings balance. It was $850 in June and $620 in September. What is the change from June to September?",
+        "options": [
+          "-$230",
+          "$230",
+          "-$620",
+          "$1{,}470"
+        ],
+        "correct_index": 0,
+        "explanation": "Change is new minus old: 620 − 850 = −230. The negative sign shows a fall. The answer $230 gives the size but drops the direction.",
+        "misconceptions": [
+          "Gave the size of the change but left out that it was a fall.",
+          "Used the new value alone as the change.",
+          "Added the two readings instead of subtracting."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "620-850",
+          "options": [
+            "-230",
+            "230",
+            "-620",
+            "1470"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows a shop's weekly sales in dollars: Week 1 is 400, Week 2 is 520, Week 3 is 510, Week 4 is 640. Which week-to-week change was the largest rise?",
+        "options": [
+          "Week 3 to Week 4",
+          "Week 1 to Week 2",
+          "Week 2 to Week 3",
+          "Week 1 to Week 4"
+        ],
+        "correct_index": 0,
+        "explanation": "The changes are +120, −10 and +130. The largest rise is +130, from Week 3 to Week 4. Week 1 to Week 4 is a longer span, not one week-to-week change.",
+        "misconceptions": [
+          "Picked the first rise without checking the others (+120 vs +130).",
+          "Picked a week that actually fell by 10.",
+          "Used the whole span, not a single step."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A table shows a town's population: 2000: 12,400; 2010: 13,900; 2020: 15,100. How much did the population grow from 2000 to 2020?",
+        "options": [
+          "2,700",
+          "1,500",
+          "1,200",
+          "28,000"
+        ],
+        "correct_index": 0,
+        "explanation": "Use the first and last readings: 15,100 − 12,400 = 2,700. The 1,500 is only the first step (2000 to 2010). Adding all readings does not give a change.",
+        "misconceptions": [
+          "Found only the change from 2000 to 2010.",
+          "Found only the change from 2010 to 2020.",
+          "Added the first and last values instead of subtracting."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "15100-12400",
+          "options": [
+            "2700",
+            "1500",
+            "1200",
+            "28000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows a gym's members in hundreds: Jan 8, Feb 10, Mar 13. A bar graph shows another gym: Jan 9, Feb 9, Mar 9. How many more members did the first gym gain from Jan to Mar than the second gym?",
+        "options": [
+          "500",
+          "300",
+          "900",
+          "400"
+        ],
+        "correct_index": 0,
+        "explanation": "The first gym changed by 13 − 8 = 5 hundred. The second gym changed by 9 − 9 = 0. The difference is 5 hundred, or 500 members. Answering 5 forgets the units of hundreds.",
+        "misconceptions": [
+          "Compared the March values only: 13 − 9 = 4 hundred is 400; this option is from a slip in subtraction.",
+          "Added the readings rather than subtracting.",
+          "Compared March values only (13 − 9 = 4 hundred)."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "((13-8)-(9-9))*100",
+          "options": [
+            "500",
+            "300",
+            "900",
+            "400"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "a2e48317cbbf7eb1e6c74d24125a7d50",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "item": "obj-4-5",
+  "output": {
+    "title": "Simple Interest on Loans and Savings",
+    "description": "Use I = Prt to find interest, total amount, principal, rate or time, changing months or days into years first.",
+    "emoji": "💰",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Principal",
+        "definition": "The amount of money borrowed or saved at the start, written $P$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Interest",
+        "definition": "The money paid for borrowing, or earned for saving, written $I$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Rate",
+        "definition": "The percent charged or earned per year, written $r$ and used as a decimal in the formula.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Simple interest",
+        "definition": "Interest figured only on the original principal, using $I = Prt$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Time in years",
+        "definition": "The length of the loan or deposit measured in years, written $t$.",
+        "concept_slug": "math-time-in-years"
+      },
+      {
+        "term": "Total amount",
+        "definition": "The principal plus the interest, $A = P + I$.",
+        "concept_slug": "math-simple-interest-unknowns"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The simple interest formula",
+        "text": "**Interest** is money paid for using someone else's money. If you borrow, you pay it. If you save, the bank pays you. The **principal** $P$ is the starting amount. The **rate** $r$ is a yearly percent. The time $t$ is in years.\n\n**Simple interest** uses only the original principal:\n\n$$I = Prt$$\n\nSteps:\n1. Change the rate percent to a decimal (divide by 100). For example, $6\\% = 0.06$.\n2. Make sure time is in years.\n3. Multiply $P \\times r \\times t$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding interest",
+        "text": "You deposit $\\$2{,}000$ at $4\\%$ simple interest for 3 years. How much interest do you earn?\n\n1. $P = 2000$, $r = 0.04$, $t = 3$.\n2. $I = 2000 \\times 0.04 \\times 3$.\n3. $2000 \\times 0.04 = 80$, and $80 \\times 3 = 240$.\n\nAnswer: $\\$240$. On the TI-30XS press: 2000 × .04 × 3 ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Converting time to years",
+        "text": "The rate is per year, so time must be in years.\n\n1. For months, divide by 12. Example: 9 months $= \\frac{9}{12} = 0.75$ year.\n2. For days, divide by 365. Example: 73 days $= \\frac{73}{365} = 0.2$ year.\n3. If the problem says to use a 360-day year, divide days by 360 instead.\n\nWeeks work the same way: divide by 52."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Time in months",
+        "text": "You borrow $\\$1{,}500$ at $8\\%$ for 18 months. Find the interest.\n\n1. $t = \\frac{18}{12} = 1.5$ years.\n2. $I = 1500 \\times 0.08 \\times 1.5$.\n3. $1500 \\times 0.08 = 120$, and $120 \\times 1.5 = 180$.\n\nAnswer: $\\$180$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Solving for any unknown",
+        "text": "Rearrange $I = Prt$ by dividing both sides by the other letters:\n\n$$P = \\frac{I}{rt} \\qquad r = \\frac{I}{Pt} \\qquad t = \\frac{I}{Pr}$$\n\nThe **total amount** (what you repay or have at the end) is $A = P + I$.\n\nSteps:\n1. Write what is known.\n2. Pick the form that isolates the unknown.\n3. Use decimals for rates and years for time.\n4. For a rate, change the decimal answer to a percent (multiply by 100)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding the rate",
+        "text": "A $\\$600$ loan costs $\\$54$ interest over 9 months. Find the yearly rate.\n\n1. $t = \\frac{9}{12} = 0.75$.\n2. $r = \\frac{I}{Pt} = \\frac{54}{600 \\times 0.75} = \\frac{54}{450}$.\n3. $\\frac{54}{450} = 0.12$.\n\nAnswer: $12\\%$ per year."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding principal and total",
+        "text": "Interest of $\\$90$ was earned at $3\\%$ for 2 years. Find the principal and the total amount.\n\n1. $P = \\frac{90}{0.03 \\times 2} = \\frac{90}{0.06} = 1500$.\n2. $A = P + I = 1500 + 90 = 1590$.\n\nAnswer: principal $\\$1{,}500$; total $\\$1{,}590$."
+      },
+      {
+        "kind": "real_world",
+        "title": "A car repair loan",
+        "text": "You borrow $\\$800$ for a repair at $15\\%$ simple interest for 6 months. Time is $0.5$ year. Interest is $800 \\times 0.15 \\times 0.5 = \\$60$. You repay $800 + 60 = \\$860$ in all."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Formulas at a glance",
+        "text": "| Find | Formula | Notes |\n|---|---|---|\n| Interest | $I = Prt$ | Rate as decimal |\n| Principal | $P = I/(rt)$ | Divide by $r$ and $t$ |\n| Rate | $r = I/(Pt)$ | Change to percent at end |\n| Time | $t = I/(Pr)$ | Answer is in years |\n| Total | $A = P + I$ | Repay or final balance |\n| Months to years | $\\text{months}/12$ | Days: $/365$ or $/360$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $6$ instead of $0.06$ for $6\\%$. This makes the interest 100 times too big. Always divide by 100 first.\n- Using months as $t$. The rate is yearly, so divide months by 12.\n- Stopping at interest when the question asks for the total. Add $P$ to $I$.\n- Forgetting to turn a rate answer like $0.12$ into $12\\%$.\n- Using $360$ days when the problem does not say so. Use $365$ by default."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Simple interest is $I = Prt$, with the rate as a decimal and time in years. Rearrange it to find any unknown, and add $P + I$ for the total."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $I = Prt$ gives interest on the original principal only.\n- Change percent to a decimal and time to years (months $\\div 12$, days $\\div 365$ unless told $360$).\n- $P = I/(rt)$, $r = I/(Pt)$, $t = I/(Pr)$.\n- Total amount is $A = P + I$.\n- Change a rate answer back to a percent."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-4",
+        "prompt": "You save $\\$1{,}200$ at $5\\%$ simple interest for 2 years. How much interest do you earn?",
+        "options": [
+          "$\\$120$",
+          "$\\$1{,}320$",
+          "$\\$60$",
+          "$\\$12{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "$I = 1200 \\times 0.05 \\times 2 = 120$. The choice $\\$1{,}320$ is the total amount, not the interest.",
+        "misconceptions": [
+          "Gave the total amount instead of interest",
+          "Forgot to multiply by the 2 years",
+          "Used 5 instead of 0.05"
+        ],
+        "verify": {
+          "expression": "1200*Rational(5,100)*2",
+          "options": [
+            "120",
+            "1320",
+            "60",
+            "12000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A loan of $\\$900$ at $10\\%$ lasts 8 months. What is the simple interest?",
+        "options": [
+          "$\\$60$",
+          "$\\$720$",
+          "$\\$90$",
+          "$\\$6$"
+        ],
+        "correct_index": 0,
+        "explanation": "$t = 8/12 = 2/3$ year. $I = 900 \\times 0.10 \\times 2/3 = 60$. Using $t=8$ gives $\\$720$, which ignores that the rate is yearly.",
+        "misconceptions": [
+          "Used 8 months as 8 years",
+          "Used 1 full year",
+          "Divided the result by 10 too many times"
+        ],
+        "verify": {
+          "expression": "900*Rational(1,10)*Rational(8,12)",
+          "options": [
+            "60",
+            "720",
+            "90",
+            "6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "A loan earned $\\$150$ interest in 2 years at $6\\%$ simple interest. What was the principal?",
+        "options": [
+          "$\\$1{,}250$",
+          "$\\$1{,}800$",
+          "$\\$12.50$",
+          "$\\$125$"
+        ],
+        "correct_index": 0,
+        "explanation": "$P = 150/(0.06 \\times 2) = 150/0.12 = 1250$. Choosing $\\$12.50$ comes from dividing 150 by 12, using $6\\%$ as 6 instead of 0.06.",
+        "misconceptions": [
+          "Multiplied 150 by 12 instead of dividing",
+          "Divided 150 by 12, using $6\\%$ as 6",
+          "Divided 150 by 1.2, misplacing the decimal point"
+        ],
+        "verify": {
+          "expression": "Rational(150)/(Rational(6,100)*2)",
+          "options": [
+            "1250",
+            "1800",
+            "Rational(25,2)",
+            "125"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "You borrow $\\$500$ and pay $\\$40$ interest over 1 year. What is the simple interest rate?",
+        "options": [
+          "$8\\%$",
+          "$12.5\\%$",
+          "$40\\%$",
+          "$0.8\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "$r = 40/(500 \\times 1) = 0.08 = 8\\%$. The $12.5\\%$ comes from dividing 500 by 40 upside down.",
+        "misconceptions": [
+          "Divided principal by interest",
+          "Used the dollar interest as a percent",
+          "Left out converting the decimal correctly"
+        ],
+        "verify": {
+          "expression": "Rational(40,500)*100",
+          "options": [
+            "8",
+            "Rational(25,2)",
+            "40",
+            "Rational(4,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "You borrow $\\$2{,}000$ at $7\\%$ simple interest for 3 years. What total do you repay?",
+        "options": [
+          "$\\$2{,}420$",
+          "$\\$420$",
+          "$\\$2{,}140$",
+          "$\\$2{,}007$"
+        ],
+        "correct_index": 0,
+        "explanation": "$I = 2000 \\times 0.07 \\times 3 = 420$, so $A = 2000 + 420 = 2420$. The value $\\$420$ is only the interest.",
+        "misconceptions": [
+          "Gave only the interest",
+          "Used 1 year instead of 3",
+          "Used 7 dollars as the interest"
+        ],
+        "verify": {
+          "expression": "2000+2000*Rational(7,100)*3",
+          "options": [
+            "2420",
+            "420",
+            "2140",
+            "2007"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[2].explanation: 18 is not an option; 12.50 = 150 / 12",
+    "questions[2].misconceptions: misconceptions matched to their options"
+  ],
+  "raw_output": {
+    "title": "Simple Interest on Loans and Savings",
+    "description": "Use I = Prt to find interest, total amount, principal, rate or time, changing months or days into years first.",
+    "emoji": "💰",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Principal",
+        "definition": "The amount of money borrowed or saved at the start, written $P$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Interest",
+        "definition": "The money paid for borrowing, or earned for saving, written $I$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Rate",
+        "definition": "The percent charged or earned per year, written $r$ and used as a decimal in the formula.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Simple interest",
+        "definition": "Interest figured only on the original principal, using $I = Prt$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-4"
+      },
+      {
+        "term": "Time in years",
+        "definition": "The length of the loan or deposit measured in years, written $t$.",
+        "concept_slug": "math-time-in-years"
+      },
+      {
+        "term": "Total amount",
+        "definition": "The principal plus the interest, $A = P + I$.",
+        "concept_slug": "math-simple-interest-unknowns"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The simple interest formula",
+        "text": "**Interest** is money paid for using someone else's money. If you borrow, you pay it. If you save, the bank pays you. The **principal** $P$ is the starting amount. The **rate** $r$ is a yearly percent. The time $t$ is in years.\n\n**Simple interest** uses only the original principal:\n\n$$I = Prt$$\n\nSteps:\n1. Change the rate percent to a decimal (divide by 100). For example, $6\\% = 0.06$.\n2. Make sure time is in years.\n3. Multiply $P \\times r \\times t$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding interest",
+        "text": "You deposit $\\$2{,}000$ at $4\\%$ simple interest for 3 years. How much interest do you earn?\n\n1. $P = 2000$, $r = 0.04$, $t = 3$.\n2. $I = 2000 \\times 0.04 \\times 3$.\n3. $2000 \\times 0.04 = 80$, and $80 \\times 3 = 240$.\n\nAnswer: $\\$240$. On the TI-30XS press: 2000 × .04 × 3 ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Converting time to years",
+        "text": "The rate is per year, so time must be in years.\n\n1. For months, divide by 12. Example: 9 months $= \\frac{9}{12} = 0.75$ year.\n2. For days, divide by 365. Example: 73 days $= \\frac{73}{365} = 0.2$ year.\n3. If the problem says to use a 360-day year, divide days by 360 instead.\n\nWeeks work the same way: divide by 52."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Time in months",
+        "text": "You borrow $\\$1{,}500$ at $8\\%$ for 18 months. Find the interest.\n\n1. $t = \\frac{18}{12} = 1.5$ years.\n2. $I = 1500 \\times 0.08 \\times 1.5$.\n3. $1500 \\times 0.08 = 120$, and $120 \\times 1.5 = 180$.\n\nAnswer: $\\$180$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Solving for any unknown",
+        "text": "Rearrange $I = Prt$ by dividing both sides by the other letters:\n\n$$P = \\frac{I}{rt} \\qquad r = \\frac{I}{Pt} \\qquad t = \\frac{I}{Pr}$$\n\nThe **total amount** (what you repay or have at the end) is $A = P + I$.\n\nSteps:\n1. Write what is known.\n2. Pick the form that isolates the unknown.\n3. Use decimals for rates and years for time.\n4. For a rate, change the decimal answer to a percent (multiply by 100)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding the rate",
+        "text": "A $\\$600$ loan costs $\\$54$ interest over 9 months. Find the yearly rate.\n\n1. $t = \\frac{9}{12} = 0.75$.\n2. $r = \\frac{I}{Pt} = \\frac{54}{600 \\times 0.75} = \\frac{54}{450}$.\n3. $\\frac{54}{450} = 0.12$.\n\nAnswer: $12\\%$ per year."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding principal and total",
+        "text": "Interest of $\\$90$ was earned at $3\\%$ for 2 years. Find the principal and the total amount.\n\n1. $P = \\frac{90}{0.03 \\times 2} = \\frac{90}{0.06} = 1500$.\n2. $A = P + I = 1500 + 90 = 1590$.\n\nAnswer: principal $\\$1{,}500$; total $\\$1{,}590$."
+      },
+      {
+        "kind": "real_world",
+        "title": "A car repair loan",
+        "text": "You borrow $\\$800$ for a repair at $15\\%$ simple interest for 6 months. Time is $0.5$ year. Interest is $800 \\times 0.15 \\times 0.5 = \\$60$. You repay $800 + 60 = \\$860$ in all."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Formulas at a glance",
+        "text": "| Find | Formula | Notes |\n|---|---|---|\n| Interest | $I = Prt$ | Rate as decimal |\n| Principal | $P = I/(rt)$ | Divide by $r$ and $t$ |\n| Rate | $r = I/(Pt)$ | Change to percent at end |\n| Time | $t = I/(Pr)$ | Answer is in years |\n| Total | $A = P + I$ | Repay or final balance |\n| Months to years | $\\text{months}/12$ | Days: $/365$ or $/360$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $6$ instead of $0.06$ for $6\\%$. This makes the interest 100 times too big. Always divide by 100 first.\n- Using months as $t$. The rate is yearly, so divide months by 12.\n- Stopping at interest when the question asks for the total. Add $P$ to $I$.\n- Forgetting to turn a rate answer like $0.12$ into $12\\%$.\n- Using $360$ days when the problem does not say so. Use $365$ by default."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Simple interest is $I = Prt$, with the rate as a decimal and time in years. Rearrange it to find any unknown, and add $P + I$ for the total."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $I = Prt$ gives interest on the original principal only.\n- Change percent to a decimal and time to years (months $\\div 12$, days $\\div 365$ unless told $360$).\n- $P = I/(rt)$, $r = I/(Pt)$, $t = I/(Pr)$.\n- Total amount is $A = P + I$.\n- Change a rate answer back to a percent."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-4",
+        "prompt": "You save $\\$1{,}200$ at $5\\%$ simple interest for 2 years. How much interest do you earn?",
+        "options": [
+          "$\\$120$",
+          "$\\$1{,}320$",
+          "$\\$60$",
+          "$\\$12{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "$I = 1200 \\times 0.05 \\times 2 = 120$. The choice $\\$1{,}320$ is the total amount, not the interest.",
+        "misconceptions": [
+          "Gave the total amount instead of interest",
+          "Forgot to multiply by the 2 years",
+          "Used 5 instead of 0.05"
+        ],
+        "verify": {
+          "expression": "1200*Rational(5,100)*2",
+          "options": [
+            "120",
+            "1320",
+            "60",
+            "12000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A loan of $\\$900$ at $10\\%$ lasts 8 months. What is the simple interest?",
+        "options": [
+          "$\\$60$",
+          "$\\$720$",
+          "$\\$90$",
+          "$\\$6$"
+        ],
+        "correct_index": 0,
+        "explanation": "$t = 8/12 = 2/3$ year. $I = 900 \\times 0.10 \\times 2/3 = 60$. Using $t=8$ gives $\\$720$, which ignores that the rate is yearly.",
+        "misconceptions": [
+          "Used 8 months as 8 years",
+          "Used 1 full year",
+          "Divided the result by 10 too many times"
+        ],
+        "verify": {
+          "expression": "900*Rational(1,10)*Rational(8,12)",
+          "options": [
+            "60",
+            "720",
+            "90",
+            "6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "A loan earned $\\$150$ interest in 2 years at $6\\%$ simple interest. What was the principal?",
+        "options": [
+          "$\\$1{,}250$",
+          "$\\$1{,}800$",
+          "$\\$12.50$",
+          "$\\$125$"
+        ],
+        "correct_index": 0,
+        "explanation": "$P = 150/(0.06 \\times 2) = 150/0.12 = 1250$. Multiplying $150 \\times 0.12 = 18$ is the wrong operation.",
+        "misconceptions": [
+          "Multiplied instead of dividing",
+          "Divided by 12 incorrectly",
+          "Forgot the time and divided 150 by 0.06 then scaled wrongly"
+        ],
+        "verify": {
+          "expression": "Rational(150)/(Rational(6,100)*2)",
+          "options": [
+            "1250",
+            "1800",
+            "Rational(25,2)",
+            "125"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "You borrow $\\$500$ and pay $\\$40$ interest over 1 year. What is the simple interest rate?",
+        "options": [
+          "$8\\%$",
+          "$12.5\\%$",
+          "$40\\%$",
+          "$0.8\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "$r = 40/(500 \\times 1) = 0.08 = 8\\%$. The $12.5\\%$ comes from dividing 500 by 40 upside down.",
+        "misconceptions": [
+          "Divided principal by interest",
+          "Used the dollar interest as a percent",
+          "Left out converting the decimal correctly"
+        ],
+        "verify": {
+          "expression": "Rational(40,500)*100",
+          "options": [
+            "8",
+            "Rational(25,2)",
+            "40",
+            "Rational(4,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "You borrow $\\$2{,}000$ at $7\\%$ simple interest for 3 years. What total do you repay?",
+        "options": [
+          "$\\$2{,}420$",
+          "$\\$420$",
+          "$\\$2{,}140$",
+          "$\\$2{,}007$"
+        ],
+        "correct_index": 0,
+        "explanation": "$I = 2000 \\times 0.07 \\times 3 = 420$, so $A = 2000 + 420 = 2420$. The value $\\$420$ is only the interest.",
+        "misconceptions": [
+          "Gave only the interest",
+          "Used 1 year instead of 3",
+          "Used 7 dollars as the interest"
+        ],
+        "verify": {
+          "expression": "2000+2000*Rational(7,100)*3",
+          "options": [
+            "2420",
+            "420",
+            "2140",
+            "2007"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "7e114218cb4b334eaf2e237da357a094",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

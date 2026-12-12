@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "On a TI-30XS, E denotes powers of ten, so 7.5E-4 means 7.5 × 10^-4 (0.00075). Option 0 matches this. Option 1 has the wrong exponent sign, option 2 treats E as an exponent on 7.5, and option 3 equals 7.5 × 10^-5, which is a different value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "362f9b13f48f81aa18ce502f84437db8",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

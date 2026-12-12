@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The argument is valid: if every fish can fly and a salmon is a fish, then a salmon must be able to fly. The first premise is false in reality, since most fish cannot fly, so option 0 is correct. Option 1 is wrong because validity does not depend on whether the conclusion is true. Option 2 is wrong because the argument is valid. Option 3 is wrong because validity does not come from the conclusion being true, and the conclusion is false."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cd241dba0c8b11cc86bc7ca4233dca3e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-1-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Option 0 is correct: a calculator displays a rounded or truncated approximation, and the true decimal expansion of pi is non-terminating and non-repeating, which is why pi is irrational. Option 1 is false since 22/7 is only an approximation. Option 2 is false since pi is not an integer. Option 3 is false since being real does not imply rational."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d034db43081e9a68ad4bcf162a93edc3",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

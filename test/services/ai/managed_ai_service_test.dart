@@ -54,6 +54,10 @@ void main() {
     );
     expect(managedAiAuthorLabel('claude', null), 'Claude (Anthropic)');
     expect(managedAiAuthorLabel('gemini', 'gemini-flash'), 'Gemini (Google)');
+    expect(
+      managedAiAuthorLabel('gemini', 'gemini-2.5-flash'),
+      'Gemini 2.5 Flash (Google)',
+    );
     expect(managedAiAuthorLabel(null, null), isNull);
   });
 

@@ -1,0 +1,73 @@
+{
+  "item": "obj-7-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A factory makes $2.5\\times10^{5}$ screws each day. Each screw weighs $4.8\\times10^{-3}$ kilograms. What is the total weight of one day's screws, in kilograms?",
+        "options": [
+          "$1.2\\times10^{3}$",
+          "$1.2\\times10^{2}$",
+          "$12\\times10^{2}$",
+          "$1.2\\times10^{-15}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the coefficients: $2.5\\times4.8=12$. Add the exponents: $5+(-3)=2$. This gives $12\\times10^{2}$, and the coefficient must be fixed to $1.2\\times10^{3}$. The value $12\\times10^{2}$ is the same number but is not in scientific notation.",
+        "misconceptions": [
+          "Fixed the coefficient to 1.2 but forgot to raise the exponent by 1.",
+          "Left the coefficient as 12, so the form is not scientific notation.",
+          "Multiplied the exponents instead of adding them and made a sign error."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2.5*4.8*10**2",
+          "options": [
+            "1200",
+            "120",
+            "1200",
+            "0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "Four towns have these populations. Which town has the greatest population?",
+        "options": [
+          "$9.4\\times10^{5}$",
+          "$1.2\\times10^{6}$",
+          "$8.7\\times10^{5}$",
+          "$9.9\\times10^{4}$"
+        ],
+        "correct_index": 1,
+        "explanation": "Compare exponents first. The exponent 6 is the largest, so $1.2\\times10^{6}$ is the greatest, which is 1,200,000. The value $9.4\\times10^{5}$ is tempting because its coefficient is larger, but its exponent is smaller, so it is only 940,000.",
+        "misconceptions": [
+          "Compared only coefficients among the largest ones and ignored that the exponent is smaller.",
+          "Picked a large coefficient without checking the exponent first.",
+          "Picked the largest coefficient, 9.9, ignoring that its exponent is the smallest."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: options 0 and 2 are equal"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "46edd16c377026fa682a844b82d90f6d",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-5-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "With a 360-day banking year, t = 45/360 = 0.125 years, which matches option 0. Option 1 (0.1233) would correspond to 45/365, a 365-day year, which the question does not use. Options 2 and 3 do not follow from dividing 45 by 360."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6da42ec0dcf22ae96eb7f31421da9a19",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

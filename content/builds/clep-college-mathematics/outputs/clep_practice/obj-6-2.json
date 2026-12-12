@@ -1,0 +1,126 @@
+{
+  "item": "obj-6-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "A store sign says: 'If you spend $50, then you get a free bag.' Which situation shows the store broke its promise?",
+        "options": [
+          "A customer spends $30 and gets no free bag.",
+          "A customer spends $30 and gets a free bag.",
+          "A customer spends $60 and gets a free bag.",
+          "A customer spends $60 and gets no free bag."
+        ],
+        "correct_index": 3,
+        "explanation": "A conditional is false only when the hypothesis is true and the conclusion is false. Spending $60 makes the hypothesis true, and no bag makes the conclusion false. Spending $30 does not test the promise at all, which is the most tempting mistake.",
+        "misconceptions": [
+          "Thinks a promise is broken when the hypothesis is false and the conclusion is false.",
+          "Thinks a promise is broken when the hypothesis is false, even if the conclusion is true.",
+          "Thinks a case where both parts are true breaks the promise."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "The original statement is: 'If a shape is a square, then it has four sides.' Which statement is its inverse?",
+        "options": [
+          "If a shape does not have four sides, then it is not a square.",
+          "If a shape has four sides, then it is a square.",
+          "If a shape is not a square, then it does not have four sides.",
+          "If a shape is a square, then it does not have four sides."
+        ],
+        "correct_index": 2,
+        "explanation": "The inverse negates both the hypothesis and the conclusion but keeps their order. So it is 'If a shape is not a square, then it does not have four sides.' The statement that swaps the parts without negating is the converse, and the one that swaps and negates is the contrapositive.",
+        "misconceptions": [
+          "This is the contrapositive: it swaps and negates both parts.",
+          "This is the converse: it only swaps the parts.",
+          "Negates only the conclusion and does not change the hypothesis."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "The statement 'If a number is divisible by 6, then it is even' is true. Which statement is the converse, and is it true?",
+        "options": [
+          "If a number is even, then it is divisible by 6. This is false.",
+          "If a number is even, then it is divisible by 6. This is true.",
+          "If a number is not even, then it is not divisible by 6. This is false.",
+          "If a number is not divisible by 6, then it is not even. This is false."
+        ],
+        "correct_index": 0,
+        "explanation": "The converse swaps the parts: 'If a number is even, then it is divisible by 6.' It is false because 4 is even but not divisible by 6. A true original does not make the converse true. Only the contrapositive must be true.",
+        "misconceptions": [
+          "Assumes the converse of a true statement is always true.",
+          "Gives the contrapositive, which is true here, and calls it false.",
+          "Gives the inverse, but the question asked for the converse."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "Maria claims: 'If a number is greater than 10, then it is divisible by 2.' Which number shows her claim is false?",
+        "options": [
+          "8",
+          "12",
+          "15",
+          "9"
+        ],
+        "correct_index": 2,
+        "explanation": "A counterexample makes the hypothesis true and the conclusion false. The number 15 is greater than 10 but is not divisible by 2. The number 9 is odd, but it is not greater than 10, so it does not test the claim.",
+        "misconceptions": [
+          "Picks a number that fails the hypothesis and also satisfies the conclusion.",
+          "Picks a case where both parts are true, which supports the claim.",
+          "Picks an odd number but ignores that the hypothesis must be true."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "Consider: 'If a number is a multiple of 4, then it is a multiple of 2.' Which pair names the hypothesis and gives the truth value of the statement?",
+        "options": [
+          "Hypothesis: it is a multiple of 2. The statement is true.",
+          "Hypothesis: it is a multiple of 4. The statement is false.",
+          "Hypothesis: it is a multiple of 2. The statement is false.",
+          "Hypothesis: it is a multiple of 4. The statement is true."
+        ],
+        "correct_index": 3,
+        "explanation": "The hypothesis is the 'if' part: the number is a multiple of 4. Every multiple of 4 is also a multiple of 2, so no case has a true hypothesis and a false conclusion. The statement is true. The converse is the one that is false, since 6 is a multiple of 2 but not of 4.",
+        "misconceptions": [
+          "Names the conclusion as the hypothesis.",
+          "Thinks the statement is false because the converse is false.",
+          "Names the conclusion as the hypothesis and mixes up the converse's truth value."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "3f9f4b7c4d6d9ca5580f5b9a2ba22554",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

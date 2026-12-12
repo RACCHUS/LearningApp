@@ -1,0 +1,754 @@
+# Hand corrections to the stage 3 lessons, applied by `claude_builder.py import`
+# after Claude's reply is parsed and before the checks run. The output files keep
+# Claude's original text as `raw_output`. Each correction names the batch whose text
+# it was written for, so a regenerated lesson never receives it.
+# Found by: the builder's checks, or four AI reviews (Claude Code) that re-solved every
+# worked example and question on 2026-12-12. These are AI reviews, not a person's review.
+corrections:
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[0].explanation
+  find: Choosing $\frac{15}{7}$ comes from not multiplying the 6 by the LCD correctly.
+  replace: Choosing $\frac{15}{7}$ comes from adding $x$ to both sides instead of subtracting it, which gives $7x=15$.
+  reason: the stated mistake does not give 15/7
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[0].verify.expression
+  set: Rational(33 - 18, 6 - 1)
+  reason: SymPy check rewritten without solve(); the keyed x = 3 is right
+  found_by: builder check
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[0].misconceptions
+  set:
+  - 'Subtracted the wrong way: $5x=18-33$'
+  - Forgot to divide by 5
+  - Added $x$ to both sides instead of subtracting it
+  reason: misconceptions matched to the mistakes that give each option
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[2].prompt
+  set: A gym charges a $\$30$ sign-up fee plus $\$15$ per month. After how many months has a member paid exactly $\$180$?
+  reason: new numbers so each wrong option comes from a real mistake exactly
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[2].options
+  set:
+  - '10'
+  - '12'
+  - '14'
+  - '5'
+  reason: matches the new numbers
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[2].misconceptions
+  set:
+  - Did not subtract the sign-up fee first
+  - Added the sign-up fee instead of subtracting it
+  - Divided by the fee instead of the monthly charge
+  reason: matches the new numbers
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[2].explanation
+  set: $15m+30=180$, so $15m=150$ and $m=10$. Choosing 12 comes from dividing 180 by 15 without removing the fee.
+  reason: matches the new numbers
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-1
+  batch: 0ee1ef3f
+  at: questions[2].verify
+  set:
+    expression: Rational(180-30,15)
+    options:
+    - '10'
+    - '12'
+    - '14'
+    - '5'
+  reason: matches the new numbers
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-3
+  batch: 0ee1ef3f
+  at: sections[1].text
+  find: then 2nd, ÷ (the $e^x$ key)
+  replace: then 2nd, LN (the $e^x$ key)
+  reason: 'TI-30XS: e^x is 2nd + LN'
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-3
+  batch: 0ee1ef3f
+  at: questions[1].explanation
+  find: 'Getting 3 comes from using $-9$ for the square: $-9+6=-3$ is option 3, and $3$ comes from sign slips.'
+  replace: Treating $(-3)^2$ as $-9$ gives $-9+6=-3$, and working out $9-6$ instead of $9+6$ gives $3$.
+  reason: explanation contradicted itself
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-3
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions
+  set:
+  - Worked out $9-6$ instead of $9+6$
+  - Treated $(-3)^2$ as $-9$
+  - Made both terms negative
+  reason: misconceptions matched to their options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-6
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: If the data were instead recorded starting 3 days later, the graph is $P(x-3)$
+  replace: If the same profit now takes 3 more deliveries to reach, the graph is $P(x-3)$
+  reason: x counts deliveries, not days
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: sections[4].text
+  find: times $18000$ is $10794$.
+  replace: times $18000$ is about $10795$.
+  reason: 18000(0.88)^4 = 10794.52
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: sections[4].text
+  find: 'Answer: about $\$10{,}794$.'
+  replace: 'Answer: about $\$10{,}795$.'
+  reason: 18000(0.88)^4 = 10794.52
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: sections[10].text
+  find: 300(1.1)^{24}\approx\$2{,}954$
+  replace: 300(1.1)^{24}\approx\$2{,}955$
+  reason: 300(1.1)^24 = 2954.92
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: questions[3].explanation
+  find: and $0.35$ multiplies instead of dividing
+  replace: and $0.035$ multiplies instead of dividing
+  reason: matches the corrected option
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: questions[3].options[2]
+  set: $0.035$ years
+  reason: 0.693 x 0.05 = 0.035, the multiply-instead-of-divide slip
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: questions[3].verify.options[2]
+  set: '0.035'
+  reason: matches the corrected option
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: questions[5].options[0]
+  set: $t=7$
+  reason: 'wrong key: B first passes A at t = 7 (480 vs 640)'
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: questions[5].misconceptions
+  set:
+  - Stopped too early, at $t=5$
+  - Stopped at $t=6$, where B (320) is still behind A (440)
+  - Picked a later round time
+  reason: misconceptions matched to their options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-1-8
+  batch: 0ee1ef3f
+  at: questions[5].explanation
+  set: 'At $t=6$: A $=440$ and B $=5\cdot2^6=320$, so A still leads. At $t=7$: A $=480$ and B $=640$, so B is first larger at $t=7$.'
+  reason: drafting left in the explanation
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-2-2
+  batch: 0ee1ef3f
+  at: questions[5].explanation
+  find: The answer 120 uses order for the salads
+  replace: The answer 80 uses order for the salads
+  reason: P(5,2) x 4 = 80
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-2-2
+  batch: 0ee1ef3f
+  at: questions[5].options
+  set:
+  - '14'
+  - '40'
+  - '20'
+  - '80'
+  reason: 120 and 90 matched no real mistake
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-2-2
+  batch: 0ee1ef3f
+  at: questions[5].misconceptions
+  set:
+  - Added the counts instead of multiplying
+  - 'Chose only one salad: $5\cdot4$'
+  - 'Counted order for the salads: $P(5,2)\cdot4$'
+  reason: misconceptions matched to their options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-2-2
+  batch: 0ee1ef3f
+  at: questions[5].verify.options
+  set:
+  - '14'
+  - '40'
+  - '20'
+  - '80'
+  reason: matches the corrected options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-2-3
+  batch: 0ee1ef3f
+  at: sections[2].text
+  find: 'press n then 3 times the nCr key: type $n$'
+  replace: type $n$
+  reason: garbled key steps
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-2-3
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: $C(10,2)=45$... wait, the box has 10 phones in total.
+  replace: $C(10,2)=45$.
+  reason: drafting remark left in
+  found_by: builder check
+- item: obj-2-3
+  batch: 0ee1ef3f
+  at: questions[1].options[1]
+  set: $\frac{4}{25}$
+  reason: 6/45 equals the key 2/15
+  found_by: builder check
+- item: obj-2-3
+  batch: 0ee1ef3f
+  at: questions[1].verify.options[1]
+  set: Rational(4,25)
+  reason: the model had padded 6/45 by 1/100 to pass
+  found_by: builder check
+- item: obj-2-3
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions[0]
+  set: Multiplied $\frac{4}{10}\cdot\frac{4}{10}$, as if the first person were put back
+  reason: matches the new option
+  found_by: builder check
+- item: obj-2-4
+  batch: 0ee1ef3f
+  at: questions[4].options[3]
+  find: 'Roll a 2; roll a 5 or 6... '
+  replace: Roll a 2; roll a 5 or 6
+  reason: stray '...'
+  found_by: builder check
+- item: obj-2-5
+  batch: 0ee1ef3f
+  at: sections[6].text
+  find: '| $P(A|B)$ | $P(A)$ | $0$ |'
+  replace: '| $P(A\mid B)$ | $P(A)$ | $0$ |'
+  reason: a bare | splits the table cell
+  found_by: builder check
+- item: obj-2-5
+  batch: 0ee1ef3f
+  at: sections[3].text
+  find: press 0.5 then the $x^2$ key, or type $0.5 \wedge 3$
+  replace: type $0.5 \wedge 3$
+  reason: x^2 gives 0.25, not 0.125
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-2-5
+  batch: 0ee1ef3f
+  at: questions[0].prompt
+  set: In a class of 50 students, 20 are in band, and 6 of the band students are also in choir. What is P(choir | band)?
+  reason: three options were all 2/5 (P(band) happened to equal the answer)
+  found_by: builder check
+- item: obj-2-5
+  batch: 0ee1ef3f
+  at: questions[0].options
+  set:
+  - $\frac{6}{50}$
+  - $\frac{20}{50}$
+  - $\frac{6}{20}$
+  - $\frac{14}{20}$
+  reason: new numbers so each option is different
+  found_by: builder check
+- item: obj-2-5
+  batch: 0ee1ef3f
+  at: questions[0].misconceptions
+  set:
+  - Divided by the whole class instead of the band group
+  - Gave P(band), not the conditional probability
+  - Found the band students who are not in choir
+  reason: matches the new options
+  found_by: builder check
+- item: obj-2-5
+  batch: 0ee1ef3f
+  at: questions[0].explanation
+  set: Only the 20 band students count, and 6 of them are in choir, so P(choir | band) = 6/20 = 3/10. Dividing by all 50 students gives 6/50, which is P(band and choir), not the conditional probability.
+  reason: matches the new numbers
+  found_by: builder check
+- item: obj-2-5
+  batch: 0ee1ef3f
+  at: questions[0].verify
+  set:
+    expression: Rational(6,20)
+    options:
+    - Rational(6,50)
+    - Rational(20,50)
+    - Rational(6,20)
+    - Rational(14,20)
+  reason: SymPy check added
+  found_by: builder check
+- item: obj-3-1
+  batch: 0ee1ef3f
+  at: questions[1].explanation
+  find: Choosing 65 treats the gap as 10 between gridlines, but the gridlines are 20 apart.
+  replace: Choosing 65 reads the halfway point between 60 and 70, as if the gridlines were 10 apart; they are 20 apart.
+  reason: the stated reason did not give 65
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-3-5
+  batch: 0ee1ef3f
+  at: sections[1].text
+  find: press 2nd, STAT to enter the data in a list, then use 1-Var Stats to see the mean and the median.
+  replace: press data to type the values into list L1, then press 2nd, stat and choose 1-Var Stats to see the mean and the median.
+  reason: 'TI-30XS: data opens the list editor; 2nd + data (stat) has 1-Var Stats'
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-3-5
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions
+  set:
+  - Chose the mean, which may not be a real size
+  - Chose the middle size, not the most common
+  - Chose the range, which only shows how spread out the sizes are
+  reason: blank note filled; notes matched to options
+  found_by: builder check
+- item: obj-3-5
+  batch: 0ee1ef3f
+  at: questions[2].misconceptions
+  set:
+  - Thought the median follows the largest value
+  - Forgot the mean uses every value, including the changed one
+  - Thought changing one value cannot move any summary
+  reason: blank note filled; notes matched to options
+  found_by: builder check
+- item: obj-3-5
+  batch: 0ee1ef3f
+  at: questions[3].misconceptions
+  set:
+  - Added the new value to the mean instead of recomputing
+  - Assumed adding a value always raises the mean
+  - Divided the old total, 100, by 6 without adding the new value
+  reason: blank note filled; notes matched to options
+  found_by: builder check
+- item: obj-4-5
+  batch: 0ee1ef3f
+  at: questions[2].explanation
+  find: Multiplying $150 \times 0.12 = 18$ is the wrong operation.
+  replace: Choosing $\$12.50$ comes from dividing 150 by 12, using $6\%$ as 6 instead of 0.06.
+  reason: 18 is not an option; 12.50 = 150 / 12
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-4-5
+  batch: 0ee1ef3f
+  at: questions[2].misconceptions
+  set:
+  - Multiplied 150 by 12 instead of dividing
+  - Divided 150 by 12, using $6\%$ as 6
+  - Divided 150 by 1.2, misplacing the decimal point
+  reason: misconceptions matched to their options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-4-6
+  batch: ffa51893
+  at: sections[2].text
+  find: press 2nd then the $e^x$ key (above the ln key)
+  replace: press 2nd then ln (the $e^x$ key is printed above ln)
+  reason: 'TI-30XS: e^x is 2nd + ln'
+  found_by: owner review page (pilot)
+- item: obj-5-1
+  batch: 0ee1ef3f
+  at: questions[0].explanation
+  find: Choosing 72 comes from subtracting from 190 or 90 by mistake; 90 - 118 is not even possible.
+  replace: Choosing 72 comes from subtracting from 190 instead of 180.
+  reason: explanation contradicted itself
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-1
+  batch: 0ee1ef3f
+  at: questions[3].explanation
+  find: Choosing 30 comes from using the total 180 instead of equality in the wrong form.
+  replace: Choosing 30 comes from dividing 60 by 2 instead of 4.
+  reason: the stated reason gives 27.5, not 30
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-1
+  batch: 0ee1ef3f
+  at: questions[3].misconceptions
+  set:
+  - Added 5 instead of subtracting it
+  - Divided 60 by 2 instead of 4
+  - Subtracted 15 instead of 5 before dividing by 4
+  reason: misconceptions matched to their options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-2
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: and legs 6 ft and 7 ft.
+  replace: and two equal legs of about 5.8 ft each.
+  reason: legs of 6 and 7 cannot fit bases 10 and 16 at height 5
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-2
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: $P = 10 + 16 + 6 + 7 = 39$ ft.
+  replace: $P = 10 + 16 + 5.8 + 5.8 = 37.6$ ft.
+  reason: matches the corrected legs
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-2
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: perimeter 39 ft.
+  replace: perimeter about 37.6 ft.
+  reason: matches the corrected legs
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-2
+  batch: 0ee1ef3f
+  at: questions[3].prompt
+  find: slanted legs 5 m and 6 m
+  replace: legs of 5 m and about 6.4 m
+  reason: with height 5 the second leg must be about 6.4 m
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-3
+  batch: 0ee1ef3f
+  at: questions[0].misconceptions
+  set:
+  - Added the legs without squaring
+  - Forgot to take the square root
+  - Subtracted the squares instead of adding them
+  reason: blank note filled; notes matched to options
+  found_by: builder check
+- item: obj-5-3
+  batch: 0ee1ef3f
+  at: questions[2].misconceptions
+  set:
+  - Checked $5+6>8$ instead of comparing squares
+  - Thought sides near 6, 8, 10 must work
+  - Guessed from sides that look close
+  reason: blank note filled
+  found_by: builder check
+- item: obj-5-5
+  batch: 0ee1ef3f
+  at: sections[0].text
+  find: press the $\pi$ key (it is the second function on the key marked with a $\pi$) instead
+  replace: press the $\pi$ key instead
+  reason: 'TI-30XS: pi is the main function of its key'
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-5-7
+  batch: 0ee1ef3f
+  at: questions[2].correct_index
+  set: 0
+  reason: 'wrong key: 8 pi / 64 pi = 1/8 of 360 = 45 degrees'
+  found_by: builder check
+- item: obj-5-7
+  batch: 0ee1ef3f
+  at: questions[2].misconceptions
+  set:
+  - Took half the circle
+  - Divided 360 by 6 instead of 8
+  - Took a quarter of the circle instead of an eighth
+  reason: matches the corrected key
+  found_by: builder check
+- item: obj-5-7
+  batch: 0ee1ef3f
+  at: questions[2].explanation
+  set: The whole circle has area $64\pi$, so the sector is $\frac{8\pi}{64\pi}=\frac{1}{8}$ of it, and $\frac{1}{8}$ of $360^\circ$ is $45^\circ$. Choosing $90^\circ$ takes a quarter of the circle instead
+    of an eighth.
+  reason: drafting remark removed
+  found_by: builder check
+- item: obj-6-1
+  batch: 0ee1ef3f
+  at: questions[1].options[2]
+  set: $x$ is at least 7
+  reason: nonsense option replaced
+  found_by: builder check
+- item: obj-6-1
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions[1]
+  set: Put the 'or equal' on the wrong side
+  reason: matches the new option
+  found_by: builder check
+- item: obj-6-1
+  batch: 0ee1ef3f
+  at: questions[3].misconceptions[1]
+  set: Negated both parts and used or
+  reason: F, T, T, T is not-p or not-q, not p or q
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-6-5
+  batch: 0ee1ef3f
+  at: questions[3].explanation
+  find: Choosing 15 would come from forgetting to subtract overlap incorrectly, giving 35 in the union.
+  replace: 'Choosing 15 comes from forgetting to subtract the overlap: the union would be 35, and 50 - 35 = 15.'
+  reason: wording said the opposite
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-6-6
+  batch: 0ee1ef3f
+  at: sections[4].text
+  find: The shop learns that 17 customers would not be reached by a tea promotion.
+  replace: The shop learns that 17 customers buy coffee but not tea.
+  reason: the 8 who buy neither are not reached either
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-6-6
+  batch: 0ee1ef3f
+  at: questions[1].explanation
+  find: 'Answering 20 subtracts 35+25 minus nothing wrongly: 60 − 35 − 25 + ... is not it; 20 would come from using only 40.'
+  replace: Answering 20 comes from using 40 for the union, subtracting the 10 who play both twice.
+  reason: garbled explanation
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-1
+  batch: 0ee1ef3f
+  at: sections[2].text
+  find: press $\sqrt{}$ then 36 then ENTER
+  replace: press 2nd then $x^2$ (the $\sqrt{}$ key), then 36, then ENTER
+  reason: 'TI-30XS: square root is 2nd + x^2'
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-1
+  batch: 0ee1ef3f
+  at: sections[6].text
+  find: '| Rational | 1/2, -0.3, 0.\overline{6}, 9 |'
+  replace: '| Rational | 1/2, -0.3, $0.\overline{6}$, 9 |'
+  reason: LaTeX outside $...$ shows as raw backslashes
+  found_by: notation check (tool/check_notation.py) 2026-12-12
+- item: obj-7-2
+  batch: 0ee1ef3f
+  at: questions[3].explanation
+  find: That is the most tempting wrong choice only if you think two irrationals always give an irrational.
+  replace: It tempts learners who think a rational plus an irrational can be rational.
+  reason: reasoning was wrong
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-2
+  batch: 0ee1ef3f
+  at: questions[1].options
+  set:
+  - $12$
+  - $4$
+  - $28$
+  - $36$
+  reason: wrong options matched no real mistake
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-2
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions
+  set:
+  - 'Subtracted the sum: $20-(12+4)$'
+  - Worked strictly left to right
+  - Added every term, ignoring the minus sign
+  reason: misconceptions matched to their options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-2
+  batch: 0ee1ef3f
+  at: questions[1].verify.options
+  set:
+  - '12'
+  - '4'
+  - '28'
+  - '36'
+  reason: matches the corrected options
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-2
+  batch: 0ee1ef3f
+  at: questions[1].explanation
+  set: 'Multiply and divide first: $4\cdot3=12$ and $8\div2=4$. Then $20-12+4=12$. Working strictly left to right gives 28, because it skips doing multiplication and division first.'
+  reason: left to right gives 28, not 20
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-3
+  batch: 0ee1ef3f
+  at: questions[0].verify
+  set: null
+  reason: len() is not allowed; the keyed 6 factors is right
+  found_by: builder check
+- item: obj-7-3
+  batch: 0ee1ef3f
+  at: questions[1].options[1]
+  set: 4,726
+  reason: nonsense option replaced
+  found_by: builder check
+- item: obj-7-3
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions
+  set:
+  - Picked a number next to a multiple of 9
+  - Thought ending in 0 makes a number divisible by 9
+  - Used the wrong digit sum
+  reason: misconceptions matched to their options
+  found_by: builder check
+- item: obj-7-3
+  batch: 0ee1ef3f
+  at: questions[2].correct_index
+  set: 0
+  reason: 'wrong key: 7+3+2+6 = 18, so the digit is 2'
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-3
+  batch: 0ee1ef3f
+  at: questions[3].options[2]
+  set: $a+1$
+  reason: nonsense option replaced
+  found_by: builder check
+- item: obj-7-3
+  batch: 0ee1ef3f
+  at: questions[3].misconceptions[1]
+  set: Thought adding 1 to an odd number keeps it odd
+  reason: matches the new option
+  found_by: builder check
+- item: obj-7-4
+  batch: 0ee1ef3f
+  at: questions[1].explanation
+  find: Option 2 contains 10, which is not prime.
+  replace: The option with a factor of 10 is not a prime factorization, because 10 is not prime.
+  reason: named the option by a 1-based number
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-4
+  batch: 0ee1ef3f
+  at: questions[0].misconceptions[2]
+  set: 49 looks prime but equals 7 times 7
+  reason: blank note filled
+  found_by: builder check
+- item: obj-7-4
+  batch: 0ee1ef3f
+  at: questions[1].verify
+  set: null
+  reason: 'a question about the form of the answer: two options equal 180 on purpose'
+  found_by: builder check
+- item: obj-7-4
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions
+  set:
+  - Left a composite number (10) in the factorization
+  - Miscounted the exponents of 2 and 3
+  - Used $5^2$ instead of $3^2$
+  reason: blank note filled; notes matched to options
+  found_by: builder check
+- item: obj-7-5
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: '| Absolute value, $x\ge0$ | $|x|=x$ | $|6|=6$ |'
+  replace: '| Absolute value, $x\ge0$ | $\lvert x\rvert=x$ | $\lvert 6\rvert=6$ |'
+  reason: a bare | splits the table cell
+  found_by: builder check
+- item: obj-7-5
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: '| Absolute value, $x<0$ | $|x|=-x$ | $|-6|=6$ |'
+  replace: '| Absolute value, $x<0$ | $\lvert x\rvert=-x$ | $\lvert -6\rvert=6$ |'
+  reason: a bare | splits the table cell
+  found_by: builder check
+- item: obj-7-5
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: '| Distance | $|a-b|=|b-a|$ | $|2-10|=8$ |'
+  replace: '| Distance | $\lvert a-b\rvert=\lvert b-a\rvert$ | $\lvert 2-10\rvert=8$ |'
+  reason: a bare | splits the table cell
+  found_by: builder check
+- item: obj-7-5
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: '| Minus outside | $-|x|$ is negative | $-|-3|=-3$ |'
+  replace: '| Minus outside | $-\lvert x\rvert$ is never positive | $-\lvert -3\rvert=-3$ |'
+  reason: a bare | splits the table cell; -|x| is 0 when x = 0
+  found_by: builder check
+- item: obj-7-5
+  batch: 0ee1ef3f
+  at: sections[7].text
+  find: '| Real situation | $|a-b|$ with units | $|-5-8|=13$ degrees |'
+  replace: '| Real situation | $\lvert a-b\rvert$ with units | $\lvert -5-8\rvert=13$ degrees |'
+  reason: a bare | splits the table cell
+  found_by: builder check
+- item: obj-7-5
+  batch: 0ee1ef3f
+  at: questions[1].explanation
+  find: Choosing $7$ ignores the minus sign outside the bars.
+  replace: Choosing $11$ ignores the minus sign outside the bars.
+  reason: ignoring the outer minus gives 11
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-5
+  batch: 0ee1ef3f
+  at: questions[1].misconceptions
+  set:
+  - Made the outer minus sign disappear and used 9
+  - 'Swapped the signs: $9-2$'
+  - Made both terms negative
+  reason: 9 + 2 gives 11, not 7
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-6
+  batch: 0ee1ef3f
+  at: sections[0].text
+  find: The exponent $n$ is a whole number.
+  replace: The exponent $n$ is an integer (positive, negative or zero).
+  reason: whole numbers exclude negatives
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-6
+  batch: 0ee1ef3f
+  at: terms[0].definition
+  find: and $n$ a whole number (positive, negative or zero)
+  replace: and $n$ an integer
+  reason: whole numbers exclude negatives
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-6
+  batch: 0ee1ef3f
+  at: sections[4].text
+  find: press the **EE** key (it is the second function of the comma key, so press 2nd then the comma key)
+  replace: press the $\times10^n$ key
+  reason: TI-30XS MultiView has its own x10^n key
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-6
+  batch: 0ee1ef3f
+  at: sections[4].text
+  find: press 6, 2nd, EE, 5, ×, 4, 2nd, EE, 3, Enter
+  replace: press 6, $\times10^n$, 5, ×, 4, $\times10^n$, 3, Enter
+  reason: TI-30XS MultiView has its own x10^n key
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-6
+  batch: 0ee1ef3f
+  at: sections[11].text
+  find: On the TI-30XS use 2nd then EE
+  replace: On the TI-30XS use the $\times10^n$ key
+  reason: TI-30XS MultiView has its own x10^n key
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-6
+  batch: 0ee1ef3f
+  at: terms[term=EE key].term
+  set: $\times10^n$ key
+  reason: TI-30XS MultiView key name
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-7
+  batch: 0ee1ef3f
+  at: sections[3].text
+  find: =42.15\text{ km}$
+  replace: =42.16\text{ km}$
+  reason: 26.2 x 1.609 = 42.1558
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-7
+  batch: 0ee1ef3f
+  at: sections[title=Gas mileage on a trip].title
+  set: Speed limit abroad
+  reason: title did not match the content
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-7
+  batch: 0ee1ef3f
+  at: questions[0].misconceptions
+  set:
+  - Divided by 12 instead of multiplying
+  - Used 11 inches per foot
+  - Added 12 instead of multiplying
+  reason: blank note filled; notes matched to options
+  found_by: builder check
+- item: obj-7-7
+  batch: 0ee1ef3f
+  at: questions[4].correct_index
+  set: 2
+  reason: 3.4 m has 2 significant digits, so 11 ft (the lesson's own rule)
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-7
+  batch: 0ee1ef3f
+  at: questions[4].misconceptions
+  set:
+  - Kept every calculator digit
+  - Rounded to four digits, more than the data supports
+  - Kept three digits, one more than 3.4 m supports
+  reason: matches the corrected key
+  found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-7
+  batch: 0ee1ef3f
+  at: questions[4].explanation
+  set: '$3.4\times3.281=11.1554$. 3.4 m has two significant digits, so the answer should have two: 11 ft. Reporting 11.2 ft or 11.1554 ft claims more accuracy than the measurement has.'
+  reason: matches the corrected key
+  found_by: AI review (Claude Code) 2026-12-12

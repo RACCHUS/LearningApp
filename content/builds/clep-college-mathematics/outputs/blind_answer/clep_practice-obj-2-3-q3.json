@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "There are 12 face cards (4 jacks, 4 queens, 4 kings) in a 52-card deck, so 40 cards are not face cards. The probability is 40/52, which simplifies to 10/13. Option 0 is correct. Option 1 (3/13) is wrong, option 2 (40/12) is greater than 1 and so cannot be a probability, and option 3 (3/4) is wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b20602e6e3e4f3f19e1d825ac854d9d9",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

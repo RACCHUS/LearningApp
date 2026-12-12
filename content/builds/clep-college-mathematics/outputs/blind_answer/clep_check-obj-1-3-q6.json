@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-3-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph is a straight line from (1, 20) to (3, 60), so the speed at 2 hours is the midpoint of the two values: (20 + 60) / 2 = 40 mph. Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "20db5626a6fc5bd55fb183ea4805b259",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "120 shoppers minus 20 who bought neither leaves 100 who bought milk or bread. Milk and bread together is 70 + 55 - 100 = 25 who bought both. So milk or bread but not both is 100 - 25 = 75, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d1c0943aa8770633b95e4a3b41ac690b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

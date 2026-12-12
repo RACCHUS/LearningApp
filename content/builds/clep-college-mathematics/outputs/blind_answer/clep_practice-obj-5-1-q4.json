@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-1-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The given line has slope -3/4, so a perpendicular line has slope 4/3. Through the origin, the new line is y = (4/3)x. Checking the options: (3,4) gives 4/3·3 = 4, so it lies on the line. (4,3) gives 16/3, (4,-3) gives -16/3, and (-3,4) gives -4, so none of those lie on it. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d824f64972f018af011f76b32c0c3f1e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

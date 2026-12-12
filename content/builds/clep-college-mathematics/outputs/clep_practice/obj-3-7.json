@@ -1,0 +1,148 @@
+{
+  "item": "obj-3-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "A bakery records the weight of many loaves. The weights follow a normal curve with a mean of 500 g. Which statement must be true?",
+        "options": [
+          "The median weight is also 500 g.",
+          "The median weight is less than 500 g.",
+          "Most loaves weigh exactly 500 g.",
+          "Half of the loaves weigh more than the highest bar."
+        ],
+        "correct_index": 0,
+        "explanation": "A normal curve is symmetric, so the mean, median and mode are all at the center. The median is 500 g. Many learners think the mean and median can differ, but that happens with skewed data, not with a normal curve.",
+        "misconceptions": [
+          "Thinks the median can fall below the mean even when the data is symmetric.",
+          "Confuses 'centered at 500' with 'every value equals 500'.",
+          "Mixes up the idea of half the data with an unrelated statement about the tallest bar."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "Two normal curves are drawn on one graph. Curve A has mean 40 and SD 3. Curve B has mean 60 and SD 3. How do the curves compare?",
+        "options": [
+          "Same shape, but B is centered farther to the right.",
+          "B is wider and flatter than A.",
+          "B is narrower and taller than A.",
+          "Same center, but B is shifted up."
+        ],
+        "correct_index": 0,
+        "explanation": "The mean sets the center, so B sits to the right at 60. The SD is the same, 3, so the spread and shape are the same. Changing the mean only slides the curve; it does not change its width.",
+        "misconceptions": [
+          "Thinks a larger mean makes the curve wider.",
+          "Thinks a larger mean makes the curve taller and narrower.",
+          "Confuses the center with the height of the curve."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Delivery times are normal with a mean of 30 minutes and an SD of 5 minutes. About what percent of deliveries take between 25 and 35 minutes?",
+        "options": [
+          "68%",
+          "95%",
+          "34%",
+          "50%"
+        ],
+        "correct_index": 0,
+        "explanation": "25 and 35 are each 5 minutes, or 1 SD, from the mean of 30. About 68% of normal data lie within 1 SD of the mean. The tempting 34% is only the share on one side of the mean.",
+        "misconceptions": [
+          "Uses the 2 SD figure instead of 1 SD.",
+          "Gives only one half of the 68%, forgetting both sides.",
+          "Assumes the middle region always holds half the data."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Monthly electric bills are normal with a mean of $120 and an SD of $20. About what percent of bills are more than $160?",
+        "options": [
+          "2.5%",
+          "5%",
+          "95%",
+          "0.15%"
+        ],
+        "correct_index": 0,
+        "explanation": "$160 is 2 SD above the mean. About 95% lie within 2 SD, so 5% are outside, split evenly between the two tails. That leaves 2.5% above $160. The tempting 5% forgets to split the tails.",
+        "misconceptions": [
+          "Counts both tails instead of only the upper tail.",
+          "Gives the share inside 2 SD, not the share above.",
+          "Uses the 3 SD tail figure instead of 2 SD."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Test scores are normal with a mean of 70 and an SD of 8. Which score would be most unusual?",
+        "options": [
+          "94",
+          "78",
+          "62",
+          "70"
+        ],
+        "correct_index": 0,
+        "explanation": "94 is 24 points above the mean, which is 3 SD. Almost all data (99.7%) lie within 3 SD, so this score is very rare. 78 and 62 are only 1 SD away, and 70 is at the center.",
+        "misconceptions": [
+          "Thinks a score below the mean is more unusual than one above.",
+          "Thinks any score off the mean by 1 SD is rare.",
+          "Thinks the mean itself is unusual."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Heights of adult plants are normal with a mean of 60 cm and an SD of 4 cm. A nursery has 2,000 plants. About how many are taller than 64 cm?",
+        "options": [
+          "320",
+          "640",
+          "680",
+          "1,360"
+        ],
+        "correct_index": 0,
+        "explanation": "64 cm is 1 SD above the mean. About 68% lie within 1 SD, so 32% are outside, split evenly. The upper tail is 16%. Then $0.16 \\times 2000 = 320$. The tempting 640 uses 32%, both tails.",
+        "misconceptions": [
+          "Uses both tails, 32% of 2,000.",
+          "Uses 34%, the share between the mean and 1 SD above.",
+          "Uses 68%, the share inside 1 SD."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.16*2000",
+          "options": [
+            "320",
+            "640",
+            "680",
+            "1360"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "b93f95b16b7c026e1cf10d25ff08ef43",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

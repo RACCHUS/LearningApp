@@ -1,0 +1,140 @@
+{
+  "item": "obj-6-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-logical-equivalence",
+        "prompt": "Which statement is equivalent to \"If the store is open, then Maria works\"?",
+        "options": [
+          "If Maria does not work, then the store is not open.",
+          "If Maria works, then the store is open.",
+          "If the store is not open, then Maria does not work.",
+          "The store is open and Maria does not work."
+        ],
+        "correct_index": 0,
+        "explanation": "The contrapositive of \"if p, then q\" is \"if not q, then not p.\" It always has the same truth value as the original. The statement \"if Maria works, then the store is open\" is the converse, which is the most tempting mistake. It is not equivalent.",
+        "misconceptions": [
+          "Choosing the converse, which swaps the parts but does not negate them.",
+          "Choosing the inverse, which negates both parts but does not swap them.",
+          "Confusing a conditional with a conjunction; it is the negation of the conditional."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-logical-equivalence",
+        "prompt": "Which statement is equivalent to \"It is not true that Sam is on time or Lee is on time\"?",
+        "options": [
+          "Sam is not on time and Lee is not on time.",
+          "Sam is not on time or Lee is not on time.",
+          "Sam is on time and Lee is not on time.",
+          "Sam is on time or Lee is not on time."
+        ],
+        "correct_index": 0,
+        "explanation": "De Morgan's law says $\\sim(p\\lor q)\\equiv\\sim p\\land\\sim q$. If neither person is on time, the original \"or\" statement is false, so its negation is true. Keeping \"or\" is the common slip, because it negates the parts but forgets to swap the connective.",
+        "misconceptions": [
+          "Negating each part but not changing or to and.",
+          "Leaving Sam unchanged and negating only one part, plus a wrong connective.",
+          "Leaving Sam unchanged and negating only Lee."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-valid-arguments",
+        "prompt": "Premises: \"If a car is a taxi, it is yellow.\" \"This car is yellow.\" Conclusion: \"This car is a taxi.\" Which is true?",
+        "options": [
+          "Invalid, because a yellow car could be something other than a taxi.",
+          "Valid, because both premises are true.",
+          "Valid, because the conclusion follows from the rule.",
+          "Invalid, because the first premise is false."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid means true premises force a true conclusion. Here the premises can be true while the car is a yellow non-taxi, so the conclusion can be false. This is affirming the conclusion. Premises that seem true do not make an argument valid.",
+        "misconceptions": [
+          "Thinking true premises alone make an argument valid.",
+          "Reading the conditional backward as if it works both ways.",
+          "Saying the premise is false, when validity does not depend on that."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-valid-arguments",
+        "prompt": "Premises: \"All fish can fly.\" \"A salmon is a fish.\" Conclusion: \"A salmon can fly.\" Which is true?",
+        "options": [
+          "The argument is valid, but the first premise is false.",
+          "The argument is invalid, because the conclusion is false.",
+          "The argument is invalid, because fish cannot fly.",
+          "The argument is valid, because its conclusion is true."
+        ],
+        "correct_index": 0,
+        "explanation": "If both premises were true, the conclusion would have to be true, so the argument is valid. Validity is about the form, not real-world facts. The conclusion is actually false, because the first premise is false. A false conclusion does not by itself make an argument invalid.",
+        "misconceptions": [
+          "Judging validity by whether the conclusion is true in real life.",
+          "Judging validity by whether the premises are true in real life.",
+          "Wrongly claiming the conclusion is true."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-argument-forms",
+        "prompt": "Premises: \"If I get the job, I will move.\" \"If I move, I will sell my car.\" Which conclusion must follow?",
+        "options": [
+          "If I get the job, I will sell my car.",
+          "If I sell my car, I will get the job.",
+          "I will get the job.",
+          "I will sell my car."
+        ],
+        "correct_index": 0,
+        "explanation": "This is a chain: $p\\to q$ and $q\\to r$ give $p\\to r$. The conclusion is still a conditional. Writing \"I will sell my car\" alone is tempting, but nothing says the job was actually obtained.",
+        "misconceptions": [
+          "Reversing the chain so it goes from the end back to the start.",
+          "Asserting the first part as true with no premise stating it.",
+          "Asserting the final result without knowing the condition holds."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-translate-arguments",
+        "prompt": "Let $a$ = \"I pay the fee\" and $b$ = \"I get a permit.\" Which is the symbolic form of \"I do not get a permit unless I pay the fee\"?",
+        "options": [
+          "$b\\to a$",
+          "$a\\to b$",
+          "$\\sim a\\to b$",
+          "$\\sim b\\to\\sim a$"
+        ],
+        "correct_index": 0,
+        "explanation": "\"Not b unless a\" means that without paying, there is no permit: $\\sim a\\to\\sim b$. Its contrapositive is $b\\to a$: if I get a permit, I paid the fee. Choosing $a\\to b$ reverses the direction, which is the common mistake.",
+        "misconceptions": [
+          "Reversing the direction of the conditional.",
+          "Negating only one part of the statement.",
+          "Using the inverse of the contrapositive, which is the converse."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "656dfdca2266e416e34d7c02eb365c77",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "If r is a nonzero rational and r·s were rational, then s = (r·s)/r would be rational, a contradiction, so r·s must be irrational. The other options can be rational: s·s equals 2 when s is √2, while r+(-r) and s-s both equal 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "11c86cd8f57692eb380cfbca70b66aa7",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

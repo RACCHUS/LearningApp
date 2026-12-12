@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "12 gal/h × 3.785 L/gal = 45.42 L/h. Dividing by 60 minutes gives about 0.757 L/min, which rounds to 0.76 L/min (option 0). Option 2 is the hourly figure, not the per-minute one, and options 1 and 3 do not match the calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cd44f1ddc96c1fb31e2364b89fc359dc",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

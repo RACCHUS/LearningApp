@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Customers waiting fewer than 10 minutes are those in the 0-4 min bar (12) and the 5-9 min bar (18), giving 12 + 18 = 30. Option 0 (30) is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6e2c21f1b704c277c28ee93c50393bf3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

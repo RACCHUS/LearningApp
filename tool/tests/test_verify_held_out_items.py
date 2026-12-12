@@ -36,6 +36,32 @@ class ItemMathTests(unittest.TestCase):
         it["scoring_spec"]["correct_index"] = 0
         self.assertTrue(any("is not equal" in p for p in v.check_item(it)))
 
+    def test_conceptual_options_differ_by_math_symbols(self):
+        it = {"id": "x-ho-2", "interaction_type": "single_choice",
+              "response_spec": {"options": ["$x>2$", "$x<2$", "$x\\ge 2$", "$x\\le 2$"]},
+              "scoring_spec": {"correct_index": 0},
+              "verify": {"conceptual": True, "key_rationale": "Dividing by a positive keeps the sign."}}
+        self.assertEqual(v.check_item(it), [])
+        it["response_spec"]["options"][1] = "$x > 2$."
+        self.assertTrue(any("two options are the same" in p for p in v.check_item(it)))
+
+    def test_math_segments_skip_money_and_degree_marks(self):
+        self.assertEqual(v.math_segments(r"An angle of $35^\circ$ and $f(x)=g(x)$ cost $\$12.50$."), ["f(x)=g(x)"])
+        self.assertEqual(v.math_segments(r"It costs $5. What is its value after $t$ years?"), [])
+        self.assertEqual(v.math_segments(r"Write $3.2\times10^{-4}$ and $\overline{AB}+\overline{CD}$."),
+                         ["3.2\\times10^{-4}", "\\overline{AB}+\\overline{CD}"])
+
+    def test_rounded_key(self):
+        it = {"id": "x-ho-1", "interaction_type": "single_choice",
+              "response_spec": {"options": ["About 81.7 inches", "About 40.8 inches", "About 163.4 inches", "About 81 inches"]},
+              "scoring_spec": {"correct_index": 0},
+              "verify": {"expression": "2*pi*13", "round_to": 1, "options": ["81.7", "40.8", "163.4", "81"]}}
+        self.assertEqual(v.check_item(it), [])
+        it["verify"]["round_to"] = 0  # 82: now no option is the key
+        self.assertTrue(any("is not equal" in p for p in v.check_item(it)))
+        del it["verify"]["round_to"]  # exact 26*pi is none of the options
+        self.assertTrue(any("is not equal" in p for p in v.check_item(it)))
+
     def test_a_second_correct_option_fails(self):
         it = item("ca1e-ho-1-4-d")
         it["verify"]["options"][0] = "x**2 - 8*x + 16"

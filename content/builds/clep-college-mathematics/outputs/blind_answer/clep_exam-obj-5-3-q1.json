@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "11^2 + 60^2 = 121 + 3600 = 3721 = 61^2, so by the converse of Pythagoras' theorem the triangle is right-angled. Option 1 is false because the equality holds. Option 2 gives a wrong reason, since the triangle inequality says nothing about right angles. Option 3 is false because a right angle does not need a side of 90 m."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0a70f74170614ed4fa0130cbc9cb3039",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

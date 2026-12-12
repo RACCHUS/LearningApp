@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Choosing 4 cakes from 9 in a row where order matters is a permutation: P(9,4) = 9 × 8 × 7 × 6 = 3,024, which is option 0. Option 1 is C(9,4) = 126, which ignores order; option 2 is 9^4 = 6,561, which allows repeats; option 3 is P(9,5) = 15,120, which uses 5 positions instead of 4."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "02c69d07db297ca72d3b178319740a23",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

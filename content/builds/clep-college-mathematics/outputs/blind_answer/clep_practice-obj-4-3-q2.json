@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-3-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The 20% discount gives a sale price of 300 × 0.80 = $240. Adding 8% sales tax gives 240 × 1.08 = $259.20, which matches option 0. The other options do not match this calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c1bb4701795c2d18c73d3891c802353a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

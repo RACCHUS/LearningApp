@@ -1,0 +1,79 @@
+{
+  "item": "obj-7-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-area-volume-unit-conversion",
+        "prompt": "A room has a floor area of 180 $\\text{ft}^2$. Carpet is sold by the square yard, and 1 yd = 3 ft. Carpet costs $24 per square yard. What is the cost to cover the floor?",
+        "options": [
+          "$480",
+          "$1,440",
+          "$4,320",
+          "$160"
+        ],
+        "correct_index": 0,
+        "explanation": "Since 1 yd^2 = 9 ft^2, the floor is 180/9 = 20 yd^2. At $24 per square yard the cost is 20 × 24 = $480. Dividing by 3 instead of 9 gives 60 yd^2 and $1,440, which is the most tempting mistake.",
+        "misconceptions": [
+          "Divided by 3 instead of 9, forgetting to square the factor",
+          "Multiplied by 9 instead of dividing, getting 1,620 ft^2 style error, then pricing it wrongly",
+          "Divided the area by 9 but then divided by 24 instead of multiplying"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "180/9*24",
+          "options": [
+            "480",
+            "1440",
+            "4320",
+            "Rational(20,3)*24"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-rate-conversion",
+        "prompt": "A truck uses 12 gallons of fuel per hour. Using 1 gal = 3.785 L, about how many liters of fuel does it use per minute?",
+        "options": [
+          "0.76 L/min",
+          "0.32 L/min",
+          "45.4 L/min",
+          "2.7 L/min"
+        ],
+        "correct_index": 0,
+        "explanation": "Convert gallons to liters: 12 × 3.785 = 45.42 L per hour. Then divide by 60 minutes to get about 0.757, or 0.76 L/min. Skipping the hour-to-minute step leaves 45.4, which is tempting.",
+        "misconceptions": [
+          "Divided by 3.785 instead of multiplying, then divided by 60",
+          "Converted gallons to liters but forgot to convert hours to minutes",
+          "Divided 12 by 60 and then by 3.785 incorrectly mixed up factors"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12*3.785/60",
+          "options": [
+            "0.76",
+            "0.32",
+            "45.4",
+            "2.7"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "627ed29888a1a0161496614281e75ed7",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

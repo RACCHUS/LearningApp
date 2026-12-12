@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The transformation y = f(x-3) - 4 shifts the graph 3 units right and 4 units down. Applying this to (-1, 5) gives (-1+3, 5-4) = (2, 1), which is option 0. The other options come from wrong shift directions or from shifting only one coordinate."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fab86dc739cd310304b9676fffdc6a67",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

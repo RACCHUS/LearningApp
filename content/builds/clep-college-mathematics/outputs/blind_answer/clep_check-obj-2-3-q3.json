@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "With repeats allowed, each of the 4 positions has 10 choices, so there are 10^4 = 10,000 equally likely PINs. The probability of the single PIN 2580 is 1/10,000, which is option 0. Option 1 (1/5,040) is the probability for arrangements without repetition of 10 digits taken 4 at a time incorrectly as 7!, and options 2 and 3 are not consistent with the sample space."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d2e0d8396c38f071b09bb942ece32c70",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

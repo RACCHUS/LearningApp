@@ -1,0 +1,208 @@
+{
+  "item": "obj-5-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-complementary-supplementary-angles",
+        "prompt": "Two angles are complementary. One angle is 4 times as large as the other. What is the measure of the larger angle?",
+        "options": [
+          "$72^\\circ$",
+          "$18^\\circ$",
+          "$144^\\circ$",
+          "$36^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Let the small angle be $x$. Then $x+4x=90$, so $x=18$ and the larger angle is $4(18)=72^\\circ$. Using 180 instead of 90 gives $144^\\circ$.",
+        "misconceptions": [
+          "This is the smaller angle, not the larger one.",
+          "Used 180 (supplementary) instead of 90.",
+          "Split 90 into 2 equal parts, ignoring the 4 to 1 ratio, then used half of 72."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4*90/5",
+          "options": [
+            "72",
+            "18",
+            "144",
+            "36"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-complementary-supplementary-angles",
+        "prompt": "Two straight roads cross. One angle is $(2x+20)^\\circ$. The angle next to it, on the same side of a road, is $(3x-10)^\\circ$. What is the value of $x$?",
+        "options": [
+          "34",
+          "30",
+          "$\\,$38",
+          "28"
+        ],
+        "correct_index": 0,
+        "explanation": "Angles next to each other on a line are supplementary. So $2x+20+3x-10=180$, giving $5x=170$ and $x=34$. Setting the angles equal gives $x=30$, which is a mistake because they are not vertical angles.",
+        "misconceptions": [
+          "Set the two angles equal, treating them as vertical angles.",
+          "Subtracted 10 and 20 the wrong way, getting $5x=190$.",
+          "Used a total of 170 instead of 180."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "170/5",
+          "options": [
+            "34",
+            "30",
+            "38",
+            "28"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-perpendicular-angles",
+        "prompt": "Line $AB$ is perpendicular to line $CD$ at point $O$. A line $OE$ is drawn so that angle $AOE$ is $35^\\circ$ and $E$ lies between $A$ and $C$ inside the right angle $AOC$. What is angle $EOC$?",
+        "options": [
+          "$55^\\circ$",
+          "$35^\\circ$",
+          "$145^\\circ$",
+          "$65^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Perpendicular lines make a $90^\\circ$ angle $AOC$. Angle $EOC$ is $90-35=55^\\circ$. Using 180 gives $145^\\circ$, which is wrong because angle $AOC$ is a right angle.",
+        "misconceptions": [
+          "Assumed the line splits the right angle in half.",
+          "Subtracted from 180 instead of 90.",
+          "Subtracted incorrectly from 100."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "90-35",
+          "options": [
+            "55",
+            "35",
+            "145",
+            "65"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-perpendicular-angles",
+        "prompt": "Lines $m$ and $n$ cross. One angle between them is $90^\\circ$. Which statement must be true?",
+        "options": [
+          "All four angles are $90^\\circ$.",
+          "Two angles are $90^\\circ$ and two are $45^\\circ$.",
+          "Two angles are $90^\\circ$ and two are $180^\\circ$.",
+          "The lines are parallel."
+        ],
+        "correct_index": 0,
+        "explanation": "Vertical angles are equal, and angles next to each other add to $180^\\circ$. So every angle is $90^\\circ$, and the lines are perpendicular.",
+        "misconceptions": [
+          "Thought the other angles must differ from the first one.",
+          "Mixed up the line angle of $180^\\circ$ with an angle at the crossing.",
+          "Confused perpendicular with parallel."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-transversal-angle-pairs",
+        "prompt": "Lines $a$ and $b$ are parallel and cut by a transversal. One angle at line $a$ is $(6x-8)^\\circ$. Its same-side interior angle at line $b$ is $(2x+4)^\\circ$. What is the value of $x$?",
+        "options": [
+          "23",
+          "$\\,$12",
+          "21",
+          "19"
+        ],
+        "correct_index": 0,
+        "explanation": "Same-side interior angles add to $180^\\circ$. So $6x-8+2x+4=180$, so $8x=184$ and $x=23$. Setting them equal gives $x=6$, which is wrong for this pair.",
+        "misconceptions": [
+          "Used 100 as the total, not 180.",
+          "Solved with a sign slip, getting $8x=168$.",
+          "Solved with a sign slip, getting $8x=152$."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "184/8",
+          "options": [
+            "23",
+            "12",
+            "21",
+            "19"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-parallel-from-angles",
+        "prompt": "A builder checks two rails of a gate with a crossing bar. The alternate interior angles measure $64^\\circ$ and $116^\\circ$. What can the builder say about the rails?",
+        "options": [
+          "They are not parallel, because the angles are not equal.",
+          "They are parallel, because the angles add to $180^\\circ$.",
+          "They are perpendicular, because the angles are different.",
+          "They are parallel, because the angles are both over $60^\\circ$."
+        ],
+        "correct_index": 0,
+        "explanation": "Equal alternate interior angles show lines are parallel. Here $64^\\circ$ and $116^\\circ$ are not equal. The sum of $180^\\circ$ is the rule for same-side interior angles, not alternate ones.",
+        "misconceptions": [
+          "Used the same-side interior rule for alternate angles.",
+          "Thought unequal angles mean perpendicular.",
+          "Used an invented rule with no basis."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "A line passes through $(1,2)$ and $(5,10)$. A second line is perpendicular to it. What is the slope of the second line?",
+        "options": [
+          "$-\\frac{1}{2}$",
+          "$\\frac{1}{2}$",
+          "$-2$",
+          "$2$"
+        ],
+        "correct_index": 0,
+        "explanation": "The first slope is $\\frac{10-2}{5-1}=2$. A perpendicular slope is the negative reciprocal, $-\\frac{1}{2}$. Giving $2$ is the slope of a parallel line.",
+        "misconceptions": [
+          "Flipped the slope but forgot to change the sign.",
+          "Changed only the sign and did not flip.",
+          "Gave the slope of the first line, which is a parallel line."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "-1/((10-2)/(5-1))",
+          "options": [
+            "-0.5",
+            "0.5",
+            "-2",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "d277deb3a57dbeb2bbad9de31084a802",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The workers who sent 10 to 29 emails are those in the 10-19 bar (9 workers) and the 20-29 bar (11 workers), so 9 + 11 = 20, which is option 0. The bar counts total 30, matching the number of workers, so the data is consistent and only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e82ddb5975fd6ae7e1b7bfbb6f021770",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

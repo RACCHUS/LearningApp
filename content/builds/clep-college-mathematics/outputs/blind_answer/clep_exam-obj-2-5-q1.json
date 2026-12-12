@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Each part is flawed with probability 0.04, and the flaws are independent, so the probability both are flawed is 0.04 × 0.04 = 0.0016, which is option 0. The other options are wrong: 0.08 is the probability of exactly one flaw doubled, 0.04 is only one part, and 0.0784 is 1 − 0.96² (the chance at least one is flawed)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8febcf630b89dbfa71a8c62a602b9cf3",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

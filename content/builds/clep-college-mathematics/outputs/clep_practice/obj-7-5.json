@@ -1,0 +1,171 @@
+{
+  "item": "obj-7-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "For which value of $x$ does $|x|=-x$ give a correct statement with $|x|=7$?",
+        "options": [
+          "$x=-7$",
+          "$x=7$",
+          "$x=0$",
+          "$x=-\\frac{1}{7}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The rule $|x|=-x$ applies when $x<0$. If $x=-7$, then $-x=7$, and $|-7|=7$. The tempting answer $x=7$ fails because $-7$ is not the absolute value of $7$.",
+        "misconceptions": [
+          "Thinks the rule $-x$ is used for positive numbers",
+          "Thinks zero gives 7",
+          "Confuses absolute value with reciprocal"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "What is the value of $|3-8|-|-2|\\cdot 4$?",
+        "options": [
+          "$-3$",
+          "$13$",
+          "$-13$",
+          "$3$"
+        ],
+        "correct_index": 0,
+        "explanation": "Work inside the bars first: $|3-8|=|-5|=5$ and $|-2|=2$. Then multiply before subtracting: $5-2\\cdot4=5-8=-3$. Subtracting first gives $3\\cdot4=12$, which is a wrong order.",
+        "misconceptions": [
+          "Treats $|-2|\\cdot4$ as $-2\\cdot4$ and subtracts to get $5+8$",
+          "Takes $|3-8|$ as $-5$ and also adds 8 wrongly",
+          "Subtracts 5-2 first, then multiplies by 4 to get 12 and slips in sign"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(3-8)-abs(-2)*4",
+          "options": [
+            "-3",
+            "13",
+            "-13",
+            "3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "A point $x$ is within $4$ units of $10$ on the number line. Which statement says this?",
+        "options": [
+          "$|x-10|<4$",
+          "$|x+10|<4$",
+          "$|x-4|<10$",
+          "$|x|-10<4$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distance from $x$ to $10$ is $|x-10|$. Within $4$ means that distance is less than $4$. The option $|x-4|<10$ swaps the center and the distance.",
+        "misconceptions": [
+          "Uses a plus sign, which gives distance from $-10$",
+          "Swaps the center 10 and the radius 4",
+          "Puts the bars on $x$ only"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "Point $P$ is at $-7.5$ and point $Q$ is at $-2$ on a number line. What is the distance from $Q$ to $P$?",
+        "options": [
+          "$5.5$",
+          "$9.5$",
+          "$-5.5$",
+          "$-9.5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distance is $|-2-(-7.5)|=|5.5|=5.5$. Switching the order gives the same result. Adding the two numbers' sizes gives $9.5$, which is wrong because both points are on the same side of zero.",
+        "misconceptions": [
+          "Adds 7.5 and 2 as if the points were on opposite sides of zero",
+          "Gives a negative distance",
+          "Adds and keeps the negative sign"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(-2-(-7.5))",
+          "options": [
+            "5.5",
+            "9.5",
+            "-5.5",
+            "-9.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A hiker starts at an elevation of 120 feet above sea level and walks down into a canyon at 45 feet below sea level. What is the change in elevation?",
+        "options": [
+          "165 feet",
+          "75 feet",
+          "$-165$ feet",
+          "45 feet"
+        ],
+        "correct_index": 0,
+        "explanation": "Elevations are $120$ and $-45$. The difference is $|120-(-45)|=165$ feet. Subtracting 45 from 120 gives 75, which forgets that below sea level is negative.",
+        "misconceptions": [
+          "Treats -45 as 45 and subtracts",
+          "Gives a negative distance",
+          "Uses only the canyon depth"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(120-(-45))",
+          "options": [
+            "165",
+            "75",
+            "-165",
+            "45"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A freezer should stay at $-18^\\circ$C. At noon it reads $-11^\\circ$C. At 6 pm it reads $-20^\\circ$C. At which time is it farther from $-18^\\circ$C, and by how many degrees?",
+        "options": [
+          "Noon, by $7^\\circ$C",
+          "6 pm, by $2^\\circ$C",
+          "Noon, by $29^\\circ$C",
+          "6 pm, by $38^\\circ$C"
+        ],
+        "correct_index": 0,
+        "explanation": "Noon: $|-11-(-18)|=7$. At 6 pm: $|-20-(-18)|=2$. So noon is farther, by $7^\\circ$C. Adding the numbers instead of subtracting gives $29$ or $38$.",
+        "misconceptions": [
+          "Picks the colder reading as farther without finding distances",
+          "Adds 11 and 18",
+          "Adds 20 and 18"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "92685f20e6dbf2af49c03977a5ebc954",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

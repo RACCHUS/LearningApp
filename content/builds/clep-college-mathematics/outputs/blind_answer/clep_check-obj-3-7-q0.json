@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The histogram is a smooth, symmetric bell shape, so the mean and median are approximately equal. With a mean of 170 cm, the median is most likely about 170 cm, which is option 0. The other options describe large skews or an arithmetic error that a symmetric distribution does not produce."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5937f617dbc105f4a9c5fa9de56d998d",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

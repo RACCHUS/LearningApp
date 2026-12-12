@@ -1,0 +1,208 @@
+{
+  "item": "obj-3-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-mean",
+        "prompt": "A driver filled the gas tank 6 times. The costs were $42, $38, $45, $40, $51 and $36. What was the mean cost per fill-up?",
+        "options": [
+          "$42",
+          "$40",
+          "$41",
+          "$43"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the costs: 42 + 38 + 45 + 40 + 51 + 36 = 252. Divide by 6 fill-ups to get $42. Using the median, $41, ignores the size of the values.",
+        "misconceptions": [
+          "Used a value from the list instead of dividing the total by 6",
+          "Found the median of the costs, (40 + 42) ÷ 2 = 41, not the mean",
+          "Divided the sum by 5 or added wrongly"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(42+38+45+40+51+36)/6",
+          "options": [
+            "42",
+            "40",
+            "41",
+            "43"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-median",
+        "prompt": "A worker's commute times in minutes over 8 days were 25, 40, 30, 22, 35, 28, 45 and 32. What is the median?",
+        "options": [
+          "31",
+          "30",
+          "32",
+          "28"
+        ],
+        "correct_index": 0,
+        "explanation": "Order the times: 22, 25, 28, 30, 32, 35, 40, 45. With 8 values, average the 4th and 5th: (30 + 32) ÷ 2 = 31. Picking only one middle value is a common slip.",
+        "misconceptions": [
+          "Took only the 4th value of the ordered list",
+          "Took only the 5th value of the ordered list",
+          "Did not average the two middle values and picked the wrong value"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(30+32)/2",
+          "options": [
+            "31",
+            "30",
+            "32",
+            "28"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mode",
+        "prompt": "The shoe sizes sold in one hour were 8, 9, 9, 10, 8, 11, 12 and 10. Which statement is true?",
+        "options": [
+          "There are three modes: 8, 9 and 10",
+          "The only mode is 9",
+          "There is no mode",
+          "The only mode is 12"
+        ],
+        "correct_index": 0,
+        "explanation": "Sizes 8, 9 and 10 each appear two times. No size appears more often, so all three are modes. A data set can have more than one mode.",
+        "misconceptions": [
+          "Chose only one of the tied values",
+          "Thought a tie means there is no mode",
+          "Chose the largest value instead of the most frequent"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-range",
+        "prompt": "A clerk records the weekly hours of 5 part-time workers: 12, 18, 9, 25 and 16. A new worker joins and works 31 hours. By how much does the range increase?",
+        "options": [
+          "6",
+          "9",
+          "16",
+          "22"
+        ],
+        "correct_index": 0,
+        "explanation": "The old range is 25 − 9 = 16. The new range is 31 − 9 = 22. The increase is 22 − 16 = 6. Giving 22 forgets to compare with the old range.",
+        "misconceptions": [
+          "Subtracted the wrong pair of values",
+          "Gave the old range, not the increase",
+          "Gave the new range, not the increase"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(31-9)-(25-9)",
+          "options": [
+            "6",
+            "9",
+            "16",
+            "22"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-summaries-from-tables-graphs",
+        "prompt": "A table shows the number of pets per home: 0 pets (frequency 4), 1 pet (frequency 6), 2 pets (frequency 8), 3 pets (frequency 2). What is the mean number of pets?",
+        "options": [
+          "1.4",
+          "1.5",
+          "1.2",
+          "1.0"
+        ],
+        "correct_index": 0,
+        "explanation": "Total pets: 0×4 + 1×6 + 2×8 + 3×2 = 28. Total homes: 4 + 6 + 8 + 2 = 20. The mean is 28 ÷ 20 = 1.4. Averaging 0, 1, 2 and 3 without weights gives 1.5.",
+        "misconceptions": [
+          "Averaged the values 0, 1, 2, 3 without using frequencies",
+          "Divided total pets by a wrong count",
+          "Chose the median-like value 1 and ignored weights"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(0*4+1*6+2*8+3*2)/(4+6+8+2)",
+          "options": [
+            "1.4",
+            "1.5",
+            "1.2",
+            "1.0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-summaries-from-tables-graphs",
+        "prompt": "A bar graph shows quiz scores: score 6 has 3 students, score 7 has 5 students, score 8 has 9 students, score 9 has 3 students. What is the median score?",
+        "options": [
+          "8",
+          "7.5",
+          "7",
+          "9"
+        ],
+        "correct_index": 0,
+        "explanation": "There are 3 + 5 + 9 + 3 = 20 students. The 10th and 11th values are the middle. Scores 6 and 7 cover 8 students, so the 9th through 17th are all 8. The median is 8. Using the middle bar position, 7.5, ignores the frequencies.",
+        "misconceptions": [
+          "Averaged the middle two score values on the axis instead of using counts",
+          "Picked the middle of the first few bars",
+          "Picked the highest score"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-missing-value-for-mean",
+        "prompt": "Maria's first 4 monthly electric bills were $82, $95, $78 and $90. What must the fifth bill be for the mean of all 5 bills to be $88?",
+        "options": [
+          "$95",
+          "$88",
+          "$90",
+          "$85"
+        ],
+        "correct_index": 0,
+        "explanation": "The needed total is 88 × 5 = 440. The known bills add to 82 + 95 + 78 + 90 = 345. The fifth bill must be 440 − 345 = $95. Answering $88 just repeats the target mean.",
+        "misconceptions": [
+          "Repeated the target mean as the missing value",
+          "Multiplied by 4 instead of 5, or made a subtraction slip",
+          "Subtracted the mean of the known bills from the target wrongly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "88*5-(82+95+78+90)",
+          "options": [
+            "95",
+            "88",
+            "90",
+            "85"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ee4fe8b98d25e8c9500451fd7a23c40e",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

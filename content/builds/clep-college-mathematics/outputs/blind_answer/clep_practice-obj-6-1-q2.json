@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-1-q2",
+  "output": {
+    "answer_index": 3,
+    "reason": "p is true and q is false. Option 0 (p or q) is true, option 1 (p or not q) is true, option 2 (not q) is true, and option 3 (p and q) is false, so exactly one option is false and the answer is 3."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5f818c2645c53fb5608b7e6567b926cd",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

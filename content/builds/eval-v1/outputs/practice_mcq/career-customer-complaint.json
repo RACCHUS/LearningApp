@@ -1,0 +1,40 @@
+{
+  "item": "career-customer-complaint",
+  "output": {
+    "prompt": "A customer comes to the counter upset. Her order arrived late and she is speaking loudly. What should you do first?",
+    "options": [
+      "Offer a refund right away so she will calm down",
+      "Explain why the order was late so she understands",
+      "Listen fully to her, then say you understand she is frustrated",
+      "Tell her you will check on it and move to the next customer"
+    ],
+    "correct_index": 2,
+    "explanation": "Listening fully helps you learn the real problem. Then saying you understand her frustration lowers tension, and after that you can offer a next step. Jumping to a refund skips listening, so you may not solve what is really wrong.",
+    "misconceptions": [
+      "Jumped to a solution before listening, so the real problem may be missed",
+      "Started explaining before listening and acknowledging her feelings, which can feel like an excuse",
+      "Gave a vague next step with no listening, no acknowledgment and no follow-up"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "5cf830d7102a8010679894893d2e3ab3",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

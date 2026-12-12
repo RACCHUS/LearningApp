@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Continuous compounding gives A = 6000·e^(0.035×5) = 6000·e^0.175 ≈ 6000 × 1.191246 ≈ 7147.48, which rounds to $7147. Option 1 ($7126) is the result of annual compounding, 6000 × 1.035^5, so it does not match the question."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ec6d8a829aa2873f8dfa8843623dbd60",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The number 1 is neither prime nor composite. A prime has exactly two distinct positive factors, so 1 (which has only one) is not prime. A composite has more than two factors, so 1 is not composite. Option 1 is wrong because a prime needs two factors, not one. Option 2 is wrong because dividing every number does not make 1 composite. Option 3 is false because 1 is neither."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2a4ae056ad8bd652e1ed0eb46ed82c16",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

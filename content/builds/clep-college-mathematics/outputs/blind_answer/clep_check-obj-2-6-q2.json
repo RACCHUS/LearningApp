@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Expected value is the long-run average payout per card. Over many cards, the average prize is about $0.80 per card. Option 1 wrongly says every card pays exactly $0.80, option 2 confuses expected value with a win rate, and option 3 treats an average as a guarantee."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d62749b5a3dbfb010aa8b4dfe50439de",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

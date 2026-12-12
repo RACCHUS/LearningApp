@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The scale factor of 3 is a linear ratio, so area scales by 3 squared, which is 9. The large triangle's area is 10 × 9 = 90 sq m, which is option 0. The perimeter of 14 m is a distractor: it scales by 3 to 42 m, but the question asks for area. Only option 0 matches, so the question is not broken."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3fa96e71656a4936069c2f96fe555dd6",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

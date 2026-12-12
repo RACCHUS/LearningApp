@@ -1,0 +1,146 @@
+{
+  "item": "obj-1-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-function-symmetry",
+        "prompt": "Let $f(x)=x^4-3x^2+7$. What is true about $f$?",
+        "options": [
+          "It is even, so its graph is symmetric about the y-axis.",
+          "It is odd, so its graph is symmetric about the origin.",
+          "It is both even and odd.",
+          "It is neither even nor odd."
+        ],
+        "correct_index": 0,
+        "explanation": "Replace $x$ with $-x$: $(-x)^4-3(-x)^2+7=x^4-3x^2+7$. This equals $f(x)$, so $f$ is even. A learner may think the constant 7 breaks the pattern, but constants do not change with the sign of $x$, and only odd powers change sign.",
+        "misconceptions": [
+          "Thinks any symmetry of a polynomial means odd.",
+          "Thinks f(-x) = f(x) also gives f(-x) = -f(x).",
+          "Thinks the constant term makes a function neither even nor odd."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-symmetry",
+        "prompt": "Let $f(x)=x^3-x+2$. Which statement is correct?",
+        "options": [
+          "$f$ is odd, because it has only odd powers of $x$.",
+          "$f$ is even, because $f(-x)$ has the same $x^3$ term.",
+          "$f$ is neither even nor odd, because $f(-x)$ is not $f(x)$ or $-f(x)$.",
+          "$f$ is odd, because $f(-2)$ is the opposite of $f(2)$."
+        ],
+        "correct_index": 2,
+        "explanation": "Here $f(-x)=-x^3+x+2$. This is not $f(x)$, and $-f(x)=-x^3+x-2$, so it is not that either. The constant 2 does not change sign, which breaks the odd pattern. Ignoring the constant is the most tempting mistake.",
+        "misconceptions": [
+          "Ignores the constant term 2, which is an even-power term.",
+          "Does not notice that the x^3 term changes sign.",
+          "Does not check the values: f(2)=8 and f(-2)=-4, which are not opposites."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-symmetry-tests",
+        "prompt": "Which equation has a graph that is symmetric about the x-axis?",
+        "options": [
+          "$y=x^2-4$",
+          "$y^2=x+5$",
+          "$y=x^3$",
+          "$y=|x|$"
+        ],
+        "correct_index": 1,
+        "explanation": "For x-axis symmetry, replace $y$ with $-y$. In $y^2=x+5$, $(-y)^2=y^2$, so the equation is unchanged. In the others, $-y$ changes the equation. For example, $y=x^2-4$ becomes $-y=x^2-4$, which is a different equation.",
+        "misconceptions": [
+          "Tests x with -x, which checks y-axis symmetry instead.",
+          "Thinks odd functions are symmetric about the x-axis.",
+          "Thinks the V-shaped graph is symmetric about the x-axis, but it is symmetric about the y-axis."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-symmetry-tests",
+        "prompt": "Which equation has a graph that is symmetric about the origin?",
+        "options": [
+          "$y=x^2+x$",
+          "$y=x^3+5$",
+          "$y=\\dfrac{4}{x}$",
+          "$y=x^4$"
+        ],
+        "correct_index": 2,
+        "explanation": "Replace $x$ with $-x$ and $y$ with $-y$. For $y=4/x$ we get $-y=4/(-x)$, which simplifies to $y=4/x$. The equation is unchanged, so there is origin symmetry. The equation $y=x^4$ is unchanged by $-x$ alone, so it is symmetric about the y-axis, not the origin.",
+        "misconceptions": [
+          "Thinks any equation with an odd power of x is symmetric about the origin.",
+          "Ignores the constant 5, which breaks origin symmetry.",
+          "Confuses y-axis symmetry with origin symmetry."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "The graph of an odd function contains the point $(-3,6)$. Which point must also be on the graph?",
+        "options": [
+          "$(3,6)$",
+          "$(-3,-6)$",
+          "$(3,-6)$",
+          "$(6,-3)$"
+        ],
+        "correct_index": 2,
+        "explanation": "An odd function has origin symmetry, so $(a,b)$ means $(-a,-b)$ is on the graph. Here $a=-3$ and $b=6$, so the partner is $(3,-6)$. The point $(3,6)$ would come from y-axis symmetry, which is a different symmetry.",
+        "misconceptions": [
+          "Uses y-axis symmetry and flips only x.",
+          "Uses x-axis symmetry and flips only y.",
+          "Swaps the coordinates instead of reflecting."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A function $f$ is even. A table shows $f(2)=5$ and $f(-4)=1$. A graph must contain which pair of points?",
+        "options": [
+          "$(-2,5)$ and $(4,1)$",
+          "$(-2,-5)$ and $(4,-1)$",
+          "$(2,-5)$ and $(-4,-1)$",
+          "$(-2,5)$ and $(4,-1)$"
+        ],
+        "correct_index": 0,
+        "explanation": "An even function has y-axis symmetry, so $f(-x)=f(x)$. From $f(2)=5$, we get $f(-2)=5$, giving $(-2,5)$. From $f(-4)=1$, we get $f(4)=1$, giving $(4,1)$. The pairs with negative y-values come from origin symmetry.",
+        "misconceptions": [
+          "Uses origin symmetry, which is for odd functions.",
+          "Uses x-axis symmetry, which a function cannot have.",
+          "Applies y-axis symmetry to the first point but origin symmetry to the second."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "700304a740ea7ee7f71781054a8cc879",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

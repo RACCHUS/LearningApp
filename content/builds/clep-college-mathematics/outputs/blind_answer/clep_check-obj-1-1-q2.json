@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-1-q2",
+  "output": {
+    "answer_index": 1,
+    "reason": "Subtract 5 from both sides: -2x ≤ 6. Divide by -2 and flip the inequality: x ≥ -3. In interval notation that is [-3, ∞), which is option 1. The other options are wrong: option 0 and option 2 use the wrong direction, and option 3 has the wrong endpoint."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "368570c3b28bb1271d4a99dbb13f4530",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

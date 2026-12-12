@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The number is 2^3·5·7 = 280. Option 0, 35, divides 280 exactly (280 ÷ 35 = 8). Option 1, 25, fails because 5^2 needs two factors of 5 and there is only one. Option 2, 49, fails because 7^2 needs two factors of 7. Option 3, 16, fails because 2^4 needs four factors of 2 and there are only three. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "498c48e53f2167c16dda63df8760da83",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

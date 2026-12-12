@@ -1,0 +1,388 @@
+{
+  "item": "obj-7-6",
+  "output": {
+    "title": "Scientific Notation: Write, Compute, Compare",
+    "description": "Convert numbers to and from scientific notation, multiply, divide and compare them, and use this with very large or very small real-world quantities.",
+    "emoji": "🔬",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Scientific notation",
+        "definition": "A way to write a number as $a \\times 10^n$ with $1 \\le |a| < 10$ and $n$ an integer.",
+        "concept_slug": "alg-scientific-notation"
+      },
+      {
+        "term": "Coefficient",
+        "definition": "The number $a$ in front of the power of 10; it must be at least 1 and less than 10.",
+        "concept_slug": "alg-scientific-notation"
+      },
+      {
+        "term": "Exponent",
+        "definition": "The power $n$ of 10, which tells how many places the decimal point moves.",
+        "concept_slug": "alg-scientific-notation"
+      },
+      {
+        "term": "Adjusting the form",
+        "definition": "Moving the decimal point in the coefficient and changing the exponent to match, so the coefficient is back between 1 and 10.",
+        "concept_slug": "math-sci-notation-multiply-divide"
+      },
+      {
+        "term": "$\\times10^n$ key",
+        "definition": "The TI-30XS key that enters \"times 10 to a power\" in one step.",
+        "concept_slug": "math-sci-notation-multiply-divide"
+      },
+      {
+        "term": "Order of magnitude",
+        "definition": "The size of a number as shown by its power of 10, used to compare numbers quickly.",
+        "concept_slug": "math-sci-notation-compare"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What scientific notation is",
+        "text": "Scientific notation is a short way to write very big or very small numbers. It looks like $a \\times 10^n$. The coefficient $a$ must be at least 1 and less than 10. The exponent $n$ is an integer (positive, negative or zero).\n\n**Standard form to scientific notation:**\n1. Put the decimal point after the first non-zero digit. This gives $a$.\n2. Count how many places you moved the point. This is $|n|$.\n3. If the original number was 10 or more, $n$ is positive. If it was between 0 and 1, $n$ is negative.\n\n**Scientific notation to standard form:** if $n$ is positive, move the point right $n$ places. If $n$ is negative, move it left $|n|$ places. Fill empty places with zeros."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Converting both ways",
+        "text": "Write $45{,}600{,}000$ in scientific notation.\n1. Put the point after the 4: $4.56$.\n2. The point moved 7 places left, so $n=7$.\n3. Answer: $4.56\\times10^7$.\n\nWrite $0.00032$ in scientific notation.\n1. Put the point after the 3: $3.2$.\n2. The point moved 4 places right, so $n=-4$.\n3. Answer: $3.2\\times10^{-4}$.\n\nWrite $7.1\\times10^{-3}$ in standard form.\n1. Exponent is $-3$, so move the point 3 places left.\n2. Answer: $0.0071$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Multiplying and dividing",
+        "text": "Powers of 10 follow exponent rules: $10^m \\times 10^n = 10^{m+n}$ and $10^m \\div 10^n = 10^{m-n}$.\n\n**Multiply:**\n1. Multiply the coefficients.\n2. Add the exponents.\n3. Fix the form if the coefficient is 10 or more or less than 1.\n\n**Divide:**\n1. Divide the coefficients.\n2. Subtract the exponents (top minus bottom).\n3. Fix the form.\n\n**Fixing the form:** each time you move the point one place left in the coefficient, add 1 to the exponent. Each time you move it right, subtract 1."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Multiply and divide",
+        "text": "Compute $(6\\times10^5)(4\\times10^3)$.\n1. $6\\times4=24$.\n2. $5+3=8$, so we have $24\\times10^8$.\n3. Fix: $24=2.4\\times10^1$, so the result is $2.4\\times10^9$.\n\nCompute $\\dfrac{3\\times10^{-2}}{6\\times10^{4}}$.\n1. $3\\div6=0.5$.\n2. $-2-4=-6$, so we have $0.5\\times10^{-6}$.\n3. Fix: $0.5=5\\times10^{-1}$, so the result is $5\\times10^{-7}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Using the TI-30XS",
+        "text": "To enter $a\\times10^n$, type $a$, press the $\\times10^n$ key, then type $n$. For negative $n$, use the (-) key, not the minus key.\n\nExample: for $(6\\times10^5)(4\\times10^3)$, press 6, $\\times10^n$, 5, ×, 4, $\\times10^n$, 3, Enter. The screen may show $2.4E9$ or $2400000000$. The display $2.4E9$ means $2.4\\times10^9$. Read the number after E as the exponent. If the setting is Sci, answers always show with E."
+      },
+      {
+        "kind": "explanation",
+        "title": "Comparing numbers",
+        "text": "To compare positive numbers in scientific notation:\n1. Make sure both are in proper form.\n2. The larger exponent is the larger number.\n3. If exponents are equal, the larger coefficient is the larger number.\n\nFor small numbers, remember $10^{-3}$ is bigger than $10^{-5}$, because $-3>-5$. To order a list, sort by exponent first, then by coefficient within each exponent. For negative numbers, the order flips."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Ordering quantities",
+        "text": "Order from smallest to largest: $3.2\\times10^{-4}$, $8.1\\times10^{-5}$, $2.5\\times10^{-4}$.\n1. Exponents: $-5$ is the smallest, so $8.1\\times10^{-5}$ is first.\n2. The other two both have $-4$. Compare coefficients: $2.5<3.2$.\n3. Order: $8.1\\times10^{-5},\\ 2.5\\times10^{-4},\\ 3.2\\times10^{-4}$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Distance and time",
+        "text": "Light travels about $3\\times10^5$ km each second. The Sun is about $1.5\\times10^8$ km from Earth. Time $=$ distance $\\div$ speed.\n\n$\\dfrac{1.5\\times10^8}{3\\times10^5}=0.5\\times10^3=5\\times10^2$ seconds.\n\nThat is 500 seconds, about 8 minutes, for sunlight to reach Earth."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Task | Coefficients | Exponents | Then |\n|---|---|---|---|\n| Multiply | Multiply | Add | Fix form |\n| Divide | Divide | Subtract | Fix form |\n| Compare | Check second | Check first | Larger exponent wins |\n| Big number | $a$ from 1 to 10 | Positive $n$ | Point moves right |\n| Small number | $a$ from 1 to 10 | Negative $n$ | Point moves left |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Leaving $24\\times10^8$ as is.** The coefficient must be below 10. Move the point and change the exponent.\n- **Adding exponents when dividing.** Subtract them.\n- **Wrong sign on small numbers.** $0.003$ is $3\\times10^{-3}$, not $3\\times10^{3}$.\n- **Comparing coefficients first.** $9\\times10^2$ is smaller than $1\\times10^3$. Check exponents first.\n- **Thinking $10^{-5}>10^{-3}$.** The more negative exponent is smaller.\n- **Using the minus key on the calculator** for a negative exponent. Use (-)."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Scientific notation is $a\\times10^n$ with $1\\le a<10$. Multiply or divide the coefficients, add or subtract the exponents, then fix the form. To compare, look at exponents first and coefficients second."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Write numbers as $a\\times10^n$ with $1\\le|a|<10$.\n- Big numbers have positive $n$; small numbers between 0 and 1 have negative $n$.\n- Multiply: multiply coefficients, add exponents.\n- Divide: divide coefficients, subtract exponents.\n- Always fix the coefficient afterward.\n- On the TI-30XS use the $\\times10^n$ key; read $E$ as \"times 10 to the\".\n- Compare exponents first, then coefficients."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "Which is $0.000075$ written in scientific notation?",
+        "options": [
+          "$7.5\\times10^{-5}$",
+          "$7.5\\times10^{5}$",
+          "$7.5\\times10^{-4}$",
+          "$75\\times10^{-6}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Move the point 5 places right to get 7.5, so the exponent is $-5$. Using $-4$ miscounts the places. $75\\times10^{-6}$ has a coefficient that is too big.",
+        "misconceptions": [
+          "Used a positive exponent for a small number",
+          "Counted one place too few",
+          "Left the coefficient above 10"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "What is $(5\\times10^4)(8\\times10^6)$ in scientific notation?",
+        "options": [
+          "$4\\times10^{11}$",
+          "$40\\times10^{10}$",
+          "$4\\times10^{10}$",
+          "$13\\times10^{10}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$5\\times8=40$ and $4+6=10$, giving $40\\times10^{10}$. Fix the form: $40=4\\times10^1$, so the result is $4\\times10^{11}$. The $40\\times10^{10}$ option is not in proper form.",
+        "misconceptions": [
+          "Did not fix the form",
+          "Fixed the coefficient but forgot to change the exponent",
+          "Added the coefficients"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "What is $\\dfrac{9\\times10^{3}}{3\\times10^{-2}}$?",
+        "options": [
+          "$3\\times10^{1}$",
+          "$3\\times10^{5}$",
+          "$3\\times10^{-5}$",
+          "$27\\times10^{1}$"
+        ],
+        "correct_index": 1,
+        "explanation": "$9\\div3=3$ and $3-(-2)=5$, so the result is $3\\times10^5$. Getting $10^1$ means you added the exponents.",
+        "misconceptions": [
+          "Added the exponents instead of subtracting",
+          "Subtracted in the wrong order",
+          "Multiplied the coefficients"
+        ],
+        "verify": {
+          "expression": "Rational(9*10**3,3*Rational(1,100))",
+          "options": [
+            "30",
+            "300000",
+            "Rational(3,100000)",
+            "270"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "Which number is the largest?",
+        "options": [
+          "$9.9\\times10^{-3}$",
+          "$1.1\\times10^{-2}$",
+          "$8.0\\times10^{-3}$",
+          "$9.0\\times10^{-4}$"
+        ],
+        "correct_index": 1,
+        "explanation": "The exponent $-2$ is the largest, so $1.1\\times10^{-2}$ is the largest. $9.9\\times10^{-3}$ has a bigger coefficient but a smaller exponent.",
+        "misconceptions": [
+          "Compared coefficients first",
+          "Thought the largest coefficient with a negative exponent wins",
+          "Thought the most negative exponent is largest"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[0].text: whole numbers exclude negatives",
+    "terms[0].definition: whole numbers exclude negatives",
+    "sections[4].text: TI-30XS MultiView has its own x10^n key",
+    "sections[4].text: TI-30XS MultiView has its own x10^n key",
+    "sections[11].text: TI-30XS MultiView has its own x10^n key",
+    "terms[term=EE key].term: TI-30XS MultiView key name"
+  ],
+  "raw_output": {
+    "title": "Scientific Notation: Write, Compute, Compare",
+    "description": "Convert numbers to and from scientific notation, multiply, divide and compare them, and use this with very large or very small real-world quantities.",
+    "emoji": "🔬",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Scientific notation",
+        "definition": "A way to write a number as $a \\times 10^n$ with $1 \\le |a| < 10$ and $n$ a whole number (positive, negative or zero).",
+        "concept_slug": "alg-scientific-notation"
+      },
+      {
+        "term": "Coefficient",
+        "definition": "The number $a$ in front of the power of 10; it must be at least 1 and less than 10.",
+        "concept_slug": "alg-scientific-notation"
+      },
+      {
+        "term": "Exponent",
+        "definition": "The power $n$ of 10, which tells how many places the decimal point moves.",
+        "concept_slug": "alg-scientific-notation"
+      },
+      {
+        "term": "Adjusting the form",
+        "definition": "Moving the decimal point in the coefficient and changing the exponent to match, so the coefficient is back between 1 and 10.",
+        "concept_slug": "math-sci-notation-multiply-divide"
+      },
+      {
+        "term": "EE key",
+        "definition": "The TI-30XS key that enters \"times 10 to a power\" in one step.",
+        "concept_slug": "math-sci-notation-multiply-divide"
+      },
+      {
+        "term": "Order of magnitude",
+        "definition": "The size of a number as shown by its power of 10, used to compare numbers quickly.",
+        "concept_slug": "math-sci-notation-compare"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What scientific notation is",
+        "text": "Scientific notation is a short way to write very big or very small numbers. It looks like $a \\times 10^n$. The coefficient $a$ must be at least 1 and less than 10. The exponent $n$ is a whole number.\n\n**Standard form to scientific notation:**\n1. Put the decimal point after the first non-zero digit. This gives $a$.\n2. Count how many places you moved the point. This is $|n|$.\n3. If the original number was 10 or more, $n$ is positive. If it was between 0 and 1, $n$ is negative.\n\n**Scientific notation to standard form:** if $n$ is positive, move the point right $n$ places. If $n$ is negative, move it left $|n|$ places. Fill empty places with zeros."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Converting both ways",
+        "text": "Write $45{,}600{,}000$ in scientific notation.\n1. Put the point after the 4: $4.56$.\n2. The point moved 7 places left, so $n=7$.\n3. Answer: $4.56\\times10^7$.\n\nWrite $0.00032$ in scientific notation.\n1. Put the point after the 3: $3.2$.\n2. The point moved 4 places right, so $n=-4$.\n3. Answer: $3.2\\times10^{-4}$.\n\nWrite $7.1\\times10^{-3}$ in standard form.\n1. Exponent is $-3$, so move the point 3 places left.\n2. Answer: $0.0071$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Multiplying and dividing",
+        "text": "Powers of 10 follow exponent rules: $10^m \\times 10^n = 10^{m+n}$ and $10^m \\div 10^n = 10^{m-n}$.\n\n**Multiply:**\n1. Multiply the coefficients.\n2. Add the exponents.\n3. Fix the form if the coefficient is 10 or more or less than 1.\n\n**Divide:**\n1. Divide the coefficients.\n2. Subtract the exponents (top minus bottom).\n3. Fix the form.\n\n**Fixing the form:** each time you move the point one place left in the coefficient, add 1 to the exponent. Each time you move it right, subtract 1."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Multiply and divide",
+        "text": "Compute $(6\\times10^5)(4\\times10^3)$.\n1. $6\\times4=24$.\n2. $5+3=8$, so we have $24\\times10^8$.\n3. Fix: $24=2.4\\times10^1$, so the result is $2.4\\times10^9$.\n\nCompute $\\dfrac{3\\times10^{-2}}{6\\times10^{4}}$.\n1. $3\\div6=0.5$.\n2. $-2-4=-6$, so we have $0.5\\times10^{-6}$.\n3. Fix: $0.5=5\\times10^{-1}$, so the result is $5\\times10^{-7}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Using the TI-30XS",
+        "text": "To enter $a\\times10^n$, type $a$, press the **EE** key (it is the second function of the comma key, so press 2nd then the comma key), then type $n$. For negative $n$, use the (-) key, not the minus key.\n\nExample: for $(6\\times10^5)(4\\times10^3)$, press 6, 2nd, EE, 5, ×, 4, 2nd, EE, 3, Enter. The screen may show $2.4E9$ or $2400000000$. The display $2.4E9$ means $2.4\\times10^9$. Read the number after E as the exponent. If the setting is Sci, answers always show with E."
+      },
+      {
+        "kind": "explanation",
+        "title": "Comparing numbers",
+        "text": "To compare positive numbers in scientific notation:\n1. Make sure both are in proper form.\n2. The larger exponent is the larger number.\n3. If exponents are equal, the larger coefficient is the larger number.\n\nFor small numbers, remember $10^{-3}$ is bigger than $10^{-5}$, because $-3>-5$. To order a list, sort by exponent first, then by coefficient within each exponent. For negative numbers, the order flips."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Ordering quantities",
+        "text": "Order from smallest to largest: $3.2\\times10^{-4}$, $8.1\\times10^{-5}$, $2.5\\times10^{-4}$.\n1. Exponents: $-5$ is the smallest, so $8.1\\times10^{-5}$ is first.\n2. The other two both have $-4$. Compare coefficients: $2.5<3.2$.\n3. Order: $8.1\\times10^{-5},\\ 2.5\\times10^{-4},\\ 3.2\\times10^{-4}$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Distance and time",
+        "text": "Light travels about $3\\times10^5$ km each second. The Sun is about $1.5\\times10^8$ km from Earth. Time $=$ distance $\\div$ speed.\n\n$\\dfrac{1.5\\times10^8}{3\\times10^5}=0.5\\times10^3=5\\times10^2$ seconds.\n\nThat is 500 seconds, about 8 minutes, for sunlight to reach Earth."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Task | Coefficients | Exponents | Then |\n|---|---|---|---|\n| Multiply | Multiply | Add | Fix form |\n| Divide | Divide | Subtract | Fix form |\n| Compare | Check second | Check first | Larger exponent wins |\n| Big number | $a$ from 1 to 10 | Positive $n$ | Point moves right |\n| Small number | $a$ from 1 to 10 | Negative $n$ | Point moves left |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Leaving $24\\times10^8$ as is.** The coefficient must be below 10. Move the point and change the exponent.\n- **Adding exponents when dividing.** Subtract them.\n- **Wrong sign on small numbers.** $0.003$ is $3\\times10^{-3}$, not $3\\times10^{3}$.\n- **Comparing coefficients first.** $9\\times10^2$ is smaller than $1\\times10^3$. Check exponents first.\n- **Thinking $10^{-5}>10^{-3}$.** The more negative exponent is smaller.\n- **Using the minus key on the calculator** for a negative exponent. Use (-)."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Scientific notation is $a\\times10^n$ with $1\\le a<10$. Multiply or divide the coefficients, add or subtract the exponents, then fix the form. To compare, look at exponents first and coefficients second."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Write numbers as $a\\times10^n$ with $1\\le|a|<10$.\n- Big numbers have positive $n$; small numbers between 0 and 1 have negative $n$.\n- Multiply: multiply coefficients, add exponents.\n- Divide: divide coefficients, subtract exponents.\n- Always fix the coefficient afterward.\n- On the TI-30XS use 2nd then EE; read $E$ as \"times 10 to the\".\n- Compare exponents first, then coefficients."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "Which is $0.000075$ written in scientific notation?",
+        "options": [
+          "$7.5\\times10^{-5}$",
+          "$7.5\\times10^{5}$",
+          "$7.5\\times10^{-4}$",
+          "$75\\times10^{-6}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Move the point 5 places right to get 7.5, so the exponent is $-5$. Using $-4$ miscounts the places. $75\\times10^{-6}$ has a coefficient that is too big.",
+        "misconceptions": [
+          "Used a positive exponent for a small number",
+          "Counted one place too few",
+          "Left the coefficient above 10"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "What is $(5\\times10^4)(8\\times10^6)$ in scientific notation?",
+        "options": [
+          "$4\\times10^{11}$",
+          "$40\\times10^{10}$",
+          "$4\\times10^{10}$",
+          "$13\\times10^{10}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$5\\times8=40$ and $4+6=10$, giving $40\\times10^{10}$. Fix the form: $40=4\\times10^1$, so the result is $4\\times10^{11}$. The $40\\times10^{10}$ option is not in proper form.",
+        "misconceptions": [
+          "Did not fix the form",
+          "Fixed the coefficient but forgot to change the exponent",
+          "Added the coefficients"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "What is $\\dfrac{9\\times10^{3}}{3\\times10^{-2}}$?",
+        "options": [
+          "$3\\times10^{1}$",
+          "$3\\times10^{5}$",
+          "$3\\times10^{-5}$",
+          "$27\\times10^{1}$"
+        ],
+        "correct_index": 1,
+        "explanation": "$9\\div3=3$ and $3-(-2)=5$, so the result is $3\\times10^5$. Getting $10^1$ means you added the exponents.",
+        "misconceptions": [
+          "Added the exponents instead of subtracting",
+          "Subtracted in the wrong order",
+          "Multiplied the coefficients"
+        ],
+        "verify": {
+          "expression": "Rational(9*10**3,3*Rational(1,100))",
+          "options": [
+            "30",
+            "300000",
+            "Rational(3,100000)",
+            "270"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "Which number is the largest?",
+        "options": [
+          "$9.9\\times10^{-3}$",
+          "$1.1\\times10^{-2}$",
+          "$8.0\\times10^{-3}$",
+          "$9.0\\times10^{-4}$"
+        ],
+        "correct_index": 1,
+        "explanation": "The exponent $-2$ is the largest, so $1.1\\times10^{-2}$ is the largest. $9.9\\times10^{-3}$ has a bigger coefficient but a smaller exponent.",
+        "misconceptions": [
+          "Compared coefficients first",
+          "Thought the largest coefficient with a negative exponent wins",
+          "Thought the most negative exponent is largest"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "453fa0db7839721c03298426b1ce4c4f",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

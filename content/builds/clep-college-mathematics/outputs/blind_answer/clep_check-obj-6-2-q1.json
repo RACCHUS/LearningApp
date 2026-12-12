@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "An if-then statement is false only when the if-part is true and the then-part is false. Option 0 has a false if-part (5 is not greater than 8), so it is true. Option 1 (12 even, but 12 not divisible by 5) is false. Option 2 (9 odd, but 9 not divisible by 2) is false. Option 3 (7 greater than 3, but 7 not even) is false. Exactly one option is true, so option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4cbd80f6fbefc47a25bc6124b454dfde",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

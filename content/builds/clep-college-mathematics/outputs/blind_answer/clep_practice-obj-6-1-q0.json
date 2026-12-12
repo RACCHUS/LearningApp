@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-1-q0",
+  "output": {
+    "answer_index": 2,
+    "reason": "Option 0 is a question and option 1 is a command, so neither is a statement. Option 3 is an opinion, not a clearly false statement. Option 2, 'The number 9 is even', is a statement and is false, since 9 is odd. Only option 2 fits."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0cc1966417347a0dce35f9d27d6b85d1",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

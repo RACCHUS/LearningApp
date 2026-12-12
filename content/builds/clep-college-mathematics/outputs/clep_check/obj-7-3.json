@@ -1,0 +1,168 @@
+{
+  "item": "obj-7-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "A baker packs 30 muffins into equal rows with no muffins left over. Which number of muffins per row does NOT work?",
+        "options": [
+          "5",
+          "6",
+          "8",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "A row size must be a factor of 30. The factors of 30 are 1, 2, 3, 5, 6, 10, 15 and 30. Since 30 divided by 8 leaves remainder 6, 8 does not work. Some learners pick 6 or 10 by mistake, but both divide 30 evenly.",
+        "misconceptions": [
+          "5 is a factor of 30, so it works; this mistake is thinking it does not divide evenly",
+          "6 is a factor since 6 times 5 is 30; this mistake is missing that it divides evenly",
+          "10 is a factor since 10 times 3 is 30; this mistake is thinking it is too large to divide evenly"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "Which number is a multiple of 7 and is also a factor of 84?",
+        "options": [
+          "14",
+          "16",
+          "21",
+          "28"
+        ],
+        "correct_index": 0,
+        "explanation": "We need a number that is a multiple of 7 and divides 84 evenly. 14 equals 7 times 2 and 84 divided by 14 is 6. 21 and 28 are also multiples of 7, and 21 divides 84 as 4 times, 28 as 3 times, so check carefully.",
+        "misconceptions": [
+          "16 is not a multiple of 7; this mistake is picking a number that only looks close",
+          "21 is a multiple of 7 but the learner confuses it as the only choice",
+          "28 is a multiple of 7 but the learner confuses it as the only choice"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "A shop has 5,172 screws. Which statement is true?",
+        "options": [
+          "The number is divisible by 3 but not by 9",
+          "The number is divisible by 9 but not by 3",
+          "The number is divisible by both 3 and 9",
+          "The number is divisible by neither 3 nor 9"
+        ],
+        "correct_index": 0,
+        "explanation": "The digit sum is 5 + 1 + 7 + 2 = 15. 15 is divisible by 3 but not by 9. So 5,172 is divisible by 3 but not by 9. Learners often think a digit sum that works for 3 also works for 9.",
+        "misconceptions": [
+          "Reverses the rule; any number divisible by 9 is also divisible by 3",
+          "Thinks a digit sum divisible by 3 means divisible by 9 too",
+          "Miscalculates the digit sum and thinks neither works"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 8?",
+        "options": [
+          "5,214",
+          "7,316",
+          "3,128",
+          "9,044"
+        ],
+        "correct_index": 2,
+        "explanation": "For 8, check the last three digits. 128 divided by 8 is 16, so 3,128 works. 214, 316 and 044 are not divisible by 8. A common slip is checking only that the number is even.",
+        "misconceptions": [
+          "Only checks that the number is even",
+          "Only checks that the last two digits are divisible by 4 (16 is, but 316 is not divisible by 8)",
+          "Thinks any number ending in 4 works"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "A number is divisible by both 4 and 5. Which must also be true?",
+        "options": [
+          "It is divisible by 8",
+          "It is divisible by 10",
+          "It is divisible by 9",
+          "It is divisible by 6"
+        ],
+        "correct_index": 1,
+        "explanation": "A multiple of 5 ends in 0 or 5. A multiple of 4 is even, so it ends in 0. Any number ending in 0 is divisible by 10. For example, 20 is divisible by 4 and 5, but not by 8, 9 or 6.",
+        "misconceptions": [
+          "Thinks 4 times 2 means 8 must divide it",
+          "Adds 4 and 5 to get 9",
+          "Adds 4 and 5 for 9 or confuses with 6, but 20 is not divisible by 6"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "$m$ is any integer. Which expression is always odd?",
+        "options": [
+          "$2m+3$",
+          "$3m+3$",
+          "$m+m$",
+          "$5m$"
+        ],
+        "correct_index": 0,
+        "explanation": "$2m$ is always even for any integer. Even plus 3 is always odd, so $2m+3$ is odd. $3m+3$ is even when $m$ is odd, and $5m$ is odd only when $m$ is odd.",
+        "misconceptions": [
+          "Thinks 3 times any number is odd, but 3m+3 is even when m is odd",
+          "m+m is 2m, which is always even",
+          "Thinks multiplying by an odd number makes the result odd"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "$p$ is odd and $q$ is odd. Which is always even?",
+        "options": [
+          "$p\\cdot q$",
+          "$p+q+1$",
+          "$p+q$",
+          "$p\\cdot q+2$"
+        ],
+        "correct_index": 2,
+        "explanation": "Odd plus odd is always even, so $p+q$ is even. The product of two odd numbers is odd, so $p\\cdot q$ and $p\\cdot q+2$ are odd. $p+q+1$ is even plus 1, which is odd.",
+        "misconceptions": [
+          "Thinks any product is even",
+          "Adds 1 to an even sum and forgets it becomes odd",
+          "Thinks odd times odd is even, then adds 2"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "0fed3b213d2e199149c745362d41e06e",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The y-intercept is the value of f(0). For f(x)=2x^2-5x+7, f(0)=7, so option 0 (7) is correct. Option 1 is the x-coefficient, option 2 is the constant divided by the leading coefficient, and option 3 would be the value only if the constant term were zero, so they are incorrect."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "709f7a79768d0ca3fc57772e77ca1d99",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Using inclusion-exclusion, students studying both = 28 + 20 - 45 = 3, which matches option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "62334e4cc5e5b1845569a5f6c6a5950a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

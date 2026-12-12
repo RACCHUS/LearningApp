@@ -1,0 +1,216 @@
+{
+  "item": "obj-3-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-circle-graph",
+        "prompt": "A circle graph shows how a family uses its yearly water. Showers use $32\\%$, laundry uses $18\\%$, and the garden uses $27\\%$. The rest is for other uses. What percent is for other uses?",
+        "options": [
+          "$23\\%$",
+          "$77\\%$",
+          "$33\\%$",
+          "$27\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "The shares add to 100%. Known shares total 32 + 18 + 27 = 77%. The missing share is 100% - 77% = 23%. The tempting answer 77% is the sum of the known shares, not the missing share.",
+        "misconceptions": [
+          "Gave the total of the known shares instead of subtracting from 100%",
+          "Made an arithmetic slip when adding the known shares",
+          "Repeated one of the given shares instead of finding the missing one"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "100-(32+18+27)",
+          "options": [
+            "23",
+            "77",
+            "33",
+            "27"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-circle-graph",
+        "prompt": "A circle graph shows where a store's sales come from: $45\\%$ in-store, $30\\%$ online, and the rest by phone. How does the phone share compare with the online share?",
+        "options": [
+          "Phone is $5\\%$ smaller than online",
+          "Phone is $5\\%$ larger than online",
+          "Phone is $25\\%$ of the sales, the same as online",
+          "Phone is $15\\%$ smaller than online"
+        ],
+        "correct_index": 0,
+        "explanation": "Phone is 100% - 45% - 30% = 25%. Online is 30%. So phone is 5 percentage points smaller. Some learners wrongly think the rest is larger because two shares were given.",
+        "misconceptions": [
+          "Reversed the comparison of 25% and 30%",
+          "Said 25% equals 30% by confusing the missing share",
+          "Compared phone with in-store (45% - 25% = 20%) with a slip, or subtracted wrongly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows a $\\$2{,}400$ monthly budget. Food is $15\\%$ of it. How much is spent on food?",
+        "options": [
+          "$\\$360$",
+          "$\\$36$",
+          "$\\$160$",
+          "$\\$2{,}040$"
+        ],
+        "correct_index": 0,
+        "explanation": "Part = total times percent as a decimal. $2400 \\times 0.15 = 360$. Using 1.5 instead of 0.15 would give the wrong size, and subtracting gives the amount not spent on food.",
+        "misconceptions": [
+          "Moved the decimal point the wrong way",
+          "Divided the total by 15 instead of multiplying by 0.15",
+          "Found the amount not spent on food"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2400*0.15",
+          "options": [
+            "360",
+            "36",
+            "160",
+            "2040"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows that $8\\%$ of the cars sold at a lot were vans. The lot sold 14 vans. How many cars did it sell in all?",
+        "options": [
+          "175",
+          "112",
+          "1.12",
+          "14"
+        ],
+        "correct_index": 0,
+        "explanation": "Total = part divided by percent as a decimal. $14 \\div 0.08 = 175$. Multiplying 14 by 0.08 finds a small part, not the whole.",
+        "misconceptions": [
+          "Multiplied 14 by 8 instead of dividing by 0.08",
+          "Multiplied 14 by 0.08",
+          "Gave the part as if it were the total"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "14/0.08",
+          "options": [
+            "175",
+            "112",
+            "1.12",
+            "14"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows 1,500 employees by job. Sales is $26\\%$, office is $41\\%$, and the rest are in shipping. How many are in shipping?",
+        "options": [
+          "495",
+          "1,005",
+          "675",
+          "33"
+        ],
+        "correct_index": 0,
+        "explanation": "Shipping share = 100% - 26% - 41% = 33%. Then $1500 \\times 0.33 = 495$. The answer 1,005 is the number in sales and office together.",
+        "misconceptions": [
+          "Found the people in sales and office instead of shipping",
+          "Found only the office amount minus a slip, or used the wrong share",
+          "Gave the missing percent as a number of people"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1500*(100-26-41)/100",
+          "options": [
+            "495",
+            "1005",
+            "675",
+            "33"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows a farm's land. Corn is $46\\%$ and wheat is $28\\%$. Corn covers 230 acres. How many acres does wheat cover?",
+        "options": [
+          "140",
+          "64.4",
+          "500",
+          "18"
+        ],
+        "correct_index": 0,
+        "explanation": "Total = $230 \\div 0.46 = 500$ acres. Wheat = $500 \\times 0.28 = 140$ acres. The answer 500 is the total land, not the wheat.",
+        "misconceptions": [
+          "Multiplied 230 by 0.28 instead of finding the total first",
+          "Stopped after finding the total",
+          "Subtracted the percents and used it as acres"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "230/0.46*0.28",
+          "options": [
+            "140",
+            "64.4",
+            "500",
+            "18"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows 3,200 riders on a train line. Weekday commuters are $52\\%$ and students are $17\\%$. How many more commuters than students are there?",
+        "options": [
+          "1,120",
+          "1,664",
+          "544",
+          "3,200"
+        ],
+        "correct_index": 0,
+        "explanation": "The difference is 52% - 17% = 35%. Then $3200 \\times 0.35 = 1120$. Giving 1,664 only finds the commuters.",
+        "misconceptions": [
+          "Found only the commuter amount",
+          "Found only the student amount",
+          "Gave the total instead of the difference"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3200*(52-17)/100",
+          "options": [
+            "1120",
+            "1664",
+            "544",
+            "3200"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ff9f36e16cfbf28109c4c1fbb26c512d",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

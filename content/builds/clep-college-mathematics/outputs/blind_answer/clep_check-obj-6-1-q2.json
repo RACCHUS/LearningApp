@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-1-q2",
+  "output": {
+    "answer_index": 3,
+    "reason": "p is true and q is false. Option 0 (p and q) is false. Option 1 (p and not p) is false. Option 2 (not p or q) is false or false, so false. Option 3 (p or q) is true or false, so true. Only option 3 is true."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "270536e87e4acc6d8615d4df0b4fc6a8",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

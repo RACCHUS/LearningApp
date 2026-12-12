@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The fence post's ratio of height to shadow is 4/3, so the first tree is 18 × 4/3 = 24 ft tall. The second tree is 5 ft shorter: 24 − 5 = 19 ft, which is option 0. Option 1 is the first tree's height, not the second's, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "414f5d6c02cf97209edecd40b543c80c",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

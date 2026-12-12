@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Check x=4: sqrt(3(4)+4) = sqrt(16) = 4, which equals x, so x=4 works. Check x=-1: sqrt(3(-1)+4) = sqrt(1) = 1, but x = -1, so 1 ≠ -1 and x=-1 is extraneous. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fe4c2fee86a16c3294636a21ba1de4df",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

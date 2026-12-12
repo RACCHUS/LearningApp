@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-3-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Since 7^2 + 24^2 = 49 + 576 = 625 = 25^2, the lengths satisfy the Pythagorean theorem with 25 as the hypotenuse, so they form a right triangle. Option 1 wrongly concludes No using the sum of the sides, option 2 wrongly tests a non-hypotenuse combination and reaches No, and option 3 reaches the correct Yes but for an invalid reason (the triangle inequality does not establish a right angle)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f43dab0d1aacca68f55acc7bbdb86461",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

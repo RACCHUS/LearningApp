@@ -28,6 +28,8 @@ Checks every file in content/held_out/:
     three distinct options, no "all/none of the above" options, a written
     reason the key is the single best answer, no 8-word run of the prompt
     taken from the lessons, and the key is not usually the longest option;
+  * rounding: ``verify: {expression, round_to: n, options}`` keys the answer
+    rounded to n decimal places, for options that show a rounded number;
   * mathematics, with sympy (numbers, logarithms, complex numbers, real
     solution sets and intervals, inverses, even/odd): the keyed numeric
     value or option is right and
@@ -148,6 +150,10 @@ def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", text.lower())
 
 
+def _option_norm(text: str) -> str:
+    return re.sub(r"[\s.,;:!?]+", "", text.lower())
+
+
 def _math_norm(text: str) -> str:
     """LaTeX with spacing and display variants removed, for reuse checks."""
     t = re.sub(r"\\(left|right|displaystyle)", "", text)
@@ -158,10 +164,20 @@ def _math_norm(text: str) -> str:
 MIN_REUSED_MATH = 8  # shorter expressions (x^2-4) recur by chance
 
 
+# Math between $...$, where an escaped \$ (a dollar sign inside math) is not a delimiter.
+_MATH = re.compile(r"(?<!\\)\$((?:\\\$|[^$])+?)(?<!\\)\$")
+# Notation that adds length but not content: a degree mark, thin spaces.
+_NOTATION = re.compile(r"\^\{?\\circ\}?|\\[,;! ]")
+
+
 def math_segments(prompt: str) -> list[str]:
-    """The $...$ expressions of a prompt, normalized, long enough to matter."""
-    segs = [_math_norm(m).rstrip(".,;:") for m in re.findall(r"\$([^$]+)\$", prompt)]
-    return [s for s in segs if len(s) >= MIN_REUSED_MATH]
+    """The $...$ expressions of a prompt, normalized, long enough to matter. A degree mark does
+    not count toward the length, so "$35^\\circ$" is as short as "35" (angles recur by chance),
+    and text between a plain money sign and the next math, which reads as words
+    ("5.Whatisitsvalueafter"), is not math."""
+    segs = [_math_norm(m).rstrip(".,;:") for m in _MATH.findall(prompt)]
+    return [s for s in segs if len(_NOTATION.sub("", s)) >= MIN_REUSED_MATH
+            and not re.search(r"(?<![\\A-Za-z{])[A-Za-z]{6,}", s)]
 
 
 def _lesson_text(lesson: dict) -> str:
@@ -297,7 +313,13 @@ def keyed_value(item: dict) -> sp.Expr | None:
     """The mathematically correct answer the verify block describes."""
     v = item.get("verify") or {}
     if "expression" in v:
-        return option_value(v, v["expression"])
+        value = option_value(v, v["expression"])
+        if "round_to" in v:
+            # The options show the answer rounded to this many decimal places
+            # ("About 81.7 inches" for 2*pi*13), so the key is the rounded value.
+            places = int(v["round_to"])
+            value = sp.Rational(str(round(sp.N(value, 30), places)))
+        return value
     sheet = v.get("spreadsheet")
     if sheet:
         if "cell_count_of" in sheet:
@@ -408,7 +430,9 @@ def check_conceptual(item: dict) -> list[str]:
         problems.append(f"{iid}: correct_index out of range")
     if any(not o for o in options):
         problems.append(f"{iid}: an option is empty")
-    if len({_norm(o) for o in options}) != len(options):
+    # Spaces, case and punctuation do not make options different; math symbols do
+    # ("$x>2$" and "$x<2$" are different answers).
+    if len({_option_norm(o) for o in options}) != len(options):
         problems.append(f"{iid}: two options are the same")
     for o in options:
         if _COMBINED_OPTION.search(o.lower()):

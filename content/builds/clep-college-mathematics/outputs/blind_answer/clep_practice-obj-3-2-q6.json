@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-2-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Glass is 25% of the total and weighs 90 tons, so the total is 90 / 0.25 = 360 tons. Plastic and metal are the remaining 100% - 40% - 25% = 35% of the total, and 0.35 × 360 = 126 tons. That matches option 0, and no other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0d682c6f7163ab381927c5784dc59b2a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

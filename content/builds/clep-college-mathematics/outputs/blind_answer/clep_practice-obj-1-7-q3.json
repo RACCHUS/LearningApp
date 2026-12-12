@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-7-q3",
+  "output": {
+    "answer_index": 2,
+    "reason": "A graph is symmetric about the origin when the function is odd, meaning f(-x) = -f(x). For y=4/x, f(-x) = -4/x = -f(x), so it is odd. The other options fail: x^2+x and x^3+5 are not odd, and x^4 is even (symmetric about the y-axis), not origin-symmetric."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3e5b99fe236de858bd9f73e01e733734",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

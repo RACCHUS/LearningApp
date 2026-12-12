@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The expression 6·15 + 1·15 has the common factor 15 on both terms, so by the distributive property a·c + b·c = (a+b)·c, giving (6+1)·15. Option 0 matches this. Option 1 is a product, not equal to the sum. Option 2 changes the operations. Option 3 equals 6+15, not 6·15 + 15."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "29b87bd8e4d2d64a256f5b77c5d54593",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

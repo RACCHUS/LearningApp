@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The phone share is 100% - 45% - 30% = 25%. Compared with online at 30%, phone is 5 percentage points smaller, so option 0 is correct. Option 1 reverses the direction, option 2 wrongly says the shares are equal, and option 3 gives a 15-point gap instead of 5."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fb0d29d351e9f542a72cf7017f059923",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Since 20 is not a perfect square (4^2=16 and 5^2=25), sqrt(20) cannot be written as a fraction of integers, so it is irrational. Option 1 is wrong because a calculator only shows a rounded decimal, and option 2 is wrong because sqrt(20) is not an integer. Option 3 is wrong because lying between 4 and 5 does not make a number rational."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b3a919f2578cfc63218138e7f6f9a1bb",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

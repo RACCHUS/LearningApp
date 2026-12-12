@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-5-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Area = πr², so r = √(120/π) ≈ √38.20 ≈ 6.18 feet, which rounds to 6.2 feet (option 0). The other options do not fit: 3.9 feet gives an area of about 47.8 sq ft, and 19.1 feet gives about 1145 sq ft."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5907633b517bf021f4420c98a24a7060",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

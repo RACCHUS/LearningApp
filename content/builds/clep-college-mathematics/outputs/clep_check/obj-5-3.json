@@ -1,0 +1,210 @@
+{
+  "item": "obj-5-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-pythagorean-theorem",
+        "prompt": "A right triangle has legs of 5 cm and 11 cm. What is the length of the hypotenuse, to the nearest tenth of a cm?",
+        "options": [
+          "12.1 cm",
+          "16.0 cm",
+          "9.8 cm",
+          "146.0 cm"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the squares: $5^2+11^2=25+121=146$. Then take the square root: $\\sqrt{146}\\approx 12.1$. Stopping at 146 forgets the square root.",
+        "misconceptions": [
+          "Added the legs (5 + 11) instead of squaring and taking the root",
+          "Subtracted the squares and took the root, treating a leg as the hypotenuse",
+          "Forgot to take the square root"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(5**2+11**2)",
+          "options": [
+            "12.08",
+            "16.0",
+            "sqrt(96)",
+            "146.0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-pythagorean-theorem",
+        "prompt": "The hypotenuse of a right triangle is 15 m. One leg is 12 m. How long is the other leg?",
+        "options": [
+          "9 m",
+          "3 m",
+          "19.2 m",
+          "81 m"
+        ],
+        "correct_index": 0,
+        "explanation": "Subtract the squares: $15^2-12^2=225-144=81$. Then $\\sqrt{81}=9$. Adding the squares gives 19.2, which is wrong because 15 is the hypotenuse.",
+        "misconceptions": [
+          "Subtracted the lengths (15 - 12) instead of the squares",
+          "Added the squares instead of subtracting for a leg",
+          "Forgot to take the square root"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(15**2-12**2)",
+          "options": [
+            "9",
+            "3",
+            "sqrt(369)",
+            "81"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-right-triangle-test",
+        "prompt": "A builder measures three board lengths: 8 ft, 15 ft and 17 ft. Which statement is true?",
+        "options": [
+          "They form a right triangle because $8^2+15^2=17^2$.",
+          "They do not form a right triangle because $8+15\\neq 17$.",
+          "They do not form a right triangle because $8^2+17^2\\neq 15^2$.",
+          "They form a right triangle because $8+15>17$."
+        ],
+        "correct_index": 0,
+        "explanation": "Check the two smaller sides with the longest: $64+225=289$ and $17^2=289$. They match, so it is a right triangle. Comparing plain sums is not the test.",
+        "misconceptions": [
+          "Compared plain lengths instead of squares",
+          "Used a leg as the longest side in the test",
+          "Thought any three lengths that make a triangle make a right triangle"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-right-triangle-test",
+        "prompt": "Which set of lengths does NOT form a right triangle?",
+        "options": [
+          "9, 40, 41",
+          "6, 8, 10",
+          "10, 11, 15",
+          "12, 16, 20"
+        ],
+        "correct_index": 2,
+        "explanation": "For 10, 11, 15: $100+121=221$, but $15^2=225$. They do not match. The other sets match: 81+1600=1681, 36+64=100, 144+256=400.",
+        "misconceptions": [
+          "Sums of squares match for 9, 40, 41, so this is a right triangle",
+          "Sums of squares match for 6, 8, 10, so this is a right triangle",
+          "Sums of squares match for 12, 16, 20, so this is a right triangle"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A TV screen is 24 in wide and 18 in tall. Screen size is measured along the diagonal. What is the screen size?",
+        "options": [
+          "30 in",
+          "42 in",
+          "15.9 in",
+          "900 in"
+        ],
+        "correct_index": 0,
+        "explanation": "The diagonal cuts the rectangle into a right triangle. $24^2+18^2=576+324=900$, and $\\sqrt{900}=30$. Adding 24 and 18 gives 42, which is not the diagonal.",
+        "misconceptions": [
+          "Added the width and height instead of using the theorem",
+          "Subtracted the squares as if finding a leg",
+          "Forgot to take the square root"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(24**2+18**2)",
+          "options": [
+            "30",
+            "42",
+            "sqrt(252)",
+            "900"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A ladder 25 ft long reaches a window 24 ft high. How far is the foot of the ladder from the wall?",
+        "options": [
+          "7 ft",
+          "1 ft",
+          "34.7 ft",
+          "49 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "The ladder is the hypotenuse. $25^2-24^2=625-576=49$, and $\\sqrt{49}=7$. Adding the squares wrongly treats the ladder as a leg.",
+        "misconceptions": [
+          "Subtracted lengths (25 - 24) instead of squares",
+          "Added the squares, treating the ladder as a leg",
+          "Forgot to take the square root"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(25**2-24**2)",
+          "options": [
+            "7",
+            "1",
+            "sqrt(1201)",
+            "49"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A triangular garden has two equal sides of 13 m and a base of 24 m. What is its area?",
+        "options": [
+          "60 m²",
+          "156 m²",
+          "120 m²",
+          "65 m²"
+        ],
+        "correct_index": 0,
+        "explanation": "The height splits the base into two parts of 12 m. Height: $\\sqrt{13^2-12^2}=\\sqrt{25}=5$. Area is $\\frac12\\times24\\times5=60$. Forgetting the one half gives 120.",
+        "misconceptions": [
+          "Used the slanted side 13 as the height with the base: 1/2 × 24 × 13",
+          "Forgot the one half in the area formula",
+          "Used half the base times the slanted side, not the height"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "0.5*24*sqrt(13**2-12**2)",
+          "options": [
+            "60",
+            "156",
+            "120",
+            "156/2.4"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "27b97f3e816bffb163dd2b3d46b4f581",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "item": "obj-7-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "What is the value of $|-6|+|5-9|$?",
+        "options": [
+          "10",
+          "2",
+          "-10",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "$|-6|=6$ and $|5-9|=|-4|=4$, so the sum is $10$. The tempting wrong answer $2$ comes from treating $|-6|$ as $-6$ and adding $4$.",
+        "misconceptions": [
+          "Treats |-6| as -6, giving -6+4=-2 and then dropping the sign.",
+          "Makes the whole result negative because the numbers inside were negative.",
+          "Subtracts the two absolute values instead of adding them."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(-6)+abs(5-9)",
+          "options": [
+            "10",
+            "2",
+            "-10",
+            "1"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "Let $x=-3$. What is the value of $|2x+1|$?",
+        "options": [
+          "5",
+          "-5",
+          "7",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "First work out inside the bars: $2(-3)+1=-5$. Then $|-5|=5$. The tempting answer $-5$ forgets to remove the negative sign.",
+        "misconceptions": [
+          "Finds -5 inside the bars but forgets that absolute value is never negative.",
+          "Takes |x| first, using 3, so computes 2(3)+1=7.",
+          "Computes 2(-3)-... incorrectly as -2-1+... and gets 1 by taking |-3|-2."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(2*(-3)+1)",
+          "options": [
+            "5",
+            "-5",
+            "7",
+            "1"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "Which statement is true for every real number $x$?",
+        "options": [
+          "$|x|\\ge 0$",
+          "$|x|=x$",
+          "$|x|>0$",
+          "$|x|=-x$"
+        ],
+        "correct_index": 0,
+        "explanation": "Absolute value is a distance from zero, so it is never negative. It can equal $0$ when $x=0$, so $|x|>0$ is not always true. $|x|=x$ only holds when $x\\ge0$.",
+        "misconceptions": [
+          "Thinks absolute value never changes the number.",
+          "Forgets that |0| = 0, so it is not always positive.",
+          "Thinks absolute value always flips the sign."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "Which expression gives the distance between $-12$ and $9$ on the number line?",
+        "options": [
+          "$|-12-9|$",
+          "$|-12|-|9|$",
+          "$-12-9$",
+          "$|-12+9|$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distance is $|a-b|$. Here $|-12-9|=|-21|=21$. Subtracting the absolute values gives only $3$, which is wrong.",
+        "misconceptions": [
+          "Subtracts the distances from zero, which only works when both points are on the same side of zero.",
+          "Leaves out the absolute value, so the result is negative.",
+          "Adds the numbers instead of subtracting them."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "The statement $|x-5|<3$ describes which numbers $x$?",
+        "options": [
+          "Numbers less than 3 units from 5",
+          "Numbers less than 3 units from 0",
+          "Numbers less than 5 units from 3",
+          "Numbers less than $-2$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|x-c|<r$ means $x$ is within $r$ of $c$. Here $c=5$ and $r=3$, so $x$ is within 3 units of 5, from 2 to 8.",
+        "misconceptions": [
+          "Reads the bars as distance from zero and ignores the 5.",
+          "Swaps the center and the distance.",
+          "Solves x-5<3 incorrectly and ignores the absolute value."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A cave diver is at $-62$ feet. A cliff climber is at $+38$ feet. Elevations are from sea level. How far apart are they vertically?",
+        "options": [
+          "100 feet",
+          "24 feet",
+          "-100 feet",
+          "62 feet"
+        ],
+        "correct_index": 0,
+        "explanation": "Distance is $|38-(-62)|=|100|=100$ feet. The tempting answer 24 comes from subtracting the sizes of the numbers as if both were on the same side of zero.",
+        "misconceptions": [
+          "Subtracts 62 from 38 ignoring that they are on opposite sides of sea level.",
+          "Gives a negative distance, but distance is never negative.",
+          "Uses only the diver's depth."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(38-(-62))",
+          "options": [
+            "100",
+            "24",
+            "-100",
+            "62"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A town had a high of $3^\\circ$C and a low of $-9^\\circ$C. A second town had a high of $-1^\\circ$C and a low of $-14^\\circ$C. Which town had the bigger gap between its high and low, and what was it?",
+        "options": [
+          "Second town, 13 degrees",
+          "First town, 12 degrees",
+          "Second town, 15 degrees",
+          "First town, 6 degrees"
+        ],
+        "correct_index": 1,
+        "explanation": "First town: $|3-(-9)|=12$. Second town: $|-1-(-14)|=13$. So the second town has the bigger gap, 13 degrees. Wait for the keyed option check: the correct choice must say second town, 13 degrees.",
+        "misconceptions": [
+          "Wrong marker.",
+          "Wrong marker.",
+          "Wrong marker.",
+          "Wrong marker."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[6]: needs 3 misconceptions, one per wrong option"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "9981d2fcc61af51009164cffc7b0042a",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

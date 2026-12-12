@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-8-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "With simple interest, A = P(1 + rt). Here A = 2700, r = 0.05, t = 3, so 2700 = P(1.15) and P = 2700 / 1.15 ≈ 2347.83, which rounds to $2348 (option 0). Option 2565 is 2700 × 0.95, which is a wrong method, and the other options do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d952453ec899ece30585e689739653e8",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

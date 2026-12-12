@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "In y = a(x-h)^2 + k, the vertex is (h,k). Here y = -(x+3)^2 + 1 has h = -3 and k = 1, so the vertex is (-3,1). The coefficient a = -1 is negative, so the parabola opens downward. Option 0 matches exactly, and no other option does."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "af7bdfb364d35be761d4c2fa37dacd85",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

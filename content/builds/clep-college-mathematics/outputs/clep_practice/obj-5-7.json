@@ -1,0 +1,245 @@
+{
+  "item": "obj-5-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A pizza has a diameter of 16 inches. It is cut into 8 equal slices. What is the area of one slice?",
+        "options": [
+          "$8\\pi$ square inches",
+          "$32\\pi$ square inches",
+          "$16\\pi$ square inches",
+          "$2\\pi$ square inches"
+        ],
+        "correct_index": 0,
+        "explanation": "The radius is 8 inches, so the pizza area is $\\pi \\cdot 8^2 = 64\\pi$. One slice is $\\frac{1}{8}$ of that, which is $8\\pi$. Using 16 as the radius gives $256\\pi/8 = 32\\pi$, the most tempting mistake.",
+        "misconceptions": [
+          "Used the diameter 16 as the radius.",
+          "Divided the full area $64\\pi$ by 4 instead of 8.",
+          "Divided by 8 twice, or used $\\pi r$ with wrong steps."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "pi*8**2/8",
+          "options": [
+            "8*pi",
+            "32*pi",
+            "16*pi",
+            "2*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-arc-length",
+        "prompt": "A garden path follows an arc of a circle. The radius is 10 m and the central angle is 90 degrees. What is the length of the path?",
+        "options": [
+          "$5\\pi$ m",
+          "$10\\pi$ m",
+          "$25\\pi$ m",
+          "$20\\pi$ m"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{90}{360}=\\frac14$. The circumference is $2\\pi \\cdot 10 = 20\\pi$. One fourth of that is $5\\pi$ m. Using the area formula gives $25\\pi$, but length uses the circumference.",
+        "misconceptions": [
+          "Used half the circumference, or the fraction $\\frac12$.",
+          "Used the area formula $\\frac14\\pi r^2$ instead of circumference.",
+          "Forgot to multiply by the fraction."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(90,360)*2*pi*10",
+          "options": [
+            "5*pi",
+            "10*pi",
+            "25*pi",
+            "20*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A sprinkler sprays water over a sector with radius 10 ft. The watered area is $25\\pi$ square feet. What is the central angle?",
+        "options": [
+          "$90^\\circ$",
+          "$25^\\circ$",
+          "$180^\\circ$",
+          "$45^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "The full circle area is $\\pi \\cdot 10^2 = 100\\pi$. The fraction is $\\frac{25\\pi}{100\\pi}=\\frac14$. Multiply by 360 to get $90^\\circ$. Using 25 directly as the angle ignores the fraction step.",
+        "misconceptions": [
+          "Used the area number 25 as the angle.",
+          "Used the fraction $\\frac12$ by mistake.",
+          "Divided by 200$\\pi$, using the diameter, giving $\\frac18$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(25,100)*360",
+          "options": [
+            "90",
+            "25",
+            "180",
+            "45"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-arc-length",
+        "prompt": "A curved track is an arc with central angle 72 degrees. The circle's diameter is 50 m. What is the length of the track?",
+        "options": [
+          "$10\\pi$ m",
+          "$5\\pi$ m",
+          "$20\\pi$ m",
+          "$25\\pi$ m"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{72}{360}=\\frac15$. The circumference is $\\pi d = 50\\pi$. One fifth is $10\\pi$ m. Using the diameter as the radius in $2\\pi r$ doubles the answer to $20\\pi$.",
+        "misconceptions": [
+          "Halved the circumference by using $\\pi r$.",
+          "Used 50 as the radius, doubling the result.",
+          "Used a wrong fraction like $\\frac12$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(72,360)*pi*50",
+          "options": [
+            "10*pi",
+            "5*pi",
+            "20*pi",
+            "25*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A curved fence is an arc of length $6\\pi$ m on a circle with radius 12 m. What is the central angle?",
+        "options": [
+          "$90^\\circ$",
+          "$45^\\circ$",
+          "$30^\\circ$",
+          "$180^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "The full circumference is $2\\pi \\cdot 12 = 24\\pi$. The fraction is $\\frac{6\\pi}{24\\pi}=\\frac14$. Multiply by 360 to get $90^\\circ$. Dividing by $\\pi r$ instead gives the wrong whole.",
+        "misconceptions": [
+          "Divided by $48\\pi$, which is not the circumference.",
+          "Used the fraction $\\frac1{12}$ from the radius.",
+          "Used the fraction $\\frac12$ by mistake."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(6,24)*360",
+          "options": [
+            "90",
+            "45",
+            "30",
+            "180"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A sector has central angle $150^\\circ$. Which fraction of the circle's area is the sector's area?",
+        "options": [
+          "$\\frac{5}{12}$",
+          "$\\frac{3}{5}$",
+          "$\\frac{5}{6}$",
+          "$\\frac{15}{36}\\pi$"
+        ],
+        "correct_index": 0,
+        "explanation": "The sector uses $\\frac{150}{360}$ of the circle. This simplifies to $\\frac{5}{12}$. The sector's area is then $\\frac{5}{12}\\pi r^2$. Dividing 360 by 150 is a common slip.",
+        "misconceptions": [
+          "Wrote $\\frac{360}{150}$ simplified wrongly as a fraction like $\\frac35$.",
+          "Simplified $\\frac{150}{360}$ incorrectly to $\\frac56$.",
+          "Put $\\pi$ into the fraction, which belongs only in the area."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A sector has central angle $60^\\circ$ and area $24\\pi$ square cm. What is the radius?",
+        "options": [
+          "12 cm",
+          "24 cm",
+          "$\\sqrt{12}$ cm",
+          "6 cm"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{60}{360}=\\frac16$. So $\\frac16\\pi r^2=24\\pi$, which gives $r^2=144$. Then $r=12$ cm. Stopping at $r^2 = 144$ or skipping the square root are common slips.",
+        "misconceptions": [
+          "Used $r^2=24$ and did not apply the fraction.",
+          "Solved $r^2=12$ by dividing by 2 instead of multiplying by 6.",
+          "Divided 144 by 24 to get 6."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(24*6)",
+          "options": [
+            "12",
+            "24",
+            "sqrt(12)",
+            "6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A lawn sprinkler reaches 20 ft and turns through $135^\\circ$. What area of lawn does it water?",
+        "options": [
+          "$150\\pi$ square feet",
+          "$400\\pi$ square feet",
+          "$100\\pi$ square feet",
+          "$300\\pi$ square feet"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{135}{360}=\\frac38$. The circle area is $\\pi \\cdot 20^2=400\\pi$. Then $\\frac38 \\cdot 400\\pi=150\\pi$. Using $\\frac34$ would give $300\\pi$.",
+        "misconceptions": [
+          "Forgot the fraction and gave the whole circle.",
+          "Used $\\frac14$ because 135 is near 90.",
+          "Simplified $\\frac{135}{360}$ as $\\frac34$."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(135,360)*pi*20**2",
+          "options": [
+            "150*pi",
+            "400*pi",
+            "100*pi",
+            "300*pi"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot",
+    "items[7]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "f2e651c5b848940144151c3aab6cbaca",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

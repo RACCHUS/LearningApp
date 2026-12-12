@@ -1,0 +1,20 @@
+{
+  "item": "math-median",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sum is 10+12+12+14+52 = 100, so the mean is 100/5 = 20. Sorted, the data is 10, 12, 12, 14, 52, so the median is 12. Option 0 says the mean is 20 and greater than the median of 12, which is true. Option 1 gives the mean as 12 (false), option 2 claims the median is 14 (false), and option 3 gives the mean as 52 (false)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cb24943a15b164a79577d50f21bdb02d",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

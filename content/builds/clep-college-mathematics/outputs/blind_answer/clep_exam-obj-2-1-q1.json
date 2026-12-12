@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The first digit can be any of 2 through 9, giving 8 choices. Each of the other three digits can be any of 10 values, giving 10 x 10 x 10 = 1000. Total codes: 8 x 1000 = 8000, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "228a6bc976eb7d8ac25d5273d00a421b",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

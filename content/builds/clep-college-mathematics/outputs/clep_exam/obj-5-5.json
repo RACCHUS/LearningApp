@@ -1,0 +1,71 @@
+{
+  "item": "obj-5-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-circle-circumference",
+        "prompt": "A bike wheel has a diameter of 26 inches. How many full turns does the wheel make to go 100 feet? Use $\\pi \\approx 3.14159$ and round to the nearest whole number.",
+        "options": [
+          "15",
+          "147",
+          "29",
+          "staging"
+        ],
+        "correct_index": 1,
+        "explanation": "100 feet is 1200 inches. One turn moves $\\pi \\times 26 \\approx 81.68$ inches. Then $1200 / 81.68 \\approx 14.7$, which is about 15 turns. The tempting wrong answer 147 comes from using 100 feet without changing it to inches.",
+        "misconceptions": [
+          "Forgot to convert feet to inches",
+          "Divided by the diameter only, not the circumference",
+          "Not a valid value"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-composite-circle-shapes",
+        "prompt": "A rectangular lawn is 12 m by 9 m. A round flower bed with a radius of 2 m is in the middle of it. Grass covers the rest. What is the area of the grass, to the nearest square meter?",
+        "options": [
+          "95",
+          "108",
+          "120",
+          "103"
+        ],
+        "correct_index": 0,
+        "explanation": "The lawn area is $12 \\times 9 = 108$ square meters. The bed is $\\pi \\times 2^2 \\approx 12.57$ square meters. Subtract: $108 - 12.57 \\approx 95$. The wrong answer 120 comes from adding the bed instead of cutting it out.",
+        "misconceptions": [
+          "Did not subtract the flower bed",
+          "Added the bed area to the lawn",
+          "Subtracted the bed using the circumference 4π instead of area"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12*9-pi*2**2",
+          "options": [
+            "95",
+            "108",
+            "120",
+            "103"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "7d51a6a1f605bc00cc5be983008e1941",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

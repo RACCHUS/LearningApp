@@ -1,0 +1,187 @@
+{
+  "item": "obj-4-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "A savings account pays 9% per year, compounded quarterly. What is its effective annual rate, to two decimal places?",
+        "options": [
+          "9.31%",
+          "9.00%",
+          "9.38%",
+          "9.25%"
+        ],
+        "correct_index": 0,
+        "explanation": "EAR = (1 + 0.09/4)^4 - 1 = 1.0225^4 - 1 ≈ 0.0931, or 9.31%. Using 9.00% ignores compounding. Using 9.25% adds the rate to itself without compounding the interest.",
+        "misconceptions": [
+          "Thinks the effective rate equals the nominal rate.",
+          "Uses 1.09^4 style errors or over-compounds the rate.",
+          "Adds a guessed extra amount instead of computing (1+r/n)^n."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(1+0.09/4)**4-1",
+          "options": [
+            "0.0931",
+            "0.09",
+            "0.0938",
+            "0.0925"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "Interest of 3% per year is compounded continuously. What is the effective annual rate, to two decimal places?",
+        "options": [
+          "3.05%",
+          "3.00%",
+          "3.09%",
+          "3.50%"
+        ],
+        "correct_index": 0,
+        "explanation": "For continuous compounding, EAR = e^r - 1 = e^0.03 - 1 ≈ 0.0305, or 3.05%. The tempting 3.00% forgets that compounding adds growth.",
+        "misconceptions": [
+          "Ignores compounding and keeps the nominal rate.",
+          "Uses a wrong exponent, such as e^0.03 with a rounding slip.",
+          "Multiplies the rate by a made-up factor."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "exp(0.03)-1",
+          "options": [
+            "0.0305",
+            "0.03",
+            "0.0309",
+            "0.035"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "A nominal rate stays the same. Which change in compounding gives the largest effective annual rate?",
+        "options": [
+          "Compounding daily",
+          "Compounding monthly",
+          "Compounding quarterly",
+          "Compounding yearly"
+        ],
+        "correct_index": 0,
+        "explanation": "With the same nominal rate, more frequent compounding gives a larger EAR. Daily is the most frequent here, so it gives the most growth. Yearly compounding gives an EAR equal to the nominal rate.",
+        "misconceptions": [
+          "Thinks monthly is the maximum frequency.",
+          "Thinks fewer periods give more growth.",
+          "Thinks yearly gives the most because interest is added in one lump."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-apr-meaning",
+        "prompt": "A loan has a 12% APR and interest is added every month. Compared with the 12% APR, the effective annual rate is:",
+        "options": [
+          "higher, about 12.68%",
+          "equal to 12%",
+          "lower, about 11.5%",
+          "higher, about 24%"
+        ],
+        "correct_index": 0,
+        "explanation": "APR is a nominal yearly rate. Monthly compounding gives (1 + 0.12/12)^12 - 1 ≈ 12.68%, which is higher than the APR. Many learners wrongly think APR already includes compounding.",
+        "misconceptions": [
+          "Thinks APR is the same as the effective rate.",
+          "Thinks compounding lowers the cost.",
+          "Adds the interest twice or multiplies the rate by 2."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-apr-meaning",
+        "prompt": "A lender advertises a 7.5% APR on a car loan. What does the APR tell you?",
+        "options": [
+          "The yearly borrowing cost stated as a nominal rate",
+          "The exact percent you pay after interest is compounded",
+          "The total dollars of interest over the loan",
+          "The monthly payment as a percent of the loan"
+        ],
+        "correct_index": 0,
+        "explanation": "APR is the yearly cost of borrowing stated by the lender as a nominal rate. It does not usually show the effect of compounding, so the effective rate can be higher. It is not a dollar amount or a payment.",
+        "misconceptions": [
+          "Confuses APR with the effective annual rate.",
+          "Confuses a rate with a dollar total.",
+          "Confuses the yearly rate with the monthly payment."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "Bank A pays 4.0% compounded monthly. Bank B pays 4.1% compounded yearly. Which is the better savings choice?",
+        "options": [
+          "Bank A, its yield is about 4.07%",
+          "Bank B, its yield is 4.10%",
+          "Bank A, because 4.0% compounds monthly",
+          "They are equal"
+        ],
+        "correct_index": 1,
+        "explanation": "Bank A's EAR is (1 + 0.04/12)^12 - 1 ≈ 4.07%. Bank B's yield is 4.10%. For savings the higher yield is better, so Bank B wins even though A compounds more often.",
+        "misconceptions": [
+          "Compares the right numbers but picks the lower yield.",
+          "Assumes more frequent compounding always wins.",
+          "Thinks the offers match after rounding."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "You need a loan. Lender X charges 10% compounded quarterly. Lender Y charges 10.2% compounded yearly. Which is cheaper?",
+        "options": [
+          "Lender X, effective rate about 10.38%",
+          "Lender X, effective rate 10%",
+          "Lender Y, effective rate 10.20%",
+          "Lender Y, effective rate about 10.38%"
+        ],
+        "correct_index": 2,
+        "explanation": "Lender X's EAR is (1 + 0.10/4)^4 - 1 ≈ 10.38%. Lender Y's rate is 10.20%. For loans the lower effective rate is better, so Lender Y is cheaper.",
+        "misconceptions": [
+          "Compares nominal rates only and forgets X's compounding.",
+          "Compares nominal rates only and states X's rate as the effective one.",
+          "Gives the right winner but attaches X's rate to Y."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: the keyed option does not equal the answer",
+    "items[1]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "d7054a337f57d8d7d76d388d9472dced",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

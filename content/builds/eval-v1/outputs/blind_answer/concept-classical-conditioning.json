@@ -1,0 +1,20 @@
+{
+  "item": "concept-classical-conditioning",
+  "output": {
+    "answer_index": 0,
+    "reason": "In classical conditioning, the conditioned stimulus is the originally neutral stimulus that, after pairing with an unconditioned stimulus, comes to trigger a conditioned response. Here the bell was initially neutral, became paired with food (the unconditioned stimulus), and now elicits drooling on its own, so the bell is the conditioned stimulus. Food is the unconditioned stimulus, drooling is the conditioned response, and hunger is not a stimulus in this scenario."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e937e7a9eaf63c92fd05f81113f3486a",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

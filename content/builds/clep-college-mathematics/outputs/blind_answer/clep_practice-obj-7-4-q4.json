@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The LCM takes the highest power of each prime: 2^3 and 3^3, so LCM = 2^3·3^3 = 8·27 = 216, which is option 0. The other options don't match: 36 is the GCD (2^2·3^2), and 432 and 180 are not common multiples of both numbers in the required minimal form. Exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "18e99252a1e1a3fd83a4494c4107f0f0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

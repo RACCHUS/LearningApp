@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-7-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "2.5 m measured to the nearest tenth has 2 significant figures. 2.5 × 3.281 = 8.2025 ft, which rounds to 8.2 ft (2 significant figures). Option 1 keeps unjustified digits, option 2 drops to 1 significant figure, and option 3 claims 3 significant figures, so only option 0 has sensible precision."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8fd032d48962bd519acd9a1d8a8c05d8",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

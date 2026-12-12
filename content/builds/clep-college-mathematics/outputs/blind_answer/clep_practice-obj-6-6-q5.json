@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Speaking at least one language = all three (12) + exactly two (10+7+5=22) + exactly one (30+20+9=59) = 93. So none = 100 - 93 = 7, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "150813452751d7c488ceac42b522b5b4",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

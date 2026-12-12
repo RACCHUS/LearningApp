@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Shifting the graph of y=f(x) 6 units to the left replaces x with x+6, giving y=f(x+6). Option 0 is correct. Option 1 shifts right, and options 2 and 3 shift vertically, so they are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "00efba35b198fa47c8a3e19334e629a1",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

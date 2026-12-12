@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Substitute x = y + 2 into 3x + 2y = 16: 3(y + 2) + 2y = 16, so 5y + 6 = 16, giving 5y = 10 and y = 2. Option 0 is 2, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4b9fc1111cef41b365629365e000f785",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

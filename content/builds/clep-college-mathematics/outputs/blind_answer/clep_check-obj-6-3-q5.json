@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The argument has the form: if P then Q; not P; therefore not Q. This is denying the antecedent, which is an invalid form because the conclusion can be false even when both premises are true (Lin might buy shoes for another reason). Option 0 correctly identifies it as invalid for denying the hypothesis. Option 1 is wrong because modus ponens affirms the antecedent. Option 2 is wrong because modus tollens would need 'Lin does not buy shoes' as the premise, not the conclusion. Option 3 is wrong because the argument does not affirm the consequent."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b3bdde0c5af91039c7bbf88df13d707b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "concept-photosynthesis",
+  "output": {
+    "answer_index": 0,
+    "reason": "Photosynthesis uses light energy, water and carbon dioxide to make glucose (sugar) and oxygen. Option 0 lists exactly these inputs. Option 1 includes oxygen and sugar, which are products, not inputs. Option 2 includes oxygen and sugar, which are products. Option 3 includes sugar, which is a product, and omits water. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e450e505aa55661a25d1e51cc787383a",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

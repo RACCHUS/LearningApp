@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "For a fixed nominal rate, the effective annual rate rises as compounding becomes more frequent. Of the options, daily compounding (365 periods a year) is the most frequent, so it gives the largest effective annual rate. Monthly, quarterly, and yearly compounding give progressively smaller results, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "988e1fd77bcf70a413e4c9e4edee4d40",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

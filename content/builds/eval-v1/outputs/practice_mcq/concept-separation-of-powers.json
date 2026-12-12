@@ -1,0 +1,40 @@
+{
+  "item": "concept-separation-of-powers",
+  "output": {
+    "prompt": "A new federal law says that all large cities must have clean drinking water. Which branch of the federal government writes this law?",
+    "options": [
+      "Congress, the legislative branch",
+      "The President, the executive branch",
+      "The federal courts, the judicial branch",
+      "The President and the courts together"
+    ],
+    "correct_index": 0,
+    "explanation": "Congress is the legislative branch, and its job is to make federal laws. The President is the most tempting wrong answer. The President carries out laws and can veto a bill, but does not write the law.",
+    "misconceptions": [
+      "Thought the President writes the laws because the President signs or vetoes them",
+      "Thought the courts make laws, when they decide what laws mean",
+      "Thought lawmaking is shared by the President and the courts, but neither one writes laws"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "understanding",
+    "support": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "b37325241ece9e85199a03ed63997e1c",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-8-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Each week is 1.5 times the previous week: 600/400 = 900/600 = 1350/900 = 1.5. A constant ratio means exponential growth. Option 1 is wrong because the number rising does not make it linear. Option 2 is wrong because the differences 200, 300, 450 are not constant. Option 3 is wrong because the weekly increases are 200, 300 and 450, not 1.5."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2540409dc41eb1ba3e8bc7d6f316177d",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

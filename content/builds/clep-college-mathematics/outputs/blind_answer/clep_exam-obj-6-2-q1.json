@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The statement is an 'if...then' claim: working more than 40 hours implies overtime pay. It is false only when the condition is met but the result does not follow. Option 0 (45 hours, no overtime pay) is exactly that case. The other options do not disprove the statement: 38 hours with no overtime is consistent with it, and options 2 and 3 are consistent with it too."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fbcd9d588fca42d25fdb9cfab956173f",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

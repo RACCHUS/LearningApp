@@ -1,0 +1,176 @@
+{
+  "item": "obj-6-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-notation",
+        "prompt": "Let $S=\\{5,10,15,20\\}$. Which statement is true?",
+        "options": [
+          "$10\\in S$",
+          "$12\\in S$",
+          "$\\{5\\}\\in S$",
+          "$20\\notin S$"
+        ],
+        "correct_index": 0,
+        "explanation": "10 is listed in S, so $10\\in S$ is true. 12 is not listed. The symbol $\\in$ is for single elements, so $\\{5\\}\\in S$ is wrong because $\\{5\\}$ is a set, not an element of S.",
+        "misconceptions": [
+          "Assumes any number in the pattern of multiples is in the set, even though 12 is not listed.",
+          "Confuses an element with a set containing that element.",
+          "Reads the symbol $\\notin$ as meaning belongs to."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-notation",
+        "prompt": "Which set is the empty set?",
+        "options": [
+          "The set of months with 32 days",
+          "The set $\\{0\\}$",
+          "The set $\\{\\varnothing\\}$",
+          "The set of even prime numbers"
+        ],
+        "correct_index": 0,
+        "explanation": "No month has 32 days, so that set has no elements. The set $\\{0\\}$ has one element, 0. The set $\\{\\varnothing\\}$ has one element, the empty set. The even primes set has the element 2.",
+        "misconceptions": [
+          "Thinks zero means nothing, so a set holding 0 is empty.",
+          "Thinks braces around the empty symbol still give an empty set.",
+          "Believes no even number is prime, forgetting that 2 is prime."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "Let $A=\\{a,b,c\\}$. A shop owner wants to list every subset of A that has exactly 2 elements. How many are there?",
+        "options": [
+          "3",
+          "2",
+          "6",
+          "8"
+        ],
+        "correct_index": 0,
+        "explanation": "The 2-element subsets are $\\{a,b\\}$, $\\{a,c\\}$ and $\\{b,c\\}$, so there are 3. The number 8 counts all subsets of any size, not only those with 2 elements.",
+        "misconceptions": [
+          "Counts only some of the pairs and misses one.",
+          "Counts ordered pairs such as $\\{a,b\\}$ and $\\{b,a\\}$ as different.",
+          "Uses $2^3$, which counts subsets of every size."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3",
+          "options": [
+            "3",
+            "2",
+            "6",
+            "8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "Let $P=\\{1,2,3,4\\}$ and $Q=\\{4,3,2,1\\}$ and $R=\\{1,2\\}$. Which statement is true?",
+        "options": [
+          "$P=Q$ and $R\\subseteq P$",
+          "$P\\subseteq R$ and $P=Q$",
+          "$R=P$ and $R\\subseteq Q$",
+          "$P\\neq Q$ and $R\\subseteq P$"
+        ],
+        "correct_index": 0,
+        "explanation": "P and Q have the same elements, and order does not matter, so $P=Q$. Every element of R is in P, so $R\\subseteq P$. R is not equal to P because it is missing 3 and 4.",
+        "misconceptions": [
+          "Reverses the subset direction, thinking the larger set is inside the smaller.",
+          "Thinks a subset is equal to the larger set.",
+          "Thinks different order makes sets different."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-disjoint-sets",
+        "prompt": "Set $X$ is the set of whole numbers from 1 to 10 that are even. Set $Y$ is the set of whole numbers from 1 to 10 that are multiples of 5. Which statement is true?",
+        "options": [
+          "X and Y are not disjoint, because 10 is in both",
+          "X and Y are disjoint, because 5 is not even",
+          "X and Y are equal, because both have 10",
+          "X and Y are disjoint, because they have different sizes"
+        ],
+        "correct_index": 0,
+        "explanation": "X is $\\{2,4,6,8,10\\}$ and Y is $\\{5,10\\}$. The number 10 is in both sets, so they share an element and are not disjoint.",
+        "misconceptions": [
+          "Checks only one element and ignores the shared 10.",
+          "Thinks sharing one element makes sets equal.",
+          "Believes sets of different size cannot overlap."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-diagram-basics",
+        "prompt": "In a Venn diagram, circle A is drawn completely inside circle B. Which statement is true?",
+        "options": [
+          "Every element of A is in B",
+          "A and B have no elements in common",
+          "Some elements of A are not in B",
+          "Every element of B is in A"
+        ],
+        "correct_index": 0,
+        "explanation": "A circle inside another means the first set is a subset of the second. So every element of A is also in B. B may have more elements that are not in A.",
+        "misconceptions": [
+          "Confuses nested circles with circles drawn apart.",
+          "Thinks being inside means A has extra elements.",
+          "Reverses the subset direction."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-diagram-basics",
+        "prompt": "A survey: no one who owns a cat also owns a dog in this group. How should circles for Cat owners and Dog owners be drawn?",
+        "options": [
+          "Two circles apart, not touching",
+          "Two circles that cross",
+          "Cat circle inside the Dog circle",
+          "Dog circle inside the Cat circle"
+        ],
+        "correct_index": 0,
+        "explanation": "No one is in both groups, so the sets are disjoint. Disjoint sets are drawn as separate circles that do not touch or cross.",
+        "misconceptions": [
+          "Crossing circles show people who are in both groups.",
+          "Nested circles say all cat owners own dogs.",
+          "Nested circles say all dog owners own cats."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "a180ff4a65d78fe5d55f19eb7661cbf1",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

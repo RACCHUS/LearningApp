@@ -1,0 +1,39 @@
+{
+  "item": "software-absolute-reference",
+  "output": {
+    "prompt": "Mia types the formula =B2*A1 in cell C2. She then copies it down to cell C3. She wants every row to keep using the tax rate in A1. What should she change in the formula before copying it?",
+    "options": [
+      "Change A1 to $A$1, so it is =B2*$A$1",
+      "Change B2 to $B$2, so it is =$B$2*A1",
+      "Leave A1 as it is, because copied formulas keep every cell",
+      "Change A1 to A$2, so it is =B2*A$2"
+    ],
+    "correct_index": 0,
+    "explanation": "An absolute reference like $A$1 does not change when the formula is copied. So every row keeps using the tax rate in A1. A plain A1 is a relative reference, so it would change to A2 in the next row.",
+    "misconceptions": [
+      "Locked the wrong cell: B2 should change by row, and A1 is the one that must stay fixed",
+      "Thought a relative reference like A1 stays the same when copied",
+      "Changed the reference to a different cell, A2, which points to the wrong place and does not keep A1"
+    ],
+    "difficulty": "intermediate",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "03486359f1aec9367ef83fc763319eda",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

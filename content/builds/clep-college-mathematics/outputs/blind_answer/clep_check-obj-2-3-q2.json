@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-3-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Choosing 2 of 12 workers gives C(12,2) = 66 equally likely pairs. Both part-time means choosing 2 of the 5 part-time workers, which gives C(5,2) = 10 pairs. So the probability is 10/66, which is option 0. Option 1 assumes replacement, option 2 is the probability of a single part-time pick, and option 3 equals 40/132 = 10/33, which is double the correct value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0548c47e138eefbf0c1170e2a575363c",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

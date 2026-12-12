@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-2-q4",
+  "output": {
+    "answer_index": -1,
+    "reason": "Line A has slope (5-1)/2 = 2, so y = 2x+1. Line B has slope (3-7)/2 = -2, so y = -2x+7. Setting them equal gives 2x+1 = -2x+7, so x = 1.5 and y = 4. The intersection is (1.5, 4), which matches none of the options. The question is broken and needs a corrected option."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f14fb29fa70aada6247cb1cbea6fb171",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

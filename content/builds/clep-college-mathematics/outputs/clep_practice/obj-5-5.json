@@ -1,0 +1,166 @@
+{
+  "item": "obj-5-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-circle-circumference",
+        "prompt": "A bicycle wheel has a radius of 13 inches. The wheel turns once. About how far does the bike move?",
+        "options": [
+          "About 81.7 inches",
+          "About 40.8 inches",
+          "About 530.9 inches",
+          "About 163.4 inches"
+        ],
+        "correct_index": 0,
+        "explanation": "One turn moves the bike one circumference. $C=2\\pi r=2\\pi(13)\\approx 81.7$ inches. The value 40.8 comes from using $\\pi r$ and forgetting the 2.",
+        "misconceptions": [
+          "Used $\\pi r$ and forgot to double the radius.",
+          "Used the area formula $\\pi r^2$ instead of circumference.",
+          "Doubled the diameter by mistake, using $2\\pi d$."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2*pi*13",
+          "options": [
+            "81.7",
+            "40.8",
+            "530.9",
+            "163.4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-area",
+        "prompt": "A round pizza has a diameter of 14 inches. What is its area, to the nearest square inch?",
+        "options": [
+          "154 square inches",
+          "615 square inches",
+          "44 square inches",
+          "308 square inches"
+        ],
+        "correct_index": 0,
+        "explanation": "The radius is half of 14, which is 7. Then $A=\\pi(7)^2=49\\pi\\approx154$ square inches. The value 615 comes from squaring the diameter instead of the radius.",
+        "misconceptions": [
+          "Used the diameter 14 as the radius in $\\pi r^2$.",
+          "Found the circumference $\\pi d$ instead of the area.",
+          "Doubled the radius before squaring, or used $2\\pi r^2$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "pi*7**2",
+          "options": [
+            "154",
+            "615",
+            "44",
+            "308"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-radius-backward",
+        "prompt": "A round table top has an area of $200$ square inches. About what is its radius?",
+        "options": [
+          "About 8.0 inches",
+          "About 31.8 inches",
+          "About 63.7 inches",
+          "About 100 inches"
+        ],
+        "correct_index": 0,
+        "explanation": "Solve $\\pi r^2=200$. Divide by $\\pi$ to get $r^2\\approx63.7$. Then take the square root: $r\\approx8.0$ inches. The value 63.7 forgets the square root.",
+        "misconceptions": [
+          "Divided by $2\\pi$ as if the 200 were a circumference.",
+          "Divided by $\\pi$ but forgot to take the square root.",
+          "Divided the area by 2."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(200/pi)",
+          "options": [
+            "8.0",
+            "31.8",
+            "63.7",
+            "100"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-composite-circle-shapes",
+        "prompt": "A track is a rectangle 50 m long and 20 m wide. A semicircle of diameter 20 m is added on each 20 m end. What is the total area, to the nearest square meter?",
+        "options": [
+          "1,314 square meters",
+          "1,157 square meters",
+          "1,000 square meters",
+          "1,628 square meters"
+        ],
+        "correct_index": 0,
+        "explanation": "Two semicircles make one circle of radius 10. Its area is $\\pi(10)^2\\approx314$. The rectangle is $50\\times20=1000$. The total is about 1,314 square meters. Adding only one semicircle gives 1,157.",
+        "misconceptions": [
+          "Added only one semicircle, not two.",
+          "Left out the circle ends and gave only the rectangle area.",
+          "Used the diameter 20 as the radius for the circle ends."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "50*20+pi*10**2",
+          "options": [
+            "1314",
+            "1157",
+            "1000",
+            "1628"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-radius-backward",
+        "prompt": "A round garden needs 94.2 feet of fence to go all the way around it. About what is the diameter of the garden?",
+        "options": [
+          "About 30 feet",
+          "About 15 feet",
+          "About 94.2 feet",
+          "About 60 feet"
+        ],
+        "correct_index": 0,
+        "explanation": "The fence is the circumference. Since $C=\\pi d$, then $d=94.2/\\pi\\approx30$ feet. The value 15 is the radius, which is half of the diameter.",
+        "misconceptions": [
+          "Found the radius, $C/(2\\pi)$, but the question asks for the diameter.",
+          "Took the circumference as the diameter.",
+          "Doubled the correct diameter by dividing by $\\pi/2$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "94.2/pi",
+          "options": [
+            "30",
+            "15",
+            "94.2",
+            "60"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "2bf93e30a9f98f6c0e95de98b399e472",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

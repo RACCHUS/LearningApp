@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-2-q3",
+  "output": {
+    "answer_index": 3,
+    "reason": "C(7,2) = 7!/(2!·5!) = (7·6)/2 = 21, which is option 3. The other options (42, 14, 35) do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "19453b3fecc424fa4f68042c964d01f3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

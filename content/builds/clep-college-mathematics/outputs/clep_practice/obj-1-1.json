@@ -1,0 +1,179 @@
+{
+  "item": "obj-1-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-linear-equations",
+        "prompt": "Solve $\\frac{x}{2}+\\frac{x}{3}=10$.",
+        "options": [
+          "$x=12$",
+          "$x=6$",
+          "$x=60$",
+          "$x=25$"
+        ],
+        "correct_index": 0,
+        "explanation": "The LCD is 6. Multiply every term by 6: $3x+2x=60$, so $5x=60$ and $x=12$. A common slip is to add the denominators and get $\\frac{x}{5}$, which leads to $x=50$ or other wrong values.",
+        "misconceptions": [
+          "Multiplies by 6 but forgets to multiply the 10, getting $5x=10$ and then mistakes in arithmetic",
+          "Multiplies 10 by 6 and stops without combining and dividing by 5",
+          "Adds the denominators and numerators incorrectly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "60/5",
+          "options": [
+            "12",
+            "6",
+            "60",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-linear-equations",
+        "prompt": "Solve $5x-2(x-4)=19$.",
+        "options": [
+          "$x=\\frac{11}{3}$",
+          "$x=9$",
+          "$x=\\frac{27}{7}$",
+          "$x=\\frac{11}{7}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distribute: $5x-2x+8=19$. Combine: $3x+8=19$, so $3x=11$ and $x=\\frac{11}{3}$. The tempting mistake is writing $-2x-4$ instead of $-2x+8$, which gives a different answer.",
+        "misconceptions": [
+          "Forgets to subtract the 8 when moving it and adds 8 instead, getting $3x=27$ then wrong value",
+          "Distributes the $-2$ as $-2x-8$ giving $3x=27$ and divides by 7",
+          "Combines $5x-2x$ as $7x$"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "11/3",
+          "options": [
+            "11/3",
+            "9",
+            "27/7",
+            "11/7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-linear-inequalities",
+        "prompt": "Which interval is the solution of $-3 \\le 2x-1 < 7$?",
+        "options": [
+          "$[-1,4)$",
+          "$(-1,4]$",
+          "$[-2,3)$",
+          "$[-1,4]$"
+        ],
+        "correct_index": 0,
+        "explanation": "Add 1 to all parts: $-2 \\le 2x < 8$. Divide by 2: $-1 \\le x < 4$. The left end is included and the right end is not, so the interval is $[-1,4)$. Mixing up the brackets is the common slip.",
+        "misconceptions": [
+          "Swaps which end gets a bracket and which gets a parenthesis",
+          "Forgets to divide by 2 on the left side and adds 1 incorrectly",
+          "Uses a bracket on both ends and ignores the strict sign"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-linear-models",
+        "prompt": "A plumber charges a $\\$45$ visit fee plus $\\$38$ per hour. A bill is $\\$235$. How many hours did the job take?",
+        "options": [
+          "5 hours",
+          "6 hours",
+          "4 hours",
+          "7.4 hours"
+        ],
+        "correct_index": 0,
+        "explanation": "The model is $45+38h=235$. Subtract 45 to get $38h=190$, so $h=5$. Dividing 235 by 38 ignores the fee and gives about 6.2.",
+        "misconceptions": [
+          "Divides 235 by 38 and rounds up, ignoring the fixed fee",
+          "Subtracts the fee wrongly or rounds down",
+          "Treats the fee as a rate and subtracts it incorrectly"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(235-45)/38",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "7.4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "Line $f$ passes through $(0,1)$ and $(4,9)$. Line $g$ is the horizontal line $y=5$. At what x-value do they cross, so that $f(x)=g(x)$?",
+        "options": [
+          "$x=2$",
+          "$x=5$",
+          "$x=4$",
+          "$x=1$"
+        ],
+        "correct_index": 0,
+        "explanation": "The slope of $f$ is $\\frac{9-1}{4}=2$, so $f(x)=2x+1$. Setting $2x+1=5$ gives $x=2$. The value 5 is the y-value of the crossing, not the x-value.",
+        "misconceptions": [
+          "Gives the y-value 5 of the horizontal line as the answer",
+          "Uses the x-value of the second given point",
+          "Uses the y-value of the first point"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(5-1)/2",
+          "options": [
+            "2",
+            "5",
+            "4",
+            "1"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-graph-above-below-solution",
+        "prompt": "The graph of $f$ is above the line $y=2$ when $x<-3$ and when $x\\ge 1$. It is on or below the line for other x-values. Which interval notation solves $f(x)>2$?",
+        "options": [
+          "$(-\\infty,-3)\\cup(1,\\infty)$",
+          "$(-3,1)$",
+          "$(-\\infty,-3)\\cup[1,\\infty)$",
+          "$[-3,1]$"
+        ],
+        "correct_index": 2,
+        "explanation": "The graph is above the line for $x<-3$ and $x\\ge 1$. Use a parenthesis at $-3$ and a bracket at 1 to match the description. Choosing the middle stretch confuses where the graph is below the line.",
+        "misconceptions": [
+          "Uses a parenthesis at 1 even though $x=1$ is included",
+          "Gives the stretch where the graph is below, not above",
+          "Gives the below stretch with brackets"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "bf838872bb6a04fdd09c47a18cfd9b20",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

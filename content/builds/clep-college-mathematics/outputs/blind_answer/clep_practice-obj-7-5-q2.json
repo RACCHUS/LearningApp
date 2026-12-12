@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-5-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Within 4 units of 10 means the distance from x to 10 is less than 4, i.e. |x-10|<4. Option 1 uses x+10 (distance to -10), option 2 measures distance to 4 with radius 10, and option 3 is not a distance statement, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ff97bd78f846180344b81c1149ee8ff5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

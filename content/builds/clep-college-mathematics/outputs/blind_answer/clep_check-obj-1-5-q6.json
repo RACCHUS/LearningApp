@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-5-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The domain requires x > 0 and x - 3 > 0, so x > 3. Checking x = 4: log(4) + log(1) = log(4), which holds. x = -1 makes both log arguments negative (-1 and -4), so it is rejected. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7e22215267921d2e23ef3e7e1b26edfe",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

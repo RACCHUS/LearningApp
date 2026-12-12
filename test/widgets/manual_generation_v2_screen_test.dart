@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/lesson_ai_provenance.dart';
 import 'package:learning_pwa/providers/byok_session_provider.dart';
 import 'package:learning_pwa/providers/learning_support_controller_provider.dart';
 import 'package:learning_pwa/providers/managed_ai_provider.dart';
@@ -23,11 +24,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   late List<String> imported;
+  late List<LessonAiSources> importedSources;
   String? clipboard;
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     imported = [];
+    importedSources = [];
     clipboard = null;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, (call) async {
@@ -74,8 +77,12 @@ void main() {
           manualGenerationV2EnabledProvider.overrideWithValue(enabled),
           manualJobOwnerProvider.overrideWithValue('owner-1'),
           reuseSourcesProvider.overrideWith((ref) async => sources),
-          manualDraftImporterProvider.overrideWithValue((json) async {
+          manualDraftImporterProvider.overrideWithValue((
+            json, {
+            sources = LessonAiSources.none,
+          }) async {
             imported.add(json);
+            importedSources.add(sources);
             return 'new-lesson';
           }),
           ...extra,
@@ -172,6 +179,11 @@ void main() {
     expect(lesson['title'], 'Percentages');
     expect((lesson['questions'] as List).single['correct_answer'], 1);
     expect(lesson['tags'], contains('unreviewed'));
+    expect(
+      importedSources.single.isEmpty,
+      isTrue,
+      reason: 'pasted replies carry no AI provenance',
+    );
   });
 
   group('own API key (BYOK)', () {
@@ -411,6 +423,40 @@ void main() {
       expect(
         find.text('Last reply written by Claude Sonnet 5.5 (Anthropic).'),
         findsOneWidget,
+      );
+    });
+
+    testWidgets('the saved lesson carries the server receipt of the free-AI '
+        'reply that filled it', (tester) async {
+      const receipt = '0b7f6f7e-1f1a-4c55-9a43-1b2c3d4e5f60';
+      final api = _FakeManagedApi(
+        const ManagedAiStatus(enabled: true, remainingToday: 5),
+        reply: replyFor,
+        provider: 'gemini',
+        model: 'gemini-2.5-flash',
+        generationId: receipt,
+      );
+      SharedPreferences.setMockInitialValues({
+        'managed_ai_adult_confirmed_v1': true,
+      });
+      await plan(tester, enabled: true, api: api);
+      await tester.tap(find.byKey(const Key('manual_v2_free_ai')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Accepted 1 new item(s)'), findsOneWidget);
+      expect(
+        find.text('Last reply written by Gemini 2.5 Flash (Google).'),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(find.byKey(const Key('manual_v2_import')));
+      await tester.tap(find.byKey(const Key('manual_v2_import')));
+      await tester.pumpAndSettle();
+      expect(importedSources.single.receiptIds, [receipt]);
+      expect(importedSources.single.ownKeyModels, isEmpty);
+      final lesson = jsonDecode(imported.single) as Map<String, dynamic>;
+      expect(lesson['tags'], contains('ai-generated'));
+      expect(
+        lesson['description'],
+        'Private draft written with AI. Not checked by a person.',
       );
     });
 
@@ -1030,6 +1076,7 @@ class _FakeManagedApi implements ManagedAiApi {
     this.resumesAt,
     this.provider,
     this.model,
+    this.generationId,
   });
 
   final ManagedAiStatus _status;
@@ -1038,6 +1085,7 @@ class _FakeManagedApi implements ManagedAiApi {
   final DateTime? resumesAt;
   final String? provider;
   final String? model;
+  final String? generationId;
   int generated = 0;
   int _left = -1;
 
@@ -1057,6 +1105,7 @@ class _FakeManagedApi implements ManagedAiApi {
       remainingToday: _left,
       provider: provider,
       model: model,
+      generationId: generationId,
     );
   }
 }

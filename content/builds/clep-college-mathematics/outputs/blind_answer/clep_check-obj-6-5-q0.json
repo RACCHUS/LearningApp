@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-5-q0",
+  "output": {
+    "answer_index": -1,
+    "reason": "The union is {a,b,c,d,e,f,g}, so option 0 is correct. Option 2, {a,b,c,c,d,d,e,f,g}, also denotes the same set, because repeated elements don't change a set. Two options are therefore correct, so the question is broken and needs fixing (for example, by removing the duplicate-element option)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "127347ad70a79f98beecbc98f73e1b85",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

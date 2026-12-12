@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The existing path through (1,2) and (5,10) has slope (10-2)/(5-1) = 8/4 = 2. A perpendicular line has slope equal to the negative reciprocal, which is -1/2. That is option 0. No other option fits: 1/2 is the reciprocal without the sign change, and -2 and 2 are parallel or the negative of the original slope."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e64023e4d39d3c244ab722631d8f884a",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "item": "obj-4-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "A certificate of deposit pays 4.8% per year, compounded monthly. What is its effective annual rate, rounded to two decimal places?",
+        "options": [
+          "$4.91\\%$",
+          "$4.80\\%$",
+          "$5.76\\%$",
+          "$4.09\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Monthly rate is 0.048/12 = 0.004. The EAR is $(1.004)^{12}-1 \\approx 0.0491$, or 4.91%. Using 4.80% ignores the compounding, which is the most tempting mistake.",
+        "misconceptions": [
+          "Reports the nominal rate and ignores the effect of compounding.",
+          "Multiplies the nominal rate by 1.2 or adds 12 months of interest wrongly instead of compounding.",
+          "Divides the nominal rate by 12 and compounds only a smaller number of times, understating the growth."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(1+0.048/12)**12-1",
+          "options": [
+            "0.0491",
+            "0.048",
+            "0.0576",
+            "0.0409"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "Bank A pays 3.5% compounded quarterly. Bank B pays 3.55% compounded yearly. Which bank gives the higher yield, and what is the yield of Bank A, rounded to two decimal places?",
+        "options": [
+          "Bank A, with a yield of $3.55\\%$",
+          "Bank B, with a yield of $3.55\\%$",
+          "Bank A, with a yield of $3.50\\%$",
+          "Bank B, with a yield of $3.54\\%$"
+        ],
+        "correct_index": 1,
+        "explanation": "Bank A's EAR is $(1+0.035/4)^4-1 \\approx 0.03546$, which is 3.55% when rounded. Bank B's yield is exactly 3.55%, which is slightly higher than 3.546%. The tempting mistake is to say Bank A wins because it compounds more often.",
+        "misconceptions": [
+          "Assumes the account that compounds more often always wins, without comparing the effective rates.",
+          "Compares the nominal rate of Bank A and ignores its compounding.",
+          "Gives a wrong yield for Bank A by miscomputing the compounding."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "3e5f042f2562d5a3cf8f86c1b23e65b6",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

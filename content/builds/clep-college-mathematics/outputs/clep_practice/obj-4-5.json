@@ -1,0 +1,188 @@
+{
+  "item": "obj-4-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A short loan lasts 90 days. The lender uses 365 days in a year. What is $t$ in years, to 4 decimal places?",
+        "options": [
+          "$0.2466$",
+          "$0.2500$",
+          "$0.0900$",
+          "$3.0000$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide the days by 365: $90 \\div 365 \\approx 0.2466$. Using 360 would give $0.25$, but this lender uses 365. Dividing by 12 is for months, not days.",
+        "misconceptions": [
+          "Used 360 days even though the problem says 365.",
+          "Divided 90 by 1000 instead of by the days in a year.",
+          "Divided days by 30 to get months and stopped, without changing to years."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(90,365)",
+          "options": [
+            "Rational(2466,10000)",
+            "Rational(1,4)",
+            "Rational(9,100)",
+            "3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A deposit stays in an account for 18 months. How many years is that?",
+        "options": [
+          "$1.5$",
+          "$18$",
+          "$0.18$",
+          "$216$"
+        ],
+        "correct_index": 0,
+        "explanation": "There are 12 months in a year, so divide: $18 \\div 12 = 1.5$ years. Multiplying by 12 gives 216, which is the wrong direction. Leaving 18 uses months instead of years.",
+        "misconceptions": [
+          "Used months as years without changing the unit.",
+          "Divided by 100 as if changing a percent.",
+          "Multiplied by 12 instead of dividing."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(18,12)",
+          "options": [
+            "Rational(3,2)",
+            "18",
+            "Rational(18,100)",
+            "216"
+          ]
+        }
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-4",
+        "prompt": "Maria puts $\\$3{,}000$ in an account that pays $4\\%$ simple interest. She leaves it for 6 months. How much interest does she earn?",
+        "options": [
+          "$\\$60$",
+          "$\\$720$",
+          "$\\$120$",
+          "$\\$12{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "Six months is $0.5$ year. So $I = 3000 \\times 0.04 \\times 0.5 = 60$. Using 6 as the time gives $\\$720$, which counts months as years.",
+        "misconceptions": [
+          "Used $t=6$ instead of $0.5$ years.",
+          "Used a full year and forgot to change 6 months to years.",
+          "Used $4$ instead of $0.04$ for the rate."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3000*Rational(4,100)*Rational(6,12)",
+          "options": [
+            "60",
+            "720",
+            "120",
+            "12000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "A savings plan earned $\\$270$ in simple interest over 3 years on a $\\$1{,}500$ deposit. What was the yearly rate?",
+        "options": [
+          "$6\\%$",
+          "$0.06\\%$",
+          "$18\\%$",
+          "$9\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $r = I/(Pt) = 270/(1500 \\times 3) = 0.06$, which is $6\\%$. Forgetting to multiply by the 3 years gives $18\\%$. Leave the answer as a percent, not $0.06\\%$.",
+        "misconceptions": [
+          "Forgot to change the decimal $0.06$ back to a percent.",
+          "Divided by $P$ only and ignored the time, getting $18\\%$.",
+          "Divided by 3000 instead of 4500 and made a slip in setup."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "270/(1500*3)*100",
+          "options": [
+            "6",
+            "Rational(6,100)",
+            "18",
+            "9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "You pay $\\$84$ simple interest on a loan at $8\\%$ per year. The loan lasts 9 months. How much did you borrow?",
+        "options": [
+          "$\\$1{,}400$",
+          "$\\$1{,}050$",
+          "$\\$93.33$",
+          "$\\$12.60$"
+        ],
+        "correct_index": 0,
+        "explanation": "Nine months is $0.75$ year. Then $P = I/(rt) = 84/(0.08 \\times 0.75) = 1400$. Using $t=1$ would give $\\$1{,}050$, which ignores the 9 months.",
+        "misconceptions": [
+          "Used $t=1$ and ignored the 9 months.",
+          "Multiplied the numbers instead of dividing by $rt$.",
+          "Used $t=9$ in years and made the loan too small."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "84/(Rational(8,100)*Rational(9,12))",
+          "options": [
+            "1400",
+            "1050",
+            "Rational(28,3)*10",
+            "Rational(126,10)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "A $\\$2{,}400$ loan has $5\\%$ simple interest. You will repay a total of $\\$2{,}640$. How many years is the loan?",
+        "options": [
+          "$2$ years",
+          "$0.5$ year",
+          "$1$ year",
+          "$20$ years"
+        ],
+        "correct_index": 0,
+        "explanation": "The interest is the total minus the principal: $2640 - 2400 = 240$. Then $t = I/(Pr) = 240/(2400 \\times 0.05) = 2$ years. Using $2640$ as the interest gives a wrong time.",
+        "misconceptions": [
+          "Used the interest as $I=240$ but divided by $P r$ wrongly, getting 0.5.",
+          "Stopped before dividing by the rate, giving $t=1$ from $240/240$ misread.",
+          "Used the rate as $5$ instead of $0.05$."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(2640-2400)/(2400*Rational(5,100))",
+          "options": [
+            "2",
+            "Rational(1,2)",
+            "1",
+            "20"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "37623027ea875ef583ef1f7823725ddc",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

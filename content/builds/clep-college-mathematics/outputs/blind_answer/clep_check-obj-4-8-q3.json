@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-8-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The account compounds twice a year, so the rate per period is 5%/2 = 2.5% (0.025) and there are 6 × 2 = 12 periods. The present value is 15000 / (1.025)^12, which is option 0. Option 1 multiplies instead of divides, option 2 uses annual compounding with 6 periods, and option 3 uses 6 periods instead of 12."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "917b8d6975ca17e7fd7c7c40269b819f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

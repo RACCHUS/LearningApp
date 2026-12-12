@@ -1,0 +1,187 @@
+{
+  "item": "obj-4-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-1",
+        "prompt": "What is $\\frac{3}{8}$ written as a percent?",
+        "options": [
+          "$37.5\\%$",
+          "$3.8\\%$",
+          "$38\\%$",
+          "$0.375\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide $3 \\div 8 = 0.375$. Move the decimal point 2 places to the right to get $37.5\\%$. The value $0.375\\%$ comes from forgetting to move the decimal point.",
+        "misconceptions": [
+          "Writes the digits 3 and 8 side by side as 3.8 instead of dividing.",
+          "Rounds 37.5 up to 38, which changes the value.",
+          "Writes the decimal 0.375 and adds a percent sign without moving the decimal point."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": {
+          "expression": "3/8*100",
+          "options": [
+            "37.5",
+            "3.8",
+            "38",
+            "0.375"
+          ]
+        }
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-1",
+        "prompt": "A report says $0.7\\%$ of parts are faulty. What is $0.7\\%$ as a decimal?",
+        "options": [
+          "$0.007$",
+          "$0.07$",
+          "$0.7$",
+          "$7$"
+        ],
+        "correct_index": 0,
+        "explanation": "Move the decimal point 2 places to the left: $0.7\\% = 0.007$. The value $0.07$ comes from moving it only one place. A percent less than $1\\%$ is a decimal less than $0.01$.",
+        "misconceptions": [
+          "Moves the decimal point only one place.",
+          "Drops the percent sign without moving the decimal point.",
+          "Moves the decimal point to the right instead of left."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "0.7/100",
+          "options": [
+            "0.007",
+            "0.07",
+            "0.7",
+            "7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-percent-of-amount",
+        "prompt": "A jacket costs $120. It is on sale for $15\\%$ off. How many dollars do you save?",
+        "options": [
+          "$\\$18$",
+          "$\\$102$",
+          "$\\$8$",
+          "$\\$180$"
+        ],
+        "correct_index": 0,
+        "explanation": "The savings is $15\\%$ of $120$. Compute $0.15 \\times 120 = 18$. The value $102$ is the sale price, not the savings.",
+        "misconceptions": [
+          "Finds the sale price (120 - 18) instead of the amount saved.",
+          "Divides 120 by 15 instead of multiplying by 0.15.",
+          "Uses 1.5 instead of 0.15 as the decimal."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.15*120",
+          "options": [
+            "18",
+            "102",
+            "8",
+            "180"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-what-percent",
+        "prompt": "Maria pays $210 of her $1{,}400 monthly income in rent. What percent of her income is rent?",
+        "options": [
+          "$15\\%$",
+          "$6.7\\%$",
+          "$150\\%$",
+          "$0.15\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "The part is $210$ and the whole is $1400$. Divide $210 \\div 1400 = 0.15$, which is $15\\%$. Dividing the whole by the part gives $6.67$, which is the wrong way around.",
+        "misconceptions": [
+          "Divides the whole by the part (1400 ÷ 210).",
+          "Moves the decimal the wrong way, getting 150%.",
+          "Forgets to move the decimal point when converting 0.15 to a percent."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "210/1400*100",
+          "options": [
+            "15",
+            "6.7",
+            "150",
+            "0.15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-whole-from-percent",
+        "prompt": "A survey found that $72$ people prefer tea. This is $40\\%$ of the people surveyed. How many people were surveyed?",
+        "options": [
+          "$180$",
+          "$28.8$",
+          "$112$",
+          "$1{,}800$"
+        ],
+        "correct_index": 0,
+        "explanation": "The part is $72$ and the percent is $40\\%$. The whole is $72 \\div 0.40 = 180$. Multiplying $72 \\times 0.40$ gives $28.8$, which finds a percent of $72$ instead.",
+        "misconceptions": [
+          "Multiplies the part by the percent instead of dividing.",
+          "Adds 40 to 72.",
+          "Divides by 0.04 instead of 0.40."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "72/0.40",
+          "options": [
+            "180",
+            "28.8",
+            "112",
+            "1800"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-percent-question",
+        "prompt": "A worker earned a raise of $\\$3$ per hour. This was $4\\%$ of her old hourly pay. Which step finds her old hourly pay, and what is it?",
+        "options": [
+          "Divide $3$ by $0.04$ to get $\\$75$",
+          "Multiply $3$ by $0.04$ to get $\\$0.12$",
+          "Divide $3$ by $4$ to get $\\$0.75$",
+          "Multiply $3$ by $4$ to get $\\$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "The old pay is the whole, because the percent refers to it. The raise $3$ is the part, and the percent is $4\\%$. Whole $= 3 \\div 0.04 = 75$, so the old pay was $\\$75$ per hour.",
+        "misconceptions": [
+          "Treats the problem as finding a percent of an amount and multiplies.",
+          "Divides by 4 without converting the percent to a decimal.",
+          "Multiplies by 4 without converting the percent to a decimal."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "05cad4be6c3dfb560bf4d4d8d4d9e296",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

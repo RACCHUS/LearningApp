@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-1-q5",
+  "output": {
+    "answer_index": -1,
+    "reason": "Counting rises and falls together means summing the absolute changes. Feb to Mar is a fall of $400, and Mar to Apr is a rise of $800, so the total is $1,200. None of the options (400, 800, 700, 1100) matches, so the question is broken. The net change from Feb to Apr would be $400 (option 0), but the wording rules out a net calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c0946dc04ee7ac6f6d504ee0fcb61bcf",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

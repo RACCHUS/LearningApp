@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-1-q3",
+  "output": {
+    "answer_index": 1,
+    "reason": "The first digit can be 1 through 9 (9 choices), and each of the other three digits can be any of 10 digits since repeats are allowed. That gives 9 × 10 × 10 × 10 = 9000, which is option 1. Option 0 ignores the leading-zero rule, option 2 is wrong because it does not account for the 0 restriction (it counts 9999), and option 3 is the count for PINs with all distinct digits starting from 9 choices, which contradicts the repeats being allowed."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a54a6f4bf0d577d75b0b7299558c3f2a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

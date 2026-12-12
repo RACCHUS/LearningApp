@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Profit as a percent of selling price is profit divided by selling price: 50 / 250 = 0.20, or 20%. Option 0 is the only match. The 25% in option 1 would be profit as a percent of cost ($200), not of the selling price, so it is a distractor."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ca447c82ad17b73dec23caa354ed756b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

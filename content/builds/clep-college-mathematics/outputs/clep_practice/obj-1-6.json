@@ -1,0 +1,126 @@
+{
+  "item": "obj-1-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "A graph of $y=f(x)$ is moved 6 units to the left. Which equation gives the new graph?",
+        "options": [
+          "$y=f(x+6)$",
+          "$y=f(x-6)$",
+          "$y=f(x)+6$",
+          "$y=f(x)-6$"
+        ],
+        "correct_index": 0,
+        "explanation": "A change inside the function acts on x in the opposite way. Moving left 6 means adding 6 inside: $f(x+6)$. The option $f(x-6)$ is tempting, but it moves the graph right.",
+        "misconceptions": [
+          "Thinks a minus inside moves left, but a minus inside moves right.",
+          "Uses an outside change, which moves the graph up, not left.",
+          "Uses an outside change, which moves the graph down, not left."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The point $(-5,2)$ is on the graph of $y=f(x)$. Which point must be on the graph of $y=-f(x)$?",
+        "options": [
+          "$(-5,-2)$",
+          "$(5,2)$",
+          "$(5,-2)$",
+          "$(-5,2)$"
+        ],
+        "correct_index": 0,
+        "explanation": "The minus sign outside the function changes each y-coordinate to its opposite. So $(-5,2)$ becomes $(-5,-2)$. The point $(5,2)$ comes from $f(-x)$, which changes x instead.",
+        "misconceptions": [
+          "Changes the x-coordinate, which is the y-axis flip $f(-x)$.",
+          "Changes both coordinates, which is a double flip.",
+          "Thinks the point does not move."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "A graph has a corner point at $(-1,5)$. The graph is changed to $y=f(x-3)-4$. Where is the corner point now?",
+        "options": [
+          "$(2,1)$",
+          "$(-4,1)$",
+          "$(2,9)$",
+          "$(-4,9)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Minus 3 inside moves the graph right 3, so x goes from $-1$ to $2$. Minus 4 outside moves it down 4, so y goes from 5 to 1. The new point is $(2,1)$. Moving left instead gives $(-4,1)$.",
+        "misconceptions": [
+          "Moves left 3 instead of right 3.",
+          "Moves up 4 instead of down 4.",
+          "Moves left 3 and up 4, reversing both signs."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The graph of $y=f(x)$ has a high point at $(2,7)$. A worker draws $y=f(-x)$. Which statement describes the new graph?",
+        "options": [
+          "It is flipped across the y-axis, with a high point at $(-2,7)$.",
+          "It is flipped across the x-axis, with a low point at $(2,-7)$.",
+          "It is moved left 2 units, with a high point at $(0,7)$.",
+          "It is flipped across both axes, with a low point at $(-2,-7)$."
+        ],
+        "correct_index": 0,
+        "explanation": "Negating x inside the function changes each x-coordinate to its opposite. The point $(2,7)$ becomes $(-2,7)$, a flip across the y-axis. The x-axis flip, $-f(x)$, would change y instead.",
+        "misconceptions": [
+          "Mixes up $f(-x)$ with $-f(x)$.",
+          "Treats the minus sign as a shift instead of a flip.",
+          "Thinks one minus sign flips both coordinates."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $y=f(x)$ has a low point at $(1,-2)$. Which equation gives a graph whose matching point is $(-1,5)$?",
+        "options": [
+          "$y=-f(x+2)+3$",
+          "$y=-f(x-2)+3$",
+          "$y=f(x+2)+3$",
+          "$y=-f(x+2)-3$"
+        ],
+        "correct_index": 0,
+        "explanation": "Flip over the x-axis: $(1,-2)\\to(1,2)$. Move left 2 (plus 2 inside): $(-1,2)$. Move up 3: $(-1,5)$. That is $-f(x+2)+3$. Using $x-2$ would move right and give $(3,5)$.",
+        "misconceptions": [
+          "Reads the minus inside as a move left, but it moves right.",
+          "Leaves out the flip, so y becomes $-2+3=1$.",
+          "Moves down 3 instead of up 3."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "c4a5a3806d7a2b40636e7c9943ef224d",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

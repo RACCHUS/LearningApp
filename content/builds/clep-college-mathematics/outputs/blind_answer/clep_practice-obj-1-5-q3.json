@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Assuming base-10 logs, combine the logs: (x+1)(x-2)=10, so x^2 - x - 12 = 0, giving (x-4)(x+3)=0 and x=4 or x=-3. The domain requires x>2 for both logarithms to be defined, so x=-3 is extraneous. Check x=4: log5 + log2 = log10 = 1. Only x=4 is valid, so option 0 is correct and option 3 is wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cb4abd7d2a900896a0434711acfdc445",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

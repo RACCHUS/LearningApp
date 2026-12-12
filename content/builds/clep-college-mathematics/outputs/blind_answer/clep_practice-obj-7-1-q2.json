@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-1-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "5/11 is rational because it is a ratio of two integers. Every rational number has a decimal expansion that either terminates or repeats, so a non-terminating decimal does not make a number irrational. Option 1 is wrong because endless decimals can still be rational. Option 2 is wrong because being a perfect square has nothing to do with rationality. Option 3 is wrong because rationals do not need to terminate. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "240f7307bdb8ffb895e269f90cb7331f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

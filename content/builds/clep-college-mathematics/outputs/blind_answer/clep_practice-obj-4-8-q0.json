@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-8-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Continuous compounding uses A = P·e^(rt). Here P = 3000, r = 0.025, t = 6, so rt = 0.15 and A = 3000·e^0.15 ≈ 3000 × 1.161834 ≈ 3485.50. Option 0 matches. Option 1 (3479.08) is not correct, and options 2 and 3 are also wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "75d9d37b3574769cd3acf77016070e4c",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

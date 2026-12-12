@@ -1,0 +1,47 @@
+{
+  "item": "math-percent",
+  "output": {
+    "prompt": "A pair of shoes costs $\\$60$. The store takes $15\\%$ off the price. What is the new price?",
+    "options": [
+      "$\\$51$",
+      "$\\$45$",
+      "$\\$9$",
+      "$\\$69$"
+    ],
+    "correct_index": 0,
+    "explanation": "15% means 15/100. The new price is $60 \\times (1 - 0.15) = 60 \\times 0.85 = 51$, so the shoes cost $51. Choosing $9 means you found the discount but did not subtract it from the original price.",
+    "misconceptions": [
+      "Subtracted 15 dollars instead of 15 percent, giving 45",
+      "Found only the discount amount, not the new price",
+      "Added the discount to the price instead of subtracting it"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": {
+      "expression": "60*(1 - Rational(15,100))",
+      "options": [
+        "51",
+        "45",
+        "9",
+        "69"
+      ]
+    }
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "a7b1814562797b434eb6f76b3d20bb27",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "item": "software-sheets-sharing",
+  "output": {
+    "prompt": "Maria shares her budget sheet with her friend Sam. She wants Sam to read it and write comments, but she does not want Sam to change any numbers. Which access should Maria give Sam?",
+    "options": [
+      "Viewer",
+      "Commenter",
+      "Editor",
+      "Owner"
+    ],
+    "correct_index": 1,
+    "explanation": "A Commenter can add comments but cannot change the content of the sheet. That matches what Maria wants. Viewer is the most tempting wrong answer, but a Viewer can only look at the sheet and cannot add comments.",
+    "misconceptions": [
+      "Thought that Viewer includes commenting, but Viewers can only see the sheet",
+      "Correct option",
+      "Thought Editor is needed to write anything, but Editors can also change the numbers, which Maria does not want"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "598c4ac2db559ac0c55cbd76953bdf68",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

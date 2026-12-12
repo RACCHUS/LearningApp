@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Monthly sales over 12 months is time-series data, and a line graph is the standard choice for showing how a quantity changes over time. A circle graph shows parts of a whole at one point in time, a histogram shows the distribution of a single variable, and a scatterplot shows the relationship between two variables rather than change over time. Only option 0 fits best."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "325aaf91d0d83ba7f446408074cc7e8f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

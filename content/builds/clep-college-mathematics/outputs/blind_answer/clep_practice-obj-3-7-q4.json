@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-7-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Unusualness is measured by distance from the mean in SD units. 94 is (94-70)/8 = 3 SDs above the mean, the farthest of the options. 78 is 1 SD above, 62 is 1 SD below, and 70 is at the mean. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0d8efaa3c8d2b795dc8598fdf83743e3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

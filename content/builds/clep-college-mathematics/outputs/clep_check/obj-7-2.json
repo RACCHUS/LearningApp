@@ -1,0 +1,184 @@
+{
+  "item": "obj-7-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "Sam figures $25\\cdot 7\\cdot 4$ in his head as $(25\\cdot 4)\\cdot 7$ and gets 700. Which properties let him do this?",
+        "options": [
+          "Commutative and associative properties of multiplication",
+          "Distributive property only",
+          "Identity property of multiplication",
+          "Inverse property of multiplication"
+        ],
+        "correct_index": 0,
+        "explanation": "Sam swaps 7 and 4 (commutative) and then groups 25 and 4 (associative). Both properties apply to multiplication. No sum is being multiplied, so the distributive property is not used.",
+        "misconceptions": [
+          "Thinks regrouping a product uses the distributive property, but there is no sum inside parentheses.",
+          "Confuses the identity 1 with moving numbers around.",
+          "Confuses the inverse $1/a$ with regrouping."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "Which statement is true for all real numbers $a$ and $b$?",
+        "options": [
+          "$a+(-a)=0$",
+          "$a-b=b-a$",
+          "$a\\div b=b\\div a$",
+          "$a+0=a\\cdot 1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Adding a number and its opposite gives 0, the additive identity. This is the additive inverse property. Subtraction and division are not commutative, so $a-b=b-a$ and $a\\div b=b\\div a$ fail in general.",
+        "misconceptions": [
+          "Thinks subtraction is commutative.",
+          "Thinks division is commutative.",
+          "Mixes the identities 0 and 1; $a+0=a$ but $a\\cdot 1=a$ only equals it... both equal $a$ only for the stated values, confusing identity with equal expressions."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "A worker pays $6$ people $\\$15$ each plus $\\$15$ for himself. He writes $6\\cdot 15+1\\cdot 15$. Which expression is equal, by the distributive property?",
+        "options": [
+          "$(6+1)\\cdot 15$",
+          "$6\\cdot 1\\cdot 15$",
+          "$6+1+15$",
+          "$(6\\cdot 1)+15$"
+        ],
+        "correct_index": 0,
+        "explanation": "Factor out 15: $6\\cdot 15+1\\cdot 15=(6+1)\\cdot 15=105$. The other forms change the value. Multiplying the 6 and 1 instead of adding them is the most tempting slip.",
+        "misconceptions": [
+          "Multiplies the counts instead of adding them.",
+          "Drops the multiplication by 15.",
+          "Only partly factors, leaving 15 added instead of multiplied."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "What is the value of $18-2(3+4)^2\\div 7$?",
+        "options": [
+          "4",
+          "10",
+          "$-14$",
+          "$\\frac{16}{7}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Parentheses: $3+4=7$. Exponent: $7^2=49$. Then $2\\cdot 49=98$, and $98\\div 7=14$. Finally $18-14=4$. Subtracting $18-2$ first gives the wrong result.",
+        "misconceptions": [
+          "Squares only part of the expression or divides before multiplying incorrectly.",
+          "Subtracts first: $16\\cdot 49\\div 7=112$ type error leading to a sign mistake.",
+          "Subtracts $18-2$ first and then divides by 7 wrongly."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "18-2*(3+4)**2/7",
+          "options": [
+            "4",
+            "10",
+            "-14",
+            "Rational(16,7)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "A calculator shows $6+12\\div 3\\cdot 2-1$. What is the value?",
+        "options": [
+          "13",
+          "3",
+          "7",
+          "$\\frac{19}{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide and multiply left to right: $12\\div 3=4$, then $4\\cdot 2=8$. Then $6+8-1=13$. Doing $3\\cdot 2$ first gives 6 and a wrong answer.",
+        "misconceptions": [
+          "Adds before dividing: $(6+12)\\div 3\\cdot 2-1$ gives 11, or other early addition errors.",
+          "Multiplies $3\\cdot 2$ before dividing: $12\\div 6=2$, giving 7.",
+          "Works strictly left to right with addition first."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6+12/3*2-1",
+          "options": [
+            "13",
+            "3",
+            "7",
+            "Rational(19,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Which number is rational?",
+        "options": [
+          "$(3+\\sqrt5)+(3-\\sqrt5)$",
+          "$\\sqrt5+\\frac12$",
+          "$3\\sqrt5$",
+          "$\\frac{\\sqrt5}{2}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The $\\sqrt5$ terms cancel, leaving $6$, which is rational. The other choices combine a nonzero rational with $\\sqrt5$, so they are irrational. Two irrational parts can give a rational result.",
+        "misconceptions": [
+          "Thinks adding a rational to an irrational can be rational.",
+          "Thinks a rational times an irrational is rational.",
+          "Thinks dividing an irrational by a rational is rational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Let $x$ be irrational. Which product must be irrational?",
+        "options": [
+          "$\\frac{3}{4}\\cdot x$",
+          "$0\\cdot x$",
+          "$x\\cdot x$ when $x=\\sqrt7$",
+          "$x\\cdot\\frac1x$"
+        ],
+        "correct_index": 0,
+        "explanation": "A nonzero rational times an irrational is irrational, so $\\frac34x$ is irrational. Multiplying by 0 gives 0. $\\sqrt7\\cdot\\sqrt7=7$ and $x\\cdot\\frac1x=1$ are both rational.",
+        "misconceptions": [
+          "Forgets that 0 is rational and the product is 0.",
+          "Assumes irrational times irrational is always irrational.",
+          "Assumes an irrational times its reciprocal stays irrational."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ea96e7fbce3174770df17e7ab19828c7",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

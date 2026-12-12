@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-1-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "A counterexample must be a rational number that is not an integer. 3/4 is rational (a ratio of integers) and is not an integer, so it is a counterexample. -6 and sqrt(16) = 4 are integers, so they do not contradict the statement. pi is irrational, so it is not a rational number and cannot be a counterexample. Only option 0 works."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c7f62afc0478b4c8d8a2560bcf31289e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

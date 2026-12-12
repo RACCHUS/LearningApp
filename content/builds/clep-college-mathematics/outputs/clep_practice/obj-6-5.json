@@ -1,0 +1,136 @@
+{
+  "item": "obj-6-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "A bakery sells muffins in the morning: M = {blueberry, bran, lemon, plain}. In the afternoon it sells N = {plain, lemon, carrot}. Which list shows the flavors sold in the morning or the afternoon?",
+        "options": [
+          "{blueberry, bran, lemon, plain, carrot}",
+          "{lemon, plain}",
+          "{blueberry, bran, carrot}",
+          "{blueberry, bran, lemon, plain, lemon, plain, carrot}"
+        ],
+        "correct_index": 0,
+        "explanation": "The union holds every flavor in either set, and each is listed once. That gives blueberry, bran, lemon, plain and carrot. The list {lemon, plain} is the intersection, and the longest list repeats flavors.",
+        "misconceptions": [
+          "Found the intersection (flavors in both) instead of the union.",
+          "Kept only the flavors that are in just one set.",
+          "Listed shared flavors twice instead of once."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-complement",
+        "prompt": "The universal set U is all workers at a shop. A is the set of workers who drive to work. Which describes $A'$?",
+        "options": [
+          "Workers who do not drive to work",
+          "Workers who drive to work",
+          "All workers at the shop",
+          "Workers who drive and also walk"
+        ],
+        "correct_index": 0,
+        "explanation": "The complement is everything in U that is not in A. So $A'$ is the workers who do not drive to work. All workers would be U itself.",
+        "misconceptions": [
+          "Described A itself, not its complement.",
+          "Described the universal set U instead of the complement.",
+          "Confused the complement with an intersection of two groups."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Let $U=\\{1,2,3,4,5,6,7,8\\}$, $A=\\{1,2,3,4\\}$ and $B=\\{3,4,5,6\\}$. What is $A' \\cap B$?",
+        "options": [
+          "{5, 6}",
+          "{3, 4}",
+          "{7, 8}",
+          "{1, 2, 7, 8}"
+        ],
+        "correct_index": 0,
+        "explanation": "First find $A'=\\{5,6,7,8\\}$. Then keep only the elements that are also in B, which gives {5, 6}. The set {7, 8} is $(A \\cup B)'$, a different set.",
+        "misconceptions": [
+          "Found $A \\cap B$ and skipped the complement.",
+          "Found $(A \\cup B)'$ instead of $A' \\cap B$.",
+          "Used only $A'$ and did not intersect with B."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "In a two-circle Venn diagram of A and B inside a box U, which set expression matches the region that is in exactly one of the circles, but not in the overlap?",
+        "options": [
+          "$(A \\cup B) \\cap (A \\cap B)'$",
+          "$A \\cup B$",
+          "$(A \\cup B)'$",
+          "$A \\cap B$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A \\cup B$ shades both circles. $(A \\cap B)'$ is everything except the overlap. Keeping the shading common to both removes the overlap and leaves the two crescent parts. $A \\cup B$ alone still includes the overlap.",
+        "misconceptions": [
+          "Shaded both circles including the overlap.",
+          "Shaded only the outside of both circles.",
+          "Shaded only the overlap."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "A survey of 80 people found that 45 own a dog (D), 30 own a cat (C), and 10 own both. How many people are in $(D \\cup C)'$, meaning they own neither?",
+        "options": [
+          "15",
+          "25",
+          "35",
+          "5"
+        ],
+        "correct_index": 0,
+        "explanation": "People with a dog or a cat: $45+30-10=65$, since the 10 who own both were counted twice. Neither is $80-65=15$. Forgetting to subtract the overlap gives 5.",
+        "misconceptions": [
+          "Subtracted 75 incorrectly or found 80 - 45 - 10 by mistake.",
+          "Found 80 - 45 and stopped, ignoring cat owners.",
+          "Added 45 and 30 without removing the overlap, getting 5."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "80-(45+30-10)",
+          "options": [
+            "15",
+            "25",
+            "35",
+            "5"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: option lengths differ too much (51/12)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "cc83e4084bfaee5771505879450c06ff",
+    "batch": "0b897205-8d59-4d1f-a0f4-8d2982b7d57e",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

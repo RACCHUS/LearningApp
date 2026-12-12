@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The triangle is isosceles with sides 17, 17 and base 30. Half the base is 15, so the height is sqrt(17² − 15²) = sqrt(64) = 8. The area is ½ × 30 × 8 = 120 in², which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ed45247f6a393eaddbd0ff2df3404602",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

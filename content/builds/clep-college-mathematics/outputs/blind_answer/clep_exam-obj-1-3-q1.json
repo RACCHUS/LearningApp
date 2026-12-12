@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "For u = 72 (which is above 50), C(72) = 100 + 3(72 - 50) = 100 + 3(22) = 100 + 66 = $166. This matches option 0 only. Option 1 ($144) would be 72 × 2, ignoring the higher rate above 50 units, and option 2 ($216) would be 72 × 3."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "80f14b05cf0c3018ed6aac77fb9970ee",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

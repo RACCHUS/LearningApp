@@ -1,0 +1,79 @@
+{
+  "item": "obj-5-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-composite-polygon-area",
+        "prompt": "A room is shaped like a rectangle 12 ft long and 9 ft wide. A triangular alcove with base 9 ft and height 4 ft is attached to one 9 ft wall. Flooring costs $3 per ft². What is the cost to cover the room and alcove?",
+        "options": [
+          "$378",
+          "$324",
+          "$126",
+          "$342"
+        ],
+        "correct_index": 0,
+        "explanation": "The rectangle has area $12\\times 9=108$ ft². The triangle has area $\\frac{1}{2}\\times 9\\times 4=18$ ft². The total is 126 ft², and $126\\times 3=378$ dollars. Stopping at 126 forgets the price per square foot.",
+        "misconceptions": [
+          "Uses only the rectangle area, 108 ft², and leaves out the alcove.",
+          "Gives the total area 126 ft² and does not multiply by the price.",
+          "Uses the full triangle area as base times height (36 ft²) instead of half, giving 144 ft² and a wrong cost."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(12*9+Rational(1,2)*9*4)*3",
+          "options": [
+            "378",
+            "324",
+            "126",
+            "342"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-side-from-area-perimeter",
+        "prompt": "A trapezoid has an area of 90 m². Its parallel sides are 11 m and 19 m. What is the height between them in m?",
+        "options": [
+          "6",
+          "3",
+          "9",
+          "12"
+        ],
+        "correct_index": 0,
+        "explanation": "Write $90=\\frac{1}{2}(11+19)h=15h$. Then $h=90/15=6$ m. Forgetting the one half gives $h=3$, which is the most tempting wrong answer.",
+        "misconceptions": [
+          "Leaves out the factor $\\frac{1}{2}$ and solves $90=30h$, giving 3.",
+          "Divides 90 by 10 by mistake, without using the sum of the parallel sides.",
+          "Divides 90 by 7.5, which wrongly halves the sum twice."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "90/(Rational(1,2)*(11+19))",
+          "options": [
+            "6",
+            "3",
+            "9",
+            "12"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "1344fe75788684f2c9be044afe3201ce",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

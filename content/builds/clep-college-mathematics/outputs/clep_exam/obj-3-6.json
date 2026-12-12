@@ -1,0 +1,63 @@
+{
+  "item": "obj-3-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "A bakery tracks how many minutes its bread takes to bake in each batch. The mean is 40 minutes and the standard deviation is 2 minutes. Which statement best describes the baking times?",
+        "options": [
+          "Most batches take close to 40 minutes, usually within a few minutes of it.",
+          "Every batch takes exactly 40 minutes.",
+          "Most batches take about 2 minutes in total.",
+          "The baking times range from 38 minutes to 42 minutes only."
+        ],
+        "correct_index": 0,
+        "explanation": "Standard deviation is the typical distance of values from the mean. A value of 2 minutes is small next to a mean of 40, so times are bunched near 40. It does not mean every batch is exactly 40 (that needs a standard deviation of 0), and it does not set a strict range of 38 to 42.",
+        "misconceptions": [
+          "Thinks a small standard deviation means all values are equal; only 0 means that.",
+          "Confuses standard deviation with the data values themselves.",
+          "Treats the standard deviation as a hard limit on the range of the data."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Two sets of 5 test scores both have a mean of 70. Set A is $60, 65, 70, 75, 80$. Set B is $50, 60, 70, 80, 90$. Set C is $68, 69, 70, 71, 72$. Which list orders the sets from smallest to largest standard deviation?",
+        "options": [
+          "C, A, B",
+          "A, B, C",
+          "B, A, C",
+          "C, B, A"
+        ],
+        "correct_index": 0,
+        "explanation": "All three sets have the same mean, so compare how far the values lie from 70. Set C is closest to 70 (range 4), set A is wider (range 20), and set B is widest (range 40). So the order from smallest to largest is C, A, B. Reversing it is the most tempting slip.",
+        "misconceptions": [
+          "Orders from the widest spread to the smallest, reversing the order.",
+          "Puts the set with the widest values in the middle and the narrowest last.",
+          "Puts C in the middle, ignoring that A is farther from the mean than C."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "ef1be076f647cc1c8fae352993d85988",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

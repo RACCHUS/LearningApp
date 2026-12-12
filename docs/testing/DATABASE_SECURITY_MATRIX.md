@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 175 test files, 4809 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 176 test files, 4852 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -23,7 +23,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Assessment, grading & simulation | 21 | 551 | 5 | 13 | 212 | 71 | 5 |
 | Excel / software-learning uploads & storage | 5 | 0 + 5 no_plan | 1 | 4 | 46 | 32 | 3 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
-| Content, lessons & import | 19 | 410 | 11 | 12 | 114 | 26 | 2 |
+| Content, lessons & import | 20 | 453 | 12 | 13 | 133 | 26 | 4 |
 | Catalog, taxonomy & versioning | 16 | 335 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
@@ -117,6 +117,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `content_review_list_test.sql` | Content, lessons & import | 27 | authenticated | 2 | 8 | 5 | 0 |
 | `content_wanted_board_test.sql` | Content, lessons & import | 35 | authenticated | 11 | 13 | 4 | 0 |
 | `import_ownership_and_staging_test.sql` | Content, lessons & import | 46 | anon, authenticated, service_role | 7 | 18 | 0 | 0 |
+| `lesson_ai_provenance_test.sql` | Content, lessons & import | 43 | anon, authenticated, service_role | 3 | 19 | 0 | 2 |
 | `lesson_replacement_lookup_test.sql` | Content, lessons & import | 8 | anon | 0 | 0 | 1 | 0 |
 | `lesson_visibility.sql` | Content, lessons & import | 22 | anon, authenticated | 7 | 1 | 0 | 0 |
 | `library_search_performance_test.sql` | Content, lessons & import | 3 | — | 0 | 0 | 0 | 0 |

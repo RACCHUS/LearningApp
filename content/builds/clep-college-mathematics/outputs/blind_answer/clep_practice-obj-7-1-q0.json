@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Whole numbers ({0, 1, 2, 3, ...}) are the only option that contains 0. Natural numbers start at 1, irrational numbers never equal 0, and negative integers exclude 0. The question's wording is garbled, though: whole numbers also contain 1, so the phrase 'does NOT contain ... 1 only' doesn't match the intended meaning and should be rewritten."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6616557fe37ac524913c74e63ce417a3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

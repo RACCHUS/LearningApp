@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Converting 252 inches to yards divides by 36 inches per yard: 252 ÷ 36 = 7 yd. Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4da162aa4e2a433bd1b232eb49ce0c7b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

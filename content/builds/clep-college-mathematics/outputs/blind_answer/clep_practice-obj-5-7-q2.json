@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sector area is (θ/360)·πr². With r = 10 ft, the area is (θ/360)·100π. Setting this equal to 25π gives θ/360 = 1/4, so θ = 90°, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2e2503db472a5917463e764929b3c24a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

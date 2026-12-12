@@ -1,0 +1,216 @@
+{
+  "item": "obj-4-8",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-future-value",
+        "prompt": "You put $1500 in an account that pays 3% a year, compounded monthly. About how much is in the account after 5 years?",
+        "options": [
+          "$1742.43",
+          "$1725.00",
+          "$1738.91",
+          "$1518.75"
+        ],
+        "correct_index": 0,
+        "explanation": "Use A = P(1 + r/n)^(nt) with r/n = 0.03/12 = 0.0025 and nt = 60. This gives 1500(1.0025)^60, which is about $1742.43. Using simple interest gives $1725.00, which is the most tempting slip.",
+        "misconceptions": [
+          "Used simple interest, A = P(1 + rt), instead of compound interest.",
+          "Compounded once a year instead of monthly.",
+          "Used only one month's interest rate and did not raise the factor to the power nt."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1500*(1+0.03/12)**60",
+          "options": [
+            "1742.43",
+            "1725.00",
+            "1738.91",
+            "1518.75"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-future-value",
+        "prompt": "A friend lends you $1200 at 4.5% simple interest per year. You repay it after 18 months. How much do you repay in total?",
+        "options": [
+          "$1281.00",
+          "$81.00",
+          "$2172.00",
+          "$1281.90"
+        ],
+        "correct_index": 0,
+        "explanation": "Time must be in years: 18 months is 1.5 years. Then A = 1200(1 + 0.045 × 1.5) = 1200 × 1.0675 = $1281.00. Using 18 as the time gives a far too large amount.",
+        "misconceptions": [
+          "Gave only the interest earned, not the total repaid.",
+          "Used 18 for the time in years instead of 1.5.",
+          "Used the compound formula although the loan is simple interest."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1200*(1+0.045*1.5)",
+          "options": [
+            "1281.00",
+            "81.00",
+            "2172.00",
+            "1281.90"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-present-value",
+        "prompt": "You want $20,000 in 10 years. An account pays 4% interest compounded continuously. About how much must you deposit now?",
+        "options": [
+          "$13,406.40",
+          "$29,836.49",
+          "$13,511.28",
+          "$12,000.00"
+        ],
+        "correct_index": 0,
+        "explanation": "Solve A = Pe^(rt) for P: P = A / e^(rt) = 20000 e^(-0.4), which is about $13,406.40. Using a positive exponent grows the goal instead of discounting it.",
+        "misconceptions": [
+          "Multiplied the goal by e^(0.4) instead of dividing by it.",
+          "Divided by yearly compounding, 1.04^10, instead of continuous compounding.",
+          "Subtracted rt as a percent of the goal instead of using the exponential factor."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "20000*exp(-0.4)",
+          "options": [
+            "13406.40",
+            "29836.49",
+            "13511.28",
+            "12000.00"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-present-value",
+        "prompt": "You need $15,000 in 6 years. An account pays 5% a year, compounded twice a year. Which expression gives the amount to deposit now?",
+        "options": [
+          "$15000 / (1.025)^{12}$",
+          "$15000 \\times (1.025)^{12}$",
+          "$15000 / (1.05)^{6}$",
+          "$15000 / (1.025)^{6}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The rate per period is 0.05/2 = 0.025, and there are 2 × 6 = 12 periods. Present value is the goal divided by the growth factor, so P = 15000 / (1.025)^12. Multiplying would give a future value, not a deposit.",
+        "misconceptions": [
+          "Multiplied by the growth factor instead of dividing.",
+          "Ignored the twice-a-year compounding.",
+          "Used the correct rate per period but only 6 periods."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "You deposit $5000 at 6% a year, compounded yearly. About how many years until it reaches $8000?",
+        "options": [
+          "8.1 years",
+          "10.0 years",
+          "7.8 years",
+          "1.5 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Solve 5000(1.06)^t = 8000, so 1.06^t = 1.6. Then t = ln(1.6) / ln(1.06), which is about 8.1 years. Dividing 0.6 by 0.06 gives 10, but that treats the growth as simple interest.",
+        "misconceptions": [
+          "Treated the growth as simple interest: 0.6 / 0.06.",
+          "Divided ln(1.6) by 0.06 instead of by ln(1.06).",
+          "Divided 1.6 by 1.06 and did not use logarithms."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(1.6)/log(1.06)",
+          "options": [
+            "8.1",
+            "10.0",
+            "7.8",
+            "1.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "$2500 grows to $3200 in 4 years, compounded yearly. What is the yearly rate, to the nearest tenth of a percent?",
+        "options": [
+          "6.4%",
+          "7.0%",
+          "106.4%",
+          "1.6%"
+        ],
+        "correct_index": 0,
+        "explanation": "Solve 2500(1 + r)^4 = 3200, so (1 + r)^4 = 1.28. Take the 4th root: 1 + r is about 1.0637, so r is about 6.4%. Dividing the 28% total growth by 4 gives 7.0%, which ignores compounding.",
+        "misconceptions": [
+          "Divided the total growth of 28% by 4 years.",
+          "Took the 4th root but forgot to subtract 1.",
+          "Divided the correct rate by 4 a second time."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(3200/2500)**(1/4)*100-100",
+          "options": [
+            "6.4",
+            "7.0",
+            "106.4",
+            "1.6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "An account pays 5% interest compounded continuously. About how many years does it take for the money to double?",
+        "options": [
+          "13.9 years",
+          "14.2 years",
+          "40.0 years",
+          "20.0 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Doubling means A/P = 2, so e^(0.05t) = 2. Take natural logs: t = ln(2) / 0.05, which is about 13.9 years. Using ln(1.05) would be right only for yearly compounding, which gives 14.2.",
+        "misconceptions": [
+          "Used the yearly compounding formula with ln(1.05).",
+          "Divided 2 by the rate without using a logarithm.",
+          "Divided 1 by the rate, ignoring that the goal is double."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(2)/0.05",
+          "options": [
+            "13.9",
+            "14.2",
+            "40.0",
+            "20.0"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "f8020df747f779266e58408befa38ad5",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

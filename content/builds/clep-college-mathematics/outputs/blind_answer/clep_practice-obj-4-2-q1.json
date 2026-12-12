@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-2-q1",
+  "output": {
+    "answer_index": 1,
+    "reason": "The population grew by 5,000 - 4,000 = 1,000 people. Percent growth is 1,000 / 4,000 = 0.25, or 25%, so option 1 is correct. Option 0 (20%) would use the wrong base, option 2 (1,000%) confuses the increase with the percent, and option 3 (80%) is not a valid calculation here."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "685e9b86872a200fbb5984cebfec8af6",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

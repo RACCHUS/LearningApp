@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-7-q2",
+  "output": {
+    "answer_index": 1,
+    "reason": "A graph is symmetric about the x-axis if replacing y with -y leaves the equation unchanged. For y^2=x+5, (-y)^2=y^2, so the equation is unchanged and the graph is symmetric about the x-axis. Options 0, 2 and 3 all change when y is replaced by -y (for example, -y=x^3 is not y=x^3), so they are not symmetric about the x-axis. Only option 1 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fc8c883e7e064f35fbed5b2b752e170f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-1-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The four values sum to 12 + 18 + 9 + 15 = 54, so the average is 54 / 4 = 13.5. Only Tuesday (18) and Thursday (15) are above 13.5, so the answer is 2, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b4be9edc1125a93a455afa13191f364a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

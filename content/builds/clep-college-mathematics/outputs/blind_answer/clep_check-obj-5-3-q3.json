@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-3-q3",
+  "output": {
+    "answer_index": 2,
+    "reason": "Check each set with a^2 + b^2 = c^2. Option 0: 81 + 1600 = 1681 = 41^2, a right triangle. Option 1: 36 + 64 = 100 = 10^2, a right triangle. Option 2: 100 + 121 = 221, but 15^2 = 225, so it is not a right triangle. Option 3: 144 + 256 = 400 = 20^2, a right triangle. Only option 2 fails, so it is the single correct answer."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f31cf3915a586c72997759a30903e56b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

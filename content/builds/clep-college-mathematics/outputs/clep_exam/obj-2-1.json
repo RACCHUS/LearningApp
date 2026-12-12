@@ -1,0 +1,79 @@
+{
+  "item": "obj-2-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A hotel gives each guest a door code. The code has 3 symbols. Each symbol is one of the 5 vowels (A, E, I, O, U), and symbols may repeat. How many different codes are possible?",
+        "options": [
+          "15",
+          "60",
+          "125",
+          "243"
+        ],
+        "correct_index": 2,
+        "explanation": "Each of the 3 steps has 5 options because repeats are allowed, so the total is $5\\times5\\times5=125$. Adding the options to get 15 is a common slip. The value 60 comes from lowering the options each step, which only applies when repeats are not allowed.",
+        "misconceptions": [
+          "Added 5+5+5 instead of multiplying",
+          "Used 5×4×3 as if repeats were not allowed",
+          "Used 3^5 instead of 5^3"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5*5*5",
+          "options": [
+            "15",
+            "60",
+            "125",
+            "243"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A store makes 4-digit gift card codes. The first digit cannot be 0 or 1. The other three digits can be any digit from 0 to 9, and digits may repeat. How many codes are possible?",
+        "options": [
+          "8000",
+          "9000",
+          "10000",
+          "6561"
+        ],
+        "correct_index": 0,
+        "explanation": "The first digit has 8 options (2 through 9). Each of the other 3 digits has 10 options. The total is $8\\times10\\times10\\times10=8000$. Using 9 options for the first digit would only remove the 0 and ignore the rule about 1.",
+        "misconceptions": [
+          "Removed only 0 from the first digit, giving 9 options",
+          "Ignored the restriction on the first digit",
+          "Used 9 options at every step"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "8*10*10*10",
+          "options": [
+            "8000",
+            "9000",
+            "10000",
+            "6561"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "f626c502bc97ea7b6b5079f1122159c0",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

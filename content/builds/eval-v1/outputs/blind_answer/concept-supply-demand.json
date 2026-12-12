@@ -1,0 +1,20 @@
+{
+  "item": "concept-supply-demand",
+  "output": {
+    "answer_index": 0,
+    "reason": "At $4, shoppers want 150 pumpkins but only 100 are available, so there is a shortage of 50. A shortage pushes prices up as buyers compete for limited stock, so the price is likely to rise. Option 1 wrongly pairs a shortage with a falling price, option 2 wrongly claims a surplus, and option 3 ignores the market pressure. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a72f8ed74356aba9836bda36a042f408",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

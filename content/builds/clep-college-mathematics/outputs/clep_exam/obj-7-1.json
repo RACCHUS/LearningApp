@@ -1,0 +1,63 @@
+{
+  "item": "obj-7-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "A carpenter cuts a square board with area 20 square feet. The side length is $\\sqrt{20}$ feet. Which statement about this length is correct?",
+        "options": [
+          "It is irrational, because 20 is not a perfect square.",
+          "It is rational, because it can be written as a decimal on a calculator.",
+          "It is an integer, because 20 is an integer.",
+          "It is rational, because it is between 4 and 5."
+        ],
+        "correct_index": 0,
+        "explanation": "The number 20 is not a perfect square, so $\\sqrt{20}\\approx 4.4721\\ldots$ never ends or repeats. That makes it irrational. A calculator shows only a rounded part of the decimal, which tempts learners to call it rational.",
+        "misconceptions": [
+          "Thinks any decimal shown on a calculator is rational, but the shown digits are only a rounded part of a non-ending decimal.",
+          "Thinks the square root of an integer is an integer.",
+          "Thinks being between two integers makes a number rational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which statement about number sets is true?",
+        "options": [
+          "Every integer is a rational number.",
+          "Every rational number is an integer.",
+          "Every real number is a rational number.",
+          "Some irrational numbers are integers."
+        ],
+        "correct_index": 0,
+        "explanation": "Any integer $n$ can be written as $\\frac{n}{1}$, so every integer is rational. The statement that every rational number is an integer fails for $\\frac{1}{2}$. The statement that every real number is rational fails for $\\pi$.",
+        "misconceptions": [
+          "Reverses the nesting of the sets; $\\frac{1}{2}$ is rational but not an integer.",
+          "Forgets that irrational numbers such as $\\pi$ are also real numbers.",
+          "Thinks some integers have non-ending decimals; integers can all be written as fractions, so none is irrational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "8da7d8de245208f892cc49a0a3bae739",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

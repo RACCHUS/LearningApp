@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The distance between two numbers a and b on the number line is |a - b|. With a = -12 and b = 9, this is |-12 - 9| = |-21| = 21. Option 1 gives 12 - 9 = 3, option 2 gives -21 (a negative value, not a distance), and option 3 gives |-3| = 3. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "453fc96d17d626d993a8a4d0dfe8b7bf",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

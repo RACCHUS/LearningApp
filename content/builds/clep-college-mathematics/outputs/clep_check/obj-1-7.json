@@ -1,0 +1,170 @@
+{
+  "item": "obj-1-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-function-symmetry",
+        "prompt": "Let $f(x)=\\frac{x}{x^2+1}$. Which statement is true?",
+        "options": [
+          "$f$ is odd, so its graph is symmetric about the origin.",
+          "$f$ is even, so its graph is symmetric about the y-axis.",
+          "$f$ is neither even nor odd.",
+          "$f$ is both even and odd."
+        ],
+        "correct_index": 0,
+        "explanation": "Replace x with -x: $f(-x)=\\frac{-x}{x^2+1}=-f(x)$. This is the rule for an odd function, so the graph is symmetric about the origin. The tempting choice of even comes from seeing $x^2$ and ignoring the x on top.",
+        "misconceptions": [
+          "Sees x^2 in the bottom and decides the function is even without checking the top.",
+          "Thinks a fraction cannot have symmetry.",
+          "Confuses odd with both even and odd."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-symmetry",
+        "prompt": "Let $f(x)=x^2+x$. Which value of $f(-3)$ and $f(3)$ shows that $f$ is neither even nor odd?",
+        "options": [
+          "$f(-3)=6$ and $f(3)=12$",
+          "$f(-3)=12$ and $f(3)=12$",
+          "$f(-3)=-12$ and $f(3)=12$",
+          "$f(-3)=6$ and $f(3)=6$"
+        ],
+        "correct_index": 0,
+        "explanation": "$f(-3)=9-3=6$ and $f(3)=9+3=12$. Since 6 is not 12 and not -12, $f$ is neither even nor odd. Many learners square both and forget the linear term changes sign.",
+        "misconceptions": [
+          "Treats x as if it were squared, so the sign of the x term is lost.",
+          "Treats the x^2 term as negative for -3 and gets an odd pattern.",
+          "Ignores the x term completely."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-symmetry-tests",
+        "prompt": "Which equation has a graph symmetric about the origin but not about the y-axis?",
+        "options": [
+          "$y=x^3-4x$",
+          "$y=x^4-4x^2$",
+          "$y=x^2-4$",
+          "$y=x^3-4$"
+        ],
+        "correct_index": 0,
+        "explanation": "For $y=x^3-4x$, replacing x with -x and y with -y gives $-y=-x^3+4x$, which is the same equation. Replacing only x changes it, so there is no y-axis symmetry. $y=x^3-4$ fails because the constant does not change sign.",
+        "misconceptions": [
+          "Even powers give y-axis symmetry, not origin symmetry.",
+          "Same error: only even powers, so y-axis symmetry only.",
+          "Thinks an odd power alone gives origin symmetry, ignoring the constant."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-symmetry-tests",
+        "prompt": "Which equation has a graph symmetric about the x-axis?",
+        "options": [
+          "$x=y^2-5$",
+          "$y=x^2-5$",
+          "$y=x^3$",
+          "$y=|x|+1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Replace y with -y in $x=y^2-5$. Since $(-y)^2=y^2$, the equation is unchanged, so the graph is symmetric about the x-axis. The equation $y=x^2-5$ is unchanged for -x instead, which gives y-axis symmetry.",
+        "misconceptions": [
+          "Mixes up x-axis and y-axis tests.",
+          "Thinks an odd function has x-axis symmetry.",
+          "Thinks absolute value gives x-axis symmetry; it gives y-axis symmetry."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-symmetry-tests",
+        "prompt": "A graph is a curve that is unchanged when you replace both x with -x and y with -y, but changes if you replace only x with -x. Which symmetry does it have?",
+        "options": [
+          "Origin only",
+          "y-axis only",
+          "x-axis only",
+          "All three"
+        ],
+        "correct_index": 0,
+        "explanation": "Replacing both x and y and getting the same equation shows origin symmetry. Since replacing only x changes it, there is no y-axis symmetry. Having none of the single-flip tests pass means only origin symmetry holds.",
+        "misconceptions": [
+          "Thinks changing x alone tests y-axis symmetry as passing.",
+          "Thinks any change of sign means x-axis symmetry.",
+          "Thinks origin symmetry implies the two axis symmetries."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "The graph of $y=g(x)$ is symmetric about the origin. It contains $(-6,-2)$ and $(1,4)$. Which point must also be on it?",
+        "options": [
+          "$(6,2)$",
+          "$(-1,4)$",
+          "$(6,-2)$",
+          "$(-1,-4)$ is not required, but $(-4,-1)$ is"
+        ],
+        "correct_index": 0,
+        "explanation": "Origin symmetry sends $(a,b)$ to $(-a,-b)$. So $(-6,-2)$ gives $(6,2)$. The point $(-1,4)$ would come from y-axis symmetry.",
+        "misconceptions": [
+          "Uses y-axis reflection instead of the origin turn.",
+          "Uses x-axis reflection only.",
+          "Swaps the coordinates instead of changing both signs."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A function graph is symmetric about the y-axis. Which point on a choice would show that the choice cannot be the graph, if the graph contains $(3,5)$?",
+        "options": [
+          "The choice contains $(-3,5)$ missing and has $(-3,-5)$ instead",
+          "The choice passes through $(0,0)$",
+          "The choice contains $(3,5)$ and $(-3,5)$",
+          "The choice contains $(5,3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "With y-axis symmetry, $(3,5)$ requires $(-3,5)$. A choice that has $(-3,-5)$ instead and lacks $(-3,5)$ fails. A choice with both $(3,5)$ and $(-3,5)$ is consistent.",
+        "misconceptions": [
+          "Thinks passing through the origin breaks symmetry.",
+          "This choice matches the required pair, so it is consistent.",
+          "Thinks swapping coordinates is a symmetry."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[5]: option lengths differ too much (39/5)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ba4efdbe13816e7fde1610a6a58afcc3",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

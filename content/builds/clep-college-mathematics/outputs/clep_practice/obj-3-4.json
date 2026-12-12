@@ -1,0 +1,160 @@
+{
+  "item": "obj-3-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-median",
+        "prompt": "A driver records the miles she drove on 6 days: 42, 55, 38, 61, 47, 50. What is the median number of miles?",
+        "options": [
+          "48.5",
+          "49",
+          "47",
+          "50"
+        ],
+        "correct_index": 0,
+        "explanation": "Put the data in order: 38, 42, 47, 50, 55, 61. The count is even, so average the two middle values: $(47+50)/2=48.5$. Picking 47 or 50 uses only one middle value.",
+        "misconceptions": [
+          "Used the mean of all values (48.83 rounded) instead of the middle values.",
+          "Picked the third value only, not averaging the two middle values.",
+          "Picked the fourth value only, not averaging the two middle values."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(47+50)/2",
+          "options": [
+            "48.5",
+            "49",
+            "47",
+            "50"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-summaries-from-tables-graphs",
+        "prompt": "A table shows how many pets each of 10 families has. 0 pets: 3 families. 1 pet: 4 families. 2 pets: 3 families. What is the mean number of pets per family?",
+        "options": [
+          "1",
+          "1.5",
+          "0.9",
+          "3.3"
+        ],
+        "correct_index": 0,
+        "explanation": "Weight each value by its frequency: $0\\cdot3+1\\cdot4+2\\cdot3=10$ pets. There are 10 families, so the mean is $10/10=1$. Averaging only 0, 1 and 2 gives 1 too, but by chance; the count of families is what matters.",
+        "misconceptions": [
+          "Added the frequencies wrongly or rounded up the total.",
+          "Used a total that was off by one family's pets.",
+          "Divided the total of the frequencies by the number of values (3.3), ignoring weights."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(0*3+1*4+2*3)/10",
+          "options": [
+            "1",
+            "1.5",
+            "0.9",
+            "3.3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mode",
+        "prompt": "The shoe sizes sold in one hour were 8, 9, 9, 10, 8, 11, 12. Which statement is true?",
+        "options": [
+          "There are two modes: 8 and 9.",
+          "The mode is 9 only.",
+          "There is no mode.",
+          "The mode is 12."
+        ],
+        "correct_index": 0,
+        "explanation": "Both 8 and 9 appear two times. No other size appears more than once. So the data has two modes. Choosing only one ignores the tie.",
+        "misconceptions": [
+          "Ignored the tie and named only one of the most frequent values.",
+          "Thought that a tie means no mode.",
+          "Chose the largest value instead of the most frequent."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-missing-value-for-mean",
+        "prompt": "Maria's quiz scores in 3 weeks were 84, 90 and 78. She wants a mean of 85 after the fourth week. What score does she need in week four?",
+        "options": [
+          "88",
+          "85",
+          "91",
+          "76"
+        ],
+        "correct_index": 2,
+        "explanation": "Total needed: $85\\cdot4=340$. Known sum: $84+90+78=252$. Needed score: $340-252=88$.",
+        "misconceptions": [
+          "Chose a value too low after a slip in the total.",
+          "Just used the target mean as the needed score.",
+          "Subtracted the known sum from 85 times 3 instead of 4."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "85*4-(84+90+78)",
+          "options": [
+            "88",
+            "85",
+            "91",
+            "76"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-range",
+        "prompt": "A worker's weekly pay over 5 weeks was $520, $480, $610, $450 and $575. By how much does the highest pay differ from the lowest?",
+        "options": [
+          "$160",
+          "$610",
+          "$130",
+          "$1,060"
+        ],
+        "correct_index": 0,
+        "explanation": "The range is largest minus smallest: $610-450=160$. The highest value alone is not the range.",
+        "misconceptions": [
+          "Gave the maximum value instead of subtracting.",
+          "Subtracted using the wrong low value, 480.",
+          "Added the highest and lowest values."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "610-450",
+          "options": [
+            "160",
+            "610",
+            "130",
+            "1060"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[3]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "b1e3261c31524fbdf28a69683ff2c555",
+    "batch": "0b897205-8d59-4d1f-a0f4-8d2982b7d57e",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

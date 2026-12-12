@@ -1,0 +1,221 @@
+{
+  "item": "obj-6-4",
+  "output": {
+    "title": "Sets, Subsets, and Venn Diagrams",
+    "description": "Describe sets, decide if they are subsets, equal or disjoint, and read or choose the right Venn diagram.",
+    "emoji": "🔵",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Set",
+        "definition": "A collection of items, called elements, written inside braces.",
+        "concept_slug": "math-set-notation"
+      },
+      {
+        "term": "Element",
+        "definition": "An item that belongs to a set, shown with the symbol $\\in$.",
+        "concept_slug": "math-set-notation"
+      },
+      {
+        "term": "Empty set",
+        "definition": "The set with no elements, written $\\{\\}$ or $\\varnothing$.",
+        "concept_slug": "math-set-notation"
+      },
+      {
+        "term": "Subset",
+        "definition": "Set A is a subset of B, written $A \\subseteq B$, if every element of A is also in B.",
+        "concept_slug": "math-subset-equal-sets"
+      },
+      {
+        "term": "Equal sets",
+        "definition": "Sets that have exactly the same elements, in any order.",
+        "concept_slug": "math-subset-equal-sets"
+      },
+      {
+        "term": "Disjoint sets",
+        "definition": "Sets that have no elements in common.",
+        "concept_slug": "math-disjoint-sets"
+      },
+      {
+        "term": "Venn diagram",
+        "definition": "A picture of circles inside a rectangle that shows how sets relate.",
+        "concept_slug": "math-venn-diagram-basics"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Sets and set notation",
+        "text": "A **set** is a collection of items. The items are called **elements**. We write a set inside braces $\\{\\ \\}$.\n\nThere are two ways to write a set:\n1. **Roster form** lists the elements: $A=\\{2,4,6,8\\}$.\n2. **Description form** says a rule: $A=\\{\\text{even numbers from 2 to 8}\\}$.\n\nThe symbol $\\in$ means \"is an element of\". So $4\\in A$ and $5\\notin A$. Order does not matter, and repeats are not counted: $\\{1,2,2,3\\}$ is the same as $\\{3,1,2\\}$.\n\nThe **empty set** has no elements. It is written $\\{\\}$ or $\\varnothing$. Do not write $\\{\\varnothing\\}$, because that set has one element."
+      },
+      {
+        "kind": "explanation",
+        "title": "Subsets and equal sets",
+        "text": "Set A is a **subset** of B, written $A\\subseteq B$, if every element of A is also in B.\n\nTo check:\n1. Take each element of A.\n2. See if it is in B.\n3. If all are in B, A is a subset. One miss means it is not.\n\nEvery set is a subset of itself, and the empty set is a subset of every set. A **proper subset** ($A\\subset B$) is a subset that is not equal to B.\n\nTwo sets are **equal** if they have exactly the same elements. Equal means $A\\subseteq B$ and $B\\subseteq A$.\n\nA set with $n$ elements has $2^n$ subsets. To list them, go by size: none, one element, two elements, and so on."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Listing subsets",
+        "text": "List all subsets of $\\{a,b,c\\}$.\n\n1. Size 0: $\\{\\}$.\n2. Size 1: $\\{a\\},\\{b\\},\\{c\\}$.\n3. Size 2: $\\{a,b\\},\\{a,c\\},\\{b,c\\}$.\n4. Size 3: $\\{a,b,c\\}$.\n\nCount: $1+3+3+1=8=2^3$. There are 8 subsets. On the TI-30XS, press 2, then the $x^y$ key (^), then 3, then enter, to check 8."
+      },
+      {
+        "kind": "explanation",
+        "title": "Disjoint sets",
+        "text": "Two sets are **disjoint** if they have no element in common.\n\n1. Take the elements of the first set.\n2. Look for any of them in the second set.\n3. If none appear, the sets are disjoint. If even one is shared, they are not.\n\nFor described sets, think about whether any item could be in both. Odd numbers and even numbers are disjoint. The empty set is disjoint from every set."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Testing relationships",
+        "text": "Let $A=\\{1,3,5\\}$, $B=\\{1,2,3,4,5\\}$, $C=\\{6,7\\}$, $D=\\{5,3,1\\}$.\n\n- $A\\subseteq B$? 1, 3, 5 are all in B. Yes.\n- $B\\subseteq A$? 2 is not in A. No.\n- $A=D$? Same elements, order ignored. Yes.\n- $A$ and $C$ disjoint? No shared element. Yes.\n- $B$ and $C$ disjoint? Yes, B has no 6 or 7."
+      },
+      {
+        "kind": "explanation",
+        "title": "Venn diagrams",
+        "text": "A **Venn diagram** uses a rectangle for all items being considered (the universal set) and circles for sets. The picture shows the relationship:\n\n1. **Subset:** the circle for A is drawn fully inside the circle for B.\n2. **Overlap:** two circles cross. The shared region holds the common elements.\n3. **Disjoint:** two circles are apart and do not touch.\n4. **Equal sets:** one circle serves for both, since they hold the same elements.\n\nTo read a diagram, ask whether one circle sits inside another (subset), whether they touch (overlap), or whether they are separate (disjoint). To draw one from words, \"all dogs are animals\" gives dogs inside animals; \"no cats are dogs\" gives separate circles; \"some students work\" gives overlapping circles."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Choosing the diagram",
+        "text": "Which diagram fits: $P=$ {squares}, $Q=$ {rectangles}, $R=$ {circles}?\n\n1. Every square is a rectangle, so $P\\subseteq Q$: P inside Q.\n2. No circle is a rectangle, so R is disjoint from Q.\n3. R is also disjoint from P.\n\nDraw P inside Q, and R as a separate circle outside Q."
+      },
+      {
+        "kind": "real_world",
+        "title": "Course sign-ups",
+        "text": "A gym offers yoga $Y=\\{\\text{Ana, Ben, Cy}\\}$ and boxing $B=\\{\\text{Dee, Eli}\\}$. No name appears in both, so the groups are disjoint, and the room-booking diagram uses separate circles. If Ben also joined boxing, the circles would overlap at Ben."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Relationships side by side",
+        "text": "| Relationship | Meaning | Venn picture |\n|---|---|---|\n| Subset $A\\subseteq B$ | All of A is in B | A circle inside B |\n| Equal $A=B$ | Same elements | One circle |\n| Overlapping | Some shared, some not | Circles cross |\n| Disjoint | Nothing shared | Circles apart |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Thinking order or repeats matter.** $\\{1,2\\}=\\{2,1,1\\}$. Compare elements only.\n- **Mixing up $\\in$ and $\\subseteq$.** $\\in$ links an element to a set; $\\subseteq$ links two sets. $2\\in\\{1,2\\}$ but $\\{2\\}\\subseteq\\{1,2\\}$.\n- **Forgetting $\\{\\}$ and the set itself when listing subsets.** Both always count.\n- **Calling overlapping sets disjoint** when they share just one element.\n- **Writing $\\{\\varnothing\\}$ for the empty set.** It has one element."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Subset means every element of A is in B; disjoint means no element is shared. Venn circles show these: inside, crossing, or apart."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A set is written in braces by listing or describing; $\\in$ marks elements.\n- The empty set has no elements.\n- $A\\subseteq B$ if all of A is in B; equal sets have the same elements.\n- A set with $n$ elements has $2^n$ subsets.\n- Disjoint sets share nothing.\n- Venn diagrams: nested for subset, crossing for overlap, apart for disjoint."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-set-notation",
+        "prompt": "Let $A=\\{2,4,6,8\\}$. Which statement is true?",
+        "options": [
+          "$4\\in A$",
+          "$\\{4\\}\\in A$",
+          "$5\\in A$",
+          "$A=\\{4\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "4 is listed in A, so $4\\in A$. The set $\\{4\\}$ is not an element of A, so the second option is wrong.",
+        "misconceptions": [
+          "Treated a subset as an element",
+          "Thought 5 fits the even-number pattern",
+          "Thought A has only one element"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "How many subsets does $\\{x,y,z,w\\}$ have?",
+        "options": [
+          "8",
+          "16",
+          "4",
+          "15"
+        ],
+        "correct_index": 1,
+        "explanation": "A set with 4 elements has $2^4=16$ subsets, including $\\{\\}$ and the set itself. 15 leaves out one of these.",
+        "misconceptions": [
+          "Used $2^3$",
+          "Left out the empty set or the set itself",
+          "Counted the elements only"
+        ],
+        "verify": {
+          "expression": "2**4",
+          "options": [
+            "8",
+            "16",
+            "4",
+            "15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "Let $A=\\{1,2,3\\}$ and $B=\\{3,2,1,1\\}$. Which describes A and B?",
+        "options": [
+          "A is a proper subset of B",
+          "They are disjoint",
+          "They are equal",
+          "B is a proper subset of A"
+        ],
+        "correct_index": 2,
+        "explanation": "Both have exactly the elements 1, 2, 3. Order and repeats do not matter, so they are equal.",
+        "misconceptions": [
+          "Counted the repeated 1 as an extra element",
+          "Thought a different order means no shared elements",
+          "Counted the repeated 1 as an extra element in the other direction"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-disjoint-sets",
+        "prompt": "Which pair of sets is disjoint?",
+        "options": [
+          "$\\{1,2,3\\}$ and $\\{3,4,5\\}$",
+          "$\\{a,b\\}$ and $\\{b,c\\}$",
+          "even numbers and multiples of 3",
+          "$\\{1,3,5\\}$ and $\\{2,4,6\\}$"
+        ],
+        "correct_index": 3,
+        "explanation": "The odd and even lists share nothing. The first pair shares 3, and 6 is in both of the described sets.",
+        "misconceptions": [
+          "Missed the shared 3",
+          "Missed the shared b",
+          "Missed that 6 is even and a multiple of 3"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-diagram-basics",
+        "prompt": "All nurses are healthcare workers. Which Venn diagram shows this?",
+        "options": [
+          "Two separate circles",
+          "Two circles that cross",
+          "Nurses circle inside the healthcare workers circle",
+          "Healthcare workers circle inside the nurses circle"
+        ],
+        "correct_index": 2,
+        "explanation": "Every nurse is a healthcare worker, so nurses is a subset and is drawn inside. The reverse is false, since not every healthcare worker is a nurse.",
+        "misconceptions": [
+          "Showed them as disjoint",
+          "Showed only partial overlap",
+          "Reversed the subset direction"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "b15795dd5d2ebdd783dfd4f7c88b6872",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

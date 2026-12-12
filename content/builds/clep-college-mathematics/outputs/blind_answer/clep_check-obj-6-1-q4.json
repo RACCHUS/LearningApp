@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-1-q4",
+  "output": {
+    "answer_index": 2,
+    "reason": "The rule is 'for every employee x, x has a badge and x has a key'. Its negation is 'some employee lacks a badge or lacks a key', which is option 2. Option 0 is too strong (it requires lacking both), option 1 is the rule with 'no' in place of 'every' and a wrong connective, and option 3 says every employee fails, which is also not the negation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f4498b3c63003eb7695f4cf045547c2e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

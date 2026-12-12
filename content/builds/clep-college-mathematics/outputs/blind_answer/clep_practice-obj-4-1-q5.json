@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-1-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The raise of $3 is 4% of her old hourly pay P, so 0.04P = 3, and P = 3 ÷ 0.04 = $75. Option 0 gives this step and result. Option 1 multiplies instead of dividing, option 2 divides by 4 rather than 0.04, and option 3 multiplies by 4, so they are all wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8aa4bc18c58e55e95d9396f8aeae1ca5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

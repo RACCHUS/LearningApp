@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph is in hundreds, and the Saturday bar reaches the 150 line, so 150 hundreds = 150 × 100 = 15,000 tickets. Option 0 is correct; option 2 (1,500) is off by a factor of ten, and options 1 and 3 ignore the 'in hundreds' scale."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "716880b969bd4b90d3835e7b08a9a760",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

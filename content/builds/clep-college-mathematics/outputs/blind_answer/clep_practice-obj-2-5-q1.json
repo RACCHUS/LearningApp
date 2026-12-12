@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "P(A|B) = P(A and B) / P(B) = 0.12 / 0.30 = 0.40, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a711a5849fca37c92840852979139790",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

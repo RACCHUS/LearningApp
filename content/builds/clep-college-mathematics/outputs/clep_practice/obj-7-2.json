@@ -1,0 +1,156 @@
+{
+  "item": "obj-7-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "Maria writes $7+(3+9)=(7+3)+9$. Which property does this show?",
+        "options": [
+          "Associative property of addition",
+          "Commutative property of addition",
+          "Distributive property",
+          "Identity property of addition"
+        ],
+        "correct_index": 0,
+        "explanation": "The numbers stay in the same order, but the grouping changes. That is the associative property. The commutative property would change the order of the numbers, not the grouping.",
+        "misconceptions": [
+          "Confuses the change of order with the change of grouping.",
+          "Thinks any rule with parentheses is the distributive property.",
+          "Confuses regrouping with adding zero."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "What is the multiplicative inverse of $-\\frac{2}{5}$?",
+        "options": [
+          "$-\\frac{5}{2}$",
+          "$\\frac{5}{2}$",
+          "$\\frac{2}{5}$",
+          "$-1$"
+        ],
+        "correct_index": 0,
+        "explanation": "The inverse is the number that gives product 1. Since $-\\frac{2}{5}\\cdot\\left(-\\frac{5}{2}\\right)=1$, the answer is $-\\frac{5}{2}$. The value $\\frac{2}{5}$ is the additive inverse, not the multiplicative one.",
+        "misconceptions": [
+          "Flips the fraction but changes the sign, which gives a product of -1.",
+          "Finds the additive inverse instead.",
+          "Confuses the inverse with the number -1."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "A worker checks whether order matters. Which statement is true for all real numbers $a$ and $b$?",
+        "options": [
+          "$a+b=b+a$",
+          "$a-b=b-a$",
+          "$a\\div b=b\\div a$",
+          "$a-(b-c)=(a-b)-c$"
+        ],
+        "correct_index": 0,
+        "explanation": "Addition is commutative, so $a+b=b+a$. Subtraction and division are not. For example, $5-2=3$ but $2-5=-3$. Regrouping subtraction also fails: $8-(4-2)=6$, but $(8-4)-2=2$.",
+        "misconceptions": [
+          "Assumes subtraction can be reordered.",
+          "Assumes division can be reordered.",
+          "Assumes subtraction is associative."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "A shop sells 3 shirts at $12 each and 2 hats at $9 each, with a $6 coupon. Which expression gives the total cost, and what is the value of $3\\cdot 12+2\\cdot 9-6$?",
+        "options": [
+          "$48$",
+          "$30$",
+          "$84$",
+          "$57$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply first: $36+18=54$. Then subtract 6 to get 48. Working left to right with no order of operations gives a wrong answer such as 84.",
+        "misconceptions": [
+          "Subtracts the coupon before adding the hats, then misapplies the steps.",
+          "Subtracts the coupon from only part of the total.",
+          "Adds left to right without multiplying first: $(3+12)\\cdot(2+9)$ style errors give much larger values."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3*12+2*9-6",
+          "options": [
+            "48",
+            "30",
+            "84",
+            "57"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "What is the value of $48\\div 6\\cdot 2+3^2$?",
+        "options": [
+          "$25$",
+          "$13$",
+          "$20$",
+          "$17$"
+        ],
+        "correct_index": 0,
+        "explanation": "Exponent first: $3^2=9$. Then divide and multiply left to right: $48\\div 6=8$, and $8\\cdot 2=16$. Finally $16+9=25$. Doing $6\\cdot 2$ first gives 4 and the wrong total 13.",
+        "misconceptions": [
+          "Multiplies 6 by 2 before dividing, so gets 4+9.",
+          "Uses 3·2=6 instead of $3^2$, then gets 22 or similar.",
+          "Adds before the exponent step is complete."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "48/6*2+3**2",
+          "options": [
+            "25",
+            "13",
+            "20",
+            "17"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Which expression is an irrational number?",
+        "options": [
+          "$\\frac{1}{2}+\\sqrt{3}$",
+          "$\\sqrt{3}\\cdot\\sqrt{3}$",
+          "$\\sqrt{3}-\\sqrt{3}$",
+          "$\\sqrt{3}\\div\\sqrt{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "A rational number plus an irrational number is always irrational, so $\\frac{1}{2}+\\sqrt{3}$ is irrational. The other three simplify to 3, 0 and 1, which are rational. Two irrational numbers can combine to a rational number.",
+        "misconceptions": [
+          "Thinks an irrational times itself stays irrational; it equals 3.",
+          "Thinks subtracting irrational numbers is irrational; it equals 0.",
+          "Thinks dividing irrational numbers is irrational; it equals 1."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "d6188b6d7d7f4617cb4e268e45da4186",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

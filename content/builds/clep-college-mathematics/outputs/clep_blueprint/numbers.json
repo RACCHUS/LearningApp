@@ -1,0 +1,85 @@
+{
+  "item": "numbers",
+  "output": {
+    "domain": "Numbers",
+    "description": "Classify and work with real numbers, use basic number theory, measure and convert quantities, use absolute value, and apply these skills to word problems and real situations. This domain is about 10% of the CLEP College Mathematics exam.",
+    "objectives": [
+      {
+        "title": "Sort numbers into integers, rational, irrational and real numbers",
+        "description": "Decide whether a number such as a fraction, a decimal, a square root or pi is an integer, rational or irrational, and place it in the real number system. Questions may be direct, or may ask you to judge a statement about a group of numbers.",
+        "importance": "core",
+        "support": [
+          "F1"
+        ]
+      },
+      {
+        "title": "Use the properties of operations on real numbers",
+        "description": "Apply properties such as commutative, associative, distributive, identity and inverse, and the order of operations, to integers and other real numbers. Also decide what kind of number results when you add, subtract, multiply or divide rational and irrational numbers.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F5"
+        ]
+      },
+      {
+        "title": "Find factors and test divisibility, and tell odd from even",
+        "description": "List the factors and multiples of a whole number, use divisibility rules, and reason about odd and even results of sums and products. The exam includes both quick checks and problems that ask you to reason about any integer.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F5"
+        ]
+      },
+      {
+        "title": "Identify primes and write a number as a product of primes",
+        "description": "Tell prime from composite numbers and write any whole number as its unique product of primes (the fundamental theorem of arithmetic). Use prime factorizations to answer questions about factors, common factors and common multiples, including in word problems.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F5"
+        ]
+      },
+      {
+        "title": "Find and use the absolute value of a number",
+        "description": "Find the absolute value of a number or expression, and read it as the distance from zero or between two numbers on a number line. Use it in simple real situations such as differences in temperature or elevation.",
+        "importance": "recommended",
+        "support": [
+          "F4",
+          "F5"
+        ]
+      },
+      {
+        "title": "Write and compute with numbers in scientific notation",
+        "description": "Change numbers between standard form and scientific notation, and multiply, divide and compare them, with or without the built-in TI-30XS calculator. Apply this to very large or very small real-world quantities.",
+        "importance": "core",
+        "support": [
+          "F3",
+          "F5"
+        ]
+      },
+      {
+        "title": "Convert units and report measurements with sensible precision",
+        "description": "Convert between units in the same system and between systems, including rates and squared or cubed units, using conversion factors. Round results to a precision that fits the measurement, and solve measurement word problems with the built-in calculator when helpful.",
+        "importance": "core",
+        "support": [
+          "F3",
+          "F5"
+        ]
+      }
+    ],
+    "notes": "F3 'numerical precision' is not defined further; it is treated here as rounding and reporting answers to a sensible place or number of significant digits, and a reviewer should confirm how deep this goes. Absolute value (F4) is limited to numbers and simple expressions; absolute value equations and inequalities may belong to an algebra domain. Use of the built-in TI-30XS calculator (C3) is folded into the scientific notation and measurement objectives instead of being taught on its own."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "pack": "clep_blueprint",
+    "pack_version": 1,
+    "fingerprint": "31f1306b9163b65c0eb54c27f39ff0e8",
+    "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

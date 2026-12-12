@@ -1,0 +1,63 @@
+{
+  "item": "obj-6-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-logical-equivalence",
+        "prompt": "A manager says: \"It is not true that the report is late or the data is wrong.\" Which statement says the same thing?",
+        "options": [
+          "The report is not late, and the data is not wrong.",
+          "The report is not late, or the data is not wrong.",
+          "The report is late, and the data is wrong.",
+          "If the report is late, then the data is wrong."
+        ],
+        "correct_index": 0,
+        "explanation": "By De Morgan's law, $\\sim(p\\lor q)\\equiv\\sim p\\land\\sim q$. So both parts must be false: the report is not late and the data is not wrong. The tempting wrong option keeps \"or\", which forgets to swap or to and.",
+        "misconceptions": [
+          "Negated each part but kept \"or\" instead of swapping to \"and\".",
+          "Dropped the negation and changed the connective to \"and\".",
+          "Replaced the negated disjunction with a conditional, which is not equivalent."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-argument-forms",
+        "prompt": "Premises: \"If the power is out, the lights are off.\" \"The lights are not off.\" Which conclusion must follow?",
+        "options": [
+          "The power is not out.",
+          "The power is out.",
+          "The lights are off.",
+          "Nothing must follow."
+        ],
+        "correct_index": 0,
+        "explanation": "This is modus tollens: if $p\\to q$ and $\\sim q$, then $\\sim p$. The lights are not off, so the power cannot be out. Choosing \"the power is out\" mistakes the form for modus ponens.",
+        "misconceptions": [
+          "Treated the argument as modus ponens and ignored the negation of the second premise.",
+          "Contradicted the second premise directly.",
+          "Thought a false conclusion part means no conclusion can be drawn."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "137790c862c93cf6c9603bc79ea0d424",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

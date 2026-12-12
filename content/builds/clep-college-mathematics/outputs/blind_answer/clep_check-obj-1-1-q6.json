@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-1-q6",
+  "output": {
+    "answer_index": 2,
+    "reason": "The problem says f is below g from -2 up to 3, including -2 (where they touch) but not 3. So f(x) ≤ g(x) holds on the half-open interval [-2, 3), which is option 2. No other option matches both endpoint conditions."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4a3eaa27f2113193f4a397c025d03e7a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

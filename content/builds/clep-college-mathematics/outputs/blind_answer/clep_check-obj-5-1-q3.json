@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "When two lines cross, vertically opposite angles are equal and adjacent angles are supplementary. If one angle is 90°, its adjacent angles are each 90°, and the opposite angle is also 90°, so all four angles are 90°. Option 0 must be true. Option 1 is false because no 45° angles arise. Option 2 is false because crossing lines do not form 180° angles. Option 3 is false because crossing lines intersect, so they are not parallel."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8c5521922041d1e28736a743acac20e6",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

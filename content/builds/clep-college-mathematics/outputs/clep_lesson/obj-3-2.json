@@ -1,0 +1,207 @@
+{
+  "item": "obj-3-2",
+  "output": {
+    "title": "Reading Circle Graphs and Finding Amounts",
+    "description": "You will be able to read the percent shown by each part of a circle graph, find a missing share, and turn percents into amounts or amounts into totals.",
+    "emoji": "🥧",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "circle graph",
+        "definition": "A circle cut into slices that shows how a whole is split into parts, also called a pie chart.",
+        "concept_slug": "math-read-circle-graph"
+      },
+      {
+        "term": "sector",
+        "definition": "One slice of a circle graph, which stands for one part of the whole.",
+        "concept_slug": "math-read-circle-graph"
+      },
+      {
+        "term": "missing share",
+        "definition": "The percent of a slice not labeled, found by subtracting the other percents from 100%.",
+        "concept_slug": "math-read-circle-graph"
+      },
+      {
+        "term": "total (whole)",
+        "definition": "The amount that the whole circle stands for, which is 100% of the data.",
+        "concept_slug": "math-circle-graph-amounts"
+      },
+      {
+        "term": "part amount",
+        "definition": "The actual number a sector stands for, found by multiplying the total by the sector's percent.",
+        "concept_slug": "math-circle-graph-amounts"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Reading a circle graph",
+        "text": "A **circle graph** (pie chart) shows a whole split into parts. Each slice is called a **sector**. A bigger slice means a bigger share.\n\nThe whole circle is $100\\%$, so all the sector percents add up to $100\\%$.\n\nTo read a graph:\n1. Find the sector and read its percent label.\n2. To compare two sectors, look at which percent is larger, or subtract them to find how many points apart they are.\n3. To find a **missing share**, add the known percents and subtract the sum from $100\\%$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding a missing share",
+        "text": "A graph shows how a family spends its money: rent $35\\%$, food $20\\%$, transport $15\\%$, savings $10\\%$, and other (no label).\n\n1. Add the known shares: $35+20+15+10=80$.\n2. Subtract from 100: $100-80=20$.\n\nAnswer: Other is $20\\%$. Rent is $35-20=15$ percentage points larger than food."
+      },
+      {
+        "kind": "explanation",
+        "title": "Turning percents into amounts",
+        "text": "A circle graph often comes with a **total**. Then a sector's percent tells you its real amount.\n\n**Part from the whole:**\n1. Change the percent to a decimal (move the point two places left): $35\\%=0.35$.\n2. Multiply: part $=$ total $\\times$ decimal.\n\n**Whole from a part:**\n1. Change the percent to a decimal.\n2. Divide: total $=$ part $\\div$ decimal.\n\nFor comparisons, find each amount first, then subtract or compare. Or subtract the percents first, then take that percent of the total. Both ways give the same answer."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Part from the total",
+        "text": "A school has 1,200 students. A circle graph shows $45\\%$ ride the bus. How many ride the bus?\n\n1. $45\\%=0.45$.\n2. $1200\\times0.45=540$.\n\nOn the TI-30XS press: 1200 × 0.45 enter.\n\nAnswer: 540 students."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Whole from a part, then a comparison",
+        "text": "In a survey graph, $18\\%$ chose tea, and 90 people chose tea. Coffee was $42\\%$. How many more chose coffee than tea?\n\n1. Find the total: $90\\div0.18=500$.\n2. Coffee: $500\\times0.42=210$.\n3. Difference: $210-90=120$.\n\nCheck: $42-18=24$ points, and $0.24\\times500=120$.\n\nAnswer: 120 more people chose coffee."
+      },
+      {
+        "kind": "real_world",
+        "title": "A monthly budget",
+        "text": "Maria earns $\\$2{,}500$ a month. Her budget graph shows $30\\%$ for rent, $12\\%$ for food, and $8\\%$ for a car. The rest is savings. Savings is $100-30-12-8=50\\%$. That is $2500\\times0.50=\\$1{,}250$. Rent alone is $2500\\times0.30=\\$750$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Which step to use",
+        "text": "| You know | You want | Do this |\n|---|---|---|\n| All but one percent | Missing percent | $100\\%-$ sum of others |\n| Total and percent | Part amount | total $\\times$ decimal |\n| Part amount and percent | Total | part $\\div$ decimal |\n| Two percents and total | How much more | (percent difference) $\\times$ total |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Forgetting to convert the percent.** Using $35$ instead of $0.35$ gives a huge answer. Move the point two places left first.\n- **Multiplying when you should divide.** If the amount is a part and you want the total, divide. Check that the total is bigger than the part.\n- **Percents not adding to 100.** If your missing share is negative or the sum is off, re-add.\n- **Mixing up points and percent.** $42\\%$ minus $18\\%$ is $24$ percentage points, which is $24\\%$ of the total, not of the smaller part."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The whole circle is $100\\%$, so a missing share is $100\\%$ minus the rest. Multiply the total by the decimal to get a part, and divide a part by the decimal to get the total."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A circle graph splits a whole into sectors that add to $100\\%$.\n- Missing share $=100\\%-$ the known shares.\n- Part $=$ total $\\times$ percent as a decimal.\n- Total $=$ part $\\div$ percent as a decimal.\n- For comparisons, find the amounts and subtract, or subtract percents and use the total."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-read-circle-graph",
+        "prompt": "A circle graph shows $40\\%$ red, $25\\%$ blue, $15\\%$ green, and the rest yellow. What percent is yellow?",
+        "options": [
+          "$20\\%$",
+          "$80\\%$",
+          "$25\\%$",
+          "$10\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Add 40+25+15=80, then 100-80=20. Choosing 80% stops after adding and forgets to subtract from 100.",
+        "misconceptions": [
+          "Gave the sum of the known shares",
+          "Copied the blue share",
+          "Subtracted incorrectly"
+        ],
+        "verify": {
+          "expression": "100-(40+25+15)",
+          "options": [
+            "20",
+            "80",
+            "25",
+            "10"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A town has 8,000 voters. A circle graph shows $35\\%$ voted for Option A. How many voted for Option A?",
+        "options": [
+          "2,800",
+          "280",
+          "2,285",
+          "8,035"
+        ],
+        "correct_index": 0,
+        "explanation": "$8000\\times0.35=2800$. Using 0.035 or forgetting to convert the percent gives wrong sizes.",
+        "misconceptions": [
+          "Moved the decimal point one place too far",
+          "Subtracted 35 from 8000 in the wrong way",
+          "Added 35 to the total"
+        ],
+        "verify": {
+          "expression": "8000*Rational(35,100)",
+          "options": [
+            "2800",
+            "280",
+            "2285",
+            "8035"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "On a circle graph, $12\\%$ of a company's workers drive trucks, and that is 30 workers. How many workers does the company have?",
+        "options": [
+          "250",
+          "3.6",
+          "360",
+          "42"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide the part by the decimal: $30\\div0.12=250$. Multiplying gives 3.6, which is smaller than the part and cannot be the total.",
+        "misconceptions": [
+          "Multiplied 30 by 0.12",
+          "Multiplied 30 by 12",
+          "Added 12 to 30"
+        ],
+        "verify": {
+          "expression": "30/Rational(12,100)",
+          "options": [
+            "250",
+            "Rational(18,5)",
+            "360",
+            "42"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A graph of 600 shoppers shows $38\\%$ bought shoes and $23\\%$ bought hats. How many more bought shoes than hats?",
+        "options": [
+          "90",
+          "15",
+          "228",
+          "138"
+        ],
+        "correct_index": 0,
+        "explanation": "The difference is $38-23=15$ points, and $0.15\\times600=90$. Choosing 15 leaves the answer as a percent instead of a number of shoppers.",
+        "misconceptions": [
+          "Gave the percent difference as a count",
+          "Found only the shoe amount",
+          "Found only the hat amount"
+        ],
+        "verify": {
+          "expression": "600*Rational(38-23,100)",
+          "options": [
+            "90",
+            "15",
+            "228",
+            "138"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "4db2446a816b31b7a19e4e209a76a40f",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

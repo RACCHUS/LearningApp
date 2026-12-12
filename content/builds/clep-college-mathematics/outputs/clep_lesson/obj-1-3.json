@@ -1,0 +1,535 @@
+{
+  "item": "obj-1-3",
+  "output": {
+    "title": "Evaluating Functions in Any Form",
+    "description": "You will be able to find outputs like f(3) from a formula, table, graph, or words, including piecewise rules, and explain what they mean.",
+    "emoji": "🧮",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Function",
+        "definition": "A rule that gives each input exactly one output.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "Domain",
+        "definition": "The set of all allowed inputs.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "Range",
+        "definition": "The set of outputs the function actually produces.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "Vertical Line Test",
+        "definition": "A graph is a function if no vertical line touches it more than once.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "f(a)",
+        "definition": "The output of the function f when the input is a.",
+        "concept_slug": "alg-function-evaluation"
+      },
+      {
+        "term": "Piecewise function",
+        "definition": "A function that uses different formulas on different intervals of inputs.",
+        "concept_slug": "math-piecewise-functions"
+      },
+      {
+        "term": "Intercept",
+        "definition": "A point where a graph crosses an axis; the y-intercept is the output when the input is 0.",
+        "concept_slug": "math-function-context-meaning"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What is a function?",
+        "text": "A **function** takes an input $x$ and gives exactly one output $y$. The set of allowed inputs is the **domain**. The set of outputs is the **range**.\n\nThe same input can never give two different outputs. Two different inputs may give the same output, and that is fine.\n\n**Vertical Line Test** for a graph:\n1. Imagine a vertical line at any $x$ value.\n2. If every such line touches the graph at most once, it is a function.\n3. If some vertical line touches it twice, it is not a function.\n\nA circle fails the test. A line that is not vertical passes."
+      },
+      {
+        "kind": "explanation",
+        "title": "Evaluating f(a) and solving f(x) = c",
+        "text": "The notation $f(a)$ means the output when the input is $a$. It does not mean $f$ times $a$.\n\nTo evaluate:\n1. Replace every $x$ with the input, inside parentheses.\n2. Do the arithmetic in the usual order.\n\nParentheses matter with negatives. For $f(x)=x^2$, $f(-3)=(-3)^2=9$, not $-9$.\n\nTo solve $f(x)=c$ (find the input for a given output):\n1. Set the formula equal to $c$.\n2. Solve for $x$.\n3. Check that each answer is in the domain.\n\n**Calculator (TI-30XS):** for $\\sqrt{49}$ press 2nd, $x^2$, 49, ENTER. For $2^5$ press 2, ^, 5, ENTER. For $\\log(1000)$ press LOG, 1000, ENTER. For $\\ln(e^2)$ press LN, then 2nd, LN (the $e^x$ key), 2, ENTER. Always close brackets."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Evaluate and solve with a formula",
+        "text": "Let $f(x)=2x^2-3x+1$.\n\n**Find $f(-2)$.**\n1. Substitute: $2(-2)^2-3(-2)+1$.\n2. Square first: $2(4)+6+1$.\n3. Add: $8+6+1=15$.\n\nSo $f(-2)=15$.\n\n**Solve $f(x)=6$.**\n1. $2x^2-3x+1=6$, so $2x^2-3x-5=0$.\n2. Factor: $(2x-5)(x+1)=0$.\n3. $x=\\tfrac52$ or $x=-1$.\n\nBoth are allowed since the domain is all real numbers."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Radical, exponential, log outputs",
+        "text": "Let $g(x)=3\\cdot 2^x+\\log(x)$. Find $g(10)$.\n1. $2^{10}=1024$ (keys: 2, ^, 10, ENTER).\n2. $3\\cdot1024=3072$.\n3. $\\log(10)=1$.\n4. $g(10)=3072+1=3073$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Reading tables and graphs",
+        "text": "**Table:** find the input in the x column and read the output beside it.\n\n**Graph:** to find $f(a)$:\n1. Find $x=a$ on the horizontal axis.\n2. Go straight up or down to the curve.\n3. Read the height on the vertical axis.\n\nIf the point is between grid lines, estimate to the nearest reasonable value, such as 3.5. A **verbal rule** works the same way: \"double the input, then subtract 1\" means $f(x)=2x-1$.\n\nTo find which input gives a certain output, go the other way: start at the height, move across to the curve, then read the $x$ value."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Table lookup",
+        "text": "Table: $x=1,2,3,4$ gives $f(x)=5,8,13,20$.\n1. $f(3)$: find 3 in the x row. The output is 13.\n2. For $f(x)=8$: find 8 in the output row. The input is $x=2$.\n3. $f(4)-f(1)=20-5=15$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Piecewise functions",
+        "text": "A **piecewise function** uses different formulas for different intervals of inputs.\n\nTo evaluate:\n1. Look at the input.\n2. Find which interval it belongs to. Watch $<$ versus $\\le$.\n3. Use only that formula.\n\nTiered rates, such as a phone plan with a different price after some amount, are piecewise."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Piecewise evaluation",
+        "text": "$$h(x)=\\begin{cases}x+4 & x<2\\\\ 3x-1 & x\\ge 2\\end{cases}$$\nFind $h(1)$, $h(2)$, $h(5)$.\n1. $1<2$, so $h(1)=1+4=5$.\n2. $2\\ge2$, so $h(2)=3(2)-1=5$.\n3. $5\\ge2$, so $h(5)=3(5)-1=14$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Meaning in context",
+        "text": "In a real situation, the input is the quantity you choose or start with. The output is the result. Always name both and give units.\n\nExample: $f(3)=40$ with $f(t)$ = miles driven after $t$ hours means: after 3 hours, the car has driven 40 miles.\n\nThe y-intercept is the output when the input is 0, the starting amount. Where a graph goes up, the output increases as the input grows. Where it goes down, the output decreases."
+      },
+      {
+        "kind": "real_world",
+        "title": "A tiered electric bill",
+        "text": "A utility charges $\\$0.10$ per kWh for the first 500 kWh and $\\$0.15$ for each kWh after that. The bill is $C(x)=0.10x$ for $x\\le500$ and $C(x)=50+0.15(x-500)$ for $x>500$. For 700 kWh: $700>500$, so $C(700)=50+0.15(200)=80$. The bill is $\\$80$. So $C(700)=80$ means using 700 kWh costs $\\$80$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Forms of a function",
+        "text": "| Form | How to find f(a) | Watch for |\n|---|---|---|\n| Formula | Substitute $a$ for $x$ | Parentheses with negatives |\n| Table | Find $a$ in the input column | Use the right column |\n| Graph | Go to $x=a$, read the height | Estimates between gridlines |\n| Words | Turn the rule into steps | Order of steps |\n| Piecewise | Pick the interval, then use that formula | $<$ versus $\\le$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **$f(-3)$ for $x^2$ gives $-9$.** Wrong: the whole $-3$ is squared. Write $(-3)^2$.\n- **Reading $f(3)$ as $f\\cdot3$.** It means the output at input 3.\n- **Using the wrong piece.** Check the interval first, including the endpoints.\n- **Mixing up input and output when reading a graph.** Input is horizontal, output is vertical.\n- **Calling a sideways parabola a function.** It fails the Vertical Line Test.\n- **Leaving out units** when explaining $f(3)=40$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "A function gives exactly one output for each input, and $f(a)$ is that output. Find it by substituting, looking up, or reading a graph, using the right piece for a piecewise rule, and always say what it means with units."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A function gives one output per input; the Vertical Line Test checks a graph.\n- To find $f(a)$, replace $x$ with $a$ in parentheses.\n- To solve $f(x)=c$, set the formula equal to $c$, solve, and check the domain.\n- Tables and graphs give outputs by lookup; estimate between gridlines.\n- Piecewise: choose the interval first.\n- $f(3)=40$ is read as a sentence with units.\n- The TI-30XS evaluates roots, powers, log, and ln."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-function-definition",
+        "prompt": "Which description shows a graph that is NOT a function of $x$?",
+        "options": [
+          "A vertical line touches the graph at two points",
+          "Every vertical line touches the graph at one point",
+          "A horizontal line touches the graph at two points",
+          "The graph is a straight slanted line"
+        ],
+        "correct_index": 0,
+        "explanation": "If a vertical line meets the graph twice, one input has two outputs, so it is not a function. A horizontal line touching twice is fine, because two inputs may share an output.",
+        "misconceptions": [
+          "Confused with correct case",
+          "Used the horizontal line test",
+          "Thought lines are not functions"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-evaluation",
+        "prompt": "If $f(x)=x^2-2x$, what is $f(-3)$?",
+        "options": [
+          "$15$",
+          "$3$",
+          "$-3$",
+          "$-15$"
+        ],
+        "correct_index": 0,
+        "explanation": "$(-3)^2-2(-3)=9+6=15$. Treating $(-3)^2$ as $-9$ gives $-9+6=-3$, and working out $9-6$ instead of $9+6$ gives $3$.",
+        "misconceptions": [
+          "Worked out $9-6$ instead of $9+6$",
+          "Treated $(-3)^2$ as $-9$",
+          "Made both terms negative"
+        ],
+        "verify": {
+          "expression": "(-3)**2-2*(-3)",
+          "options": [
+            "15",
+            "3",
+            "-3",
+            "-15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-function-evaluation",
+        "prompt": "For $f(x)=3x-4$, which input gives $f(x)=11$?",
+        "options": [
+          "$5$",
+          "$7$",
+          "$29$",
+          "$\\tfrac73$"
+        ],
+        "correct_index": 0,
+        "explanation": "$3x-4=11$ gives $3x=15$, so $x=5$. Choosing 29 means you evaluated $f(11)$ instead.",
+        "misconceptions": [
+          "Subtracted 4 instead of adding",
+          "Evaluated f(11) instead of solving",
+          "Added 4 then divided wrongly"
+        ],
+        "verify": {
+          "expression": "Rational(11+4,3)",
+          "options": [
+            "5",
+            "7",
+            "29",
+            "Rational(7,3)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-evaluate-from-table-graph",
+        "prompt": "A table gives $f(1)=5$, $f(2)=8$, $f(3)=13$, $f(4)=20$. What is $f(3)-f(2)$?",
+        "options": [
+          "$5$",
+          "$3$",
+          "$13$",
+          "$8$"
+        ],
+        "correct_index": 0,
+        "explanation": "$f(3)=13$ and $f(2)=8$, so the difference is $5$. Choosing 3 uses the inputs instead of the outputs.",
+        "misconceptions": [
+          "Subtracted inputs 3 and 2 then guessed",
+          "Used inputs 3-... mistaken",
+          "Gave only f(3)"
+        ],
+        "verify": {
+          "expression": "13-8",
+          "options": [
+            "5",
+            "3",
+            "13",
+            "8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-piecewise-functions",
+        "prompt": "$h(x)=x+4$ if $x<2$, and $h(x)=3x-1$ if $x\\ge2$. What is $h(2)$?",
+        "options": [
+          "$5$",
+          "$6$",
+          "$4$",
+          "$7$"
+        ],
+        "correct_index": 0,
+        "explanation": "Since $2\\ge2$, use $3x-1$: $3(2)-1=5$. Using $x+4$ gives 6, but 2 is not less than 2.",
+        "misconceptions": [
+          "Used the first formula",
+          "Dropped the minus",
+          "Mixed values"
+        ],
+        "verify": {
+          "expression": "3*2-1",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$C(m)$ is the cost in dollars of a taxi ride of $m$ miles, and $C(6)=21$. What does this mean?",
+        "options": [
+          "A 6-mile ride costs $\\$21$",
+          "A 21-mile ride costs $\\$6$",
+          "Each mile costs $\\$21$",
+          "The ride lasts 6 minutes"
+        ],
+        "correct_index": 0,
+        "explanation": "The input 6 is miles and the output 21 is dollars. Option two swaps input and output.",
+        "misconceptions": [
+          "Swapped input and output",
+          "Treated total as a per-mile rate",
+          "Made up a unit"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[1].text: TI-30XS: e^x is 2nd + LN",
+    "questions[1].explanation: explanation contradicted itself",
+    "questions[1].misconceptions: misconceptions matched to their options"
+  ],
+  "raw_output": {
+    "title": "Evaluating Functions in Any Form",
+    "description": "You will be able to find outputs like f(3) from a formula, table, graph, or words, including piecewise rules, and explain what they mean.",
+    "emoji": "🧮",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Function",
+        "definition": "A rule that gives each input exactly one output.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "Domain",
+        "definition": "The set of all allowed inputs.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "Range",
+        "definition": "The set of outputs the function actually produces.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "Vertical Line Test",
+        "definition": "A graph is a function if no vertical line touches it more than once.",
+        "concept_slug": "alg-function-definition"
+      },
+      {
+        "term": "f(a)",
+        "definition": "The output of the function f when the input is a.",
+        "concept_slug": "alg-function-evaluation"
+      },
+      {
+        "term": "Piecewise function",
+        "definition": "A function that uses different formulas on different intervals of inputs.",
+        "concept_slug": "math-piecewise-functions"
+      },
+      {
+        "term": "Intercept",
+        "definition": "A point where a graph crosses an axis; the y-intercept is the output when the input is 0.",
+        "concept_slug": "math-function-context-meaning"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What is a function?",
+        "text": "A **function** takes an input $x$ and gives exactly one output $y$. The set of allowed inputs is the **domain**. The set of outputs is the **range**.\n\nThe same input can never give two different outputs. Two different inputs may give the same output, and that is fine.\n\n**Vertical Line Test** for a graph:\n1. Imagine a vertical line at any $x$ value.\n2. If every such line touches the graph at most once, it is a function.\n3. If some vertical line touches it twice, it is not a function.\n\nA circle fails the test. A line that is not vertical passes."
+      },
+      {
+        "kind": "explanation",
+        "title": "Evaluating f(a) and solving f(x) = c",
+        "text": "The notation $f(a)$ means the output when the input is $a$. It does not mean $f$ times $a$.\n\nTo evaluate:\n1. Replace every $x$ with the input, inside parentheses.\n2. Do the arithmetic in the usual order.\n\nParentheses matter with negatives. For $f(x)=x^2$, $f(-3)=(-3)^2=9$, not $-9$.\n\nTo solve $f(x)=c$ (find the input for a given output):\n1. Set the formula equal to $c$.\n2. Solve for $x$.\n3. Check that each answer is in the domain.\n\n**Calculator (TI-30XS):** for $\\sqrt{49}$ press 2nd, $x^2$, 49, ENTER. For $2^5$ press 2, ^, 5, ENTER. For $\\log(1000)$ press LOG, 1000, ENTER. For $\\ln(e^2)$ press LN, then 2nd, ÷ (the $e^x$ key), 2, ENTER. Always close brackets."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Evaluate and solve with a formula",
+        "text": "Let $f(x)=2x^2-3x+1$.\n\n**Find $f(-2)$.**\n1. Substitute: $2(-2)^2-3(-2)+1$.\n2. Square first: $2(4)+6+1$.\n3. Add: $8+6+1=15$.\n\nSo $f(-2)=15$.\n\n**Solve $f(x)=6$.**\n1. $2x^2-3x+1=6$, so $2x^2-3x-5=0$.\n2. Factor: $(2x-5)(x+1)=0$.\n3. $x=\\tfrac52$ or $x=-1$.\n\nBoth are allowed since the domain is all real numbers."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Radical, exponential, log outputs",
+        "text": "Let $g(x)=3\\cdot 2^x+\\log(x)$. Find $g(10)$.\n1. $2^{10}=1024$ (keys: 2, ^, 10, ENTER).\n2. $3\\cdot1024=3072$.\n3. $\\log(10)=1$.\n4. $g(10)=3072+1=3073$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Reading tables and graphs",
+        "text": "**Table:** find the input in the x column and read the output beside it.\n\n**Graph:** to find $f(a)$:\n1. Find $x=a$ on the horizontal axis.\n2. Go straight up or down to the curve.\n3. Read the height on the vertical axis.\n\nIf the point is between grid lines, estimate to the nearest reasonable value, such as 3.5. A **verbal rule** works the same way: \"double the input, then subtract 1\" means $f(x)=2x-1$.\n\nTo find which input gives a certain output, go the other way: start at the height, move across to the curve, then read the $x$ value."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Table lookup",
+        "text": "Table: $x=1,2,3,4$ gives $f(x)=5,8,13,20$.\n1. $f(3)$: find 3 in the x row. The output is 13.\n2. For $f(x)=8$: find 8 in the output row. The input is $x=2$.\n3. $f(4)-f(1)=20-5=15$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Piecewise functions",
+        "text": "A **piecewise function** uses different formulas for different intervals of inputs.\n\nTo evaluate:\n1. Look at the input.\n2. Find which interval it belongs to. Watch $<$ versus $\\le$.\n3. Use only that formula.\n\nTiered rates, such as a phone plan with a different price after some amount, are piecewise."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Piecewise evaluation",
+        "text": "$$h(x)=\\begin{cases}x+4 & x<2\\\\ 3x-1 & x\\ge 2\\end{cases}$$\nFind $h(1)$, $h(2)$, $h(5)$.\n1. $1<2$, so $h(1)=1+4=5$.\n2. $2\\ge2$, so $h(2)=3(2)-1=5$.\n3. $5\\ge2$, so $h(5)=3(5)-1=14$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Meaning in context",
+        "text": "In a real situation, the input is the quantity you choose or start with. The output is the result. Always name both and give units.\n\nExample: $f(3)=40$ with $f(t)$ = miles driven after $t$ hours means: after 3 hours, the car has driven 40 miles.\n\nThe y-intercept is the output when the input is 0, the starting amount. Where a graph goes up, the output increases as the input grows. Where it goes down, the output decreases."
+      },
+      {
+        "kind": "real_world",
+        "title": "A tiered electric bill",
+        "text": "A utility charges $\\$0.10$ per kWh for the first 500 kWh and $\\$0.15$ for each kWh after that. The bill is $C(x)=0.10x$ for $x\\le500$ and $C(x)=50+0.15(x-500)$ for $x>500$. For 700 kWh: $700>500$, so $C(700)=50+0.15(200)=80$. The bill is $\\$80$. So $C(700)=80$ means using 700 kWh costs $\\$80$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Forms of a function",
+        "text": "| Form | How to find f(a) | Watch for |\n|---|---|---|\n| Formula | Substitute $a$ for $x$ | Parentheses with negatives |\n| Table | Find $a$ in the input column | Use the right column |\n| Graph | Go to $x=a$, read the height | Estimates between gridlines |\n| Words | Turn the rule into steps | Order of steps |\n| Piecewise | Pick the interval, then use that formula | $<$ versus $\\le$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **$f(-3)$ for $x^2$ gives $-9$.** Wrong: the whole $-3$ is squared. Write $(-3)^2$.\n- **Reading $f(3)$ as $f\\cdot3$.** It means the output at input 3.\n- **Using the wrong piece.** Check the interval first, including the endpoints.\n- **Mixing up input and output when reading a graph.** Input is horizontal, output is vertical.\n- **Calling a sideways parabola a function.** It fails the Vertical Line Test.\n- **Leaving out units** when explaining $f(3)=40$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "A function gives exactly one output for each input, and $f(a)$ is that output. Find it by substituting, looking up, or reading a graph, using the right piece for a piecewise rule, and always say what it means with units."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A function gives one output per input; the Vertical Line Test checks a graph.\n- To find $f(a)$, replace $x$ with $a$ in parentheses.\n- To solve $f(x)=c$, set the formula equal to $c$, solve, and check the domain.\n- Tables and graphs give outputs by lookup; estimate between gridlines.\n- Piecewise: choose the interval first.\n- $f(3)=40$ is read as a sentence with units.\n- The TI-30XS evaluates roots, powers, log, and ln."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-function-definition",
+        "prompt": "Which description shows a graph that is NOT a function of $x$?",
+        "options": [
+          "A vertical line touches the graph at two points",
+          "Every vertical line touches the graph at one point",
+          "A horizontal line touches the graph at two points",
+          "The graph is a straight slanted line"
+        ],
+        "correct_index": 0,
+        "explanation": "If a vertical line meets the graph twice, one input has two outputs, so it is not a function. A horizontal line touching twice is fine, because two inputs may share an output.",
+        "misconceptions": [
+          "Confused with correct case",
+          "Used the horizontal line test",
+          "Thought lines are not functions"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-evaluation",
+        "prompt": "If $f(x)=x^2-2x$, what is $f(-3)$?",
+        "options": [
+          "$15$",
+          "$3$",
+          "$-3$",
+          "$-15$"
+        ],
+        "correct_index": 0,
+        "explanation": "$(-3)^2-2(-3)=9+6=15$. Getting 3 comes from using $-9$ for the square: $-9+6=-3$ is option 3, and $3$ comes from sign slips.",
+        "misconceptions": [
+          "Squared only the 3, treating it as $-9$ then mishandling signs",
+          "Added $9-6$",
+          "Made both terms negative"
+        ],
+        "verify": {
+          "expression": "(-3)**2-2*(-3)",
+          "options": [
+            "15",
+            "3",
+            "-3",
+            "-15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-function-evaluation",
+        "prompt": "For $f(x)=3x-4$, which input gives $f(x)=11$?",
+        "options": [
+          "$5$",
+          "$7$",
+          "$29$",
+          "$\\tfrac73$"
+        ],
+        "correct_index": 0,
+        "explanation": "$3x-4=11$ gives $3x=15$, so $x=5$. Choosing 29 means you evaluated $f(11)$ instead.",
+        "misconceptions": [
+          "Subtracted 4 instead of adding",
+          "Evaluated f(11) instead of solving",
+          "Added 4 then divided wrongly"
+        ],
+        "verify": {
+          "expression": "Rational(11+4,3)",
+          "options": [
+            "5",
+            "7",
+            "29",
+            "Rational(7,3)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-evaluate-from-table-graph",
+        "prompt": "A table gives $f(1)=5$, $f(2)=8$, $f(3)=13$, $f(4)=20$. What is $f(3)-f(2)$?",
+        "options": [
+          "$5$",
+          "$3$",
+          "$13$",
+          "$8$"
+        ],
+        "correct_index": 0,
+        "explanation": "$f(3)=13$ and $f(2)=8$, so the difference is $5$. Choosing 3 uses the inputs instead of the outputs.",
+        "misconceptions": [
+          "Subtracted inputs 3 and 2 then guessed",
+          "Used inputs 3-... mistaken",
+          "Gave only f(3)"
+        ],
+        "verify": {
+          "expression": "13-8",
+          "options": [
+            "5",
+            "3",
+            "13",
+            "8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-piecewise-functions",
+        "prompt": "$h(x)=x+4$ if $x<2$, and $h(x)=3x-1$ if $x\\ge2$. What is $h(2)$?",
+        "options": [
+          "$5$",
+          "$6$",
+          "$4$",
+          "$7$"
+        ],
+        "correct_index": 0,
+        "explanation": "Since $2\\ge2$, use $3x-1$: $3(2)-1=5$. Using $x+4$ gives 6, but 2 is not less than 2.",
+        "misconceptions": [
+          "Used the first formula",
+          "Dropped the minus",
+          "Mixed values"
+        ],
+        "verify": {
+          "expression": "3*2-1",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$C(m)$ is the cost in dollars of a taxi ride of $m$ miles, and $C(6)=21$. What does this mean?",
+        "options": [
+          "A 6-mile ride costs $\\$21$",
+          "A 21-mile ride costs $\\$6$",
+          "Each mile costs $\\$21$",
+          "The ride lasts 6 minutes"
+        ],
+        "correct_index": 0,
+        "explanation": "The input 6 is miles and the output 21 is dollars. Option two swaps input and output.",
+        "misconceptions": [
+          "Swapped input and output",
+          "Treated total as a per-mile rate",
+          "Made up a unit"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "2fb68f77590ef98319f46fcfbe1f3dee",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

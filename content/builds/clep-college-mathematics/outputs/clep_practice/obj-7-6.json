@@ -1,0 +1,196 @@
+{
+  "item": "obj-7-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "A virus is $0.00000012$ meters wide. How is this written in scientific notation?",
+        "options": [
+          "$1.2\\times10^{-7}$",
+          "$1.2\\times10^{-6}$",
+          "$1.2\\times10^{7}$",
+          "$12\\times10^{-8}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Move the decimal point 7 places right to get 1.2. Moving right for a small number gives a negative exponent, so $n=-7$. The option with $10^{-6}$ comes from counting one place too few. The option with 12 as the coefficient is not in correct form.",
+        "misconceptions": [
+          "Counted the decimal places incorrectly and used 6 instead of 7.",
+          "Used a positive exponent for a number smaller than 1.",
+          "Left the coefficient as 12, which is not between 1 and 10."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "A company earned $\\$4{,}200{,}000{,}000$ in a year. Which shows this in scientific notation?",
+        "options": [
+          "$4.2\\times10^{9}$",
+          "$4.2\\times10^{8}$",
+          "$4.2\\times10^{6}$",
+          "$42\\times10^{8}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Move the decimal point left until the coefficient is 4.2. That takes 9 places, so the exponent is 9. The option with $10^8$ misses one place. The option with 42 has a coefficient that is too big.",
+        "misconceptions": [
+          "Counted only 8 places instead of 9.",
+          "Counted only the digits of the millions and lost 3 places.",
+          "Used a coefficient of 42, which is not less than 10."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A factory makes $6\\times10^{5}$ parts a day. Each part weighs $7\\times10^{-3}$ kg. What is the total weight in kg, in scientific notation?",
+        "options": [
+          "$4.2\\times10^{3}$",
+          "$4.2\\times10^{2}$",
+          "$42\\times10^{2}$",
+          "$4.2\\times10^{-15}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply coefficients: $6\\times7=42$. Add exponents: $5+(-3)=2$. This gives $42\\times10^2$, which must be fixed to $4.2\\times10^3$. The option $42\\times10^2$ is right in value but not in correct form.",
+        "misconceptions": [
+          "Fixed the coefficient to 4.2 but forgot to raise the exponent.",
+          "Did not fix the coefficient after multiplying.",
+          "Multiplied the exponents instead of adding them."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6*7*10**2",
+          "options": [
+            "4200",
+            "420",
+            "4200",
+            "4.2e-15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "What is $\\dfrac{2\\times10^{-4}}{8\\times10^{-6}}$ in scientific notation?",
+        "options": [
+          "$2.5\\times10^{1}$",
+          "$2.5\\times10^{-10}$",
+          "$2.5\\times10^{-1}$",
+          "$4\\times10^{2}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide coefficients: $2\\div8=0.25$. Subtract exponents: $-4-(-6)=2$. This gives $0.25\\times10^2$, which is fixed to $2.5\\times10^1$. Forgetting to fix the form leaves the wrong exponent of 2.",
+        "misconceptions": [
+          "Added the exponents instead of subtracting them.",
+          "Subtracted the exponents in the wrong order and got -2, then fixed it.",
+          "Divided 8 by 2 instead of 2 by 8, and did not fix the form."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "25",
+          "options": [
+            "25",
+            "2.5e-10",
+            "0.25",
+            "400"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "Which list is in order from smallest to largest?",
+        "options": [
+          "$9.1\\times10^{-5},\\ 2\\times10^{-4},\\ 3\\times10^{-4}$",
+          "$3\\times10^{-4},\\ 2\\times10^{-4},\\ 9.1\\times10^{-5}$",
+          "$2\\times10^{-4},\\ 9.1\\times10^{-5},\\ 3\\times10^{-4}$",
+          "$9.1\\times10^{-5},\\ 3\\times10^{-4},\\ 2\\times10^{-4}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Compare exponents first. $-5$ is larger than $-4$ is false, so $10^{-5}$ is smaller than $10^{-4}$, and $9.1\\times10^{-5}$ is the smallest. Then compare the coefficients 2 and 3. Looking only at 9.1 as the biggest coefficient is the common slip.",
+        "misconceptions": [
+          "Listed from largest to smallest.",
+          "Ignored the exponents and did not order the coefficients.",
+          "Ordered by coefficient only for the first number, then mixed the last two."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "Town A has $3.4\\times10^{5}$ people. Town B has $8.9\\times10^{4}$ people. Which statement is true?",
+        "options": [
+          "Town A has more people, because $10^5$ is greater than $10^4$.",
+          "Town B has more people, because 8.9 is greater than 3.4.",
+          "The towns have about the same number of people.",
+          "Town B has more people, because 4 is less than 5."
+        ],
+        "correct_index": 0,
+        "explanation": "Compare exponents first. $3.4\\times10^5=340{,}000$ and $8.9\\times10^4=89{,}000$. Town A is about four times larger. Comparing only the coefficients gives the wrong answer.",
+        "misconceptions": [
+          "Compared coefficients and ignored the exponents.",
+          "Thought the numbers were close because the digits look similar.",
+          "Thought a smaller exponent means a larger number."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "Light travels $3\\times10^{5}$ km each second. How many km does it travel in $2\\times10^{3}$ seconds? Give the answer in scientific notation.",
+        "options": [
+          "$6\\times10^{8}$",
+          "$6\\times10^{15}$",
+          "$5\\times10^{8}$",
+          "$1.5\\times10^{2}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distance is speed times time. Multiply coefficients: $3\\times2=6$. Add exponents: $5+3=8$. The result $6\\times10^8$ is already in correct form. Multiplying the exponents gives 15, which is a common slip.",
+        "misconceptions": [
+          "Multiplied the exponents instead of adding them.",
+          "Added the coefficients instead of multiplying them.",
+          "Divided instead of multiplying."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3*2*10**8",
+          "options": [
+            "600000000",
+            "6e15",
+            "500000000",
+            "150"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[2]: SymPy check failed: name 'e' is not allowed",
+    "items[3]: SymPy check failed: name 'e' is not allowed",
+    "items[6]: SymPy check failed: name 'e15' is not allowed"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "3d248de272a4a417e903c6881afd7c9a",
+    "batch": "0b897205-8d59-4d1f-a0f4-8d2982b7d57e",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

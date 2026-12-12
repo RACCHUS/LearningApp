@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-3-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Packages weighing 10 lb or more are those in the 10-14 lb bar (15) and the 15-19 lb bar (6), giving 15 + 6 = 21 out of 40 total packages (5 + 14 + 15 + 6 = 40). So the fraction is 21/40, which is option 0. The other options do not match this count."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "558d8d4a28df6739578340da5cd4830e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The data sorted is 10, 12, 12, 15, 15, 18, 20, 22, 150. The median (5th value) is 15, which is accurate and resistant to the outlier 150. The mean of 274/9 is about 30.4, which is arithmetically correct but is pulled upward by the outlier, so it is a poor typical value. The range and maximum are measures of spread or extremes, not typical wait. Option 0 is the best choice."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3c46334bc88da478c5bd354fcd0054e7",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

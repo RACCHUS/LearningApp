@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The four arcs around the circle are AB=80, BC=95, CD=70, so arc DA (not containing B) = 360-245 = 115. The inscribed angle ABD intercepts arc AD not containing B, so angle ABD = 115/2 = 57.5, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2a6005668bd4772a4c646b4b2cbc143f",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "label": "smoke test 1",
+  "requests": [
+    {
+      "custom_id": "smoke-v1-hello",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 200,
+        "system": [
+          {
+            "type": "text",
+            "text": "You help test a content pipeline for LearningApp, a learning app for adults.\nReply with the requested JSON only.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Give one short, true sentence a beginner could learn about this topic: why the sky looks blue"
+          }
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "sentence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sentence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

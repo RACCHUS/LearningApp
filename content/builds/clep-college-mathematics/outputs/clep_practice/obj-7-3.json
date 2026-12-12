@@ -1,0 +1,168 @@
+{
+  "item": "obj-7-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "Which list shows all the factors of 18?",
+        "options": [
+          "1, 2, 3, 6, 9, 18",
+          "1, 2, 3, 6, 9",
+          "1, 2, 4, 9, 18",
+          "2, 3, 6, 9"
+        ],
+        "correct_index": 0,
+        "explanation": "Factors come in pairs: 1 and 18, 2 and 9, 3 and 6. So the factors are 1, 2, 3, 6, 9 and 18. The list that stops at 9 leaves out the number itself, which is always a factor.",
+        "misconceptions": [
+          "Forgets that the number itself (18) is a factor.",
+          "Includes 4, which does not divide 18 evenly, and leaves out 3 and 6.",
+          "Leaves out 1 and 18, the first factor pair."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "A store restocks every 12 days. Which list shows the first four multiples of 12?",
+        "options": [
+          "12, 24, 36, 48",
+          "1, 2, 3, 4, 6, 12",
+          "12, 22, 32, 42",
+          "0, 12, 24, 36"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiples of 12 are 12 times 1, 2, 3, 4, and so on. That gives 12, 24, 36, 48. Do not confuse these with factors, which are the numbers that divide 12.",
+        "misconceptions": [
+          "Lists factors of 12 instead of multiples.",
+          "Adds 10 each time instead of adding 12.",
+          "Starts at 0, but the first multiple uses 1 times the number, so 48 is missed."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 4?",
+        "options": [
+          "5,316",
+          "5,322",
+          "5,314",
+          "5,330"
+        ],
+        "correct_index": 0,
+        "explanation": "For 4, check the last two digits. 16 is divisible by 4, so 5,316 is too. 22, 14 and 30 are not divisible by 4. The number 5,330 is a tempting choice because it ends in 0, but 30 is not a multiple of 4.",
+        "misconceptions": [
+          "Sees an even number and assumes it works, but 22 is not a multiple of 4.",
+          "Sees an even number and assumes it works, but 14 is not a multiple of 4.",
+          "Thinks ending in 0 is enough, but 30 is not a multiple of 4."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 6?",
+        "options": [
+          "4,716",
+          "4,718",
+          "4,725",
+          "4,712"
+        ],
+        "correct_index": 0,
+        "explanation": "A number divisible by 6 must be divisible by both 2 and 3. 4,716 is even and its digit sum 4+7+1+6=18 is divisible by 3. 4,712 is even, but its digit sum is 14. 4,725 has digit sum 18 but is odd.",
+        "misconceptions": [
+          "Even, but digit sum 20 is not divisible by 3.",
+          "Digit sum is divisible by 3, but the number is odd so it fails the test for 2.",
+          "Even, but digit sum 14 is not divisible by 3."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "The number 2,48_ must be divisible by 8 using a digit in the last place. Which digit works?",
+        "options": [
+          "8",
+          "2",
+          "4",
+          "6"
+        ],
+        "correct_index": 0,
+        "explanation": "For 8, check the last three digits. 488 divided by 8 is 61, so it works. 482, 484 and 486 leave remainders when divided by 8. A digit that only makes the number even is not enough.",
+        "misconceptions": [
+          "Picks an even digit, but 482 is not a multiple of 8.",
+          "Picks an even digit, but 484 is not a multiple of 8.",
+          "Picks an even digit, but 486 is not a multiple of 8."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "$n$ is any integer. Which expression is always even?",
+        "options": [
+          "$n(n+1)$",
+          "$n+1$",
+          "$2n+1$",
+          "$n+n+1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Of two consecutive integers, one is even. So the product $n(n+1)$ has an even factor and is even. The expressions $2n+1$ and $n+n+1$ are always odd, and $n+1$ depends on $n$.",
+        "misconceptions": [
+          "Is even only when n is odd, so it is not always even.",
+          "2n is even, so adding 1 makes it odd.",
+          "n+n is even, so adding 1 makes it odd."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "$x$ and $y$ are both odd integers. Which result is always true?",
+        "options": [
+          "$x+y$ is even",
+          "$x+y$ is odd",
+          "$xy$ is even",
+          "$x+y+1$ is even"
+        ],
+        "correct_index": 0,
+        "explanation": "Odd plus odd is always even, for example 3+5=8. A product of two odd numbers is odd, so $xy$ is not even. Adding 1 to an even sum gives an odd number.",
+        "misconceptions": [
+          "Thinks adding two odd numbers keeps the result odd.",
+          "Thinks any product is even, but odd times odd is odd.",
+          "Forgets that adding 1 to an even sum makes it odd."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "5496283ad37b614cbeccbb36e468a5bd",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

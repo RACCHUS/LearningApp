@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "By inclusion-exclusion, students in a sport or club = 90 + 70 - 30 = 130. So P(sport or club) = 130/200 = 0.65, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5cda8f01e1458128580a212a4da09d85",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

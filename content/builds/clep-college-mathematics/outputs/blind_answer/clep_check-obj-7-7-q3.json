@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-7-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "2,400 boxes/h ÷ 3,600 s/h = 2/3 ≈ 0.67 boxes/s, so option 0 is correct (rounded to two decimals). Option 1 multiplies instead of divides, option 2 is wrong, and option 3 is the per-minute rate (2,400 ÷ 60)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4f0b47da6ec319c35eeb1d8c5465fec5",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

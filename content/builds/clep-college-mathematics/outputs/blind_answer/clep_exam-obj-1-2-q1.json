@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-2-q1",
+  "output": {
+    "answer_index": 1,
+    "reason": "The first equation divided by 2 gives x+2y=5, so the system matches x+2y=5 and x+2y=k. The two lines coincide, and the system has infinitely many solutions, only when k=5, which is option 1."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5a3943e63a66da3a0c9a34d2f477dc56",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

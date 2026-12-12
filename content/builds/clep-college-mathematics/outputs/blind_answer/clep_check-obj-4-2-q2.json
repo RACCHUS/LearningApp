@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "A 5% raise on $18 adds 0.05 × 18 = $0.90, so the new pay is $18 + $0.90 = $18.90, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a439068d27f9e13352c5a4a21bf99249",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

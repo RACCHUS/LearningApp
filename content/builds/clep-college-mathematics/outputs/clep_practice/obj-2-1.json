@@ -1,0 +1,208 @@
+{
+  "item": "obj-2-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A pizza shop offers 3 crust types, 5 sauces and 4 cheeses. You pick one of each. How many different pizzas are possible?",
+        "options": [
+          "12",
+          "60",
+          "47",
+          "20"
+        ],
+        "correct_index": 1,
+        "explanation": "There are three steps, so multiply: $3 \\times 5 \\times 4 = 60$. Adding the options gives 12, but that counts the options and not the full pizzas.",
+        "misconceptions": [
+          "Added the options instead of multiplying (3+5+4).",
+          "Added the options and then made an arithmetic slip, giving 47.",
+          "Multiplied only two of the three steps."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3*5*4",
+          "options": [
+            "12",
+            "60",
+            "47",
+            "20"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A locker code uses 4 digits. Each digit can be 0 to 9, and digits may repeat. How many codes are possible?",
+        "options": [
+          "40",
+          "5040",
+          "10000",
+          "9000"
+        ],
+        "correct_index": 2,
+        "explanation": "Each of the 4 steps has 10 options because repeats are allowed. So $10^4 = 10{,}000$. The value 5040 comes from wrongly removing one option at each step.",
+        "misconceptions": [
+          "Added 10 four times instead of multiplying.",
+          "Used 10, 9, 8, 7 as if digits could not repeat.",
+          "Removed codes starting with 0, but the rule does not forbid it."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "10**4",
+          "options": [
+            "40",
+            "5040",
+            "10000",
+            "9000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "Seven runners race for first, second and third place. No ties are allowed. How many different ways can the three medals be given?",
+        "options": [
+          "210",
+          "343",
+          "21",
+          "35"
+        ],
+        "correct_index": 0,
+        "explanation": "A runner cannot win two places, so options drop by one each step: $7 \\times 6 \\times 5 = 210$. Using 7 each time allows one runner to win several medals, which gives 343.",
+        "misconceptions": [
+          "Allowed repeats and used $7\\times7\\times7$.",
+          "Added 7+6+5 hmm instead of multiplying.",
+          "Divided by 6 as if order did not matter."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "7*6*5",
+          "options": [
+            "210",
+            "343",
+            "21",
+            "35"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A 4-digit PIN cannot start with 0. Digits may repeat after the first. How many PINs are possible?",
+        "options": [
+          "10000",
+          "9000",
+          "9999",
+          "5040"
+        ],
+        "correct_index": 1,
+        "explanation": "The first digit has 9 choices (1 to 9). Each of the other three digits has 10 choices. So $9 \\times 10 \\times 10 \\times 10 = 9000$. Using 10 for every step ignores the restriction.",
+        "misconceptions": [
+          "Ignored the restriction on the first digit.",
+          "Subtracted only one PIN from 10000.",
+          "Used no repeats: 10, 9, 8, 7."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "9*10*10*10",
+          "options": [
+            "10000",
+            "9000",
+            "9999",
+            "5040"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A license plate has 3 letters (26 choices each, repeats allowed) then 2 digits. The first digit cannot be 0, and the second digit can be any digit. Which count is correct?",
+        "options": [
+          "$26^3 \\times 10^2$",
+          "$26^3 \\times 9 \\times 10$",
+          "$26^3 \\times 9 \\times 9$",
+          "$26 \\times 25 \\times 24 \\times 90$"
+        ],
+        "correct_index": 1,
+        "explanation": "Letters: $26 \\times 26 \\times 26$. First digit: 9 choices. Second digit: 10 choices. So the total is $26^3 \\times 9 \\times 10 = 1{,}581{,}840$. Using 10 for both digits ignores the restriction.",
+        "misconceptions": [
+          "Ignored the first-digit restriction.",
+          "Also removed 0 from the second digit.",
+          "Did not allow letters to repeat, but repeats are allowed."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A club has 10 members. It picks a chair, then a secretary, then a treasurer. No one may hold two jobs. Ana must be chair. How many ways are there to fill the jobs?",
+        "options": [
+          "720",
+          "72",
+          "90",
+          "1000"
+        ],
+        "correct_index": 1,
+        "explanation": "Chair is fixed, so that step has 1 option. Secretary has 9 choices and treasurer has 8. So $1 \\times 9 \\times 8 = 72$. The value 720 forgets that Ana is fixed.",
+        "misconceptions": [
+          "Ignored that Ana must be chair: 10×9×8.",
+          "Multiplied only 9 and 10.",
+          "Allowed repeats: 10×10×10."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "1*9*8",
+          "options": [
+            "720",
+            "72",
+            "90",
+            "1000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A 5-character code has 2 letters first (26 choices, no repeats) then 3 digits (10 choices each, repeats allowed). Which total is reasonable and correct?",
+        "options": [
+          "$26\\times26\\times10\\times10\\times10 = 676{,}000$",
+          "$26\\times25\\times10\\times9\\times8 = 468{,}000$",
+          "$26\\times25\\times10\\times10\\times10 = 650{,}000$",
+          "$26+25+10+10+10 = 81$"
+        ],
+        "correct_index": 2,
+        "explanation": "Letters cannot repeat: $26 \\times 25$. Digits can repeat: $10 \\times 10 \\times 10$. The total is $650{,}000$. Adding gives only 81, which is far too small for so many choices.",
+        "misconceptions": [
+          "Allowed letters to repeat.",
+          "Also forbade digit repeats.",
+          "Added the options instead of multiplying."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "26*25*10*10*10",
+          "options": [
+            "26*26*1000",
+            "26*25*10*9*8",
+            "26*25*1000",
+            "81"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "cd69f2b7bdfeb747018553c069ca6b9b",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

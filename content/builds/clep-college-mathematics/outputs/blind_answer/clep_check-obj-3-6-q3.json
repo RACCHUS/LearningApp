@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both sets have mean 30. Set A's deviations are -20, -10, 0, 10, 20, so the squared deviations sum to 1000. Set B's deviations are -2, -1, 0, 1, 2, summing to 10 for squares. Set A's spread is much larger, so its standard deviation is bigger (about 14.14 population, 15.81 sample) than Set B's (about 1.41 population, 1.58 sample). Option 0 is correct, and option 3 is false because Set B's standard deviation is not 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f3373c73d0ecaed63e39ac6ea42d36ba",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

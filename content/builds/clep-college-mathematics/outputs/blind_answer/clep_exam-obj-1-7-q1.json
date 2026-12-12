@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Symmetry about the x-axis means that if (x,y) is on the graph, then (x,-y) is too. Applying this to (3,-4) gives (3,4), and applying it to (-2,5) gives (-2,-5), so both of those must be on the graph. Nothing about the x-axis symmetry forces (-3,4), since the graph is only known to contain points with x = 3 and x = -2. So exactly 2 of the three points must be on the graph, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b53b6eb77995ddc7d7c02c72a948b85c",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

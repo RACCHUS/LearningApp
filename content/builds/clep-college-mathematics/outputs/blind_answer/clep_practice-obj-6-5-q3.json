@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The region in exactly one circle is the symmetric difference A Δ B, which equals (A ∪ B) ∩ (A ∩ B)'. Option 1 includes the overlap, option 2 is the region outside both circles, and option 3 is the overlap itself, so only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "701df1fa2ac00673cd72212538bf1415",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

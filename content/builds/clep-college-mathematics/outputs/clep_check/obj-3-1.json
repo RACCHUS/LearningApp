@@ -1,0 +1,208 @@
+{
+  "item": "obj-3-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A table shows bus riders by route. Route 3 has 240 riders on Monday and 310 on Friday. Route 5 has 275 riders on Monday and 260 on Friday. Which route had more riders on Monday, and by how many?",
+        "options": [
+          "Route 5, by 35",
+          "Route 3, by 35",
+          "Route 5, by 15",
+          "Route 3, by 70"
+        ],
+        "correct_index": 0,
+        "explanation": "Monday: Route 5 has 275 and Route 3 has 240. The difference is 275 - 240 = 35, so Route 5 has 35 more. Using the Friday column would give the wrong comparison.",
+        "misconceptions": [
+          "Picked the wrong route by reversing the comparison.",
+          "Compared Route 5's two days (275 - 260) instead of the routes.",
+          "Used Friday for Route 3 and Monday for Route 5 (310 - 240)."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A bar graph shows tickets sold, in hundreds. The scale counts by 50 from 0. The bar for Saturday reaches the 150 line. How many tickets were sold on Saturday?",
+        "options": [
+          "15,000",
+          "150",
+          "1,500",
+          "15"
+        ],
+        "correct_index": 0,
+        "explanation": "The axis is in hundreds, so 150 means 150 × 100 = 15,000 tickets. Reading 150 alone ignores the unit.",
+        "misconceptions": [
+          "Ignored the unit 'in hundreds' and read the value directly.",
+          "Multiplied by 10 instead of 100.",
+          "Divided by 10 instead of multiplying by 100."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "150*100",
+          "options": [
+            "15000",
+            "150",
+            "1500",
+            "15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A bar graph shows monthly rent for four cities: Ames $900, Bay $1,250, Cole $1,100, Dune $1,400. What is the difference between the highest and lowest rent?",
+        "options": [
+          "$500",
+          "$300",
+          "$150",
+          "$350"
+        ],
+        "correct_index": 0,
+        "explanation": "The highest is Dune at $1,400 and the lowest is Ames at $900. The difference is 1,400 - 900 = 500. Other options come from comparing the wrong bars.",
+        "misconceptions": [
+          "Compared Bay and Ames only, not the highest bar.",
+          "Compared the two nearest bars, Dune and Bay.",
+          "Compared Dune and Cole rather than the lowest bar."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1400-900",
+          "options": [
+            "500",
+            "300",
+            "150",
+            "350"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows a worker's weekly pay: Week 1 $520, Week 2 $560, Week 3 $480, Week 4 $450. Which describes the change from Week 2 to Week 4?",
+        "options": [
+          "-$110",
+          "$110",
+          "-$30",
+          "-$70"
+        ],
+        "correct_index": 0,
+        "explanation": "Change is new minus old: 450 - 560 = -110. The negative sign means pay fell. Dropping the sign would show a rise, which is wrong.",
+        "misconceptions": [
+          "Dropped the negative sign and called it a rise.",
+          "Found only the Week 3 to Week 4 change.",
+          "Used Week 1 as the starting value (450 - 520)."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "450-560",
+          "options": [
+            "-110",
+            "110",
+            "-30",
+            "-70"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows a pond's water level in cm: Mon 80, Tue 74, Wed 69, Thu 63. What is the trend?",
+        "options": [
+          "Falling",
+          "Rising",
+          "Steady",
+          "Rising then falling"
+        ],
+        "correct_index": 0,
+        "explanation": "Each day the level is lower than the day before, so the overall direction is falling.",
+        "misconceptions": [
+          "Read the drop in numbers as growth.",
+          "Thought small daily changes mean steady.",
+          "Assumed the line must turn around."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A table shows a shop's monthly profit: Jan $1,200, Feb $1,500, Mar $1,100, Apr $1,900. What is the total change in profit across Feb to Apr, counting rises and falls together?",
+        "options": [
+          "$400",
+          "$800",
+          "$700",
+          "$1,100"
+        ],
+        "correct_index": 0,
+        "explanation": "Feb to Mar is -400 and Mar to Apr is +800. Together that is +400, which equals 1,900 - 1,500.",
+        "misconceptions": [
+          "Counted only the rise from Mar to Apr.",
+          "Added the sizes 400 and 800 minus 500 wrongly, ignoring signs.",
+          "Used Jan as the start (1,900 - 1,200 = 700 is not it); mixed in 1,100 values."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "1900-1500",
+          "options": [
+            "400",
+            "800",
+            "700",
+            "1100"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows a car's value in dollars: 2019 $18,000, 2021 $15,500, 2023 $13,000. How much value was lost per year on average from 2019 to 2023?",
+        "options": [
+          "$1,250",
+          "$2,500",
+          "$5,000",
+          "$1,667"
+        ],
+        "correct_index": 0,
+        "explanation": "Total change is 13,000 - 18,000 = -5,000 over 4 years. That is 5,000 ÷ 4 = $1,250 lost per year. Dividing by 2 counts the readings instead of the years.",
+        "misconceptions": [
+          "Divided by 2 (the number of steps) instead of 4 years.",
+          "Gave the total loss, not a yearly average.",
+          "Divided by 3 readings."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(18000-13000)/4",
+          "options": [
+            "1250",
+            "2500",
+            "5000",
+            "5000/3"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "f0b02f848d7b0559fdb251e027b6a754",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

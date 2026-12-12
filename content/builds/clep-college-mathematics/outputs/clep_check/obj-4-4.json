@@ -1,0 +1,200 @@
+{
+  "item": "obj-4-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-profit-loss-amount",
+        "prompt": "A florist buys 25 plants for $6 each. She sells 20 plants for $11 each. The last 5 plants sell for $4 each. What is her total profit?",
+        "options": [
+          "$$90",
+          "$$70",
+          "$$220",
+          "$$100"
+        ],
+        "correct_index": 0,
+        "explanation": "Cost is $25 \\times 6 = \\$150$. Sales are $20 \\times 11 + 5 \\times 4 = 220 + 20 = \\$240$. Profit is $240 - 150 = \\$90$. Forgetting the cheaper plants gives $\\$70$ off the wrong track, and using only the 20 plants gives $\\$70$ too.",
+        "misconceptions": [
+          "Ignores the last 5 plants and subtracts cost of only 20 plants wrongly",
+          "Gives total sales from the first 20 plants only, not profit",
+          "Uses sale price minus cost for one plant times 25 incorrectly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "20*11+5*4-25*6",
+          "options": [
+            "90",
+            "70",
+            "220",
+            "100"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-profit-loss-amount",
+        "prompt": "A man buys a used bike for $145 and sells it for $120. Which statement is correct?",
+        "options": [
+          "A loss of $25",
+          "A profit of $25",
+          "A loss of $265",
+          "A profit of $265"
+        ],
+        "correct_index": 0,
+        "explanation": "The selling price $120 is less than the cost $145. Profit is $120 - 145 = -25$, so it is a loss of $25. Switching the subtraction order gives a profit of $25, which is wrong.",
+        "misconceptions": [
+          "Subtracts in the wrong order and calls the result a profit",
+          "Adds the cost and selling price and calls it a loss",
+          "Adds the cost and selling price and calls it a profit"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-profit-percent",
+        "prompt": "A shop buys a coat for $120 and sells it for $150. The profit is what percent of the cost?",
+        "options": [
+          "25%",
+          "20%",
+          "30%",
+          "80%"
+        ],
+        "correct_index": 0,
+        "explanation": "Profit is $150 - 120 = \\$30$. The base is cost, so $30 \\div 120 = 0.25$, or 25%. Using the selling price as the base gives 20%, which is the tempting mistake.",
+        "misconceptions": [
+          "Divides profit by the selling price instead of the cost",
+          "Treats the $30 profit as 30 percent",
+          "Divides cost by selling price"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(150-120)/120*100",
+          "options": [
+            "25",
+            "20",
+            "30",
+            "80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-profit-percent",
+        "prompt": "A tailor sells a suit for $180. It cost her $225. What is her loss as a percent of the cost?",
+        "options": [
+          "20%",
+          "25%",
+          "45%",
+          "80%"
+        ],
+        "correct_index": 0,
+        "explanation": "Loss is $225 - 180 = \\$45$. Cost is the base, so $45 \\div 225 = 0.20$, or 20%. Dividing by the selling price gives 25%, which uses the wrong base.",
+        "misconceptions": [
+          "Divides the loss by the selling price instead of the cost",
+          "Uses the dollar loss of $45 as the percent",
+          "Divides selling price by cost and reports 80%"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(225-180)/225*100",
+          "options": [
+            "20",
+            "25",
+            "45",
+            "80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-profit-percent",
+        "prompt": "A store sells a table for $250 and makes a profit of $50. The profit is what percent of the selling price?",
+        "options": [
+          "20%",
+          "25%",
+          "50%",
+          "16.7%"
+        ],
+        "correct_index": 0,
+        "explanation": "The question names the selling price as the base. So $50 \\div 250 = 0.20$, or 20%. Finding the cost ($200) and dividing by it gives 25%, which is a different base.",
+        "misconceptions": [
+          "Uses the cost of $200 as the base",
+          "Uses the dollar profit as the percent",
+          "Divides profit by cost plus selling price"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "50/250*100",
+          "options": [
+            "20",
+            "25",
+            "50",
+            "16.7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-deals",
+        "prompt": "Deal 1: cost $300, sold for $360. Deal 2: cost $50, sold for $75. Which statement is true?",
+        "options": [
+          "Deal 1 has more profit in dollars; Deal 2 has the higher percent profit",
+          "Deal 1 has more profit in dollars and the higher percent profit",
+          "Deal 2 has more profit in dollars and the higher percent profit",
+          "Deal 2 has more profit in dollars; Deal 1 has the higher percent profit"
+        ],
+        "correct_index": 0,
+        "explanation": "Deal 1 profit is $60, or $60 \\div 300 = 20\\%$. Deal 2 profit is $25, or $25 \\div 50 = 50\\%$. So Deal 1 wins in dollars, but Deal 2 wins in percent.",
+        "misconceptions": [
+          "Thinks larger dollars always means larger percent",
+          "Thinks the smaller deal wins both ways",
+          "Swaps which deal is larger in dollars and in percent"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-deals",
+        "prompt": "A trader can make one sale. Sale P: cost $400, sold for $360. Sale Q: cost $90, sold for $81. Which statement is true?",
+        "options": [
+          "Both lose 10% of cost, but P loses more dollars",
+          "Q has the smaller loss in dollars and the smaller percent loss",
+          "P has the smaller loss in dollars and the smaller percent loss",
+          "Both lose the same dollars and the same percent"
+        ],
+        "correct_index": 0,
+        "explanation": "P loses $40, which is $40 \\div 400 = 10\\%$. Q loses $9, which is $9 \\div 90 = 10\\%$. The percents match, but P loses more dollars.",
+        "misconceptions": [
+          "Thinks the smaller dollar loss means a smaller percent loss",
+          "Thinks the larger sale has the smaller loss in both ways",
+          "Thinks equal percents mean equal dollars"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "74c4afbf07978dec89a7f65f13fb1c73",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

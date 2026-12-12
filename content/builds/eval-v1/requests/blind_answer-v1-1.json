@@ -1,0 +1,1105 @@
+{
+  "label": "eval v1 blind answers",
+  "requests": [
+    {
+      "custom_id": "blind_answer-v1-career-customer-complaint",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A customer comes to the counter upset. Her order arrived late and she is speaking loudly. What should you do first?\n\nOptions:\n0. Offer a refund right away so she will calm down\n1. Explain why the order was late so she understands\n2. Listen fully to her, then say you understand she is frustrated\n3. Tell her you will check on it and move to the next customer\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-career-osha-right-to-know",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Maria starts a new job at a cleaning company. She will use strong chemicals every day. What is her employer required to do?\n\nOptions:\n0. Tell her about the hazards of the chemicals she works with\n1. Ask her to find out about the chemicals on her own\n2. Tell her only if a chemical has already hurt someone\n3. Give her safety information only if she pays for it\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-career-pay-stub",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Maria's pay stub shows gross pay of $\\$500$ and total deductions of $\\$100$. What is her net pay?\n\nOptions:\n0. $\\$400$\n1. $\\$600$\n2. $\\$100$\n3. $\\$500$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-career-resume-bullets",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Mia worked at a cafe. She wants a resume bullet that shows a clear result. Which bullet is the strongest?\n\nOptions:\n0. Responsible for helping customers at the cafe\n1. Served customers quickly and with a smile\n2. Served about 80 customers each shift\n3. Was a hard worker who served many customers\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-career-star-method",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: An interviewer asks, \"Tell me about a time you solved a problem at work.\" You want to use the STAR method. Which plan fits STAR?\n\nOptions:\n0. Describe a real past example and end with the result\n1. Explain how you would handle the problem in the future\n2. List your best skills and say you are a hard worker\n3. Describe a real past example and stop after your actions\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-concept-classical-conditioning",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A dog hears a bell every time it is given food. After many pairings, the dog drools when it hears the bell, even with no food. In this example, what is the conditioned stimulus?\n\nOptions:\n0. The bell\n1. The food\n2. The drooling\n3. The dog's hunger\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-concept-credit-utilization",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Maria has one credit card with a limit of $2,000. Her balance is now $500. What is her credit utilization?\n\nOptions:\n0. 25%\n1. 75%\n2. 400%\n3. $500\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-concept-photosynthesis",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Which list shows what a plant needs for photosynthesis?\n\nOptions:\n0. Light energy, water and carbon dioxide\n1. Light energy, sugar and oxygen\n2. Water, oxygen and sugar\n3. Carbon dioxide, sugar and light energy\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-concept-separation-of-powers",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A new federal law says that all large cities must have clean drinking water. Which branch of the federal government writes this law?\n\nOptions:\n0. Congress, the legislative branch\n1. The President, the executive branch\n2. The federal courts, the judicial branch\n3. The President and the courts together\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-concept-supply-demand",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: At a weekend market, a farmer brings 100 pumpkins and sells them at $\\$4$ each. By noon, shoppers want to buy 150 pumpkins at that price. What is likely to happen to the price?\n\nOptions:\n0. It will rise, because there is a shortage of pumpkins.\n1. It will fall, because there is a shortage of pumpkins.\n2. It will fall, because there is a surplus of pumpkins.\n3. It will stay the same, because the farmer set the price.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-math-linear-equation",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Solve for $x$: $3x + 5 = 20$\n\nOptions:\n0. $x = 5$\n1. $x = 25/3$\n2. $x = 15$\n3. $x = 3$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-math-median",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Five friends each report how many hours they worked last week: 10, 12, 12, 14, and 52. Which statement is true?\n\nOptions:\n0. The mean is 20 and is greater than the median of 12.\n1. The mean is 12 and is the same as the median of 12.\n2. The mean is 20 and is less than the median of 14.\n3. The mean is 52 and is greater than the median of 12.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-math-percent",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A pair of shoes costs $\\$60$. The store takes $15\\%$ off the price. What is the new price?\n\nOptions:\n0. $\\$51$\n1. $\\$45$\n2. $\\$9$\n3. $\\$69$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-math-probability",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A fair six-sided die is rolled once. What is the probability that the number rolled is NOT a 5 or a 6?\n\nOptions:\n0. $\\frac{2}{3}$\n1. $\\frac{1}{3}$\n2. $\\frac{5}{6}$\n3. $\\frac{1}{6}$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-math-simple-interest",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Maria borrows $\\$2{,}000$ from a friend. The simple interest rate is $6\\%$ per year. She pays it all back after 3 years. How much does she pay back in total?\n\nOptions:\n0. $\\$2{,}360$\n1. $\\$360$\n2. $\\$2{,}120$\n3. $\\$2{,}006$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-software-absolute-reference",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Mia types the formula =B2*A1 in cell C2. She then copies it down to cell C3. She wants every row to keep using the tax rate in A1. What should she change in the formula before copying it?\n\nOptions:\n0. Change A1 to $A$1, so it is =B2*$A$1\n1. Change B2 to $B$2, so it is =$B$2*A1\n2. Leave A1 as it is, because copied formulas keep every cell\n3. Change A1 to A$2, so it is =B2*A$2\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-software-sheets-sharing",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Maria shares her budget sheet with her friend Sam. She wants Sam to read it and write comments, but she does not want Sam to change any numbers. Which access should Maria give Sam?\n\nOptions:\n0. Viewer\n1. Commenter\n2. Editor\n3. Owner\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-software-slide-master",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Mei is making a 40-slide deck for her team. She wants the company logo to appear in the same corner of every slide. What is the best way to do this?\n\nOptions:\n0. Copy the logo and paste it onto each slide by hand\n1. Place the logo once on the slide master\n2. Place the logo on the first slide only\n3. Place the logo on one layout and hope other slides match\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-software-sum-function",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A sheet has numbers in cells B2, B3, B4, B5 and B6. Which formula adds all five numbers?\n\nOptions:\n0. =SUM(B2:B6)\n1. =SUM(B2:B5)\n2. =SUM(B3:B5)\n3. =SUM(B2,B6)\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-software-word-styles",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Mia is writing a report in Word. She wants Word to build a table of contents for her. What should she do with her section titles?\n\nOptions:\n0. Make the titles bold and increase the font size\n1. Apply a heading style, such as Heading 1, to each title\n2. Type the titles again at the top of the document\n3. Apply the Normal style to each title\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

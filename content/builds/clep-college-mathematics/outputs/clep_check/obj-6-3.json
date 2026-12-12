@@ -1,0 +1,168 @@
+{
+  "item": "obj-6-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-logical-equivalence",
+        "prompt": "Which statement is equivalent to \"If the printer is on, then the light is green\"?",
+        "options": [
+          "If the light is not green, then the printer is not on.",
+          "If the light is green, then the printer is on.",
+          "If the printer is not on, then the light is not green.",
+          "The printer is on and the light is not green."
+        ],
+        "correct_index": 0,
+        "explanation": "The contrapositive of \"if p, then q\" is \"if not q, then not p\", and it is always equivalent. Switching the parts without negating them gives the converse, and negating without switching gives the inverse. Neither is equivalent.",
+        "misconceptions": [
+          "Used the converse, which swaps the parts but is not equivalent.",
+          "Used the inverse, which negates both parts but is not equivalent.",
+          "Confused the negation of a conditional with the conditional itself."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-logical-equivalence",
+        "prompt": "Which statement is equivalent to \"It is not true that the soup is hot and the bread is fresh\"?",
+        "options": [
+          "The soup is not hot or the bread is not fresh.",
+          "The soup is not hot and the bread is not fresh.",
+          "The soup is hot or the bread is not fresh.",
+          "The soup is not hot or the bread is fresh."
+        ],
+        "correct_index": 0,
+        "explanation": "De Morgan's law says not (p and q) is the same as (not p) or (not q). The word and changes to or when you negate each part. Keeping and is the most tempting mistake.",
+        "misconceptions": [
+          "Negated each part but forgot to change and to or.",
+          "Negated only the second part and changed the connective.",
+          "Negated only the first part and changed the connective."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-valid-arguments",
+        "prompt": "Premises: \"If a bird is a penguin, it can swim.\" \"Tweety is a penguin.\" Conclusion: \"Tweety can swim.\" Which statement is best?",
+        "options": [
+          "The argument is valid because the conclusion must be true if the premises are true.",
+          "The argument is invalid because Tweety may not be real.",
+          "The argument is invalid because the conclusion is not stated in the premises.",
+          "The argument is valid only if Tweety is a real bird."
+        ],
+        "correct_index": 0,
+        "explanation": "Validity depends on form only. If both premises are true, the conclusion must be true (modus ponens). Real-world facts do not change this.",
+        "misconceptions": [
+          "Mixed validity with real-world truth of the facts.",
+          "Thought a valid conclusion must repeat a premise.",
+          "Thought validity requires the facts to be real."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-valid-arguments",
+        "prompt": "An argument is valid. All its premises are true. What must be true about its conclusion?",
+        "options": [
+          "It is true.",
+          "It is false.",
+          "It may be true or false.",
+          "It is a repeat of a premise."
+        ],
+        "correct_index": 0,
+        "explanation": "Valid means the conclusion must be true whenever all the premises are true. So with a valid form and true premises, the conclusion is true. It does not need to repeat a premise.",
+        "misconceptions": [
+          "Thought valid arguments have false conclusions.",
+          "Thought validity does not guarantee the conclusion.",
+          "Thought the conclusion must restate a premise."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-argument-forms",
+        "prompt": "Premises: \"If the pool is open, then Ana swims.\" \"Ana does not swim.\" Which conclusion must follow?",
+        "options": [
+          "The pool is not open.",
+          "The pool is open.",
+          "Ana swims at home.",
+          "Nothing follows."
+        ],
+        "correct_index": 0,
+        "explanation": "This is modus tollens: if p then q, not q, so not p. If the pool were open, Ana would swim. She does not, so the pool is not open.",
+        "misconceptions": [
+          "Reversed the conclusion of modus tollens.",
+          "Added a fact that is not in the premises.",
+          "Thought denying the result gives no conclusion."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-argument-forms",
+        "prompt": "\"If the shop has a sale, Lin buys shoes. The shop has no sale. So Lin does not buy shoes.\" What is this argument?",
+        "options": [
+          "Invalid, because it denies the hypothesis.",
+          "Valid, because it is modus ponens.",
+          "Valid, because it is modus tollens.",
+          "Invalid, because it affirms the conclusion."
+        ],
+        "correct_index": 0,
+        "explanation": "The form is: if p then q, not p, so not q. This is denying the hypothesis and is invalid. Lin might buy shoes for another reason even without a sale.",
+        "misconceptions": [
+          "Thought any argument with a conditional and a negation is modus ponens.",
+          "Mixed up denying the hypothesis with modus tollens.",
+          "Mixed up the two invalid forms; here q is not asserted."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-translate-arguments",
+        "prompt": "Let $p$ = \"I work late\" and $q$ = \"I eat out.\" Which is the symbolic form of \"I eat out only if I do not work late\"?",
+        "options": [
+          "$q\\to\\sim p$",
+          "$\\sim p\\to q$",
+          "$p\\to\\sim q$",
+          "$\\sim q\\to p$"
+        ],
+        "correct_index": 0,
+        "explanation": "\"A only if B\" means \"if A, then B\". So \"I eat out only if I do not work late\" is \"if I eat out, then I do not work late\", which is $q\\to\\sim p$. Reversing the direction gives $\\sim p\\to q$, which is a common slip.",
+        "misconceptions": [
+          "Reversed the direction, treating only if like if.",
+          "Negated the wrong statement.",
+          "Used the wrong negation and direction."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "b89563ee75f268a9bc5c28e5dc1033f1",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

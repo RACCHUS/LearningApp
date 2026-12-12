@@ -1,0 +1,71 @@
+{
+  "item": "obj-3-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-histogram",
+        "prompt": "A histogram shows the weekly pay, in dollars, of 60 part-time workers. The bar heights are: $200$-$299$: 9, $300$-$399$: 15, $400$-$499$: 21, $500$-$599$: 10, $600$-$699$: 5. What percent of the workers earn at least $400$?",
+        "options": [
+          "$60\\%$",
+          "$35\\%$",
+          "$40\\%$",
+          "$25\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Workers earning at least 400 are in the last three bars: 21 + 10 + 5 = 36. Then 36 out of 60 is 60%. The 35% choice comes from using only the tallest bar, 21 out of 60.",
+        "misconceptions": [
+          "Used only the tallest bar (21 out of 60) instead of adding all bars from 400 up",
+          "Counted the workers below 400 (24 out of 60) instead of those at 400 or more",
+          "Used only the 500 and higher bars (15 out of 60)"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(21+10+5)/60*100",
+          "options": [
+            "60",
+            "35",
+            "40",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-scatterplot",
+        "prompt": "A scatterplot shows the outdoor temperature ($x$) and the number of hot soup bowls a cafe sells that day ($y$). The points fall from left to right, with little scatter. Which statement is best supported?",
+        "options": [
+          "Colder days tend to go with more soup sold.",
+          "Colder days tend to go with less soup sold.",
+          "Temperature and soup sales show no pattern.",
+          "Cold weather is proven to make people buy soup."
+        ],
+        "correct_index": 0,
+        "explanation": "Falling points mean a negative association: as temperature goes up, soup sales go down. So lower temperatures go with more soup. The scatterplot shows a pattern only and cannot prove cause.",
+        "misconceptions": [
+          "Read the falling pattern as positive, reversing the direction",
+          "Ignored the clear downward direction and called it no pattern",
+          "Treated association as proof of cause"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "89b1c4f6031d4d31f331980e36362f05",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "item": "obj-1-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "A graph of $y=f(x)$ is moved 3 units down and 5 units to the right. Which equation gives the new graph?",
+        "options": [
+          "$y=f(x-5)-3$",
+          "$y=f(x+5)-3$",
+          "$y=f(x-3)-5$",
+          "$y=f(x-5)+3$"
+        ],
+        "correct_index": 0,
+        "explanation": "Moving right 5 means $x-5$ inside the function. Moving down 3 means $-3$ outside. Many learners put $+5$ inside for a move right, which actually moves the graph left.",
+        "misconceptions": [
+          "Thinks a move to the right is written as plus inside the function.",
+          "Swaps the horizontal and vertical amounts.",
+          "Thinks moving down is written as adding 3 outside."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "The graph of $y=f(x)$ has a point at $(6,2)$. Which point is on the graph of $y=f(x+4)$?",
+        "options": [
+          "$(2,2)$",
+          "$(10,2)$",
+          "$(6,6)$",
+          "$(6,-2)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Adding 4 inside moves the graph left 4 units. The x-coordinate changes from 6 to 2 and y stays 2. Choosing $(10,2)$ comes from thinking plus means right.",
+        "misconceptions": [
+          "Thinks plus inside moves the graph right.",
+          "Applies the 4 to y, as an outside shift up.",
+          "Reflects across the x-axis instead of shifting."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The graph of $y=f(x)$ passes through $(-3,-4)$. Which point must be on the graph of $y=f(-x)$?",
+        "options": [
+          "$(3,-4)$",
+          "$(-3,4)$",
+          "$(3,4)$",
+          "$(-4,-3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Negating the inside flips the graph across the y-axis. Only the x-coordinate changes sign, so $(-3,-4)$ becomes $(3,-4)$. $(-3,4)$ would come from $-f(x)$.",
+        "misconceptions": [
+          "Flips across the x-axis, which is -f(x).",
+          "Changes the sign of both coordinates.",
+          "Swaps the x and y values."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "A graph of $y=f(x)$ rises from left to right. A new graph is $y=-f(x)$. What does the new graph do?",
+        "options": [
+          "It falls from left to right.",
+          "It rises, but is moved left.",
+          "It rises from left to right, shifted down.",
+          "It is the same as the original graph."
+        ],
+        "correct_index": 0,
+        "explanation": "The minus sign outside flips the graph across the x-axis. Every y-value becomes its opposite, so a rising graph becomes a falling graph. The shape stays the same, only flipped.",
+        "misconceptions": [
+          "Confuses a reflection with a horizontal shift.",
+          "Confuses a reflection with a vertical shift.",
+          "Thinks a flip does not change the graph."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $y=x^2$ has its vertex at $(0,0)$. Where is the vertex of $y=-(x+3)^2+1$, and which way does it open?",
+        "options": [
+          "$(-3,1)$, down",
+          "$(3,1)$, down",
+          "$(-3,1)$, up",
+          "$(-3,-1)$, down"
+        ],
+        "correct_index": 0,
+        "explanation": "$x+3$ moves the graph left 3. The $+1$ moves it up 1. The minus sign in front flips it so it opens down. The vertex is $(-3,1)$.",
+        "misconceptions": [
+          "Thinks plus 3 inside moves right.",
+          "Ignores the minus sign, so keeps it opening up.",
+          "Applies the sign of the reflection to the vertical shift."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The point $(2,5)$ is on $y=f(x)$. Which point is on $y=-f(x+1)-2$?",
+        "options": [
+          "$(1,-7)$",
+          "$(3,-7)$",
+          "$(1,-3)$",
+          "$(1,7)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside $x+1$ moves left 1, so x goes from 2 to 1. The reflection makes y equal $-5$. Then the $-2$ moves it down to $-7$. The point is $(1,-7)$.",
+        "misconceptions": [
+          "Thinks plus 1 inside moves right.",
+          "Moves y up instead of down after the flip.",
+          "Forgets the reflection, so y becomes 5-2 and then adds the wrong sign."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "A graph has a peak at $(4,3)$. After a change, the peak is at $(1,-3)$ and the graph opens downward... no wait: the new graph is a flip over the x-axis of the original, then moved left 3. Which equation matches?",
+        "options": [
+          "$y=-f(x+3)$",
+          "$y=-f(x-3)$",
+          "$y=f(-x)+3$",
+          "$y=-f(x)+3$"
+        ],
+        "correct_index": 0,
+        "explanation": "A flip across the x-axis is a minus sign outside. Moving left 3 means $x+3$ inside. Together this is $-f(x+3)$.",
+        "misconceptions": [
+          "Thinks a move left is written with minus inside.",
+          "Uses a y-axis flip and a vertical shift instead.",
+          "Uses a vertical shift instead of the horizontal move."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[6]: prompt: a drafting remark was left in ('wait:')"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "72664d1f3c141309c449c47dbe625a14",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

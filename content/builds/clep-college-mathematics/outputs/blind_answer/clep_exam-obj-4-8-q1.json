@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-8-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "With continuous compounding, A = Pe^(rt). Solving 6000 = 4000e^(0.05t) gives e^(0.05t) = 1.5, so t = ln(1.5)/0.05 ≈ 0.4055/0.05 ≈ 8.1 years. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ed5d656c7b970593452ace04c7f7c4e7",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

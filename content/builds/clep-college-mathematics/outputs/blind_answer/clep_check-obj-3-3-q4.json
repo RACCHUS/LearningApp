@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-3-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Point A is (40, 120) and point B is (55, 90). Since x is hours, B's 55 hours is more than A's 40 hours. Since y is repair cost, B's $90 is less than A's $120. So option 0 is the only true statement; options 1, 2 and 3 each get one comparison wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d2ff87684e2e7186b2d07af4b1975e66",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-5-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The target is -18°C. At noon the freezer reads -11°C, which is 7°C away (|-11 - (-18)| = 7). At 6 pm it reads -20°C, which is 2°C away (|-20 - (-18)| = 2). So noon is farther, by 7°C. Option 0 is correct. Option 2 wrongly gives 29°C, which comes from subtracting -18 from 11 instead of taking the difference between the two readings."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2314f15e5efb7677ddaaf93df3debbf3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

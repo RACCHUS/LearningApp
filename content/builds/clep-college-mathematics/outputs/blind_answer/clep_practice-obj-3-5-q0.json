@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The owner's $400,000 is an extreme outlier that would pull the mean up to roughly $75,000, far above what almost any worker earns. The median is the 5th of 9 salaries, around $34,000, and would barely change even if the owner's pay changed, so it best represents a typical salary. Option 1 is misleading for this reason, option 2 (range) is not a measure of typical pay, and option 3 wrongly favours the mean."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cbe714f54093b72349725292c8b197e0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

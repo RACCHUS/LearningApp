@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Option 0 is the empty set because no month has 32 days. Option 1, {0}, contains the element 0. Option 2, {∅}, contains the element ∅. Option 3 is not empty because 2 is an even prime number. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "902b2cea9037e49e00fd23b972acc08e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

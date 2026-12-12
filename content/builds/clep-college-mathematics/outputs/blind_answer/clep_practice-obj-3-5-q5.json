@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-5-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The four friends have a total of 4 × 50 = 200 dollars. Adding the fifth friend's 100 dollars gives 300 dollars across 5 people, so the new mean is 300 ÷ 5 = 60 dollars, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "65083368c41f7817c58e54b1589a3b41",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

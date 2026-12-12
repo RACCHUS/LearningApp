@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Solving 0.9^t = 0.5 gives t = ln(0.5)/ln(0.9) = 0.693147/0.1053605 ≈ 6.579, which rounds to 6.6 years. Option 0 is correct. Option 1 (5.0) is too small, since 0.9^5 ≈ 0.590, which is still above 0.5. Option 3 (7.6) is too large, since 0.9^7 ≈ 0.478 is already below 0.5."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "89778884fafec82e76245c4aeebfa5a9",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

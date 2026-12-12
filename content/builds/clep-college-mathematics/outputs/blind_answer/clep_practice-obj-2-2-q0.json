@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-2-q0",
+  "output": {
+    "answer_index": 1,
+    "reason": "0! = 1 by definition and 4! = 4 × 3 × 2 × 1 = 24, so 0! + 4! = 1 + 24 = 25, which is option 1. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3e44bc29ea305c09e27618a6be966374",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

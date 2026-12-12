@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-1-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "15% of $120 is 0.15 × 120 = $18, so you save $18. Option 0 is the only match; $102 is the sale price, and $8 and $180 are incorrect."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "427e9fba3cf8f3bde6119f24c3757afb",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "On Monday, Route 3 had 240 riders and Route 5 had 275. Route 5 had more, by 275 - 240 = 35 riders. Option 0 matches. Option 1 names the wrong route, option 2 has the wrong difference, and option 3 uses the Friday figures (310 - 240 = 70), which is not what the question asks."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2e3983e259843424b66903e8106b83cd",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Original data 12, 14, 15, 16, 18 has mean 15 and median 15. With 60 added, the data become 12, 14, 15, 16, 18, 60, giving mean 135/6 = 22.5 (up 7.5, a lot) and median (15+16)/2 = 15.5 (up only 0.5). So option 0 is correct and the others are false."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "361aab88521d5126a73ffcfb5479d112",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

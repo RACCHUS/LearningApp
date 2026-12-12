@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "An inscribed angle equals half its intercepted arc, so 3x = (5x+20)/2. Multiplying by 2 gives 6x = 5x+20, so x = 20. The angle is 3(20) = 60 degrees, and the arc is 5(20)+20 = 120 degrees, which is twice 60. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5e30283acb42ff7a56b915854f29775d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

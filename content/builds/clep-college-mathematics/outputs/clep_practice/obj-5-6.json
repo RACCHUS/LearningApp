@@ -1,0 +1,195 @@
+{
+  "item": "obj-5-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-central-angle-arc",
+        "prompt": "A circle is cut into three arcs. Two arcs measure $135^\\circ$ and $100^\\circ$. What is the third arc, in degrees?",
+        "options": [
+          "125",
+          "95",
+          "225",
+          "135"
+        ],
+        "correct_index": 0,
+        "explanation": "A full circle is $360^\\circ$. The third arc is $360-135-100=125$. Using $180^\\circ$ instead of $360^\\circ$ gives $95$, which is a common mistake.",
+        "misconceptions": [
+          "Used 180 as the total instead of 360",
+          "Added the two arcs and stopped",
+          "Repeated one of the given arcs"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "360-135-100",
+          "options": [
+            "125",
+            "95",
+            "225",
+            "135"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-central-angle-arc",
+        "prompt": "A pie chart is a circle. One slice has a central angle of $72^\\circ$. What fraction of the whole pie is that slice?",
+        "options": [
+          "$\\frac{1}{5}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{10}$",
+          "$\\frac{2}{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The whole circle is $360^\\circ$. The slice is $\\frac{72}{360}=\\frac{1}{5}$. Dividing by $180^\\circ$ gives $\\frac{2}{5}$, which is a mistake.",
+        "misconceptions": [
+          "Guessed a common fraction without dividing by 360",
+          "Halved the fraction by mistake",
+          "Divided by 180 instead of 360"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(72,360)",
+          "options": [
+            "Rational(1,5)",
+            "Rational(1,4)",
+            "Rational(1,10)",
+            "Rational(2,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle",
+        "prompt": "Points $A$, $B$ and $C$ are on a circle. Arc $AB$ is $70^\\circ$ and arc $BC$ is $110^\\circ$, and they do not overlap. Angle $ACB$ sees arc $AB$. What is angle $ACB$, in degrees?",
+        "options": [
+          "35",
+          "70",
+          "55",
+          "140"
+        ],
+        "correct_index": 0,
+        "explanation": "Angle $ACB$ is inscribed and intercepts arc $AB$, which is $70^\\circ$. An inscribed angle is half its arc, so it is $35^\\circ$. Saying $70^\\circ$ treats it like a central angle.",
+        "misconceptions": [
+          "Treated the inscribed angle as equal to its arc",
+          "Halved the other arc, 110",
+          "Doubled the arc instead of halving"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "70/2",
+          "options": [
+            "35",
+            "70",
+            "55",
+            "140"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle",
+        "prompt": "An inscribed angle is $(3x)^\\circ$ and its intercepted arc is $(5x+20)^\\circ$. What is the measure of the angle, in degrees?",
+        "options": [
+          "60",
+          "30",
+          "40",
+          "120"
+        ],
+        "correct_index": 0,
+        "explanation": "The arc is twice the angle: $5x+20=6x$, so $x=20$. The angle is $3(20)=60^\\circ$. Setting them equal gives a wrong value.",
+        "misconceptions": [
+          "Gave the angle as half of the correct answer",
+          "Set angle equal to arc, giving x=10 and then 40 by slip",
+          "Gave the arc, not the angle"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "3*20",
+          "options": [
+            "60",
+            "30",
+            "40",
+            "120"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle-diameter",
+        "prompt": "$MN$ is a diameter of a circle. $P$ is another point on the circle. Angle $PMN$ is $40^\\circ$ more than angle $PNM$. What is angle $PMN$, in degrees?",
+        "options": [
+          "65",
+          "25",
+          "50",
+          "115"
+        ],
+        "correct_index": 0,
+        "explanation": "Angle $MPN$ stands on the diameter, so it is $90^\\circ$. The other two angles add to $90^\\circ$. If $PNM=x$, then $x+(x+40)=90$, so $x=25$ and $PMN=65$. Answer 25 is the smaller angle.",
+        "misconceptions": [
+          "Found the smaller angle, not PMN",
+          "Split 90 equally with a slip",
+          "Used 180 instead of 90 for the two angles"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(90+40)/2",
+          "options": [
+            "65",
+            "25",
+            "50",
+            "115"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle-diameter",
+        "prompt": "A round table has a diameter of 6 feet. Two points $A$ and $B$ are at opposite ends of the diameter. Point $C$ is on the edge. Angle $ACB$ is made by lines to $A$ and $B$. What is angle $ACB$, in degrees?",
+        "options": [
+          "90",
+          "180",
+          "45",
+          "60"
+        ],
+        "correct_index": 0,
+        "explanation": "The diameter $AB$ cuts off a $180^\\circ$ arc. The inscribed angle $ACB$ is half of that, $90^\\circ$. The answer 180 forgets to halve.",
+        "misconceptions": [
+          "Used the arc measure without halving",
+          "Halved the right angle again",
+          "Assumed an equilateral shape"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "180/2",
+          "options": [
+            "90",
+            "180",
+            "45",
+            "60"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "a25fd52a9ac098982027bbe3cdd9948c",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

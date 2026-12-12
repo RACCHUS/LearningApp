@@ -1,0 +1,4735 @@
+{
+  "label": "College Math blind answers clep_exam",
+  "requests": [
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-1-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Solve $\\frac{3x-1}{4}-\\frac{x+2}{6}=2$.\n\nOptions:\n0. $x=\\frac{34}{7}$\n1. $x=5$\n2. $x=\\frac{26}{7}$\n3. $x=\\frac{14}{5}$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-1-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A taxi charges $\\$3$ plus $\\$2$ per mile. You have at most $\\$25$ and want to know how many miles $m$ you can ride. Which inequality and answer are correct?\n\nOptions:\n0. $3+2m\\le 25$, so $m\\le 11$\n1. $3+2m\\ge 25$, so $m\\ge 11$\n2. $3+2m\\le 25$, so $m\\le 14$\n3. $2m\\le 25$, so $m\\le 12.5$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-2-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: For which value of $k$ does the system $2x+4y=10$ and $x+2y=k$ have infinitely many solutions?\n\nOptions:\n0. $k=10$\n1. $k=5$\n2. $k=2$\n3. $k=20$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-3-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A company's profit in dollars is $P(x)=-2x^2+60x-100$, where $x$ is the number of items sold. Which value of $x$ gives $P(x)=300$?\n\nOptions:\n0. $10$\n1. $20$\n2. $15$\n3. $25$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-3-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A water company charges $2 per unit for the first 50 units. Each unit above 50 costs $3. So $C(u)=2u$ for $u\\le50$, and $C(u)=100+3(u-50)$ for $u>50$. What is the cost for 72 units?\n\nOptions:\n0. $\\$166$\n1. $\\$144$\n2. $\\$216$\n3. $\\$100$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-4-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A savings account balance is given by $f(t)=500\\cdot 1.04^t$ dollars after $t$ years. Which table matches this function? Values are rounded to the nearest dollar.\n\nOptions:\n0. $t=0,1,2$ gives $500, 520, 541$\n1. $t=0,1,2$ gives $500, 520, 540$\n2. $t=0,1,2$ gives $520, 541, 563$\n3. $t=0,1,2$ gives $500, 504, 508$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-4-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A worker's pay for a week is $P(h)=18h-270$ dollars after $h$ hours of work, where a loss counts as a negative amount. At how many hours is the x-intercept of the graph?\n\nOptions:\n0. 15 hours\n1. 18 hours\n2. $-270$ hours\n3. $-15$ hours\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-6-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A company's daily profit is modeled by $y=f(x)$, where $x$ is the day. The model is changed to $y=f(x-7)$ to start a week later. The graph of $f$ has a peak at $(10,\\$900)$. Where is the peak of the new graph?\n\nOptions:\n0. $(17,900)$\n1. $(3,900)$\n2. $(10,907)$\n3. $(10,893)$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-6-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: The graph of $y=f(x)$ has a low point at $(-2,-4)$. The graph of $y=-f(x+3)+1$ is drawn. Where is the matching point on the new graph, and is it a high or low point?\n\nOptions:\n0. High point at $(-5,5)$\n1. Low point at $(-5,5)$\n2. High point at $(1,5)$\n3. High point at $(-5,-3)$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-7-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Let $g(x)=\\dfrac{x^3}{x^2+1}$. Which statement is true about $g$?\n\nOptions:\n0. $g$ is odd, so its graph is symmetric about the origin.\n1. $g$ is even, so its graph is symmetric about the y-axis.\n2. $g$ is neither even nor odd.\n3. $g$ is both even and odd.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-7-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A graph is symmetric about the x-axis. It contains the points $(3,-4)$ and $(-2,5)$. How many of the points $(3,4)$, $(-2,-5)$ and $(-3,4)$ must also be on the graph?\n\nOptions:\n0. Exactly 2\n1. Exactly 1\n2. All 3\n3. None\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-1-8-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A table shows the number of visitors to a website each week: Week 1: 400, Week 2: 600, Week 3: 900, Week 4: 1350. Which statement describes the change?\n\nOptions:\n0. Exponential, because each week is $1.5$ times the week before\n1. Linear, because the number rises each week\n2. Linear, because the differences are $200$, $300$ and $450$\n3. Exponential, because each week adds $1.5$ more visitors\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-1-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A hotel gives each guest a door code. The code has 3 symbols. Each symbol is one of the 5 vowels (A, E, I, O, U), and symbols may repeat. How many different codes are possible?\n\nOptions:\n0. 15\n1. 60\n2. 125\n3. 243\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-1-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A store makes 4-digit gift card codes. The first digit cannot be 0 or 1. The other three digits can be any digit from 0 to 9, and digits may repeat. How many codes are possible?\n\nOptions:\n0. 8000\n1. 9000\n2. 10000\n3. 6561\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-2-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A bakery displays 9 different cakes. The owner puts 4 of them in a row in the front window, and the order of the row matters to her. How many different window displays are possible?\n\nOptions:\n0. 3,024\n1. 126\n2. 6,561\n3. 15,120\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-3-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A drawer has 12 socks: 5 black and 7 white. Two socks are pulled out at random without looking. What is the probability that both socks are white?\n\nOptions:\n0. $\\frac{7}{22}$\n1. $\\frac{7}{12}$\n2. $\\frac{49}{144}$\n3. $\\frac{7}{11}$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-3-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A call center agent makes 3 calls. Each call is answered with probability $0.4$, and the calls do not affect each other. What is the probability that at least one call is answered?\n\nOptions:\n0. $0.784$\n1. $0.216$\n2. $1.2$\n3. $0.936$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-5-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A company has 200 employees. The table shows how many work in each department and how many take the bus to work.\n\nSales: 80 employees, 20 take the bus.\nOffice: 70 employees, 35 take the bus.\nWarehouse: 50 employees, 30 take the bus.\n\nAn employee who takes the bus is chosen at random. What is the probability the employee works in the office?\n\nOptions:\n0. $\\frac{35}{85}$\n1. $\\frac{35}{70}$\n2. $\\frac{35}{200}$\n3. $\\frac{85}{200}$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-5-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A factory machine makes a part with a flaw 4% of the time. Each part is made separately and the flaws are independent. Two parts are picked. What is the probability that both are flawed?\n\nOptions:\n0. $0.0016$\n1. $0.08$\n2. $0.04$\n3. $0.0784$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-2-6-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A charity sells 500 raffle tickets at $\\$5$ each. There is one $\\$1{,}000$ prize and two $\\$200$ prizes. What is the expected net gain for one ticket?\n\nOptions:\n0. $-\\$1.40$\n1. $\\$1.40$\n2. $-\\$3.60$\n3. $\\$2.80$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-1-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A table shows the number of orders a bakery filled, in dozens. Monday: 14, Tuesday: 9, Wednesday: 17, Thursday: 12. Each dozen sells for $18. How much money did the bakery earn on Wednesday and Thursday together?\n\nOptions:\n0. $522\n1. $468\n2. $29\n3. $342\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-1-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A line graph shows a tank's water level in liters. It reads 500 at 8 AM, 380 at 10 AM, and 440 at noon. By how many liters did the level change from 8 AM to noon?\n\nOptions:\n0. A fall of 60 liters\n1. A rise of 60 liters\n2. A fall of 120 liters\n3. A fall of 180 liters\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-2-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A circle graph shows 2,400 customer calls. Billing calls are $30\\%$ and repair calls are $18\\%$. How many more billing calls than repair calls are there?\n\nOptions:\n0. 288\n1. 432\n2. 720\n3. 1,152\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-3-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A histogram shows the weekly pay, in dollars, of 60 part-time workers. The bar heights are: $200$-$299$: 9, $300$-$399$: 15, $400$-$499$: 21, $500$-$599$: 10, $600$-$699$: 5. What percent of the workers earn at least $400$?\n\nOptions:\n0. $60\\%$\n1. $35\\%$\n2. $40\\%$\n3. $25\\%$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-3-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A scatterplot shows the outdoor temperature ($x$) and the number of hot soup bowls a cafe sells that day ($y$). The points fall from left to right, with little scatter. Which statement is best supported?\n\nOptions:\n0. Colder days tend to go with more soup sold.\n1. Colder days tend to go with less soup sold.\n2. Temperature and soup sales show no pattern.\n3. Cold weather is proven to make people buy soup.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-4-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A clinic recorded how many patients each nurse saw in one day. The table shows the number of patients and the frequency (how many nurses). 10 patients: 4 nurses; 12 patients: 6 nurses; 15 patients: 2 nurses. What is the median number of patients?\n\nOptions:\n0. 12\n1. 12.5\n2. 10\n3. 12.33\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-4-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Maria sold an average of $150 per day over 5 days. On the first 4 days she sold $120, $180, $140 and $165. How many dollars did she sell on the fifth day?\n\nOptions:\n0. $145\n1. $150\n2. $135\n3. $155\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-5-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A city lists the number of minutes 9 people waited at a clinic: $15, 18, 20, 20, 22, 25, 26, 28, 240$. One person waited 240 minutes because of an error. The clinic wants one number to describe a usual wait. Which is best, and what is its value?\n\nOptions:\n0. The median, $22$ minutes\n1. The mean, $46$ minutes\n2. The mode, $20$ minutes\n3. The range, $225$ minutes\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-5-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A tutor's weekly hours for 5 weeks were $8, 10, 12, 14, 16$. The mean and median are both $12$. In week 6 she works $30$ hours. Which describes the new mean and median?\n\nOptions:\n0. The mean rises to $15$ and the median rises to $13$\n1. The mean rises to $15$ and the median stays $12$\n2. The mean rises to $13$ and the median rises to $14$\n3. The mean stays $12$ and the median rises to $13$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-6-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A bakery tracks how many minutes its bread takes to bake in each batch. The mean is 40 minutes and the standard deviation is 2 minutes. Which statement best describes the baking times?\n\nOptions:\n0. Most batches take close to 40 minutes, usually within a few minutes of it.\n1. Every batch takes exactly 40 minutes.\n2. Most batches take about 2 minutes in total.\n3. The baking times range from 38 minutes to 42 minutes only.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-6-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Two sets of 5 test scores both have a mean of 70. Set A is $60, 65, 70, 75, 80$. Set B is $50, 60, 70, 80, 90$. Set C is $68, 69, 70, 71, 72$. Which list orders the sets from smallest to largest standard deviation?\n\nOptions:\n0. C, A, B\n1. A, B, C\n2. B, A, C\n3. C, B, A\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-7-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: The lengths of bolts made by a machine are normal with a mean of 80 mm and an SD of 2 mm. A box has 1,000 bolts. About how many bolts are between 76 mm and 82 mm long?\n\nOptions:\n0. 815\n1. 950\n2. 680\n3. 975\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-3-7-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Two normal curves show the daily sales of two shops. Shop A has a mean of $500 and an SD of $40. Shop B has a mean of $500 and an SD of $90. Which statement is true?\n\nOptions:\n0. Both curves peak at $500, and Shop B's curve is wider and lower.\n1. Both curves peak at $500, and Shop B's curve is narrower and taller.\n2. Shop B's curve peaks at a higher value than Shop A's curve.\n3. Shop B's median is higher than Shop A's median.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-1-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A restaurant bill is $64. You leave a tip of $18\\%$ of the bill. What is the total you pay, including the tip?\n\nOptions:\n0. $\\$75.52$\n1. $\\$11.52$\n2. $\\$82.00$\n3. $\\$64.18$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-1-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A company had 250 workers last year and 290 workers this year. By what percent did the number of workers grow?\n\nOptions:\n0. $16\\%$\n1. $13.8\\%$\n2. $40\\%$\n3. $116\\%$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-2-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A bakery used 250 pounds of flour in March and 200 pounds in April. By what percent did its flour use change from March to April?\n\nOptions:\n0. $20\\%$ decrease\n1. $25\\%$ decrease\n2. $20\\%$ increase\n3. $25\\%$ increase\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-2-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A savings account balance of $\\$2{,}000$ falls $10\\%$ one year and then rises $30\\%$ the next year. What is the balance after the two years?\n\nOptions:\n0. $\\$2{,}340$\n1. $\\$2{,}400$\n2. $\\$2{,}360$\n3. $\\$2{,}600$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-3-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A customer pays $\\$169.60$ at a register for a coat. This total is after a 20% discount and then 6% sales tax on the sale price. What was the original price of the coat?\n\nOptions:\n0. $\\$200.00$\n1. $\\$212.00$\n2. $\\$184.00$\n3. $\\$195.50$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-3-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A \\$400 desk is marked down 30%. At the register, a coupon takes 10% off the sale price. What is the final price before tax?\n\nOptions:\n0. $\\$252$\n1. $\\$240$\n2. $\\$280$\n3. $\\$264$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-4-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A florist buys 25 plants for $6 each. She sells 18 plants for $11 each. She sells the other 7 plants for $4 each. What is her total profit or loss?\n\nOptions:\n0. Profit of $76\n1. Profit of $48\n2. Loss of $76\n3. Profit of $226\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-4-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Deal 1: a dealer buys a TV for $400 and sells it for $460. Deal 2: a dealer buys a radio for $50 and sells it for $65. Which statement is true?\n\nOptions:\n0. Deal 1 has the greater profit in dollars, and Deal 2 has the greater percent profit.\n1. Deal 1 has the greater profit in dollars and the greater percent profit.\n2. Deal 2 has the greater profit in dollars and the greater percent profit.\n3. Both deals have the same percent profit.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-5-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A lender uses a 360-day year. You borrow $\\$4{,}800$ at $7.5\\%$ simple interest for 120 days. How much interest do you owe?\n\nOptions:\n0. $\\$120$\n1. $\\$118.36$\n2. $\\$1{,}200$\n3. $\\$12$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-5-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Sam invests $\\$6{,}000$ at simple interest for 15 months. He earns $\\$375$ in interest. What is the yearly interest rate?\n\nOptions:\n0. $5\\%$\n1. $6.25\\%$\n2. $0.05\\%$\n3. $75\\%$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-6-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: You deposit $8000 in an account that pays 3.6% a year, compounded monthly. You leave it for 5 years and add nothing. What is the amount, to the nearest dollar?\n\nOptions:\n0. $9575\n1. $9440\n2. $8293\n3. $8121\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-6-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: You invest $6000 at 5% a year, compounded continuously. About how many years until the account reaches $9000?\n\nOptions:\n0. 8.1 years\n1. 13.9 years\n2. 0.41 years\n3. 10.0 years\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-7-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Bank A pays 3.5% compounded quarterly. Bank B pays 3.55% compounded yearly. Which bank gives the higher yield, and what is the yield of Bank A, rounded to two decimal places?\n\nOptions:\n0. Bank A, with a yield of $3.55\\%$\n1. Bank B, with a yield of $3.55\\%$\n2. Bank A, with a yield of $3.50\\%$\n3. Bank B, with a yield of $3.54\\%$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-8-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: You deposit $\\$6{,}000$ in an account that pays 4.5% interest, compounded semiannually. You leave it for 10 years and add nothing. About how much is in the account at the end?\n\nOptions:\n0. $\\$9{,}363$\n1. $\\$9{,}318$\n2. $\\$8{,}700$\n3. $\\$7{,}495$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-4-8-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: You invest $\\$4{,}000$ at 5% interest, compounded continuously. About how many years will it take for the account to reach $\\$6{,}000$?\n\nOptions:\n0. 8.1 years\n1. 10.0 years\n2. 30.0 years\n3. 3.5 years\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-1-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A garden path runs through the points $(1,2)$ and $(5,10)$. A new path must be perpendicular to it. What slope should the new path have?\n\nOptions:\n0. $-\\frac{1}{2}$\n1. $\\frac{1}{2}$\n2. $-2$\n3. $2$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-1-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Two parallel streets are crossed by an avenue. An interior angle on the north street is $(2x+15)^\\circ$. The same-side interior angle on the south street is $(x+30)^\\circ$. What is $x$?\n\nOptions:\n0. $45$\n1. $135$\n2. $30$\n3. $15$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-2-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A room is shaped like a rectangle 12 ft long and 9 ft wide. A triangular alcove with base 9 ft and height 4 ft is attached to one 9 ft wall. Flooring costs $3 per ft². What is the cost to cover the room and alcove?\n\nOptions:\n0. $378\n1. $324\n2. $126\n3. $342\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-2-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A trapezoid has an area of 90 m². Its parallel sides are 11 m and 19 m. What is the height between them in m?\n\nOptions:\n0. 6\n1. 3\n2. 9\n3. 12\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-3-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A hiker walks 8 km east and then 15 km north. How far is she from her starting point in a straight line, to the nearest tenth of a kilometer?\n\nOptions:\n0. 17.0 km\n1. 23.0 km\n2. 12.7 km\n3. 13.0 km\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-3-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A worker measures three sides of a triangular plot: 11 m, 60 m and 61 m. Which statement is true?\n\nOptions:\n0. It is a right triangle, because $11^2+60^2=61^2$.\n1. It is not a right triangle, because $11^2+60^2\\neq 61^2$.\n2. It is a right triangle, because $11+60=71$ is more than 61.\n3. It is not a right triangle, because no side is 90 m.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-4-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A tree casts a shadow of 18 ft. At the same time, a 4 ft tall fence post casts a shadow of 3 ft. A second tree is 5 ft shorter than the first tree. How tall is the second tree?\n\nOptions:\n0. 19 ft\n1. 24 ft\n2. 13.5 ft\n3. 15 ft\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-5-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A bike wheel has a diameter of 26 inches. How many full turns does the wheel make to go 100 feet? Use $\\pi \\approx 3.14159$ and round to the nearest whole number.\n\nOptions:\n0. 15\n1. 147\n2. 29\n3. staging\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-5-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A rectangular lawn is 12 m by 9 m. A round flower bed with a radius of 2 m is in the middle of it. Grass covers the rest. What is the area of the grass, to the nearest square meter?\n\nOptions:\n0. 95\n1. 108\n2. 120\n3. 103\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-6-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A circular garden is cut into three flower beds by lines from the center. The central angles of two beds are $105^\\circ$ and $148^\\circ$. The third bed is edged by an arc. What is the measure of that arc, in degrees?\n\nOptions:\n0. $107$\n1. $253$\n2. $73$\n3. $126.5$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-6-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Points $A$, $B$, $C$ and $D$ lie on a circle in that order around it. Arc $AB$ is $80^\\circ$, arc $BC$ is $95^\\circ$ and arc $CD$ is $70^\\circ$. What is the inscribed angle $ABD$, in degrees? (Angle $ABD$ has its point at $B$ and sees arc $AD$ that does not contain $B$.)\n\nOptions:\n0. $57.5$\n1. $115$\n2. $47.5$\n3. $95$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-7-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A window is shaped like a sector of a circle with radius 4 ft and central angle $225^\\circ$. What is the area of the glass, to the nearest tenth of a square foot?\n\nOptions:\n0. $31.4$ square feet\n1. $50.3$ square feet\n2. $25.1$ square feet\n3. $35.2$ square feet\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-5-7-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A runner jogs along a curved path that is an arc of a circle with radius 30 m. The path is $20\\pi$ m long. What is the central angle of the arc?\n\nOptions:\n0. $120^\\circ$\n1. $60^\\circ$\n2. $240^\\circ$\n3. $40^\\circ$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-1-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A gym posts this sign: 'Members may bring a guest and use the pool.' Which sentence is the negation of the sign?\n\nOptions:\n0. Members may not bring a guest and may not use the pool.\n1. Members may not bring a guest or may not use the pool.\n2. Members may bring a guest or use the pool.\n3. Members may not bring a guest, but may use the pool.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-1-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Let p be true, q be false and r be true. What is the truth value of $(\\neg p\\vee q)\\wedge r$, and why?\n\nOptions:\n0. True, because r is true and p is true.\n1. True, because $\\neg p\\vee q$ is true when q is false.\n2. False, because $\\neg p$ and q are both false.\n3. False, because r is true and q is false.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-2-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A shop policy says: 'If an item is on sale, then it cannot be returned.' Which statement is the contrapositive of this policy?\n\nOptions:\n0. If an item can be returned, then it is not on sale.\n1. If an item cannot be returned, then it is on sale.\n2. If an item is not on sale, then it can be returned.\n3. If an item is on sale, then it can be returned.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-2-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A manager says: 'If an employee works more than 40 hours in a week, then the employee gets overtime pay.' Which employee shows the manager's statement is false?\n\nOptions:\n0. Works 45 hours and gets no overtime pay\n1. Works 38 hours and gets no overtime pay\n2. Works 45 hours and gets overtime pay\n3. Works 38 hours and gets overtime pay\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-3-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A manager says: \"It is not true that the report is late or the data is wrong.\" Which statement says the same thing?\n\nOptions:\n0. The report is not late, and the data is not wrong.\n1. The report is not late, or the data is not wrong.\n2. The report is late, and the data is wrong.\n3. If the report is late, then the data is wrong.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-3-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Premises: \"If the power is out, the lights are off.\" \"The lights are not off.\" Which conclusion must follow?\n\nOptions:\n0. The power is not out.\n1. The power is out.\n2. The lights are off.\n3. Nothing must follow.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-4-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A pizza shop has 5 toppings: mushrooms, onions, peppers, olives and sausage. A customer may pick any set of toppings, including none or all of them. How many different topping choices are possible?\n\nOptions:\n0. 32\n1. 25\n2. 10\n3. 31\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-4-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: In a survey of 40 workers, set $B$ is the workers who bike to work and set $C$ is the workers who drive. No worker both bikes and drives. Which Venn diagram shows $B$ and $C$?\n\nOptions:\n0. Two circles inside the rectangle that do not touch\n1. Two circles that cross each other\n2. One circle fully inside the other circle\n3. Two circles drawn exactly on top of each other\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-5-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Let $U=\\{1,2,3,4,5,6,7,8,9,10\\}$, $A=\\{2,4,6,8,10\\}$, $B=\\{1,2,3,4,5\\}$ and $C=\\{4,5,6,7\\}$. What is $(A \\cap B) \\cup C'$?\n\nOptions:\n0. $\\{1,2,3,4,8,9,10\\}$\n1. $\\{2,4,6,7,8,9,10\\}$\n2. $\\{1,2,3,4,5,8,9,10\\}$\n3. $\\{2,4\\}$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-5-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A survey of 80 shoppers found that 45 bought bread, 38 bought milk, and 12 bought neither. How many shoppers bought both bread and milk?\n\nOptions:\n0. 15\n1. 23\n2. 3\n3. 35\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-6-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A company has 90 employees. 54 take the bus to work and 41 carpool. 13 employees do neither. How many employees carpool but do not take the bus?\n\nOptions:\n0. 22\n1. 27\n2. 35\n3. 14\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-6-6-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: In a survey of 100 people, 30 own a laptop, 40 own a phone, and 35 own a tablet. 10 own a laptop and phone, 8 own a laptop and tablet, 12 own a phone and tablet, and 5 own all three. How many own exactly a phone and a tablet but not a laptop?\n\nOptions:\n0. 7\n1. 12\n2. 5\n3. 17\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-1-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A carpenter cuts a square board with area 20 square feet. The side length is $\\sqrt{20}$ feet. Which statement about this length is correct?\n\nOptions:\n0. It is irrational, because 20 is not a perfect square.\n1. It is rational, because it can be written as a decimal on a calculator.\n2. It is an integer, because 20 is an integer.\n3. It is rational, because it is between 4 and 5.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-1-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Which statement about number sets is true?\n\nOptions:\n0. Every integer is a rational number.\n1. Every rational number is an integer.\n2. Every real number is a rational number.\n3. Some irrational numbers are integers.\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-2-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A painter charges a $35 fee plus $12 per hour. A job takes 6 hours, and she gives a $15 discount for each of 2 returning clients. Which value equals $35+12\\cdot 6-15\\cdot 2$?\n\nOptions:\n0. $77$\n1. $-1$\n2. $1{,}020$\n3. $107$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-2-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Let $r$ be a nonzero rational number and $s$ an irrational number. Which number must be irrational?\n\nOptions:\n0. $r\\cdot s$\n1. $s\\cdot s$\n2. $r+(-r)$\n3. $s-s$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-3-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A warehouse has 4,5_0 boxes. The digit in the tens place is missing. The number must be divisible by both 3 and 5. Which digit could go in the blank?\n\nOptions:\n0. $0$\n1. $2$\n2. $3$\n3. $5$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-3-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: $m$ and $n$ are integers. $m$ is even. Which expression must be even?\n\nOptions:\n0. $m + n$\n1. $m \\cdot n + 1$\n2. $m \\cdot n$\n3. $m + n + 1$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-4-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A clerk says that 221 is a prime number. Which statement is correct?\n\nOptions:\n0. 221 is composite because $13\\cdot17=221$\n1. 221 is prime because it is odd\n2. 221 is prime because it is not divisible by 3, 5 or 7\n3. 221 is composite because it ends in 1\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-4-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A gym has 3 classes. Class A has $2^2\\cdot3\\cdot5$ members, class B has $2\\cdot3^2\\cdot5$ members, and class C has $2^3\\cdot3\\cdot7$ members. What is the GCF of the three class sizes?\n\nOptions:\n0. $6$\n1. $12$\n2. $2\\cdot3\\cdot5=30$\n3. $2^3\\cdot3^2\\cdot5\\cdot7=2520$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-5-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Let $x=-3$. What is the value of $|2x+1|-|x-4|$?\n\nOptions:\n0. $-2$\n1. $2$\n2. $12$\n3. $-12$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-5-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A desert town is at an elevation of $-28$ meters. A mountain pass is at $1{,}460$ meters. A truck drives from the town to the pass. By how many meters does its elevation change?\n\nOptions:\n0. $1{,}488$ m\n1. $1{,}432$ m\n2. $-1{,}488$ m\n3. $1{,}460$ m\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-6-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: Four towns have these populations. Which town has the greatest population?\n\nOptions:\n0. $9.4\\times10^{5}$\n1. $1.2\\times10^{6}$\n2. $8.7\\times10^{5}$\n3. $9.9\\times10^{4}$\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-7-q0",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A room has a floor area of 180 $\\text{ft}^2$. Carpet is sold by the square yard, and 1 yd = 3 ft. Carpet costs $24 per square yard. What is the cost to cover the floor?\n\nOptions:\n0. $480\n1. $1,440\n2. $4,320\n3. $160\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "blind_answer-v1-clep_exam-obj-7-7-q1",
+      "params": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 3000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You check practice questions for LearningApp, a learning app for adults. You see a question and its\nfour numbered options, but not the intended answer. Work out the correct answer yourself, carefully,\nas an expert teacher would. If more than one option is correct, or none is, say so: that question\nis broken and must be fixed before learners see it.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Question: A truck uses 12 gallons of fuel per hour. Using 1 gal = 3.785 L, about how many liters of fuel does it use per minute?\n\nOptions:\n0. 0.76 L/min\n1. 0.32 L/min\n2. 45.4 L/min\n3. 2.7 L/min\n\nWhich option is correct? Give its number (0 to 3), or -1 if no single option is correct."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer_index": {
+                  "type": "integer",
+                  "enum": [
+                    -1,
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer_index",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

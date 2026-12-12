@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-1-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The car lost $18,000 - $13,000 = $5,000 from 2019 to 2023. That spans 4 years, so the average loss is $5,000 / 4 = $1,250 per year, which is option 0. Option 1 ($2,500) would be the loss per two years, and option 3 ($1,667) would come from dividing by 3 instead of 4. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6af330ba62e01deb42812f926f467595",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "C(6) - C(2) = 50 - 18 = 32, which matches option 0. None of the other options (6, 50, 4) equals 32, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b4b382e6aca963828bbfc3b86d2bbc9b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

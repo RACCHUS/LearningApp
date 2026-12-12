@@ -1,0 +1,521 @@
+{
+  "item": "obj-7-7",
+  "output": {
+    "title": "Unit Conversion and Sensible Precision",
+    "description": "Convert units within and between systems, including rates, area and volume, and round answers to a sensible precision.",
+    "emoji": "📏",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "conversion factor",
+        "definition": "A fraction equal to 1 that relates two units, such as $\\frac{12\\text{ in}}{1\\text{ ft}}$.",
+        "concept_slug": "math-unit-conversion-factors"
+      },
+      {
+        "term": "unit cancelling",
+        "definition": "Multiplying so that the same unit appears on top and bottom and removes itself.",
+        "concept_slug": "math-unit-conversion-factors"
+      },
+      {
+        "term": "metric system",
+        "definition": "Measurement units based on tens, such as meters, grams and liters.",
+        "concept_slug": "math-convert-between-systems"
+      },
+      {
+        "term": "US customary system",
+        "definition": "The units used in the US, such as feet, pounds and gallons.",
+        "concept_slug": "math-convert-between-systems"
+      },
+      {
+        "term": "rate",
+        "definition": "A comparison of two different units, such as miles per hour.",
+        "concept_slug": "math-rate-conversion"
+      },
+      {
+        "term": "square unit",
+        "definition": "A unit that measures area, such as square feet ($\\text{ft}^2$).",
+        "concept_slug": "math-area-volume-unit-conversion"
+      },
+      {
+        "term": "cubic unit",
+        "definition": "A unit that measures volume, such as cubic feet ($\\text{ft}^3$).",
+        "concept_slug": "math-area-volume-unit-conversion"
+      },
+      {
+        "term": "precision",
+        "definition": "How finely a measurement is given, shown by its last digit or decimal place.",
+        "concept_slug": "math-measurement-precision-rounding"
+      },
+      {
+        "term": "significant digits",
+        "definition": "The meaningful digits of a measurement, which limit how many digits an answer should show.",
+        "concept_slug": "math-measurement-precision-rounding"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Conversion factors",
+        "text": "A **conversion factor** is a fraction equal to 1. Since 1 ft = 12 in, both $\\frac{12\\text{ in}}{1\\text{ ft}}$ and $\\frac{1\\text{ ft}}{12\\text{ in}}$ equal 1. Multiplying by 1 does not change the amount, only the unit.\n\n1. Write the starting amount.\n2. Multiply by a factor with the unit you want to remove on the bottom.\n3. Check that the old unit cancels and the new unit is left.\n4. Multiply the numbers on top, divide by the numbers on the bottom."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Feet to inches",
+        "text": "Convert 7 ft to inches.\n\n$7\\text{ ft}\\times\\frac{12\\text{ in}}{1\\text{ ft}}=84\\text{ in}$\n\nFeet cancel. Answer: 84 in. To go from 90 minutes to hours, use $90\\text{ min}\\times\\frac{1\\text{ h}}{60\\text{ min}}=1.5\\text{ h}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Between systems",
+        "text": "To switch between metric and US customary units, use a conversion factor that you are given or know. Common ones: 1 mi ≈ 1.609 km, 1 in = 2.54 cm, 1 lb ≈ 0.4536 kg, 1 gal ≈ 3.785 L. The method is the same: put the unit you want to cancel on the bottom. These factors are approximate, so your answer is approximate too."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Miles to kilometers",
+        "text": "Convert 26.2 mi to kilometers using 1 mi = 1.609 km.\n\n$26.2\\text{ mi}\\times\\frac{1.609\\text{ km}}{1\\text{ mi}}=42.16\\text{ km}$\n\nOn the TI-30XS press 26.2 × 1.609 ENTER. Answer: about 42.2 km."
+      },
+      {
+        "kind": "explanation",
+        "title": "Converting rates",
+        "text": "A **rate** has two units, like miles per hour. Convert the top unit and the bottom unit separately by chaining factors in one line. Each factor cancels one old unit."
+      },
+      {
+        "kind": "worked_example",
+        "title": "60 mph to feet per second",
+        "text": "Use 1 mi = 5280 ft, 1 h = 60 min, 1 min = 60 s.\n\n$\\frac{60\\text{ mi}}{1\\text{ h}}\\times\\frac{5280\\text{ ft}}{1\\text{ mi}}\\times\\frac{1\\text{ h}}{60\\text{ min}}\\times\\frac{1\\text{ min}}{60\\text{ s}}=\\frac{60\\cdot5280}{3600}=88\\text{ ft/s}$\n\nAnswer: 88 ft/s."
+      },
+      {
+        "kind": "explanation",
+        "title": "Squared and cubed units",
+        "text": "For area, the unit is squared, so the conversion factor must be squared too. Since 1 yd = 3 ft, we get $1\\text{ yd}^2=3^2=9\\text{ ft}^2$. For volume, cube it: $1\\text{ yd}^3=3^3=27\\text{ ft}^3$. Square or cube both the number and the unit. Do not just reuse 3."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Square yards to square feet",
+        "text": "A room is 20 $\\text{yd}^2$. Find its area in $\\text{ft}^2$.\n\n$20\\text{ yd}^2\\times\\frac{9\\text{ ft}^2}{1\\text{ yd}^2}=180\\text{ ft}^2$\n\nAnswer: 180 $\\text{ft}^2$. Also, 1 m = 100 cm gives $1\\text{ m}^2=10{,}000\\text{ cm}^2$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Sensible precision",
+        "text": "A result cannot be more exact than the measurements behind it. If a length is 4.2 m (two digits), do not report 12.6384 m. Round to about the same number of significant digits as the least precise measurement.\n\n1. Keep all digits in the calculator during the work.\n2. Round only at the end.\n3. Match the answer to the least precise given number.\n\nExact counts and exact definitions (12 in = 1 ft) do not limit precision."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Rounding at the end",
+        "text": "A board is 2.5 m long. Convert to feet using 1 m = 3.281 ft.\n\n$2.5\\times3.281=8.2025$\n\n2.5 has two significant digits, so round to 8.2 ft. Answer: about 8.2 ft."
+      },
+      {
+        "kind": "real_world",
+        "title": "Speed limit abroad",
+        "text": "A European road sign says 120 km/h. To compare with US limits: $120\\text{ km/h}\\times\\frac{1\\text{ mi}}{1.609\\text{ km}}\\approx74.6$. With a 2-digit-style sign, report about 75 mph."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Conversion rules",
+        "text": "| Situation | Factor used | Example |\n|---|---|---|\n| Length | 1 yd = 3 ft | 5 yd = 15 ft |\n| Area | $1\\text{ yd}^2=9\\text{ ft}^2$ | 2 yd² = 18 ft² |\n| Volume | $1\\text{ yd}^3=27\\text{ ft}^3$ | 2 yd³ = 54 ft³ |\n| Rate | Chain one factor per unit | mi/h to ft/s |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Putting the factor upside down. Check that the old unit cancels.\n- Using 3 instead of 9 for yd² to ft². Square the factor.\n- Rounding in the middle of the work. This builds up error; round at the end.\n- Reporting every calculator digit. Match the precision of the data.\n- Converting only one unit in a rate."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Multiply by fractions equal to 1 so the unwanted unit cancels, and square or cube the factor for area or volume. Round only at the end, to match the data."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A conversion factor is a fraction equal to 1.\n- Cancel the old unit, keep the new one.\n- Use known factors to cross between metric and US units.\n- For rates, chain factors for each unit.\n- Square the factor for area, cube it for volume.\n- Round only at the end, to a sensible precision."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-unit-conversion-factors",
+        "prompt": "How many inches are in 5.5 ft?",
+        "options": [
+          "$66$ in",
+          "$0.46$ in",
+          "$60.5$ in",
+          "$17$ in"
+        ],
+        "correct_index": 0,
+        "explanation": "$5.5\\times12=66$. Dividing by 12 gives 0.46, which uses the factor upside down.",
+        "misconceptions": [
+          "Divided by 12 instead of multiplying",
+          "Used 11 inches per foot",
+          "Added 12 instead of multiplying"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-convert-between-systems",
+        "prompt": "Using 1 in = 2.54 cm, how many centimeters are in 10 in?",
+        "options": [
+          "$3.94$ cm",
+          "$25.4$ cm",
+          "$12.54$ cm",
+          "$2.54$ cm"
+        ],
+        "correct_index": 1,
+        "explanation": "$10\\times2.54=25.4$ cm. Dividing gives 3.94, which uses the factor upside down.",
+        "misconceptions": [
+          "Divided by 2.54 instead of multiplying",
+          "Added 2.54 to 10",
+          "Forgot to multiply by 10"
+        ],
+        "verify": {
+          "expression": "10*Rational(254,100)",
+          "options": [
+            "Rational(394,100)",
+            "Rational(254,10)",
+            "Rational(1254,100)",
+            "Rational(254,100)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-rate-conversion",
+        "prompt": "A car goes 30 m/s. How many meters per minute is that?",
+        "options": [
+          "$0.5$ m/min",
+          "$90$ m/min",
+          "$1800$ m/min",
+          "$1.8$ m/min"
+        ],
+        "correct_index": 2,
+        "explanation": "One minute is 60 s, so $30\\times60=1800$ m/min. Dividing by 60 gives 0.5, which is wrong because more seconds pass in a minute.",
+        "misconceptions": [
+          "Divided by 60 instead of multiplying",
+          "Added 60 to 30",
+          "Divided by 1000 and multiplied by 60 wrongly"
+        ],
+        "verify": {
+          "expression": "30*60",
+          "options": [
+            "Rational(1,2)",
+            "90",
+            "1800",
+            "Rational(9,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-volume-unit-conversion",
+        "prompt": "A patio is 50 $\\text{ft}^2$. What is its area in $\\text{yd}^2$? (1 yd = 3 ft)",
+        "options": [
+          "$16.7$ $\\text{yd}^2$",
+          "$150$ $\\text{yd}^2$",
+          "$450$ $\\text{yd}^2$",
+          "$5.6$ $\\text{yd}^2$"
+        ],
+        "correct_index": 3,
+        "explanation": "$1\\text{ yd}^2=9\\text{ ft}^2$, so $50/9\\approx5.6$. Dividing by 3 gives 16.7, which forgets to square the factor.",
+        "misconceptions": [
+          "Divided by 3 instead of 9",
+          "Multiplied by 3",
+          "Multiplied by 9"
+        ],
+        "verify": {
+          "expression": "Rational(50,9)",
+          "options": [
+            "Rational(50,3)",
+            "150",
+            "450",
+            "Rational(50,9)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-measurement-precision-rounding",
+        "prompt": "A wall is 3.4 m long. Using 1 m = 3.281 ft, which answer has sensible precision?",
+        "options": [
+          "$11.1554$ ft",
+          "$11.16$ ft",
+          "$11$ ft",
+          "$11.2$ ft"
+        ],
+        "correct_index": 2,
+        "explanation": "$3.4\\times3.281=11.1554$. 3.4 m has two significant digits, so the answer should have two: 11 ft. Reporting 11.2 ft or 11.1554 ft claims more accuracy than the measurement has.",
+        "misconceptions": [
+          "Kept every calculator digit",
+          "Rounded to four digits, more than the data supports",
+          "Kept three digits, one more than 3.4 m supports"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "questions[1]: dropped the keyed option's misconception slot",
+    "questions[2]: dropped the keyed option's misconception slot",
+    "questions[3]: dropped the keyed option's misconception slot",
+    "questions[4]: dropped the keyed option's misconception slot"
+  ],
+  "corrections": [
+    "sections[3].text: 26.2 x 1.609 = 42.1558",
+    "sections[title=Gas mileage on a trip].title: title did not match the content",
+    "questions[0].misconceptions: blank note filled; notes matched to options",
+    "questions[4].correct_index: 3.4 m has 2 significant digits, so 11 ft (the lesson's own rule)",
+    "questions[4].misconceptions: matches the corrected key",
+    "questions[4].explanation: matches the corrected key"
+  ],
+  "raw_output": {
+    "title": "Unit Conversion and Sensible Precision",
+    "description": "Convert units within and between systems, including rates, area and volume, and round answers to a sensible precision.",
+    "emoji": "📏",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "conversion factor",
+        "definition": "A fraction equal to 1 that relates two units, such as $\\frac{12\\text{ in}}{1\\text{ ft}}$.",
+        "concept_slug": "math-unit-conversion-factors"
+      },
+      {
+        "term": "unit cancelling",
+        "definition": "Multiplying so that the same unit appears on top and bottom and removes itself.",
+        "concept_slug": "math-unit-conversion-factors"
+      },
+      {
+        "term": "metric system",
+        "definition": "Measurement units based on tens, such as meters, grams and liters.",
+        "concept_slug": "math-convert-between-systems"
+      },
+      {
+        "term": "US customary system",
+        "definition": "The units used in the US, such as feet, pounds and gallons.",
+        "concept_slug": "math-convert-between-systems"
+      },
+      {
+        "term": "rate",
+        "definition": "A comparison of two different units, such as miles per hour.",
+        "concept_slug": "math-rate-conversion"
+      },
+      {
+        "term": "square unit",
+        "definition": "A unit that measures area, such as square feet ($\\text{ft}^2$).",
+        "concept_slug": "math-area-volume-unit-conversion"
+      },
+      {
+        "term": "cubic unit",
+        "definition": "A unit that measures volume, such as cubic feet ($\\text{ft}^3$).",
+        "concept_slug": "math-area-volume-unit-conversion"
+      },
+      {
+        "term": "precision",
+        "definition": "How finely a measurement is given, shown by its last digit or decimal place.",
+        "concept_slug": "math-measurement-precision-rounding"
+      },
+      {
+        "term": "significant digits",
+        "definition": "The meaningful digits of a measurement, which limit how many digits an answer should show.",
+        "concept_slug": "math-measurement-precision-rounding"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Conversion factors",
+        "text": "A **conversion factor** is a fraction equal to 1. Since 1 ft = 12 in, both $\\frac{12\\text{ in}}{1\\text{ ft}}$ and $\\frac{1\\text{ ft}}{12\\text{ in}}$ equal 1. Multiplying by 1 does not change the amount, only the unit.\n\n1. Write the starting amount.\n2. Multiply by a factor with the unit you want to remove on the bottom.\n3. Check that the old unit cancels and the new unit is left.\n4. Multiply the numbers on top, divide by the numbers on the bottom."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Feet to inches",
+        "text": "Convert 7 ft to inches.\n\n$7\\text{ ft}\\times\\frac{12\\text{ in}}{1\\text{ ft}}=84\\text{ in}$\n\nFeet cancel. Answer: 84 in. To go from 90 minutes to hours, use $90\\text{ min}\\times\\frac{1\\text{ h}}{60\\text{ min}}=1.5\\text{ h}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Between systems",
+        "text": "To switch between metric and US customary units, use a conversion factor that you are given or know. Common ones: 1 mi ≈ 1.609 km, 1 in = 2.54 cm, 1 lb ≈ 0.4536 kg, 1 gal ≈ 3.785 L. The method is the same: put the unit you want to cancel on the bottom. These factors are approximate, so your answer is approximate too."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Miles to kilometers",
+        "text": "Convert 26.2 mi to kilometers using 1 mi = 1.609 km.\n\n$26.2\\text{ mi}\\times\\frac{1.609\\text{ km}}{1\\text{ mi}}=42.15\\text{ km}$\n\nOn the TI-30XS press 26.2 × 1.609 ENTER. Answer: about 42.2 km."
+      },
+      {
+        "kind": "explanation",
+        "title": "Converting rates",
+        "text": "A **rate** has two units, like miles per hour. Convert the top unit and the bottom unit separately by chaining factors in one line. Each factor cancels one old unit."
+      },
+      {
+        "kind": "worked_example",
+        "title": "60 mph to feet per second",
+        "text": "Use 1 mi = 5280 ft, 1 h = 60 min, 1 min = 60 s.\n\n$\\frac{60\\text{ mi}}{1\\text{ h}}\\times\\frac{5280\\text{ ft}}{1\\text{ mi}}\\times\\frac{1\\text{ h}}{60\\text{ min}}\\times\\frac{1\\text{ min}}{60\\text{ s}}=\\frac{60\\cdot5280}{3600}=88\\text{ ft/s}$\n\nAnswer: 88 ft/s."
+      },
+      {
+        "kind": "explanation",
+        "title": "Squared and cubed units",
+        "text": "For area, the unit is squared, so the conversion factor must be squared too. Since 1 yd = 3 ft, we get $1\\text{ yd}^2=3^2=9\\text{ ft}^2$. For volume, cube it: $1\\text{ yd}^3=3^3=27\\text{ ft}^3$. Square or cube both the number and the unit. Do not just reuse 3."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Square yards to square feet",
+        "text": "A room is 20 $\\text{yd}^2$. Find its area in $\\text{ft}^2$.\n\n$20\\text{ yd}^2\\times\\frac{9\\text{ ft}^2}{1\\text{ yd}^2}=180\\text{ ft}^2$\n\nAnswer: 180 $\\text{ft}^2$. Also, 1 m = 100 cm gives $1\\text{ m}^2=10{,}000\\text{ cm}^2$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Sensible precision",
+        "text": "A result cannot be more exact than the measurements behind it. If a length is 4.2 m (two digits), do not report 12.6384 m. Round to about the same number of significant digits as the least precise measurement.\n\n1. Keep all digits in the calculator during the work.\n2. Round only at the end.\n3. Match the answer to the least precise given number.\n\nExact counts and exact definitions (12 in = 1 ft) do not limit precision."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Rounding at the end",
+        "text": "A board is 2.5 m long. Convert to feet using 1 m = 3.281 ft.\n\n$2.5\\times3.281=8.2025$\n\n2.5 has two significant digits, so round to 8.2 ft. Answer: about 8.2 ft."
+      },
+      {
+        "kind": "real_world",
+        "title": "Gas mileage on a trip",
+        "text": "A European road sign says 120 km/h. To compare with US limits: $120\\text{ km/h}\\times\\frac{1\\text{ mi}}{1.609\\text{ km}}\\approx74.6$. With a 2-digit-style sign, report about 75 mph."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Conversion rules",
+        "text": "| Situation | Factor used | Example |\n|---|---|---|\n| Length | 1 yd = 3 ft | 5 yd = 15 ft |\n| Area | $1\\text{ yd}^2=9\\text{ ft}^2$ | 2 yd² = 18 ft² |\n| Volume | $1\\text{ yd}^3=27\\text{ ft}^3$ | 2 yd³ = 54 ft³ |\n| Rate | Chain one factor per unit | mi/h to ft/s |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Putting the factor upside down. Check that the old unit cancels.\n- Using 3 instead of 9 for yd² to ft². Square the factor.\n- Rounding in the middle of the work. This builds up error; round at the end.\n- Reporting every calculator digit. Match the precision of the data.\n- Converting only one unit in a rate."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Multiply by fractions equal to 1 so the unwanted unit cancels, and square or cube the factor for area or volume. Round only at the end, to match the data."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A conversion factor is a fraction equal to 1.\n- Cancel the old unit, keep the new one.\n- Use known factors to cross between metric and US units.\n- For rates, chain factors for each unit.\n- Square the factor for area, cube it for volume.\n- Round only at the end, to a sensible precision."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-unit-conversion-factors",
+        "prompt": "How many inches are in 5.5 ft?",
+        "options": [
+          "$66$ in",
+          "$0.46$ in",
+          "$60.5$ in",
+          "$17$ in"
+        ],
+        "correct_index": 0,
+        "explanation": "$5.5\\times12=66$. Dividing by 12 gives 0.46, which uses the factor upside down.",
+        "misconceptions": [
+          "",
+          "Divided by 12 instead of multiplying",
+          "Added 5.5 to 55 by treating ft as 11 in"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-convert-between-systems",
+        "prompt": "Using 1 in = 2.54 cm, how many centimeters are in 10 in?",
+        "options": [
+          "$3.94$ cm",
+          "$25.4$ cm",
+          "$12.54$ cm",
+          "$2.54$ cm"
+        ],
+        "correct_index": 1,
+        "explanation": "$10\\times2.54=25.4$ cm. Dividing gives 3.94, which uses the factor upside down.",
+        "misconceptions": [
+          "Divided by 2.54 instead of multiplying",
+          "Added 2.54 to 10",
+          "Forgot to multiply by 10"
+        ],
+        "verify": {
+          "expression": "10*Rational(254,100)",
+          "options": [
+            "Rational(394,100)",
+            "Rational(254,10)",
+            "Rational(1254,100)",
+            "Rational(254,100)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-rate-conversion",
+        "prompt": "A car goes 30 m/s. How many meters per minute is that?",
+        "options": [
+          "$0.5$ m/min",
+          "$90$ m/min",
+          "$1800$ m/min",
+          "$1.8$ m/min"
+        ],
+        "correct_index": 2,
+        "explanation": "One minute is 60 s, so $30\\times60=1800$ m/min. Dividing by 60 gives 0.5, which is wrong because more seconds pass in a minute.",
+        "misconceptions": [
+          "Divided by 60 instead of multiplying",
+          "Added 60 to 30",
+          "Divided by 1000 and multiplied by 60 wrongly"
+        ],
+        "verify": {
+          "expression": "30*60",
+          "options": [
+            "Rational(1,2)",
+            "90",
+            "1800",
+            "Rational(9,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-volume-unit-conversion",
+        "prompt": "A patio is 50 $\\text{ft}^2$. What is its area in $\\text{yd}^2$? (1 yd = 3 ft)",
+        "options": [
+          "$16.7$ $\\text{yd}^2$",
+          "$150$ $\\text{yd}^2$",
+          "$450$ $\\text{yd}^2$",
+          "$5.6$ $\\text{yd}^2$"
+        ],
+        "correct_index": 3,
+        "explanation": "$1\\text{ yd}^2=9\\text{ ft}^2$, so $50/9\\approx5.6$. Dividing by 3 gives 16.7, which forgets to square the factor.",
+        "misconceptions": [
+          "Divided by 3 instead of 9",
+          "Multiplied by 3",
+          "Multiplied by 9"
+        ],
+        "verify": {
+          "expression": "Rational(50,9)",
+          "options": [
+            "Rational(50,3)",
+            "150",
+            "450",
+            "Rational(50,9)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-measurement-precision-rounding",
+        "prompt": "A wall is 3.4 m long. Using 1 m = 3.281 ft, which answer has sensible precision?",
+        "options": [
+          "$11.1554$ ft",
+          "$11.16$ ft",
+          "$11$ ft",
+          "$11.2$ ft"
+        ],
+        "correct_index": 3,
+        "explanation": "$3.4\\times3.281=11.1554$. 3.4 has two significant digits, so a sensible answer has about 2 to 3 digits; 11.2 ft is closest to the intended precision. Reporting 11.1554 claims too much accuracy.",
+        "misconceptions": [
+          "Kept every calculator digit",
+          "Rounded to four digits, more than the data supports",
+          "Rounded to 2 digits only, which is too coarse here"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "9de96ab29ab3b34b2d8594de94582966",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

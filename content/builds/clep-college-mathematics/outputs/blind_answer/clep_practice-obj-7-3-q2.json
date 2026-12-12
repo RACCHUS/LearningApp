@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-3-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "A number is divisible by 4 when its last two digits form a number divisible by 4. Option 0 (5,316) ends in 16, which is 4 x 4, so it is divisible by 4. Option 1 ends in 22, option 2 in 14, and option 3 in 30, and none of these is divisible by 4. Exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f53b6a9fd1381c9cae8541fd7828121d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

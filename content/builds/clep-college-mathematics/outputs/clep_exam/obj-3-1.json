@@ -1,0 +1,71 @@
+{
+  "item": "obj-3-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A table shows the number of orders a bakery filled, in dozens. Monday: 14, Tuesday: 9, Wednesday: 17, Thursday: 12. Each dozen sells for $18. How much money did the bakery earn on Wednesday and Thursday together?",
+        "options": [
+          "$522",
+          "$468",
+          "$29",
+          "$342"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the dozens for Wednesday and Thursday: 17 + 12 = 29 dozen. Then multiply by $18 to get $522. The wrong answer $29 stops after adding and forgets the price.",
+        "misconceptions": [
+          "Used Monday and Tuesday-type wrong days or mixed rows, e.g. 26 dozen instead of 29",
+          "Added the dozens but did not multiply by the price",
+          "Used only Wednesday's 17 dozen times the price"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(17+12)*18",
+          "options": [
+            "522",
+            "468",
+            "29",
+            "306"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows a tank's water level in liters. It reads 500 at 8 AM, 380 at 10 AM, and 440 at noon. By how many liters did the level change from 8 AM to noon?",
+        "options": [
+          "A fall of 60 liters",
+          "A rise of 60 liters",
+          "A fall of 120 liters",
+          "A fall of 180 liters"
+        ],
+        "correct_index": 0,
+        "explanation": "Change is new minus old: 440 − 500 = −60. The negative sign means the level fell by 60 liters. The answer of a rise of 60 ignores the sign.",
+        "misconceptions": [
+          "Found the size 60 but called it a rise instead of a fall",
+          "Used only the drop from 8 AM to 10 AM and ignored the rise after",
+          "Added the two changes 120 and 60 instead of combining them with signs"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "1be613491164d45358989fb4c9e06e46",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

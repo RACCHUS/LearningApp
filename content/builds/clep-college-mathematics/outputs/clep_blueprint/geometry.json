@@ -1,0 +1,88 @@
+{
+  "item": "geometry",
+  "output": {
+    "domain": "Geometry",
+    "description": "Solve problems about lines, triangles, quadrilaterals and circles. This covers angles made by parallel and perpendicular lines; perimeter, area, similarity and the Pythagorean theorem for triangles and quadrilaterals; and circumference, area, central and inscribed angles, and sectors of circles. Each skill is used both in routine problems and in unfamiliar word problems. The built-in TI-30XS calculator is available for square roots, pi and decimals.",
+    "objectives": [
+      {
+        "title": "Find unknown angles using parallel and perpendicular lines",
+        "description": "Use the angles formed when a line crosses two parallel lines (equal and supplementary pairs), and the right angles formed by perpendicular lines, to find missing angle measures. Also decide whether lines are parallel or perpendicular from given angles, both in simple diagrams and in unfamiliar figures or real layouts such as streets and frames.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find the perimeter and area of triangles and quadrilaterals",
+        "description": "Compute perimeter and area for triangles, rectangles, squares, parallelograms and trapezoids, and work backward from a given area or perimeter to a missing side. Apply these to real situations such as fencing, flooring or combined shapes, using the calculator where it helps.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Use the Pythagorean theorem to find missing sides of right triangles",
+        "description": "Find a missing side of a right triangle with a² + b² = c², using the calculator for square roots, and tell whether three lengths form a right triangle. Use it in unfamiliar settings such as ladders, diagonals of rectangles, distances, or heights needed for an area.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F2",
+          "F4"
+        ]
+      },
+      {
+        "title": "Use similar triangles and quadrilaterals to find missing lengths",
+        "description": "Recognize similar figures from matching angles or proportional sides, set up and solve proportions to find unknown lengths, and see how perimeter and area change with the scale factor. Apply this to problems such as shadows, maps and scale drawings.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F2",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find the circumference and area of a circle",
+        "description": "Use the radius or diameter to compute circumference and area with pi on the calculator, and work backward from a given circumference or area to the radius. Solve real problems such as wheels, round gardens or shapes made from circles and rectangles.",
+        "importance": "core",
+        "support": [
+          "F3",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find central angles, inscribed angles and their arcs",
+        "description": "Use the facts that a central angle equals its arc and an inscribed angle is half its intercepted arc to find missing angle and arc measures. Handle both direct diagram questions and less familiar figures, such as an inscribed angle that stands on a diameter.",
+        "importance": "core",
+        "support": [
+          "F3",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find the arc length and area of a sector",
+        "description": "Use the central angle as a fraction of 360 degrees to find a sector's area and arc length, or to find the angle from a given area or length. Apply this to real situations such as pizza slices, sprinkler coverage or curved paths.",
+        "importance": "recommended",
+        "support": [
+          "F3",
+          "F4"
+        ]
+      }
+    ],
+    "notes": "F2 'Parallel and perpendicular lines' does not say whether it means angle relationships in diagrams or slopes of lines in the coordinate plane. Slopes would likely overlap with the exam's algebra or functions domain. The objectives here treat F2 as angle relationships plus right angles. A reviewer should confirm this reading against sample questions. F1 lists only perimeter, area, similarity and the Pythagorean theorem. The triangle angle sum and quadrilateral angle facts are therefore used only as needed inside the similarity and angle objectives, not taught as separate topics. Volume, surface area and other 3-D figures are not named and are excluded."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "pack": "clep_blueprint",
+    "pack_version": 1,
+    "fingerprint": "0792a426d7ff0075e3295a9f2ef616ec",
+    "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-1-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The integers in the list are -3, 0, and √9 = 3, which makes 3 integers. The fraction 2/5 and √10 are not integers. Option 0 (3) is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fc552374eeab7ee1b3d12ca8cf8138fa",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

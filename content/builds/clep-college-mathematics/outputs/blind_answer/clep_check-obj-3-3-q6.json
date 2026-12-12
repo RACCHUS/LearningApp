@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-3-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The data is a count for each of 5 separate, categorical types of coffee, and the owner wants to compare them. A bar graph is designed for comparing counts across distinct categories. A line graph suggests a trend over time, a histogram is for continuous data grouped into bins, and a scatterplot shows the relationship between two numerical variables, so none of those fit as well."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2c6022528baa39c4b306083e3e37c742",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

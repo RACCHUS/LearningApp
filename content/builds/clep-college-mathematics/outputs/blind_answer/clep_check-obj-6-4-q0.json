@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "S = {5, 10, 15, 20} contains 10, so 10 ∈ S is true. Option 1 is false because 12 is not in S. Option 2 is false because S contains the number 5, not the set {5}. Option 3 is false because 20 is in S. Exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "56ca73f1738383f9b278bc80dc050763",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

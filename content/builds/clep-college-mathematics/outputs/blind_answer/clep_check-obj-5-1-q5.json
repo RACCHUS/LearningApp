@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-1-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Alternate interior angles are equal when the rails are parallel. Here the two angles, 64° and 116°, are not equal, so the rails are not parallel. Option 1 is wrong because adding to 180° is the test for co-interior angles, not alternate interior angles. Options 2 and 3 are not supported by the angle facts."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "480698bf4cccb4987d8a079cf2fc742a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

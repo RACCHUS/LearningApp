@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "85% = 85/100 = 17/20 in lowest terms (divide numerator and denominator by 5). Option 0 is correct; no other option equals 85%."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "008b5244b1568b003c538141134863bb",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

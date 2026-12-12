@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-3-q3",
+  "output": {
+    "answer_index": 2,
+    "reason": "A number is divisible by 8 when its last three digits are. 128 ÷ 8 = 16, so 3,128 is divisible by 8. The others fail: 214 ÷ 8 = 26.75, 316 ÷ 8 = 39.5, and 44 ÷ 8 = 5.5."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4c8126e198aa4c16879e2d7f2bdf044f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

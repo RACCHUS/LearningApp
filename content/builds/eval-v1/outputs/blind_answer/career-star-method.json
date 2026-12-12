@@ -1,0 +1,20 @@
+{
+  "item": "career-star-method",
+  "output": {
+    "answer_index": 0,
+    "reason": "STAR stands for Situation, Task, Action, Result. Option 0 describes a real past example and ends with the result, which covers the full structure. Option 3 stops after the actions and omits the result, option 1 describes a hypothetical future rather than a past example, and option 2 lists skills without a story."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1cf5a89b579945f25c50528acab089fc",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

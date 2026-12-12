@@ -1,0 +1,39 @@
+{
+  "item": "software-sum-function",
+  "output": {
+    "prompt": "A sheet has numbers in cells B2, B3, B4, B5 and B6. Which formula adds all five numbers?",
+    "options": [
+      "=SUM(B2:B6)",
+      "=SUM(B2:B5)",
+      "=SUM(B3:B5)",
+      "=SUM(B2,B6)"
+    ],
+    "correct_index": 0,
+    "explanation": "A range like B2:B6 includes both end cells and every cell between them. So =SUM(B2:B6) adds all five cells. Choosing B2:B5 is tempting, but it leaves out the last cell, B6.",
+    "misconceptions": [
+      "Thought the range stops before the last cell, so B6 is left out",
+      "Thought the end cells are not included, so B2 and B6 are left out",
+      "Thought the two cells named in the formula are the only ones added, and the cells between are skipped"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "6d13f0f43ef129b5acc576b953bab5b7",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

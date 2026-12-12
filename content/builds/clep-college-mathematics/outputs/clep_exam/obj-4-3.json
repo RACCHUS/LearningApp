@@ -1,0 +1,79 @@
+{
+  "item": "obj-4-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-work-backward-price",
+        "prompt": "A customer pays $\\$169.60$ at a register for a coat. This total is after a 20% discount and then 6% sales tax on the sale price. What was the original price of the coat?",
+        "options": [
+          "$\\$200.00$",
+          "$\\$212.00$",
+          "$\\$184.00$",
+          "$\\$195.50$"
+        ],
+        "correct_index": 0,
+        "explanation": "The combined factor is $0.80\\times1.06=0.848$. Divide the total by it: $169.60\\div0.848=200$. Adding the rates as $-20\\%+6\\%=-14\\%$ and dividing by 0.86 gives about $\\$197.21$, which is wrong because the tax applies to the sale price.",
+        "misconceptions": [
+          "Divided by 0.80 only, ignoring that the tax was added: 169.60/0.80 = 212.",
+          "Took off 6% of the total and then divided by 0.80 in the wrong order, giving a wrong amount.",
+          "Added the rates to get a net change of -14% and divided by 0.86, then rounded to a nearby price."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "169.60/(0.80*1.06)",
+          "options": [
+            "200",
+            "212",
+            "184",
+            "195.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiple-discounts",
+        "prompt": "A \\$400 desk is marked down 30%. At the register, a coupon takes 10% off the sale price. What is the final price before tax?",
+        "options": [
+          "$\\$252$",
+          "$\\$240$",
+          "$\\$280$",
+          "$\\$264$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the factors: $400\\times0.70\\times0.90=252$. Adding the discounts to get 40% off gives $\\$240$, which is wrong because the second discount applies to the lower price.",
+        "misconceptions": [
+          "Added 30% and 10% to get 40% off: 400 x 0.60 = 240.",
+          "Applied only the 30% discount and forgot the coupon.",
+          "Took 30% off, then subtracted a flat 10% of the original, $\\$40$, and made a slip to get 264."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "400*0.70*0.90",
+          "options": [
+            "252",
+            "240",
+            "280",
+            "264"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "cb7db0f5dc758522491037f97b9f8403",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

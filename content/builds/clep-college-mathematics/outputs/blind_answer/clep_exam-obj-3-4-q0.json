@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "There are 12 nurses. Sorted, the values are four 10s, six 12s, and two 15s. The median is the average of the 6th and 7th values, which are both 12, so the median is 12. Option 0 is correct. Option 1 (12.5) is wrong, option 2 (10) is the mode-like low value, and option 3 (12.33) is not the median; the mean is 142/12 ≈ 11.83, so it matches none of the options."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3beb10241e5e6e591395837c8a5bb252",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

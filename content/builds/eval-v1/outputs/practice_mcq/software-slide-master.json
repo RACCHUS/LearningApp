@@ -1,0 +1,39 @@
+{
+  "item": "software-slide-master",
+  "output": {
+    "prompt": "Mei is making a 40-slide deck for her team. She wants the company logo to appear in the same corner of every slide. What is the best way to do this?",
+    "options": [
+      "Copy the logo and paste it onto each slide by hand",
+      "Place the logo once on the slide master",
+      "Place the logo on the first slide only",
+      "Place the logo on one layout and hope other slides match"
+    ],
+    "correct_index": 1,
+    "explanation": "The slide master holds the shared design of a deck. A change made there appears on every slide that uses its layouts, so one logo on the master shows up everywhere in the same place. Pasting it on each slide by hand can work, but it takes more time and the positions may not match.",
+    "misconceptions": [
+      "Pasting by hand on every slide is slow and can leave the logo in slightly different places, so it does not keep slides consistent.",
+      "Thinks a change on the first slide spreads to the other slides. That is wrong, since only the master shares changes with all slides.",
+      "Thinks changing one layout updates every slide. Slides that use other layouts will not show the logo, so it is not consistent."
+    ],
+    "difficulty": "intermediate",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "cbd0fe9a7c2d9e0dad0423666a6590e9",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

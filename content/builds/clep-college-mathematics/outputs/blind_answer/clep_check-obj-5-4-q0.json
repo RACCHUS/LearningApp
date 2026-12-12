@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Two triangles with equal angles (40°, 60°, 80°) are similar by AA, regardless of their side lengths. The side lengths 5,7,9 and 10,12,14 are not proportional, but that doesn't matter for similarity, so option 0 is true. Option 1 is false because equal side differences don't affect similarity. Option 2 is false because different side lengths don't prevent similarity. Option 3 is false because similarity doesn't require equal sides."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5eb5d7f8cc26029d278699924be2695e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "2m+3 = 2(m+1)+1 is always odd for any integer m. The other options are not always odd: 3m+3 is 6 when m=1, m+m=2m is always even, and 5m is 10 when m=2."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6911692eba920d8fdeaee125718cd92e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

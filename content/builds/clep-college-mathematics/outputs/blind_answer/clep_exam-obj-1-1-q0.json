@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-1-q0",
+  "output": {
+    "answer_index": -1,
+    "reason": "Multiplying both sides by 12 gives 3(3x-1) - 2(x+2) = 24, so 9x - 3 - 2x - 4 = 24, which simplifies to 7x = 31 and x = 31/7. None of the options (34/7, 5, 26/7, 14/5) equals 31/7. Checking x = 5 directly: 14/4 - 7/6 = 7/3, not 2. So no option is correct and the question is broken."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2e417716d6830ee2e5e07126d303182d",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

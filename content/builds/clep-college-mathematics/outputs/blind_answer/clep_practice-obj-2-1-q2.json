@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-1-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Gold, silver and bronze are distinct positions, so the order matters. The count is 7 × 6 × 5 = 210, which matches option 0. The other options are wrong: 343 is 7³ (allows ties), 21 is C(7,2), and 35 is C(7,3), which ignores order."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8480db81d923f7ad0fdc48618c5396ac",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

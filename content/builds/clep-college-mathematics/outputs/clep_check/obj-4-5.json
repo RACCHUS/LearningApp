@@ -1,0 +1,224 @@
+{
+  "item": "obj-4-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-4",
+        "prompt": "A shop owner borrows $\\$4{,}500$ at $6\\%$ simple interest for 4 years. How much interest does the owner pay?",
+        "options": [
+          "$\\$1{,}080$",
+          "$\\$270$",
+          "$\\$108$",
+          "$\\$5{,}580$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $I = Prt = 4500 \\times 0.06 \\times 4 = 1080$. The interest is $\\$1{,}080$. Forgetting to multiply by 4 years gives $\\$270$.",
+        "misconceptions": [
+          "Used only 1 year and forgot to multiply by time.",
+          "Used 0.6 or placed the decimal point wrongly in the rate.",
+          "Gave the total amount instead of the interest."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4500*0.06*4",
+          "options": [
+            "1080",
+            "270",
+            "108",
+            "5580"
+          ]
+        }
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-4",
+        "prompt": "Ana deposits $\\$2{,}500$ in an account. After 3 years she has a total of $\\$2{,}950$. What is the simple interest rate per year?",
+        "options": [
+          "$6\\%$",
+          "$18\\%$",
+          "$1.2\\%$",
+          "$15\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Interest is $2950 - 2500 = 450$. Then $r = 450/(2500 \\times 3) = 0.06$, or $6\\%$. Forgetting to divide by 3 years gives $18\\%$.",
+        "misconceptions": [
+          "Did not divide by the 3 years.",
+          "Divided the total amount instead of the interest by the principal and time.",
+          "Divided the interest by the time only and misplaced the decimal."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(2950-2500)/(2500*3)*100",
+          "options": [
+            "6",
+            "18",
+            "1.2",
+            "15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A loan lasts 45 days. The lender uses a 360-day year. What is $t$ in years?",
+        "options": [
+          "$0.125$",
+          "$0.1233$",
+          "$0.45$",
+          "$0.0375$"
+        ],
+        "correct_index": 0,
+        "explanation": "The lender says 360 days make a year, so $t = 45/360 = 0.125$. Using 365 gives $0.1233$, which does not follow the lender's rule.",
+        "misconceptions": [
+          "Used 365 days although the problem says 360.",
+          "Divided by 100 instead of by days in a year.",
+          "Divided 45 by 12 as if the days were months."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "45/360",
+          "options": [
+            "0.125",
+            "0.1233",
+            "0.45",
+            "0.0375"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A savings certificate lasts 30 months. How many years is that?",
+        "options": [
+          "$2.5$",
+          "$3.0$",
+          "$0.4$",
+          "$360$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide months by 12: $30/12 = 2.5$ years. Writing 3 years rounds the time up and is not exact.",
+        "misconceptions": [
+          "Rounded 30 months to 3 years.",
+          "Divided 12 by 30 instead of 30 by 12.",
+          "Multiplied months by 12 instead of dividing."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "30/12",
+          "options": [
+            "2.5",
+            "3",
+            "0.4",
+            "360"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "You borrow $\\$6{,}000$ at $9\\%$ simple interest for 120 days. Use 365 days in a year. About how much interest do you pay?",
+        "options": [
+          "$\\$177.53$",
+          "$\\$180.00$",
+          "$\\$2{,}160.00$",
+          "$\\$64.80$"
+        ],
+        "correct_index": 0,
+        "explanation": "Time is $120/365$ years. Then $I = 6000 \\times 0.09 \\times 120/365 \\approx 177.53$. Using 120 as years or leaving out the time conversion gives wrong answers.",
+        "misconceptions": [
+          "Used 360 days instead of the stated 365.",
+          "Used 4 as the time, mixing up days and months.",
+          "Used 0.12 as the time in years."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6000*0.09*120/365",
+          "options": [
+            "177.53",
+            "180",
+            "2160",
+            "64.8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "A credit union loan earns $\\$135$ simple interest at $4.5\\%$ per year over 6 months. How much was the loan?",
+        "options": [
+          "$\\$6{,}000$",
+          "$\\$3{,}000$",
+          "$\\$12{,}000$",
+          "$\\$667$"
+        ],
+        "correct_index": 0,
+        "explanation": "Time is $6/12 = 0.5$ year. Then $P = I/(rt) = 135/(0.045 \\times 0.5) = 6000$. Using 6 as the time would give a much smaller wrong answer.",
+        "misconceptions": [
+          "Used 1 year instead of 0.5 year.",
+          "Used 0.25 year for the time.",
+          "Used 6 years as the time instead of months converted."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "135/(0.045*0.5)",
+          "options": [
+            "6000",
+            "3000",
+            "12000",
+            "667"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "You deposit $\\$8{,}000$ at $3.5\\%$ simple interest. How long until the interest alone reaches $\\$840$?",
+        "options": [
+          "$3$ years",
+          "$0.3$ years",
+          "$30$ years",
+          "$4$ years"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $t = I/(Pr) = 840/(8000 \\times 0.035) = 3$ years. Forgetting to turn $3.5\\%$ into $0.035$ gives wrong sizes.",
+        "misconceptions": [
+          "Used 0.35 as the rate decimal.",
+          "Used 0.0035 as the rate decimal.",
+          "Divided 840 by the principal and rounded up."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "840/(8000*0.035)",
+          "options": [
+            "3",
+            "0.3",
+            "30",
+            "4"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ac004b82ae868e10ece55a023b97e601",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

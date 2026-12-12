@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "At least one vehicle is owned by 40 - 9 = 31 students. Using inclusion-exclusion, both = car + bike - (at least one) = 22 + 18 - 31 = 9. Option 0 (9) is correct. Option 3 ('annotated') is not a numeric answer, so it is not correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3019004dd2979c50bf3acbf7568a016b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

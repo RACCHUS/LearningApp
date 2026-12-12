@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-4-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Every bike owner owns a helmet, so B is a subset of H. Some helmet owners have no bike, so H is not a subset of B. The circle for B must therefore sit completely inside the circle for H, which is option 0. Option 1 reverses this, option 2 contradicts the subset relation, and option 3 would mean every helmet owner has a bike."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "159ef9604f2a3ef356e7b7f22cef28ab",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

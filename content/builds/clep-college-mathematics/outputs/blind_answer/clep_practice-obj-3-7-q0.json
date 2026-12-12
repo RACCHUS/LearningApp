@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "A normal distribution is symmetric about its mean, so the mean and median are equal. The median is therefore 500 g. Option 1 is false for the same reason. Option 2 is false because a normal curve spreads weights around the mean and does not put most loaves exactly on 500 g. Option 3 is false because no bar is a maximum for a normal curve, and half the loaves cannot weigh more than the highest bar."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9d744345d346667570638c36ac5db47d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

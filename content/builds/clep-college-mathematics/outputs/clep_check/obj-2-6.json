@@ -1,0 +1,202 @@
+{
+  "item": "obj-2-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "A bag has 10 cards. Two cards are worth $\\$5$ each, three cards are worth $\\$2$ each, and five cards are worth $\\$0$. You draw one card at random. What is the expected value of the card?",
+        "options": [
+          "$\\$1.60$",
+          "$\\$0.70$",
+          "$\\$2.33$",
+          "$\\$16$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply each value by its probability: $5(0.2)+2(0.3)+0(0.5)=1+0.6=1.6$. Adding the values and not weighting them gives a much larger wrong number. Using only the money cards without the zero cards also gives a wrong answer.",
+        "misconceptions": [
+          "Used $5(0.2)$ and $2(0.3)$ wrongly, then added only part of the sum",
+          "Averaged the three values 5, 2 and 0 without using probabilities",
+          "Added the values of all cards instead of weighting by probability"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5*Rational(2,10)+2*Rational(3,10)",
+          "options": [
+            "1.6",
+            "0.7",
+            "7/3",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "A game costs $\\$3$ to play. You roll a fair die. A 6 pays $\\$12$. Any other number pays nothing. What is your expected net gain per play?",
+        "options": [
+          "$-\\$1$",
+          "$-\\$3$",
+          "$\\$2$",
+          "$\\$9$"
+        ],
+        "correct_index": 0,
+        "explanation": "Net gain when you win is $12-3=9$, with probability $1/6$. Net loss otherwise is $-3$, with probability $5/6$. So $9(1/6)-3(5/6)=-1$. Forgetting to subtract the cost gives $+\\$2$.",
+        "misconceptions": [
+          "Counted only the cost and ignored the prize",
+          "Used the prize without subtracting the cost: $12/6$",
+          "Used the net win and ignored the probability"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "9*Rational(1,6)-3*Rational(5,6)",
+          "options": [
+            "-1",
+            "-3",
+            "2",
+            "9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "A store owner says a scratch card has an expected value of $\\$0.80$ per card. What does this number mean?",
+        "options": [
+          "Over many cards, the average prize is about $\\$0.80$ per card.",
+          "Each card will pay exactly $\\$0.80$.",
+          "You will win on 80% of your cards.",
+          "After 10 cards you will surely have won $\\$8$."
+        ],
+        "correct_index": 0,
+        "explanation": "Expected value is a long-run average per play. Single cards pay different amounts, and short runs can differ from the average.",
+        "misconceptions": [
+          "Thought each play pays the expected value",
+          "Confused dollars with a percent chance",
+          "Thought the average is guaranteed in a short run"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "A company may win a contract worth $\\$60{,}000$ profit with probability $0.25$. If it loses, it has spent $\\$8{,}000$ on the bid and gets nothing. What is the expected net value of bidding?",
+        "options": [
+          "$\\$9{,}000$",
+          "$\\$15{,}000$",
+          "$\\$7{,}000$",
+          "$\\$52{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "Win: $60{,}000(0.25)=15{,}000$. Lose: $-8{,}000(0.75)=-6{,}000$. The sum is $9{,}000$. Ignoring the loss gives $15{,}000$.",
+        "misconceptions": [
+          "Ignored the loss from a failed bid",
+          "Subtracted the bid cost once from 0.25 times the prize incorrectly",
+          "Subtracted the cost from the profit without using probabilities"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "60000*0.25-8000*0.75",
+          "options": [
+            "9000",
+            "15000",
+            "7000",
+            "52000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "A game has an expected net value of $+\\$0.50$ per play for you. Which statement is correct?",
+        "options": [
+          "The game favors you in the long run.",
+          "The game is fair.",
+          "The game favors the house in the long run.",
+          "You will win every play."
+        ],
+        "correct_index": 0,
+        "explanation": "A positive expected value means you gain on average. Only an expected value of 0 is fair.",
+        "misconceptions": [
+          "Thought fair means any small number",
+          "Thought positive means the house is favored",
+          "Thought expected value guarantees each result"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "A charity sells 500 raffle tickets at $\\$5$ each. There is one prize of $\\$1{,}000$. If you buy one ticket, what is your expected net gain?",
+        "options": [
+          "-$\\$3$",
+          "$\\$2$",
+          "$-\\$5$",
+          "$\\$0$"
+        ],
+        "correct_index": 0,
+        "explanation": "The expected prize is $1000/500=2$. Net is $2-5=-3$. Raffle is not fair, and it favors the charity.",
+        "misconceptions": [
+          "Forgot to subtract the ticket price",
+          "Counted only the cost",
+          "Assumed a raffle is always fair"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1000/500-5",
+          "options": [
+            "-3",
+            "2",
+            "-5",
+            "0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "You can buy a repair plan for $\\$60$. Without it, there is a 10% chance of a $\\$400$ repair bill and a 90% chance of no bill. Based only on expected cost, which is better?",
+        "options": [
+          "Skip the plan, since expected cost is $\\$40$ versus $\\$60$.",
+          "Buy the plan, since expected cost is $\\$400$.",
+          "Buy the plan, since $\\$60$ is less than $\\$400$.",
+          "Both are equal."
+        ],
+        "correct_index": 0,
+        "explanation": "Expected repair cost without the plan is $400(0.10)=40$. That is less than the $60 plan price, so by expected value skipping is better. Comparing $60$ to the full $400$ ignores the probability.",
+        "misconceptions": [
+          "Used the bill as the expected cost",
+          "Ignored the 10% chance",
+          "Thought the costs matched without calculating"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[6]: option lengths differ too much (53/15)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "b1fbb21fb4d5af34acb831cd1a4d33a9",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

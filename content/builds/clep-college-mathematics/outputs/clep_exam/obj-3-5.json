@@ -1,0 +1,63 @@
+{
+  "item": "obj-3-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A city lists the number of minutes 9 people waited at a clinic: $15, 18, 20, 20, 22, 25, 26, 28, 240$. One person waited 240 minutes because of an error. The clinic wants one number to describe a usual wait. Which is best, and what is its value?",
+        "options": [
+          "The median, $22$ minutes",
+          "The mean, $46$ minutes",
+          "The mode, $20$ minutes",
+          "The range, $225$ minutes"
+        ],
+        "correct_index": 0,
+        "explanation": "The value 240 is an outlier. The median resists it and is the middle of the nine ordered values, which is $22$. The mean is $414/9=46$, which is pulled up by the outlier and is higher than every other wait. The mode of $20$ appears only twice and does not describe the center well.",
+        "misconceptions": [
+          "Uses the mean, which is pulled up by the outlier and does not describe a usual wait",
+          "Uses the mode because it is the most common, but it appears only twice and ignores the rest of the data",
+          "Gives the range, which measures spread, not a typical value"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "A tutor's weekly hours for 5 weeks were $8, 10, 12, 14, 16$. The mean and median are both $12$. In week 6 she works $30$ hours. Which describes the new mean and median?",
+        "options": [
+          "The mean rises to $15$ and the median rises to $13$",
+          "The mean rises to $15$ and the median stays $12$",
+          "The mean rises to $13$ and the median rises to $14$",
+          "The mean stays $12$ and the median rises to $13$"
+        ],
+        "correct_index": 0,
+        "explanation": "The new sum is $60+30=90$, so the mean is $90/6=15$. The six ordered values have middle values $12$ and $14$, so the median is $13$. A common slip is to think the median does not move at all, but it shifts to the next middle position.",
+        "misconceptions": [
+          "Thinks the median ignores the new value and stays the same, but adding a value changes the middle position",
+          "Divides the new sum by the wrong count or mixes up the middle values",
+          "Thinks the mean cannot change because the median is the same as the mean before"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "9df123ba570661d9b3e4e8f1c8ec5065",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

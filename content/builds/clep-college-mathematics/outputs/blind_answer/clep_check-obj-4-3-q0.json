@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The markup is 35% of the $64 cost: 0.35 × 64 = 22.40. The selling price is the cost plus markup: 64 + 22.40 = 86.40, which is option 0. Option 1 ($22.40) is only the markup, not the selling price."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1a9e6b14e111f0da25dd07dbd7c4bd4d",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

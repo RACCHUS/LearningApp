@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "\"I do not get a permit unless I pay the fee\" means that if I do not pay the fee, then I do not get a permit: $\\sim a\\to\\sim b$. Its contrapositive is $b\\to a$ (\"I get a permit only if I pay the fee\"), which is option 0. Option 1 ($a\\to b$) reverses the meaning, option 2 ($\\sim a\\to b$) says the opposite, and option 3 ($\\sim b\\to\\sim a$) is the converse of the correct form, not its equivalent."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "52e5da8856bbc4ccccac42134735fdaf",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

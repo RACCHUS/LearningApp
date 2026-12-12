@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-1-q0",
+  "output": {
+    "answer_index": 2,
+    "reason": "Each of the 3 symbols can be any of the 5 vowels, and repeats are allowed, so each position has 5 choices independently. That gives 5 x 5 x 5 = 125 codes. Option 2 is correct. Option 0 (15) is 5 x 3, option 1 (60) is 5 x 4 x 3 without repeats, and option 3 (243) is 3^5, so none of those match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b6528debab56d5da7eb96cb712a493be",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

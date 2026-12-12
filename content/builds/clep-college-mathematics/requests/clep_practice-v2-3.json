@@ -1,0 +1,139 @@
+{
+  "label": "College Math practice top-up 1",
+  "requests": [
+    {
+      "custom_id": "clep_practice-v2-obj-7-6-topup1",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write graded practice questions for LearningApp, a free learning app for adults. Many of them\nleft school years ago, some read English as a second language, and most study on a phone in short\nsessions. These questions come right after a lesson that prepares them for a credit-by-exam test. A\ngood question shows the learner what they really understand, and its explanation teaches them\nsomething even when they answer correctly. Mix the levels: some foundational, most intermediate, one\nor two advanced word problems like the exam's.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts, favouring the ones the lesson's own questions\n  (listed under \"Already seen\") test least.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that the questions are spread over the concepts.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n7.6 Write and compute with numbers in scientific notation (core). Domain: Numbers. Change numbers between standard form and scientific notation, and multiply, divide and compare them, with or without the built-in TI-30XS calculator. Apply this to very large or very small real-world quantities.\n\nConcepts (spread the questions over them):\n- alg-scientific-notation: Scientific Notation - Expression of numbers in the form a * 10^n where 1 <= |a| < 10 and n is an integer. Includes: Facilitates calculation with extremely large or small quantities through exponent addition and subtraction. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)\n- math-sci-notation-multiply-divide: Multiplying and dividing in scientific notation - Multiply the coefficients and add exponents, or divide coefficients and subtract exponents, then fix the form. Includes: Adjust the result so the coefficient is between 1 and 10. Includes doing these calculations on the built-in TI-30XS calculator and reading its scientific notation display. (Needs first: alg-scientific-notation, alg-exponent-rules.)\n- math-sci-notation-compare: Comparing numbers in scientific notation - Compare exponents first, then coefficients. Includes: Order very large or very small real-world quantities. (Needs first: alg-scientific-notation.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Scientific notation is $a\\times10^n$ with $1\\le a<10$. Multiply or divide the coefficients, add or subtract the exponents, then fix the form. To compare, look at exponents first and coefficients second.\n\nSummary:\n- Write numbers as $a\\times10^n$ with $1\\le|a|<10$.\n- Big numbers have positive $n$; small numbers between 0 and 1 have negative $n$.\n- Multiply: multiply coefficients, add exponents.\n- Divide: divide coefficients, subtract exponents.\n- Always fix the coefficient afterward.\n- On the TI-30XS use the $\\times10^n$ key; read $E$ as \"times 10 to the\".\n- Compare exponents first, then coefficients.\n\nTerms:\n- Scientific notation: A way to write a number as $a \\times 10^n$ with $1 \\le |a| < 10$ and $n$ an integer.\n- Coefficient: The number $a$ in front of the power of 10; it must be at least 1 and less than 10.\n- Exponent: The power $n$ of 10, which tells how many places the decimal point moves.\n- Adjusting the form: Moving the decimal point in the coefficient and changing the exponent to match, so the coefficient is back between 1 and 10.\n- $\\times10^n$ key: The TI-30XS key that enters \"times 10 to a power\" in one step.\n- Order of magnitude: The size of a number as shown by its power of 10, used to compare numbers quickly.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- Which is $0.000075$ written in scientific notation?\n- What is $(5\\times10^4)(8\\times10^6)$ in scientific notation?\n- What is $\\dfrac{9\\times10^{3}}{3\\times10^{-2}}$?\n- Which number is the largest?\n- A virus is $0.00000012$ meters wide. How is this written in scientific notation?\n- A company earned $\\$4{,}200{,}000{,}000$ in a year. Which shows this in scientific notation?\n- Which list is in order from smallest to largest?\n- Town A has $3.4\\times10^{5}$ people. Town B has $8.9\\times10^{4}$ people. Which statement is true?\n\nWrite exactly 2 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The original wages are 12, 14, 15, 16, 18, so the median is 15 and the range is 18 - 12 = 6. After a $2 raise to each worker, the wages become 14, 16, 17, 18, 20. The median is now 17, up by $2, and the range is 20 - 14 = 6, unchanged. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a875995b38a98fd1da486f2d2dcae21f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

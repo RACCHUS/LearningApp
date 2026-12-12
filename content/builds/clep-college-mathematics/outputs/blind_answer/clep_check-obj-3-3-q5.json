@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "A histogram displays the distribution of continuous numerical data such as heights grouped into class intervals (e.g., 150-159 cm), showing how values are spread across ranges. A circle graph shows parts of a whole for categories, a line graph shows change over time, and a scatterplot shows relationships between two variables, so option 0 is the only correct choice."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "824ec70ac0ac5a70d40f5a504e664ec1",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

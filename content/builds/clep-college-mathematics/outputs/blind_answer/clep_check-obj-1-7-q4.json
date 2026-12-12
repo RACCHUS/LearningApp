@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-7-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The curve is unchanged under (x,y)→(-x,-y), which is origin symmetry. It changes under x→-x alone, so it is not symmetric about the y-axis. It also cannot be symmetric about the x-axis: that would mean it is unchanged under y→-y, and combined with origin symmetry that would force it to be unchanged under x→-x, contradicting the question. So only the origin symmetry holds, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cda8e53255315b66142fb72f875908fc",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

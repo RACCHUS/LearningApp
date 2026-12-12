@@ -1,0 +1,200 @@
+{
+  "item": "obj-2-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "A survey of 100 workers asked how they get to work. Of 60 women, 24 drive. Of 40 men, 28 drive. A worker is chosen at random. Given that the worker drives, what is the probability the worker is a woman?",
+        "options": [
+          "$\\frac{24}{52}$",
+          "$\\frac{24}{60}$",
+          "$\\frac{24}{100}$",
+          "$\\frac{28}{52}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The given group is drivers: 24 + 28 = 52 people. Of these, 24 are women, so the answer is 24/52. The tempting answer 24/60 uses all women as the group, which reverses the given event.",
+        "misconceptions": [
+          "Used women as the given group instead of drivers, which reverses the condition.",
+          "Divided by the whole group of 100 and ignored the given.",
+          "Found the share of men among drivers instead of women."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(24,52)",
+          "options": [
+            "Rational(24,52)",
+            "Rational(24,60)",
+            "Rational(24,100)",
+            "Rational(28,52)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "For two events, $P(A \\text{ and } B)=0.12$ and $P(B)=0.30$. What is $P(A|B)$?",
+        "options": [
+          "$0.40$",
+          "$0.36$",
+          "$0.25$",
+          "$0.18$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use P(A|B) = P(A and B)/P(B) = 0.12/0.30 = 0.40. The tempting answer 0.36 comes from multiplying 0.12 by 0.30 instead of dividing.",
+        "misconceptions": [
+          "Multiplied the two numbers instead of dividing.",
+          "Divided by a wrong number; the denominator must be P(B)=0.30, not 0.48.",
+          "Subtracted the probabilities instead of dividing."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": {
+          "expression": "Rational(12,100)/Rational(30,100)",
+          "options": [
+            "Rational(40,100)",
+            "Rational(36,100)",
+            "Rational(25,100)",
+            "Rational(18,100)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "A shop knows 30% of customers pay with cash. Separately, 50% of customers buy a drink. Payment type and buying a drink are independent. What is the probability a customer pays with cash and buys a drink?",
+        "options": [
+          "$0.15$",
+          "$0.80$",
+          "$0.30$",
+          "$0.20$"
+        ],
+        "correct_index": 0,
+        "explanation": "For independent events, multiply: 0.30 × 0.50 = 0.15. Adding gives 0.80, which is the mistake of using the addition idea for an 'and' question.",
+        "misconceptions": [
+          "Added the probabilities instead of multiplying.",
+          "Used only the cash probability and ignored the drink.",
+          "Subtracted the probabilities instead of multiplying."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(3,10)*Rational(1,2)",
+          "options": [
+            "Rational(15,100)",
+            "Rational(80,100)",
+            "Rational(30,100)",
+            "Rational(20,100)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "In a town, 40% of adults own a bike. Among adults who own a car, 25% own a bike. Which statement is correct?",
+        "options": [
+          "Owning a bike and owning a car are not independent, because 25% is not 40%.",
+          "Owning a bike and owning a car are independent, because both are percents.",
+          "Owning a bike and owning a car are independent, because 25% is less than 40%.",
+          "Owning a bike and owning a car are mutually exclusive, because 25% is small."
+        ],
+        "correct_index": 0,
+        "explanation": "Independence needs P(bike | car) = P(bike). Here 0.25 is not 0.40, so the events are not independent. Having some car owners with bikes also means they are not mutually exclusive.",
+        "misconceptions": [
+          "Percents being present does not test independence.",
+          "A smaller conditional value shows dependence, not independence.",
+          "Some car owners own bikes, so the events can both happen."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-independent-vs-exclusive",
+        "prompt": "A card is drawn from a full deck. Event H is 'the card is a heart'. Event S is 'the card is a spade'. Which statement is correct?",
+        "options": [
+          "H and S are mutually exclusive and not independent.",
+          "H and S are independent and not mutually exclusive.",
+          "H and S are both independent and mutually exclusive.",
+          "H and S are neither independent nor mutually exclusive."
+        ],
+        "correct_index": 0,
+        "explanation": "A card cannot be both a heart and a spade, so the events are mutually exclusive. Each has positive probability, so P(H and S) = 0 is not equal to P(H)P(S). They are not independent.",
+        "misconceptions": [
+          "Thought that unrelated-sounding events are independent, but knowing a heart makes a spade impossible.",
+          "Claimed both, but exclusive events with positive probability are never independent.",
+          "Missed that a card cannot be both suits."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-independent-vs-exclusive",
+        "prompt": "Two events have $P(A)=0.5$ and $P(B)=0.2$. They are independent. What is $P(A \\text{ or } B)$?",
+        "options": [
+          "$0.60$",
+          "$0.70$",
+          "$0.10$",
+          "$0.30$"
+        ],
+        "correct_index": 0,
+        "explanation": "Independent, so P(A and B) = 0.5 × 0.2 = 0.10. Then P(A or B) = 0.5 + 0.2 − 0.10 = 0.60. The tempting 0.70 treats them as mutually exclusive, which independent events with positive probabilities are not.",
+        "misconceptions": [
+          "Added the probabilities as if the events were mutually exclusive.",
+          "Gave only the 'and' probability.",
+          "Subtracted the probabilities instead of using the addition rule."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(5,10)+Rational(2,10)-Rational(5,10)*Rational(2,10)",
+          "options": [
+            "Rational(60,100)",
+            "Rational(70,100)",
+            "Rational(10,100)",
+            "Rational(30,100)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "A bag has 5 red and 3 blue marbles. Two marbles are drawn one after the other without putting the first back. What is the probability the second is red, given that the first was red?",
+        "options": [
+          "$\\frac{4}{7}$",
+          "$\\frac{5}{8}$",
+          "$\\frac{4}{8}$",
+          "$\\frac{5}{7}$"
+        ],
+        "correct_index": 0,
+        "explanation": "After a red marble is taken, 7 marbles remain and 4 are red. So the probability is 4/7. The tempting 5/8 ignores that the first draw changed the bag.",
+        "misconceptions": [
+          "Used the original bag, ignoring the first draw.",
+          "Reduced the red count but forgot to reduce the total.",
+          "Reduced the total but forgot to reduce the red count."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(4,7)",
+          "options": [
+            "Rational(4,7)",
+            "Rational(5,8)",
+            "Rational(4,8)",
+            "Rational(5,7)"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "d4c8f332d482ae5023fc9270ce855e35",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

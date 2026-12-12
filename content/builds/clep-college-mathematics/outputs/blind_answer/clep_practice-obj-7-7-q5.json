@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-7-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Convert 6 miles per hour to feet per second: 6 mi/h × 5,280 ft/mi ÷ 3,600 s/h = 31,680/3,600 = 8.8 ft/s. Option 0 is correct; the other options are wrong magnitudes or conversion errors."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3ae7c597c6e1ee05acbf98417c8ed190",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

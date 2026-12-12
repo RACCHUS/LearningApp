@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-6-q6",
+  "output": {
+    "answer_index": -1,
+    "reason": "The counts are inconsistent. People with at least one pet total 20+15+8+5+4+3+6 = 61, which exceeds the group of 60. So the number with no pet would be 60-61 = -1, which is impossible for a count. Option 0 (-1) matches the arithmetic but cannot be a real count, so no option is correct and the question needs fixing."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "897074e6f7d6333a4ce019df27654b73",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

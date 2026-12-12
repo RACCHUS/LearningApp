@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Car riders are 100 - 28 - 34 = 38%. That is larger than bus riders (34%) and walkers (28%), so car riders are the largest share. Option 0 is correct. Option 1 is false because 38% is not less than walkers' 28%. Option 2 is wrong because 62% is not the car share. Option 3 is false because walkers (28%) are the smallest of the three groups, not the largest."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9982f1b69c507cf31c275898af9f20fa",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

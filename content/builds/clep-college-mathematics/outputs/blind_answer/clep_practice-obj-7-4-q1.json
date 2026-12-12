@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "143 = 11 × 13 exhibits a nontrivial factorization into primes, which shows 143 is composite. Option 1 (odd), option 2 (not divisible by 3), and option 3 (greater than 100) do not show compositeness; the question asks for a result that shows 143 is composite, and only option 0 does."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "49172a92c7465af245af15524cf85fcc",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

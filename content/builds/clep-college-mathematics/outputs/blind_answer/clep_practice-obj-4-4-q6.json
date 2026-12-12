@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Sale 1 loses $50 on $500, which is 10% of cost. Sale 2 loses $20 on $120, which is about 16.7% of cost. Sale 1 has the smaller percent loss, so option 0 is correct. Option 1 gives the larger percent. Option 2 names the right sale but with flawed reasoning, since its bigger dollar loss is irrelevant to percent. Option 3 wrongly picks Sale 2."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "dc9141adcf15723013f01fa565054e27",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "item": "obj-4-2",
+  "output": {
+    "title": "Percent Increase and Decrease",
+    "description": "You will be able to find a percent change, find a new value after a percent change, and work out the result of repeated changes.",
+    "emoji": "📈",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Percent change",
+        "definition": "The change in a value shown as a percent of the old (starting) value.",
+        "concept_slug": "math-percent-change"
+      },
+      {
+        "term": "Old value",
+        "definition": "The starting amount, which is always the base you divide by.",
+        "concept_slug": "math-percent-change"
+      },
+      {
+        "term": "Growth factor",
+        "definition": "The number you multiply by to apply a change: 1 + r for an increase or 1 - r for a decrease, where r is the percent written as a decimal.",
+        "concept_slug": "math-new-value-after-change"
+      },
+      {
+        "term": "Repeated percent changes",
+        "definition": "Several percent changes one after another, where each applies to the result of the one before.",
+        "concept_slug": "math-repeated-percent-changes"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Percent change",
+        "text": "Percent change tells how much a value went up or down compared with where it started. The starting value is the **old value**. It is always the base.\n\n1. Subtract: change = new - old.\n2. Divide the change by the old value.\n3. Multiply by 100 to make a percent.\n4. A positive answer is an increase. A negative answer is a decrease.\n\n$$\\text{percent change}=\\frac{\\text{new}-\\text{old}}{\\text{old}}\\times 100\\%$$"
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding a percent change",
+        "text": "A phone cost $\\$250$ and now costs $\\$200$. Find the percent change.\n\n1. Change: $200-250=-50$.\n2. Divide by the old value: $-50\\div 250=-0.2$.\n3. Percent: $-0.2\\times100=-20\\%$.\n\nAnswer: a $20\\%$ decrease. On the TI-30XS press: ( 200 - 250 ) ÷ 250 ENTER, which gives -0.2."
+      },
+      {
+        "kind": "explanation",
+        "title": "New value after a percent change",
+        "text": "Often you know the percent and need the new value. Write the percent as a decimal $r$ (for example $15\\%=0.15$).\n\n1. For an increase, multiply the old value by $1+r$.\n2. For a decrease, multiply the old value by $1-r$.\n\nThe number $1+r$ or $1-r$ is the **growth factor**. It does the change in one step. A $15\\%$ rise has factor $1.15$. A $15\\%$ drop has factor $0.85$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Price after a discount and a raise",
+        "text": "A jacket costs $\\$60$. It is marked down $25\\%$. Find the sale price.\n\n1. $r=0.25$, and it is a decrease, so the factor is $1-0.25=0.75$.\n2. $60\\times0.75=45$.\n\nAnswer: $\\$45$. Now a wage of $\\$18$ per hour rises $5\\%$: factor $1.05$, and $18\\times1.05=18.90$, so the new wage is $\\$18.90$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Repeated percent changes",
+        "text": "When changes happen one after another, each applies to the new value left by the one before. So you do not add the percents. You multiply the factors.\n\n1. Write the factor for each change.\n2. Multiply the starting value by all the factors.\n\nExample: a $20\\%$ rise then a $20\\%$ fall. The factors are $1.2$ and $0.8$, and $1.2\\times0.8=0.96$. The end value is $96\\%$ of the start, a $4\\%$ loss. The fall of $20\\%$ is taken from a bigger number than the rise was, so it removes more than the rise added."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Rise then fall",
+        "text": "A stock is worth $\\$100$. It rises $20\\%$, then falls $20\\%$. Find the final value.\n\n1. After the rise: $100\\times1.2=120$.\n2. After the fall: $120\\times0.8=96$.\n3. Check with one step: $100\\times1.2\\times0.8=96$.\n\nAnswer: $\\$96$, which is $4\\%$ below the start, not back at $\\$100$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Your paycheck and rent",
+        "text": "Your hours are cut so your pay falls $10\\%$. Later your boss gives you a $10\\%$ raise. You might expect your old pay back. With pay of $\\$1000$: $1000\\times0.9=900$, then $900\\times1.1=990$. You are still $\\$10$ short, because the raise was figured on the smaller amount."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules side by side",
+        "text": "| Task | Method | Example |\n|---|---|---|\n| Percent change | (new - old) ÷ old × 100 | 80 to 92 is +15% |\n| Increase by r | old × (1 + r) | 50 up 10%: 50 × 1.1 |\n| Decrease by r | old × (1 - r) | 50 down 10%: 50 × 0.9 |\n| Repeated changes | multiply the factors | +20% then -20%: 1.2 × 0.8 = 0.96 |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Dividing by the new value.** The base is always the old value. Ask which number came first.\n- **Using $r$ instead of $1\\pm r$.** Multiplying $60$ by $0.25$ gives the discount, not the sale price. Use $0.75$ for the price.\n- **Adding percents in repeated changes.** $+20\\%$ and $-20\\%$ do not make $0\\%$. Multiply the factors.\n- **Thinking a rise and equal fall cancel.** They apply to different bases, so the result is lower than the start.\n- **Forgetting to label the answer.** Say increase or decrease."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Percent change is always measured against the old value. To apply a change, multiply by $1+r$ or $1-r$, and for several changes multiply all the factors."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Percent change $=\\dfrac{\\text{new}-\\text{old}}{\\text{old}}\\times100\\%$.\n- Positive means increase, negative means decrease.\n- New value $=$ old $\\times(1\\pm r)$.\n- Repeated changes multiply: do not add the percents.\n- A $20\\%$ rise then $20\\%$ fall gives factor $0.96$, a $4\\%$ loss."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-percent-change",
+        "prompt": "A monthly bill went from $\\$40$ to $\\$50$. What is the percent increase?",
+        "options": [
+          "$25\\%$",
+          "$20\\%$",
+          "$10\\%$",
+          "$80\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "The rise is $10$, and $10\\div40=0.25$, or $25\\%$. Choosing $20\\%$ divides by the new value $50$, but the base must be the old value.",
+        "misconceptions": [
+          "Divided by the new value instead of the old value",
+          "Gave the dollar change as a percent",
+          "Found the old value as a share of the new value"
+        ],
+        "verify": {
+          "expression": "(50-40)*100/Rational(40)",
+          "options": [
+            "25",
+            "20",
+            "10",
+            "80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-new-value-after-change",
+        "prompt": "A $\\$80$ coat is reduced by $30\\%$. What is the new price?",
+        "options": [
+          "$\\$56$",
+          "$\\$24$",
+          "$\\$104$",
+          "$\\$50$"
+        ],
+        "correct_index": 0,
+        "explanation": "The factor is $1-0.30=0.70$, and $80\\times0.7=56$. The value $24$ is only the amount of the discount, not the new price.",
+        "misconceptions": [
+          "Gave the discount amount instead of the new price",
+          "Added the percent instead of subtracting it",
+          "Subtracted 30 dollars instead of 30 percent"
+        ],
+        "verify": {
+          "expression": "80*Rational(7,10)",
+          "options": [
+            "56",
+            "24",
+            "104",
+            "50"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "A value of $\\$200$ rises $50\\%$ and then falls $50\\%$. What is the final value?",
+        "options": [
+          "$\\$150$",
+          "$\\$200$",
+          "$\\$100$",
+          "$\\$50$"
+        ],
+        "correct_index": 0,
+        "explanation": "$200\\times1.5=300$, then $300\\times0.5=150$. The answer $200$ wrongly assumes the changes cancel, but the fall is taken from the larger value.",
+        "misconceptions": [
+          "Assumed the rise and fall cancel out",
+          "Applied only the fall to the start",
+          "Took 50% off twice from the start"
+        ],
+        "verify": {
+          "expression": "200*Rational(3,2)*Rational(1,2)",
+          "options": [
+            "150",
+            "200",
+            "100",
+            "50"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "A price rises $10\\%$ in year one and rises $10\\%$ again in year two. What is the total percent increase over the two years?",
+        "options": [
+          "$21\\%$",
+          "$20\\%$",
+          "$10\\%$",
+          "$1\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "The factor is $1.1\\times1.1=1.21$, so the total rise is $21\\%$. Adding the percents to get $20\\%$ ignores that year two's rise applies to the larger price.",
+        "misconceptions": [
+          "Added the two percents",
+          "Counted only one of the rises",
+          "Multiplied the percents 10 and 10 wrongly as 0.1 × 0.1"
+        ],
+        "verify": {
+          "expression": "(Rational(11,10)**2-1)*100",
+          "options": [
+            "21",
+            "20",
+            "10",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "207b243ee092f7eda603c7047bcb52d3",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "item": "math-median",
+  "output": {
+    "prompt": "Five friends each report how many hours they worked last week: 10, 12, 12, 14, and 52. Which statement is true?",
+    "options": [
+      "The mean is 20 and is greater than the median of 12.",
+      "The mean is 12 and is the same as the median of 12.",
+      "The mean is 20 and is less than the median of 14.",
+      "The mean is 52 and is greater than the median of 12."
+    ],
+    "correct_index": 0,
+    "explanation": "The sum is 10 + 12 + 12 + 14 + 52 = 100. Divide by 5 values to get a mean of 20. In order, the middle value is 12, so the median is 12. The very large value of 52 pulls the mean up more than the median.",
+    "misconceptions": [
+      "Treated the mean as the most common value, and ignored the effect of 52 on the sum.",
+      "Found the mean correctly but picked 14 as the median, which is not the middle value of the ordered list.",
+      "Used the largest value as the mean instead of adding all values and dividing by 5."
+    ],
+    "difficulty": "intermediate",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "dropped the keyed option's misconception slot (one note per option was written)"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "c396f26d6b8a366a978ab1c0f64b5b0d",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

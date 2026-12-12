@@ -1,0 +1,407 @@
+{
+  "label": "College Math top-up 2 clep_practice - gaps after review",
+  "requests": [
+    {
+      "custom_id": "clep_practice-v2-obj-6-6-topup2",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write graded practice questions for LearningApp, a free learning app for adults. Many of them\nleft school years ago, some read English as a second language, and most study on a phone in short\nsessions. These questions come right after a lesson that prepares them for a credit-by-exam test. A\ngood question shows the learner what they really understand, and its explanation teaches them\nsomething even when they answer correctly. Mix the levels: some foundational, most intermediate, one\nor two advanced word problems like the exam's.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts, favouring the ones the lesson's own questions\n  (listed under \"Already seen\") test least.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that the questions are spread over the concepts.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n6.6 Solve real-world counting problems with sets and Venn diagrams (core). Domain: Logic and Sets. Use a two- or three-circle Venn diagram and set operations to answer word problems, such as how many people in a survey chose one option but not another. Problems may give partial counts that must be filled in step by step before the question can be answered.\n\nConcepts (spread the questions over them):\n- math-two-set-venn-problems: Counting with two-circle Venn diagrams - Use a two-circle Venn diagram to find counts such as 'one option but not the other'. Includes: Fill in the overlap first, then the one-only parts and outside, to answer word problems. (Needs first: math-venn-region-shading.)\n- math-three-set-venn-problems: Counting with three-circle Venn diagrams - Use a three-circle Venn diagram to fill in partial counts step by step and answer survey questions. Includes: Start from the center, work outward, and check that totals match. (Needs first: math-two-set-venn-problems.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Fill the innermost overlap first, then subtract outward, since every total includes the overlaps inside it. Finish by checking that all regions add to the total.\n\nSummary:\n- Two circles: both first, then only parts, then outside.\n- Only A = total A − both.\n- Three circles: center, then exactly-two parts, then only parts, then outside.\n- Exactly two = pair total − center.\n- Check that the regions add to the whole group.\n\nTerms:\n- Universal set: The whole group of people or things being counted, including those in no circle.\n- Intersection: The overlap of two sets: the items that are in both sets.\n- Only region: The part of one circle that is outside every other circle.\n- Union: All items that are in at least one of the sets.\n- Center region: The part of a three-circle diagram where all three circles overlap.\n- Exactly two region: The part where two circles overlap but the third circle does not.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- Of 70 people, 40 like soup, 30 like salad, and 12 like both. How many like soup but not salad?\n- In a group of 60, 35 play chess and 25 play checkers. 10 play both. How many play neither?\n- In a survey, 20 like A, 6 like A and B, 5 like A and C, and 2 like all three. How many like A only if no other limits apply?\n- Of 50 people, 15 have cats only, 10 have dogs only, 5 have birds only, 6 have exactly cats and dogs, 3 have exactly cats and birds, 2 have exactly dogs and birds, and 4 have all three. How many have none?\n- A gym has 80 members. 45 use the pool, 38 use the weight room, and 15 use both. How many members use the weight room but not the pool?\n- A survey of 120 shoppers found 70 bought milk, 55 bought bread, and 20 bought neither. How many bought milk or bread, but not both?\n- In a group of 100 workers, 12 speak all three of English, Spanish and French. 10 speak exactly English and Spanish only, 7 exactly English and French, and 5 exactly Spanish and French. 30 speak English only, 20 Spanish only, and 9 French only. How many speak none of the three?\n- At a store, 64 customers used coupons, 50 used a card, and 28 used both. How many customers used a coupon or a card?\n\nWrite exactly 2 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_practice-v2-obj-7-5-topup2",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write graded practice questions for LearningApp, a free learning app for adults. Many of them\nleft school years ago, some read English as a second language, and most study on a phone in short\nsessions. These questions come right after a lesson that prepares them for a credit-by-exam test. A\ngood question shows the learner what they really understand, and its explanation teaches them\nsomething even when they answer correctly. Mix the levels: some foundational, most intermediate, one\nor two advanced word problems like the exam's.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts, favouring the ones the lesson's own questions\n  (listed under \"Already seen\") test least.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that the questions are spread over the concepts.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n7.5 Find and use the absolute value of a number (recommended). Domain: Numbers. Find the absolute value of a number or expression, and read it as the distance from zero or between two numbers on a number line. Use it in simple real situations such as differences in temperature or elevation.\n\nConcepts (spread the questions over them):\n- alg-absolute-value-definition: Piecewise Definition of Absolute Value - Algebraic definition |x| = x for x >= 0 and |x| = -x for x < 0. Includes: Geometrically represents distance from zero on the real number line, which is always non-negative. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)\n- alg-distance-real-line: Distance on the Real Number Line - The distance between any two points a and b on the real line is given by d(a, b) = |a - b| = |b - a|. Includes: Allows geometric inequalities and intervals to be represented compactly using absolute value notation. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)\n- math-absolute-value-real-situations: Absolute value in real situations - Use absolute value for differences such as temperature or elevation. Includes: Find |a - b| as a distance between two readings, and interpret it with units. (Needs first: alg-distance-real-line.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Absolute value is distance from zero, so it is never negative: keep non-negative numbers, flip negative ones. The distance between any two numbers is $|a-b|$, and in real situations give it with units.\n\nSummary:\n- $|x|=x$ if $x\\ge0$ and $|x|=-x$ if $x<0$.\n- Work out the expression inside the bars first.\n- $|x|$ is the distance from $0$ and is never negative.\n- Distance between $a$ and $b$ is $|a-b|=|b-a|$.\n- $|x-c|<r$ means $x$ is within $r$ of $c$.\n- For temperatures and elevations, subtract, take absolute value, and add units.\n\nTerms:\n- absolute value: The absolute value of a number is its distance from zero on the number line, written $|x|$, and it is never negative.\n- piecewise definition: A rule that uses one formula for some inputs and a different formula for others, like $|x|=x$ when $x\\ge 0$ and $|x|=-x$ when $x<0$.\n- distance between two points: The distance between $a$ and $b$ on the number line is $|a-b|$, which equals $|b-a|$.\n- difference of readings: The size of the gap between two measurements, found as $|a-b|$ and given with units.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- What is the value of $|4-11|$?\n- What is the value of $-|-9|+|2|$?\n- What is the distance between $-6$ and $5$ on the number line?\n- A submarine is at $-85$ meters and a boat is at $+3$ meters relative to sea level. How far apart are they vertically?\n- On Monday the low was $-4^\\circ$F and on Tuesday the low was $-15^\\circ$F. By how many degrees did the low differ?\n- What is the value of $|3-8|-|-2|\\cdot 4$?\n- A point $x$ is within $4$ units of $10$ on the number line. Which statement says this?\n- Point $P$ is at $-7.5$ and point $Q$ is at $-2$ on a number line. What is the distance from $Q$ to $P$?\n- A freezer should stay at $-18^\\circ$C. At noon it reads $-11^\\circ$C. At 6 pm it reads $-20^\\circ$C. At which time is it farther from $-18^\\circ$C, and by how many degrees?\n\nWrite exactly 1 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_practice-v2-obj-7-6-topup2",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write graded practice questions for LearningApp, a free learning app for adults. Many of them\nleft school years ago, some read English as a second language, and most study on a phone in short\nsessions. These questions come right after a lesson that prepares them for a credit-by-exam test. A\ngood question shows the learner what they really understand, and its explanation teaches them\nsomething even when they answer correctly. Mix the levels: some foundational, most intermediate, one\nor two advanced word problems like the exam's.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts, favouring the ones the lesson's own questions\n  (listed under \"Already seen\") test least.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that the questions are spread over the concepts.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n7.6 Write and compute with numbers in scientific notation (core). Domain: Numbers. Change numbers between standard form and scientific notation, and multiply, divide and compare them, with or without the built-in TI-30XS calculator. Apply this to very large or very small real-world quantities.\n\nConcepts (spread the questions over them):\n- alg-scientific-notation: Scientific Notation - Expression of numbers in the form a * 10^n where 1 <= |a| < 10 and n is an integer. Includes: Facilitates calculation with extremely large or small quantities through exponent addition and subtraction. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)\n- math-sci-notation-multiply-divide: Multiplying and dividing in scientific notation - Multiply the coefficients and add exponents, or divide coefficients and subtract exponents, then fix the form. Includes: Adjust the result so the coefficient is between 1 and 10. Includes doing these calculations on the built-in TI-30XS calculator and reading its scientific notation display. (Needs first: alg-scientific-notation, alg-exponent-rules.)\n- math-sci-notation-compare: Comparing numbers in scientific notation - Compare exponents first, then coefficients. Includes: Order very large or very small real-world quantities. (Needs first: alg-scientific-notation.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Scientific notation is $a\\times10^n$ with $1\\le a<10$. Multiply or divide the coefficients, add or subtract the exponents, then fix the form. To compare, look at exponents first and coefficients second.\n\nSummary:\n- Write numbers as $a\\times10^n$ with $1\\le|a|<10$.\n- Big numbers have positive $n$; small numbers between 0 and 1 have negative $n$.\n- Multiply: multiply coefficients, add exponents.\n- Divide: divide coefficients, subtract exponents.\n- Always fix the coefficient afterward.\n- On the TI-30XS use the $\\times10^n$ key; read $E$ as \"times 10 to the\".\n- Compare exponents first, then coefficients.\n\nTerms:\n- Scientific notation: A way to write a number as $a \\times 10^n$ with $1 \\le |a| < 10$ and $n$ an integer.\n- Coefficient: The number $a$ in front of the power of 10; it must be at least 1 and less than 10.\n- Exponent: The power $n$ of 10, which tells how many places the decimal point moves.\n- Adjusting the form: Moving the decimal point in the coefficient and changing the exponent to match, so the coefficient is back between 1 and 10.\n- $\\times10^n$ key: The TI-30XS key that enters \"times 10 to a power\" in one step.\n- Order of magnitude: The size of a number as shown by its power of 10, used to compare numbers quickly.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- Which is $0.000075$ written in scientific notation?\n- What is $(5\\times10^4)(8\\times10^6)$ in scientific notation?\n- What is $\\dfrac{9\\times10^{3}}{3\\times10^{-2}}$?\n- Which number is the largest?\n- Which quantity is the smallest?\n- A virus is $0.00000012$ meters wide. How is this written in scientific notation?\n- A company earned $\\$4{,}200{,}000{,}000$ in a year. Which shows this in scientific notation?\n- Which list is in order from smallest to largest?\n- Town A has $3.4\\times10^{5}$ people. Town B has $8.9\\times10^{4}$ people. Which statement is true?\n\nWrite exactly 1 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

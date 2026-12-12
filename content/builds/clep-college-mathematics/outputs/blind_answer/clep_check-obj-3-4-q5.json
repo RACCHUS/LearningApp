@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-4-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "There are 3+5+9+3 = 20 students, so the median is the average of the 10th and 11th scores when sorted. Scores 6 occupy positions 1-3, scores 7 occupy 4-8, scores 8 occupy 9-17, and scores 9 occupy 18-20. Both the 10th and 11th values are 8, so the median is 8 (option 0)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "85305b3312a186bb26e730bb5c25ec57",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

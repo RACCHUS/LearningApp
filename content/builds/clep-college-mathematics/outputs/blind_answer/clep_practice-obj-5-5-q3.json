@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The rectangle is 50 × 20 = 1,000 m². Each semicircle has diameter 20 m, so radius 10 m. The two semicircles together form one full circle of radius 10 m, with area 100π ≈ 314.16 m². The total is 1,000 + 314.16 ≈ 1,314 m², which matches option 0. Option 1 (1,157) and option 3 (1,628) do not match this calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "89b035003fa2625f6897d0d819a09591",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item": "obj-3-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-histogram",
+        "prompt": "A histogram shows the number of emails 30 workers sent in one day. The bars are 0-9: 4, 10-19: 9, 20-29: 11, 30-39: 6. How many workers sent 10 to 29 emails?",
+        "options": [
+          "20",
+          "15",
+          "24",
+          "26"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the bars for 10-19 and 20-29: 9 + 11 = 20 workers. Using only the tallest bar gives 11. Adding the 0-9 bar by mistake gives 24.",
+        "misconceptions": [
+          "Added only the 10-19 bar and the 0-9 bar, or left out one needed bar.",
+          "Included the 0-9 bar (4) in the total.",
+          "Included the 30-39 bar (6) in the total."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "9+11",
+          "options": [
+            "20",
+            "15",
+            "24",
+            "26"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-histogram",
+        "prompt": "A histogram shows the ages of people at a gym. The tallest bar is at 60-69. The bars get shorter going left, with a long tail toward young ages. Which statement is true?",
+        "options": [
+          "The data are skewed left.",
+          "The data are skewed right.",
+          "The data are symmetric.",
+          "The data have two peaks."
+        ],
+        "correct_index": 0,
+        "explanation": "The long tail points toward the low values (left), so the data are skewed left. Skew is named for the tail, not for where the tall bars are.",
+        "misconceptions": [
+          "Named the skew by the side of the tall bar instead of the tail.",
+          "Thought any single peak means symmetric.",
+          "Counted the tail as a second peak."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-read-histogram",
+        "prompt": "A histogram shows the weights of 40 packages. The bars are 0-4 lb: 5, 5-9 lb: 14, 10-14 lb: 15, 15-19 lb: 6. What fraction of the packages weigh 10 lb or more?",
+        "options": [
+          "$\\frac{21}{40}$",
+          "$\\frac{15}{40}$",
+          "$\\frac{19}{40}$",
+          "$\\frac{6}{40}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Packages of 10 lb or more are in the last two bars: 15 + 6 = 21. The total is 40, so the fraction is 21/40. Using only the 10-14 bar gives 15/40.",
+        "misconceptions": [
+          "Used only the 10-14 bar.",
+          "Used the two bars for lighter packages (5 + 14).",
+          "Used only the last bar."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "21/40",
+          "options": [
+            "21/40",
+            "15/40",
+            "19/40",
+            "6/40"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-scatterplot",
+        "prompt": "A scatterplot shows the outside temperature ($x$) and the number of hot soups sold ($y$) at a cafe. The points fall from left to right. Which statement fits?",
+        "options": [
+          "Soup sales tend to go down as temperature goes up.",
+          "Soup sales tend to go up as temperature goes up.",
+          "Temperature and soup sales are not related.",
+          "Cold weather is proven to cause more soup sales."
+        ],
+        "correct_index": 0,
+        "explanation": "Falling points mean a negative association: as $x$ rises, $y$ tends to fall. A scatterplot shows a pattern but does not prove cause.",
+        "misconceptions": [
+          "Read falling points as rising.",
+          "Thought a clear falling pattern means no pattern.",
+          "Treated association as proof of cause."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-read-scatterplot",
+        "prompt": "A scatterplot shows the hours a machine ran ($x$) and the repair cost ($y$ in dollars). Point A is at $(40, 120)$ and point B is at $(55, 90)$. Which statement is true?",
+        "options": [
+          "B ran more hours than A and cost less to repair.",
+          "B ran fewer hours than A and cost less to repair.",
+          "B ran more hours than A and cost more to repair.",
+          "B ran fewer hours than A and cost more to repair."
+        ],
+        "correct_index": 0,
+        "explanation": "The first number is hours: 55 is more than 40. The second number is cost: 90 is less than 120. So B ran more hours and cost less.",
+        "misconceptions": [
+          "Swapped the meaning of one coordinate for hours.",
+          "Swapped the meaning of the other coordinate for cost.",
+          "Swapped the meaning of x and y."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-graph-type",
+        "prompt": "A nurse has the heights of 60 patients. She wants to see how the heights are spread across ranges, such as 150-159 cm. Which graph fits best?",
+        "options": [
+          "Histogram",
+          "Circle graph",
+          "Line graph",
+          "Scatterplot"
+        ],
+        "correct_index": 0,
+        "explanation": "A histogram shows how one set of numbers is spread across ranges. A scatterplot needs two quantities. A line graph is for change over time.",
+        "misconceptions": [
+          "Chose a circle graph, which shows parts of a whole, not a spread of values.",
+          "Chose a line graph, which shows change over time.",
+          "Chose a scatterplot, which needs two quantities."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-graph-type",
+        "prompt": "A shop owner has the number of customers who bought each of 5 types of coffee last week. She wants to compare the types. Which graph fits best?",
+        "options": [
+          "Bar graph",
+          "Line graph",
+          "Histogram",
+          "Scatterplot"
+        ],
+        "correct_index": 0,
+        "explanation": "The types are separate categories, so a bar graph fits best. A histogram is for number ranges. A line graph needs time, and a scatterplot needs two number values.",
+        "misconceptions": [
+          "Used a line graph, which is for change over time.",
+          "Used a histogram, which is for ranges of numbers, not categories.",
+          "Used a scatterplot, which shows two numeric quantities."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "35ccc15d8ebcf382bc20fa5cae9375d8",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

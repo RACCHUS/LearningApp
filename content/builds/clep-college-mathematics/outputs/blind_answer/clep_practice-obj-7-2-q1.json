@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The multiplicative inverse of a number x is the number y with x*y = 1. For -2/5, the product (-2/5)*(-5/2) = 10/10 = 1, so the inverse is -5/2, which is option 0. The other options fail: 5/2 gives -1, 2/5 gives -4/25, and -1 gives 2/5."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4255c67c2eca32d11f6bddf8f931e466",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

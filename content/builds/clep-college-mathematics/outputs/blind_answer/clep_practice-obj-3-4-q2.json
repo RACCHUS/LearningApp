@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sizes 8 and 9 each appear twice, and 10, 11 and 12 each appear once, so the data is bimodal with modes 8 and 9. Option 0 is correct, while option 1 (9 only) is wrong because 8 also appears twice, option 2 (no mode) is wrong because there are repeated values, and option 3 (mode 12) is wrong because 12 appears only once."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d83a4254bb9168864710cb8edf1dee51",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

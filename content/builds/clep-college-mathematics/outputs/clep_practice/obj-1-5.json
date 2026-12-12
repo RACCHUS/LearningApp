@@ -1,0 +1,142 @@
+{
+  "item": "obj-1-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "A rectangular garden has an area of 40 square meters. Its length is 3 meters more than its width $w$. So $w(w+3)=40$. What is the width?",
+        "options": [
+          "5 meters",
+          "8 meters",
+          "$-8$ meters",
+          "$\\frac{40}{3}$ meters"
+        ],
+        "correct_index": 0,
+        "explanation": "Write $w^2+3w-40=0$. This factors as $(w+8)(w-5)=0$, so $w=-8$ or $w=5$. A width cannot be negative, so $w=5$. Choosing 8 comes from forgetting the sign when reading the factor $(w+8)$.",
+        "misconceptions": [
+          "Took the positive number from the factor (w+8) without solving for w.",
+          "A negative width is not possible in this situation.",
+          "Divided 40 by 3 instead of solving the quadratic."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5",
+          "options": [
+            "5",
+            "8",
+            "-8",
+            "40/3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "Use the quadratic formula on $x^2+4x+1=0$. What are the solutions?",
+        "options": [
+          "$x=-2\\pm\\sqrt{3}$",
+          "$x=2\\pm\\sqrt{3}$",
+          "$x=-4\\pm\\sqrt{3}$",
+          "$x=-2\\pm\\sqrt{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Here $a=1$, $b=4$, $c=1$. Then $b^2-4ac=16-4=12$, and $\\sqrt{12}=2\\sqrt{3}$. So $x=\\frac{-4\\pm2\\sqrt{3}}{2}=-2\\pm\\sqrt{3}$. Forgetting the minus sign on $b$ gives $2\\pm\\sqrt{3}$.",
+        "misconceptions": [
+          "Used b instead of -b at the start of the formula.",
+          "Did not divide the -4 by 2a.",
+          "Computed b^2-4ac as 16+... wrongly, getting 20 instead of 12."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-exponential-equations",
+        "prompt": "An account grows by 5% each year. How many years until $\\$1{,}000$ becomes $\\$2{,}000$? Solve $1.05^t=2$. Round to one decimal.",
+        "options": [
+          "14.2 years",
+          "20.0 years",
+          "0.7 years",
+          "40.0 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Take ln of both sides: $t\\ln 1.05=\\ln 2$. So $t=\\frac{\\ln 2}{\\ln 1.05}\\approx 14.2$. Dividing 100% by 5% gives 20, but that ignores compounding.",
+        "misconceptions": [
+          "Used the simple-growth idea 100 divided by 5, ignoring compounding.",
+          "Divided ln 1.05 by ln 2 (upside down).",
+          "Divided 2 by 0.05."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(2)/log(1.05)",
+          "options": [
+            "log(2)/log(1.05)",
+            "20.0",
+            "log(1.05)/log(2)",
+            "40.0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-logarithmic-equations",
+        "prompt": "Solve $\\log(x+1)+\\log(x-2)=1$. Which value is the solution?",
+        "options": [
+          "$x=4$",
+          "$x=-3$",
+          "$x=9$",
+          "$x=4$ and $x=-3$"
+        ],
+        "correct_index": 0,
+        "explanation": "Condense: $\\log[(x+1)(x-2)]=1$, so $(x+1)(x-2)=10$. This gives $x^2-x-12=0$, so $(x-4)(x+3)=0$. For $x=-3$, $x-2$ is $-5$, and a log of a negative number is not allowed. Only $x=4$ works.",
+        "misconceptions": [
+          "Kept -3, which makes the log arguments negative.",
+          "Set the product equal to 1 squared incorrectly or added instead of multiplying.",
+          "Kept both roots without checking the arguments."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-extraneous-solution-check",
+        "prompt": "Solving $\\sqrt{3x+4}=x$ gives $x^2-3x-4=0$, so $x=4$ or $x=-1$. Which statement is correct?",
+        "options": [
+          "Only $x=4$ works; $x=-1$ is extraneous.",
+          "Only $x=-1$ works; $x=4$ is extraneous.",
+          "Both values work.",
+          "Neither value works."
+        ],
+        "correct_index": 0,
+        "explanation": "Test $x=4$: $\\sqrt{16}=4$, which is true. Test $x=-1$: $\\sqrt{1}=1$, but the right side is $-1$, so it fails. Squaring made $-1$ appear, so it is extraneous.",
+        "misconceptions": [
+          "Mixed up which value fails after substituting.",
+          "Assumed that roots of the squared equation always work.",
+          "Made an arithmetic slip when testing 4."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "bee641836c33017441d3d7049bcbae49",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

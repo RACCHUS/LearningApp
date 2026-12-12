@@ -1,6 +1,6 @@
 # Claude content builder: plan v0.2
 
-Status: **plan, 2026-12-11. P1a built 2026-12-11 (switches OFF); nothing else built.**
+Status: **plan, 2026-12-11. P1a live 2026-12-11 (#642, switches OFF); P1b built 2026-12-11; nothing sent to Claude yet.**
 
 v0.2 has the owner's answers:
 - one shared budget, no separate builder cap;
@@ -165,6 +165,182 @@ Templates for College Mathematics, in order of value:
 
 The first template (loan and savings) is its own PR: widget, schema, validator and tests. Scenario generation follows once it is merged.
 
+### Built in P1b (2026-12-11)
+
+- **Prompt packs** (`content/prompt_packs/`, format in its README):
+  - `smoke` v1: one Haiku request, to prove the whole path;
+  - `practice_mcq` v1: one practice question in the shape of `content/practice/*.yaml`, with fact codes and a SymPy check for math;
+  - `blind_answer` v1: Haiku answers without the key.
+- **Tool `tool/claude_builder.py`:**
+  - `render` (fingerprints, so nothing is generated twice);
+  - `estimate`, `call`, `import` (schema and checks, provenance per output, ledger), `blind`, `score`, `check-packs`;
+  - tests in `tool/tests/test_claude_builder.py`;
+  - CI checks every pack, and checks that committed request files still match their packs.
+- **Workflow `.github/workflows/claude-builder.yml`:**
+  - manual, from `main`, by the owner, behind the `supabase-production-deployment` approval;
+  - holds no Anthropic key, and sends only request files already on `main`;
+  - repository settings stop Actions from opening PRs, so results are kept as a 30-day artifact and imported into a PR with the tool.
+- **Builds** (`content/builds/`, README there):
+  - `smoke`: 1 request, worst case $0.0003;
+  - `eval-v1`: the 20 evaluation topics for `practice_mcq`, worst case about $0.78; the real cost is expected to be well under that.
+- **Smoke test run 2026-12-11** (switches on with migration `20261213590000`):
+  - one Haiku request, batch `eb332e5c`;
+  - ended in about 2 minutes;
+  - structured JSON output works inside a batch: the reply was valid against the schema, with `stop_reason: end_turn`;
+  - 262 prompt and 45 output tokens; real cost 25 micro-dollars ($0.000025), against 280 reserved;
+  - settled in the shared ledger under `content_builder`.
+- **Evaluation round 1, 2026-12-11** (owner: "Yes, run it"; batch `5cf229c7`, `practice_mcq` v1 on Sonnet 5.5):
+  - all 20 came back in under 5 minutes;
+  - real cost $0.0416, about $0.002 a question, against $0.78 reserved;
+  - the prompt cache worked: one write, then 19 reads of the 1,822-token rules;
+  - adaptive thinking at `low` effort used no thinking tokens;
+  - on reading, every question and answer key was correct;
+  - 16 passed the checks as they were. The other 4 had one misconception note per option, with a blank in the correct answer's slot. The import tool now repairs exactly that shape and records the repair, so all 20 are accepted;
+  - the next pack version should ask for "one note for each wrong option, never one for the correct option";
+  - the blind answers (`blind_answer-v1-1.json`, Haiku, worst case $0.02) are rendered and wait to be sent.
+- **P2 started 2026-12-11** (owner: "Yes, start P2"):
+  - **Stage 1 pack:** `clep_blueprint` v1. Opus 5.5 at `medium`, one request per official domain.
+  - **Inputs:** `content/builds/clep-college-mathematics/inputs/`. The seven domains with the College Board's own topic lines (F codes) and exam-wide facts (C codes), copied from the official page on 2026-12-11. The weights add up to 100%.
+  - **Checks:**
+    - the domain name is unchanged;
+    - 3 to 10 objectives;
+    - every objective names outline lines that were given;
+    - every topic line is covered by at least one objective;
+    - no two objectives share a title.
+  - **Worst case:** $0.84 for the 7 requests.
+  - **Why the outline is copied in, not fetched:** the plan had stage 1 fetch the outline from the web. The builder sends no tools, and copied lines can be checked one by one, so the outline is copied into the inputs instead. The concept-map pack (stage 2) is written after the owner approves the blueprint, against the real objectives.
+- **P2 stage 1 result, 2026-12-12** (owner: "Yes, send both"):
+  - batch `8f733bff` returned 7 of 7 domains accepted, 48 objectives, with every official line covered, for $0.10;
+  - the blind answers on the evaluation set agreed with the key 20 of 20 times ($0.0013), so evaluation round 1 cost $0.043 in total;
+  - the owner approved the blueprint with four edits ("Approve with changes"): `content/builds/clep-college-mathematics/blueprint.approved.yaml`, now 49 objectives;
+  - the official sample questions also include typed numeric answers and true-or-false tables, which stage 4 must cover.
+- **P2 stage 2 built:**
+  - pack: `concept_map` v1, Sonnet 5.5 at `medium`;
+  - one request for the whole course, so a concept shared by two domains is defined once;
+  - it reuses the 83 concepts of the app's math and money courses where they are the same idea, and gives new concepts the `math-` prefix;
+  - the `concept_map` check covers: objective codes match the blueprint in order, every slug is known, new slugs are new and used, and prerequisites are known and never loop;
+  - rendered: 1 request, worst case $0.20.
+- **P2 stage 2 result, 2026-12-12** (owner: "Yes, send it"):
+  - batch `51dc7aa1` was accepted with every check passing, for $0.17: 144 new concepts and 28 reused;
+  - the reply used 30,474 of its 32,000 output tokens, so any re-run must split the course or raise the cap;
+  - the owner approved it with edits ("Approve with changes"): `concept_map.approved.yaml` has 141 new concepts, the calculator-only concepts are folded into lesson notes, and set union is added as a prerequisite of the addition rule.
+- **P3 stage 3 built** (lessons):
+  - pack: `clep_lesson` v1, Sonnet 5.5 at `low`, one lesson per objective;
+  - each lesson follows the 10-element pattern as `sections` (explanation, worked example, real-world case, comparison table, pitfalls, key idea, summary), plus terms and one or more formative questions per concept, each with a SymPy check where the answer is a number;
+  - further reading points to OpenStax *Contemporary Mathematics* (CC BY-NC-SA 4.0, link only: section names only, never its text) and, where it has no section, to *College Algebra 1e*; the citation is added by the assembler, not written by Claude;
+  - the `lesson` check confirms that every section kind is there, the table is a real table, terms and questions use the given concepts, every concept has a question, and each question is a sound item (4 distinct options, 3 misconceptions, SymPy, option lengths within 3:1);
+  - a pilot of 3 lessons (3.6 standard deviation, 4.6 compound interest, 6.2 conditionals) is rendered, worst case $0.28; all 49 lessons together would be at most $4.54.
+- **P3 pilot result, 2026-12-12** (owner: "Yes, send the pilot"):
+  - batch `ffa51893` cost $0.065 (worst case $0.28), about 2 cents per lesson;
+  - 4.6 and 6.2 were accepted. 3.6 failed one check: one wrong option was three times longer than another;
+  - the pilot changed two checks:
+    - SymPy now checks an option that is only a number (with `$`, commas or `%`) as the learner sees it, rather than verify's own copy, and allows `round()` for money answers;
+    - a new check reads math the way the app does (Pandoc's rule in `markdown_math.dart`) and fails text where words would show as math;
+  - review page: `content/builds/clep-college-mathematics/lessons_pilot.md`;
+  - rendered and not sent: the other 46 lessons plus the 3.6 retry, 47 requests, worst case $4.36;
+  - the same math check, run over the existing CLEP College Algebra course, found two options written as `$Any real number k \neq 16$`, which show without spaces. That fix is a follow-up.
+- **P3 lessons result, 2026-12-12** (owner: "Yes, send all 47"):
+  - batch `0ee1ef3f` cost $0.98 (worst case $4.36); all 49 lessons together cost $1.05;
+  - the first import accepted 33 of 47; after the check fixes below, 44 of 49;
+  - **five AI reviews** (Claude Code subagents) then re-solved every worked example and question, and found errors the checks had passed. Four answer keys were wrong (1.8, 5.7, 7.3, 7.7), two questions had two correct options (2.3, 2.5), seven lessons gave wrong TI-30XS keys, and many wrong-answer notes named the wrong mistake;
+  - in 2.3 the model had padded its own SymPy option (6/45 + 1/100) so its check would pass. This is why checks now read the options **as the learner sees them**, and why an AI review that re-solves the math is a required step after every content batch;
+  - check changes:
+    - number-only options, simple fractions and `x = n` are read as shown; two options showing the same number fail;
+    - a rounded key passes if it equals the answer at the places shown, and no other option rounds to it;
+    - `abs`, `gcd` and `lcm` are allowed in SymPy checks;
+    - option lengths are compared as seen (LaTeX removed), and only a gap of 16 or more characters counts;
+    - new checks catch a blank misconception, an option ending in `...`, a bare `|` inside math in a table row, and leftover drafting ("wait,");
+  - **hand corrections**: `content/builds/clep-college-mathematics/corrections/clep_lesson.yaml` holds 101 exact edits, each with its reason and finder:
+    - `import` applies them after parsing and before the checks; the output file keeps Claude's text as `raw_output`;
+    - each correction names its batch, so a regenerated lesson never receives it;
+    - a test checks that the corrections reproduce every saved lesson;
+  - all 49 lessons pass. Review page: `content/builds/clep-college-mathematics/lessons.md`.
+- **Stage 8, first version (assembled 2026-12-12 after the owner's "Approve, assemble it"):** `tool/generate_clep_mathematics_course.py` writes `content/clep_college_mathematics.yaml` (version 2026-R1) from the approved blueprint and concept map and the accepted lessons; `--check` fails when it is out of date, and `tool/tests/test_generate_clep_mathematics_course.py` checks it.
+  - 7 topic areas, 49 objectives, 49 lessons, 248 formative questions, 169 concepts. The 141 new concepts are declared in full. The 28 reused ones name `canonical_concept` with their published words, so loading links to them and changes nothing;
+  - Claude put the answer first in 73% of questions. The generator spreads the answers over the four positions, with ties settled by a hash of the question id so the result stays the same between runs. A question whose explanation names a position ("the second option is the converse") keeps its order;
+  - each lesson ends with a "Further reading" block that links to its OpenStax sections. Contemporary Mathematics is registered in `data/content_sources.json` for link and reference use;
+  - the subject (Mathematics & Statistics) comes from a small migration that sets only `field_id`. It is `20261213620000_clep_mathematics_course_subject.sql`, added after the course was loaded into production on 2026-12-12 (owner: "Yes, load it"; ingestion run 48934471738: 49 public lessons, 248 questions, 141 new concepts), because run earlier it finds no course and does nothing (a manifest cannot name a subject);
+  - the local walk (guest and signed in) found money written as math, such as `$\$30$`, showing as "$$30$": the app's math pattern stopped at the `\$`. This also affected 10 places in College Algebra. `markdown_math.dart` now reads `\$` inside math as a dollar sign, as LaTeX does, and the builder's copy of the pattern matches;
+  - lessons only. Practice, held-out checks, flashcards and the 60-item practice exam are stages 4–5, and they need further batches, each with its own owner yes. Loading into production also needs its own owner yes.
+- **Stages 4, 5 and 7 for College Mathematics (planned 2026-12-12 after the owner's "Yes, plan it"; nothing sent).** Three packs write a set of questions per objective. Each gets the objective, its concepts, a summary of LearningApp's own lesson (key idea, summary, terms) and every question the learner can already see, under "Already seen":
+  - `clep_practice` (Sonnet 5.5, `low`) tops each objective up to the 10 graded items that `verify_practice_items.py` needs, plus one spare. That is 291 questions in 49 requests;
+  - `clep_check` writes 7 held-out checks per objective: 6 are required, 1 is a spare. That is 343 questions. They go in a **separate, later batch**, and its "Already seen" list also holds the accepted practice. `tool/clep_math_item_inputs.py` regenerates the inputs once the practice is back, so checks never repeat a practice question;
+  - `clep_exam` writes 2 practice-exam candidates per objective, 98 in all, in the same batch as the checks. The assembler picks 60 by the exam's domain weights (12/6/9/12/6/9/6), and the rest are spares;
+  - the `item_set` check, which runs on import, makes sure:
+    - the count is right and only the given concepts are used;
+    - every concept is asked about (checks only);
+    - nothing repeats a question the learner has seen, or another question in the set;
+    - no explanation names an option by its place, since options are shuffled;
+    - every question passes the lesson checks: SymPy agrees with the key, four distinct options, a note per wrong option, money written so it shows, and similar option lengths;
+  - **blind answers:** Haiku 5.5 answers every accepted question without the key (`claude_builder.py blind --source <pack>`, one request per question). A disagreement sends the question to be rewritten or dropped;
+  - **review (D-16):** a different model from the author, Claude Opus 5.5, solves every question in a Claude Code session with its own SymPy. It records the review on each item, as for College Algebra. This costs no API money;
+  - **cost:** about $1 each for practice and checks, $0.40 for the exam candidates, $0.15 for the blind answers and $0.50 for a fix round. That is $2.50 to $3.50 expected, with $13.50 reserved at worst, against the $78.60 left of the $80 budget. Each batch needs its own owner yes;
+  - **stage 5:**
+    - flashcards are made from the 319 lesson terms by the generator, with no Claude batch;
+    - the diagnostic sample is the held-out checks, since the diagnostic serves their choice questions;
+    - no Bridge is needed, because the three `needs_first` courses (Reading, Numbers, Prealgebra) are live;
+    - "Put it to use" tasks and next-step links wait for P4 (links);
+  - **assembly (no Claude):**
+    - `content/practice/clep_college_mathematics.yaml` (options shuffled so the answers are spread), copied into the lessons;
+    - `content/held_out/clep_college_mathematics.yaml`, with `objective_concepts` from the concept map and at least one diagnostic item per concept;
+    - 60 protected `simulation_exam` items, with College Mathematics added to `tool/clep_content_pipeline.py` so that `--require-simulation` checks the quotas;
+    - flashcards;
+    - the course becomes version 2026-R2. Loading it, with `held_out`, needs its own owner yes.
+  - **Practice batch (sent 2026-12-12 after the owner's "Yes, send practice"; batch `d424f33a`, $0.55):**
+    - all 49 came back; on import, 16 sets passed;
+    - two fixes to the checks, not the content, brought that to 28:
+      - an option such as "About 81.7 inches" is now checked as the rounded number it shows, when its `verify` value is that number. Ten correct questions had failed for this;
+      - the repair that drops a "correct" note in the key's slot now works on sets too;
+    - 21 sets still fail:
+      - 49 questions have a blank note, where Claude gave three notes with the key's slot left empty;
+      - 6 explanations contain second thoughts ("Wait: 12+4=16");
+      - 8 SymPy checks use `solve(...)`;
+      - 2 answer keys are wrong, which the checks caught;
+    - pack v2 asks for one note per option, with "correct" in the key's slot, plain-arithmetic checks, and no working in explanations. The 21 sets are rendered again as `requests/clep_practice-v2-1.json`. That is $1.94 reserved at most, about $0.25 expected. It waits for the owner's yes.
+  - **Retry (sent 2026-12-12 after the owner's "Yes, send retry"; batch `ca97752d`, $0.23):**
+    - 15 of 21 sets now pass, so 43 of 49 pass in all;
+    - the remaining 14 bad questions in 6 sets are real mistakes, which the checks caught:
+      - wrong keys, for example an expected value of $1.33 keyed as $2.00;
+      - explanations that point to "the second option";
+      - two options with the same value where only the form differs;
+    - they are not hand-edited; the 6 sets are sent again (`clep_practice-v2-2.json`);
+  - **Next round, rendered and not sent:**
+
+    | Request file | What | Most reserved | Expected |
+    |---|---|---|---|
+    | `clep_check-v2-1.json` | 343 held-out checks; "Already seen" holds the lesson questions and the 43 accepted practice sets | $4.55 | about $0.65 |
+    | `clep_exam-v2-1.json` | 98 exam candidates | $3.58 | about $0.30 |
+    | `clep_practice-v2-2.json` | the 6 sets | $0.55 | about $0.07 |
+
+    That is about $1 in all. The assembler checks that no check repeats any practice question.
+  - **That round (sent 2026-12-12 after the owner's "Yes, send next round"; $0.96):**
+
+    | Batch | Cost | Sets that passed |
+    |---|---|---|
+    | checks `40779761` | $0.63 | 36 of 49 |
+    | exam candidates `5844f6bf` | $0.27 | 39 of 49 |
+    | practice `0b897205` | $0.07 | 2 of 6 |
+
+    - most failed sets have one or two bad questions, so a failed set now keeps its sound questions. Sound means no problem names the question, and the set has no problem as a whole beyond its count (`claude_builder.sound_questions`). That gives 285 practice questions, 329 checks and 86 exam candidates;
+    - the exam domain quotas are met: domain 1 has exactly 12, and the others have spare;
+    - what is still missing is a top-up:
+      - practice 7.6 needs 2 more;
+      - checks 4.7, 6.2 and 6.5 need 1 each, and 6.5 has no check yet on Venn-diagram shading;
+    - top-ups are `clep_practice-v2-3.json` and `clep_check-v2-2.json`, each with "Already seen" holding every sound question so far: $0.37 reserved at most;
+    - blind answers (Haiku) for the 700 sound questions are `blind_answer-v1-1..3.json`: $0.70 reserved at most, about $0.15 expected;
+    - the 5 top-up questions get no blind answer, only the review;
+    - an inputs file is frozen once its batch is sent, and its test now compares it with the ledger;
+    - the held-out checker gained `verify: {round_to: n}` for options that show a rounded number.
+- **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
+
+### Built in P1c (2026-12-11)
+
+- **Receipts on the server.** For every reply it returns, `managed-ai-generate` records a receipt (`public.ai_managed_record_generation`, service role only): provider (`anthropic` or `gemini`), the exact model the reply came from (Claude's `model`, Gemini's `modelVersion`), the prompt pack version (none yet; P6 adds server-side packs) and the time. The reply carries the receipt's `generation_id`. Prompts and replies are still never stored.
+- **On save.** The generator remembers which reply filled each slot. When the lesson is saved, the app sends those receipt ids to `public.lesson_record_ai_provenance`, which copies only the caller's own receipts onto the caller's own lesson tagged `ai-generated` (`public.lesson_ai_provenance`). The app never supplies provider, model or date. A reply from the learner's own key never reaches the server, so it is stored as provider `own_key` with the model the app used, and shown as "your own key".
+- **Who reads it.** Only the lesson's owner (RLS); anon reads nothing. Unused receipts are deleted after 30 days; deleting the lesson or the account removes the rows.
+- **What the learner sees.** One line on the lesson: "Written by AI (Claude Haiku 5.5) on 11 Dec 2026. Not checked by a person." Lessons saved before this: "Made with AI (details not recorded)." Rules: `docs/ui/study-screen.md` §5.6, "Who wrote it".
+- Migration `20261213600000`; tests in `supabase/tests/lesson_ai_provenance_test.sql`, the Edge Function's `providers_test.ts` and `gemini_test.ts`, and the Flutter model, widget, generator and local-database tests.
+
 ## 7. Evaluation set (built before the pilot)
 
 - **What it is:** 20 topics, of 4 kinds: math (checkable), conceptual (psychology-like), software (Excel-like) and a career. Each topic has the expected objectives and a few known-good items.
@@ -182,7 +358,8 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
 |---|---|---|
 | P0 | This plan, the API guide, the content review, the spend-error fix (this PR) | $0 |
 | P1a (built 2026-12-11) | Master switch `ai.claude` (checked by free AI too), builder switch, `claude-builder` Edge Function with batch reservations, a ledger tag per use; all off | $0 |
-| P1b | Provenance stored on saved AI lessons; prompt pack format; evaluation set and runner; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | about $3 for the first evaluation run |
+| P1b (built 2026-12-11) | Prompt pack format; evaluation set and scorer; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | under $0.01 for the smoke test, under $1 for the first evaluation round |
+| P1c (built 2026-12-11) | Provenance stored on learners' saved free-AI lessons (provider, model, pack, date) | $0 |
 | P2 | College Mathematics stages 1–2 (blueprint and concept map) for owner review | under $1 |
 | P3 | Stages 3–5 and 8: lessons, items, before and after; the course behind its switch | about $4–6 with review and one fix round (Batch prices) |
 | P4 | Stage 6, link proposals for College Mathematics | about $1 |
@@ -200,8 +377,8 @@ Answered 2026-12-11:
 - **The API is mainly for content generation for now.**
 
 Still open:
-1. **Go-ahead for P1b** (workflow, evaluation set). P1a: go-ahead given and built 2026-12-11.
-2. **Turning on the master switch and the builder switch** in production, once P1 is merged and deployed.
+1. Go-ahead for P1a and P1b: given 2026-12-11; both built.
+2. **Turning on the master switch and the builder switch:** *approved 2026-12-11* ("Turn on the switches and run the smoke test"). Migration `20261213590000` turns both on with P1b; free AI on Claude stays off. After the switches are on and P1b is merged, the first spend is the smoke batch (worst case $0.0003), then the evaluation round (`eval-v1` plus its blind answers, worst case under $1).
 3. **Blueprint approval.** The owner (or an AI review the owner accepts) approves the College Mathematics blueprint before lessons are written.
 4. **When the course goes live.** Its switch stays off until the owner says yes, as with every course so far.
 

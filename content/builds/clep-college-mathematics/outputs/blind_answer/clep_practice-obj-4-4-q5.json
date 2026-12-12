@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-4-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Deal A profit is $230 - $200 = $30, which is 15% of cost. Deal B profit is $60 - $40 = $20, which is 50% of cost. So A has greater dollar profit and B has greater percent profit, matching option 0. Options 1 and 2 are false because each deal wins on only one measure, and option 3 is false because 15% and 50% differ."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "611aece7715a35e5494f7938f81caf33",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Factoring -16t^2+64t = -16t(t-4) = 0 gives t = 0 or t = 4. Since t > 0, the ball returns to the ground at t = 4 seconds, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1d6e837ac61eb9d4d62a04219e878527",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

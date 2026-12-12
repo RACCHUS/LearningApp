@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Cost is 40 × $1.50 = $60 and revenue is 40 × $1.20 = $48, so the loss is $12. As a percent of cost, $12 ÷ $60 = 20%, which is option 0. Option 2 ($12) is the loss amount, not a percent, so it does not answer the question."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c22d784c86b1a40abfa5e8f1784ed79c",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

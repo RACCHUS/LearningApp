@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The recipe uses 3 cups for 20 cookies, so flour per cookie is 3/20 = 0.15 cups. For 50 cookies: 50 × 0.15 = 7.5 cups, which matches option 0. The other options are wrong: 6 cups would correspond to 40 cookies, 30 cups is a multiplication error, and 2.5 cups is too little."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "572bc3780cb90c1dc387a737985bc95c",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

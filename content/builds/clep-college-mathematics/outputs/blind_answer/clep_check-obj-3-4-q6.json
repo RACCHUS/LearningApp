@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The first four bills sum to 82 + 95 + 78 + 90 = 345. For a mean of 88 across 5 bills, the total must be 5 × 88 = 440, so the fifth bill must be 440 − 345 = 95. Option 0 ($95) is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "368f567a71020aac6c17a3e6d6260ff0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

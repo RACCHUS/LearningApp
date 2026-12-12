@@ -1,0 +1,75 @@
+{
+  "item": "logic-and-sets",
+  "output": {
+    "domain": "Logic and Sets",
+    "description": "Read, write and reason with logical statements, and describe and combine sets using set language and Venn diagrams, including word problems built on these ideas.",
+    "objectives": [
+      {
+        "title": "Write and negate simple and compound statements using and, or and not",
+        "description": "Identify statements, form conjunctions, disjunctions and negations, and decide when each compound statement is true or false, including by using a truth table. The exam expects both quick truth-value checks and correct negations of tricky wordings such as 'all' and 'some' in unfamiliar sentences.",
+        "importance": "core",
+        "support": [
+          "F1"
+        ]
+      },
+      {
+        "title": "Work with conditional statements and their converse, inverse and contrapositive",
+        "description": "Name the hypothesis and conclusion of an if-then statement, write its converse, inverse and contrapositive, and tell which ones are logically equivalent to the original. Learners should also find a counterexample that shows a conditional statement is false.",
+        "importance": "core",
+        "support": [
+          "F1"
+        ]
+      },
+      {
+        "title": "Decide whether a conclusion follows logically and whether two statements are equivalent",
+        "description": "Use truth tables and known forms of reasoning to judge whether a conclusion must follow from given statements, and whether two statements say the same thing. Questions may present unfamiliar arguments in everyday words that must be translated into logical form first.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Describe how sets relate using subsets, equal sets, disjoint sets and Venn diagrams",
+        "description": "List and describe sets, decide whether one set is a subset of another, whether two sets are equal, or whether they are disjoint, and show these relationships in a Venn diagram. The exam expects learners to read relationships from a diagram and to draw the right diagram from a description.",
+        "importance": "core",
+        "support": [
+          "F2"
+        ]
+      },
+      {
+        "title": "Find the union, intersection and complement of sets",
+        "description": "Combine sets using union, intersection and complement, including several operations together, and shade or read the matching region of a Venn diagram. Learners should handle both listed sets and sets described in words.",
+        "importance": "core",
+        "support": [
+          "F3",
+          "F2"
+        ]
+      },
+      {
+        "title": "Solve real-world counting problems with sets and Venn diagrams",
+        "description": "Use a two- or three-circle Venn diagram and set operations to answer word problems, such as how many people in a survey chose one option but not another. Problems may give partial counts that must be filled in step by step before the question can be answered.",
+        "importance": "core",
+        "support": [
+          "F4",
+          "F2",
+          "F3"
+        ]
+      }
+    ],
+    "notes": ""
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "pack": "clep_blueprint",
+    "pack_version": 1,
+    "fingerprint": "53e49a6faecb53fab64d5d8182b99fbe",
+    "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

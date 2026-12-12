@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-1-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "The two angles together fill the 90° right angle of the perpendicular boards, so (2x+10)+(x+5)=90, giving 3x+15=90 and x=25. The angles are 2(25)+10=60° and 25+5=30°, which sum to 90°. The larger angle is 60°, which is option 2. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f03d3851beb406e6f84825196c4eba41",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

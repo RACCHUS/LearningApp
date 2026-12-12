@@ -1,0 +1,160 @@
+{
+  "item": "obj-3-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "A teacher says the standard deviation of a class's test scores is small. What does this tell you about the scores?",
+        "options": [
+          "Most scores are close to the mean.",
+          "The mean score is a small number.",
+          "Most students scored low.",
+          "The scores are far from the mean."
+        ],
+        "correct_index": 0,
+        "explanation": "Standard deviation measures how far values typically are from the mean. A small value means the scores are bunched near the mean. It says nothing about whether the mean itself is high or low.",
+        "misconceptions": [
+          "Confuses the size of the standard deviation with the size of the mean.",
+          "Thinks small standard deviation means low scores.",
+          "Reverses the meaning: far from the mean means a large standard deviation."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "Which value is NOT possible for the standard deviation of a data set?",
+        "options": [
+          "$-2$",
+          "$0$",
+          "$0.5$",
+          "$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "Standard deviation is a distance from the mean, so it is never negative. It can be $0$ when all values are equal. Small decimals and large numbers are both fine.",
+        "misconceptions": [
+          "Thinks a negative value can appear when values fall below the mean.",
+          "Thinks 0 is impossible, but it happens when all values are equal.",
+          "Thinks a standard deviation must be less than 1."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Store A's daily sales are $\\$200, \\$210, \\$190, \\$200$. Store B's daily sales are $\\$50, \\$350, \\$100, \\$300$. Both have the same mean. Which store has the larger standard deviation?",
+        "options": [
+          "Store B, because its sales are farther from the mean",
+          "Store A, because its sales are closer to the mean",
+          "Store A, because its mean is the same",
+          "Neither, because the means are equal"
+        ],
+        "correct_index": 0,
+        "explanation": "Store B's sales are far from the center of $\\$200$. Store A's sales are all within $\\$10$ of it. Equal means do not mean equal spread, so you must look at distance from the mean.",
+        "misconceptions": [
+          "Reverses the meaning: close values give a smaller standard deviation.",
+          "Thinks the same mean makes the standard deviation larger.",
+          "Thinks equal means force equal standard deviations."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Two histograms of delivery times both center at 30 minutes. Histogram X has one very tall bar at 30. Histogram Y has shorter bars spread from 10 to 50. Which has the larger standard deviation?",
+        "options": [
+          "Y, because its values are spread farther from 30",
+          "X, because it has the tallest bar",
+          "X, because 30 is the center",
+          "They are equal, because the centers match"
+        ],
+        "correct_index": 0,
+        "explanation": "Spread depends on how far the bars lie from the center, not how tall they are. Y has values from 10 to 50. X has most values right at 30. Tall bars at the center mean a small spread.",
+        "misconceptions": [
+          "Thinks bar height decides spread.",
+          "Confuses the center with spread.",
+          "Thinks equal centers mean equal standard deviations."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "A data set is $7, 7, 7, 7, 7$. Each value is then increased by $3$ to give $10, 10, 10, 10, 10$. What is the standard deviation of the new set?",
+        "options": [
+          "$0$",
+          "$3$",
+          "$10$",
+          "$7$"
+        ],
+        "correct_index": 0,
+        "explanation": "All values are equal, so none is away from the mean. The standard deviation is $0$. Adding the same number to every value moves the mean but does not change the spread.",
+        "misconceptions": [
+          "Thinks the added 3 becomes the spread.",
+          "Confuses the standard deviation with the mean of the new set.",
+          "Confuses the standard deviation with the old value."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Set M is $48, 50, 52$. Set N is $998, 1000, 1002$. Which statement is correct?",
+        "options": [
+          "Both have the same spread, though N has the larger mean.",
+          "N has the larger standard deviation because its values are larger.",
+          "M has the larger standard deviation because it is smaller.",
+          "N has a standard deviation of $0$."
+        ],
+        "correct_index": 0,
+        "explanation": "Each set has values $2$ below and $2$ above its mean, with a range of $4$. The spread is the same. A bigger mean does not mean a bigger standard deviation.",
+        "misconceptions": [
+          "Thinks larger values mean larger spread.",
+          "Thinks smaller values mean larger spread.",
+          "Thinks values near each other are all equal, which gives 0."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "A worker compares two machines that fill bags with a mean of 500 g. Machine 1 fills bags from 495 g to 505 g. Machine 2 fills bags from 450 g to 550 g. The worker wants the most consistent weights. Which choice is best?",
+        "options": [
+          "Machine 1, because it has the smaller standard deviation",
+          "Machine 2, because it has the larger standard deviation",
+          "Machine 1, because its range is larger",
+          "Either one, because the means are equal"
+        ],
+        "correct_index": 0,
+        "explanation": "Consistent weights means values stay close to the mean, so a small standard deviation. Machine 1 has a range of $10$ g, and Machine 2 has a range of $100$ g. Equal means do not mean equal consistency.",
+        "misconceptions": [
+          "Thinks a larger standard deviation is better.",
+          "Mixes up which range is larger.",
+          "Thinks equal means make the machines equally consistent."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "86ea545b8b9bf49a1c0885b889fdb1c2",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

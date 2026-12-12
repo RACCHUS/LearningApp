@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Combining the logs gives log3(x(x+6)) = 3, so x(x+6) = 27, i.e. x^2 + 6x - 27 = 0, which factors as (x+9)(x-3) = 0. The roots are x = 3 and x = -9. Logarithms require x > 0, so x = -9 is rejected. Check x = 3: log3(3) + log3(9) = 1 + 2 = 3. So option 0 (x = 3) is the only correct answer."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cbd83c52d0012cb770bebce2154d1dbc",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

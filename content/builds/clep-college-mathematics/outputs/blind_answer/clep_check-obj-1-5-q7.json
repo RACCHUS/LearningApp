@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-5-q7",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graphs meet at the points (1,5) and (4,2). At these points f(x)=g(x), so the x-values of the intersection points, x=1 and x=4, are the solutions. Option 1 gives the y-values, not the x-values. Option 2 omits x=4, and option 3 is not an intersection x-value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1b5354b7ef2aae2b0865a49239343bce",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

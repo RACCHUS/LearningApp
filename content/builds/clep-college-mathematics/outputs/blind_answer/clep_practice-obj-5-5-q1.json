@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The diameter is 14 inches, so the radius is 7 inches. The area is π × 7² = 49π ≈ 153.94, which rounds to 154 square inches. Option 0 is correct. Option 1 is wrong, option 2 is the circumference-like value 14π rounded, and option 3 is roughly 2π×49, so none of those match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "208d08c094bc809ceb887364ac47cc20",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

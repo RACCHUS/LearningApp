@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-8-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The member counts rise by a constant 30 each month (120 to 150 to 180 to 210), so the change is linear. Option 0 is correct. Option 1 wrongly labels it exponential just because it grows. Option 2 says it multiplies by 30, which is false. Option 3 is false because 150 × 1.25 = 187.5, not 180."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "82e87aafca1f7ce31a68145fbbb222c1",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "software-sum-function",
+  "output": {
+    "answer_index": 0,
+    "reason": "B2 through B6 contains exactly the five cells B2, B3, B4, B5 and B6, so =SUM(B2:B6) adds all five. Option 1 (B2:B5) misses B6, option 2 (B3:B5) misses B2 and B6, and option 3 (B2,B6) adds only two cells."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a93c7afd28fac6f14667ec61cf160bf5",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

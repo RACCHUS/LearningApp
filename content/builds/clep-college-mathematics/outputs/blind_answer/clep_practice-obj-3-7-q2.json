@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The range 25 to 35 minutes is the mean plus or minus one standard deviation (30 ± 5). In a normal distribution about 68% of values fall within one SD of the mean, so option 0 (68%) is correct. The other options are wrong: 95% corresponds to ±2 SD, and 34% and 50% do not match this range."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "48255d5c8d2731dd0d00525b061f2e43",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

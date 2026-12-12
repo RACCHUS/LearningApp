@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-7-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "With 15% nominal APR compounded monthly, the effective annual rate is (1 + 0.15/12)^12 - 1, about 16.08%. Compounded once a year, Card Q's effective rate is exactly 15%. So Card P costs more per year (option 0 is correct). Option 1 reverses this, option 2 is false because the costs differ, and option 3 is false because Card P's effective rate is higher, not lower."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1e43a532d4d0c907eca3197f76f03764",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

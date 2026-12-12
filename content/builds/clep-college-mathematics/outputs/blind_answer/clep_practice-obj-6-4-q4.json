@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "M = {2, 4, 6, ..., 20} and N = {7, 14}. Their intersection is {14}, so they are not disjoint, and option 0 correctly gives this reason. Option 1 is wrong because 14 is even and in both sets. Option 2 is wrong because the sets do share an element. Option 3 is wrong because the sets are not equal."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5284c372f42b8652aff46bf399fc1671",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

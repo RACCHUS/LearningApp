@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both curves have SD 3, so they have the same spread and shape. Curve B's mean is 60 versus 40 for curve A, so B is the same shape centered farther to the right. Option 1 and option 2 wrongly claim different widths, and option 3 wrongly says the centers match and the shift is vertical."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "524683b6be270bbd02bf5eb864b7ada9",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

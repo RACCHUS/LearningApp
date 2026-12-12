@@ -1,0 +1,49 @@
+{
+  "item": "concept-credit-utilization",
+  "output": {
+    "prompt": "Maria has one credit card with a limit of $2,000. Her balance is now $500. What is her credit utilization?",
+    "options": [
+      "25%",
+      "75%",
+      "400%",
+      "$500"
+    ],
+    "correct_index": 0,
+    "explanation": "Credit utilization is the share of your credit limit that you are using. Maria uses $500 of $2,000, which is $\\frac{500}{2000} = 25\\%$. Choosing 75% means you found the share she has left, not the share she is using.",
+    "misconceptions": [
+      "Used the unused credit share ($1,500 of $2,000) instead of the share in use",
+      "Divided the limit by the balance instead of the balance by the limit",
+      "Gave the balance in dollars instead of a percent of the limit"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": {
+      "expression": "Rational(500,2000)*100",
+      "options": [
+        "25",
+        "75",
+        "400",
+        "500"
+      ]
+    }
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "dropped the keyed option's misconception slot (one note per option was written)"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "5dc5f19073337f393072ded410bc3588",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

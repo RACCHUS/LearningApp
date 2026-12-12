@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-8-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Nominal annual rate r compounded quarterly: 4000(1+r/4)^12 = 5000, so (1+r/4)^12 = 1.25, giving r/4 ≈ 0.018769 and r ≈ 7.51%, which rounds to 7.5%. Option 1 (7.7%) is the effective annual rate, not the nominal rate implied by quarterly compounding, but a learner could read 'yearly rate' that way, so the wording should say 'nominal annual rate compounded quarterly' to remove the ambiguity."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "92b5a6988159512ddd5dd3d0cefb8cbb",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

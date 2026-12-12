@@ -1,0 +1,79 @@
+{
+  "item": "obj-5-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "A garden path runs through the points $(1,2)$ and $(5,10)$. A new path must be perpendicular to it. What slope should the new path have?",
+        "options": [
+          "$-\\frac{1}{2}$",
+          "$\\frac{1}{2}$",
+          "$-2$",
+          "$2$"
+        ],
+        "correct_index": 0,
+        "explanation": "The first path has slope $\\frac{10-2}{5-1}=2$. A perpendicular slope is the negative reciprocal, $-\\frac{1}{2}$. Choosing $\\frac{1}{2}$ only flips the number and forgets to change the sign.",
+        "misconceptions": [
+          "Flipped the slope but forgot to change the sign",
+          "Changed the sign but forgot to flip the fraction",
+          "Used the slope of the original path, which is parallel, not perpendicular"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "-1/((10-2)/(5-1))",
+          "options": [
+            "-0.5",
+            "0.5",
+            "-2",
+            "2"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-transversal-angle-pairs",
+        "prompt": "Two parallel streets are crossed by an avenue. An interior angle on the north street is $(2x+15)^\\circ$. The same-side interior angle on the south street is $(x+30)^\\circ$. What is $x$?",
+        "options": [
+          "$45$",
+          "$135$",
+          "$30$",
+          "$15$"
+        ],
+        "correct_index": 0,
+        "explanation": "Same-side interior angles add to $180^\\circ$, so $2x+15+x+30=180$. This gives $3x=135$, so $x=45$. Setting the angles equal gives $x=15$, which wrongly treats them as equal.",
+        "misconceptions": [
+          "Found the angle measure $2x+15$ at $x=45$ is 105, but gave a wrong value by dropping the division by 3 step",
+          "Divided 90 by 3 by mistakenly using a right-angle total",
+          "Set the angles equal instead of adding to $180^\\circ$"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(180-15-30)/3",
+          "options": [
+            "45",
+            "135",
+            "30",
+            "15"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "6cdd45dae1abf942f4b367841a955a87",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

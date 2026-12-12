@@ -1,0 +1,28 @@
+# One tiny request to prove the builder works end to end: the switches, the
+# reservation, a real Message Batch with structured output (the docs disagree
+# on whether structured outputs work in batches), results and settlement.
+# Haiku 5.5 with thinking off: well under one cent.
+id: smoke
+version: 1
+kind: smoke
+model: claude-haiku-5-5
+effort: low
+max_tokens: 200
+thinking: 'off'
+inputs:
+- topic
+system: |
+  You help test a content pipeline for LearningApp, a learning app for adults.
+  Reply with the requested JSON only.
+task: |
+  Give one short, true sentence a beginner could learn about this topic: {topic}
+output_schema:
+  type: object
+  properties:
+    sentence:
+      type: string
+  required:
+  - sentence
+  additionalProperties: false
+checks:
+- non_empty: sentence

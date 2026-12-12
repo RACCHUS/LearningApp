@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-3-q0",
+  "output": {
+    "answer_index": -1,
+    "reason": "Setting P(x)=300 gives -2x^2+60x-400=0, which simplifies to x^2-30x+200=0, so (x-10)(x-20)=0 and x=10 or x=20. Both option 0 (x=10) and option 1 (x=20) satisfy P(x)=300, so the question has two correct answers and must be fixed. Options 2 (P=350) and 3 (P=150) are incorrect."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2be6fe8aa6f4e1cfae6fe689d23efd6f",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

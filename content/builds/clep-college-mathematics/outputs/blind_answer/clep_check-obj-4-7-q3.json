@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-7-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "With 12% APR compounded monthly, the monthly rate is 1%, so the effective annual rate is (1.01)^12 - 1 ≈ 12.68%, which is higher than 12%. Option 0 is correct. Option 1 is wrong because monthly compounding raises the effective rate above the nominal rate. Option 2 is wrong because the rate is higher, not lower. Option 3 is wrong because the effective rate is about 12.68%, not 24%."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5022a254ad933e959250c61e232bddb2",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

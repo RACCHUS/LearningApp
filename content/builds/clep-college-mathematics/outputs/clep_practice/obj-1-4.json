@@ -1,0 +1,155 @@
+{
+  "item": "obj-1-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-basic-function-graphs",
+        "prompt": "Which function has a graph that is a curve starting at the point (0, 0) and rising slowly to the right, only for x values of 0 or more?",
+        "options": [
+          "$f(x)=\\sqrt{x}$",
+          "$f(x)=x^2$",
+          "$f(x)=2^x$",
+          "$f(x)=x^3$"
+        ],
+        "correct_index": 0,
+        "explanation": "The square root function is defined only for $x\\ge 0$. It starts at (0, 0) and rises more and more slowly. The parabola $x^2$ and the cubic $x^3$ also pass through (0, 0), but they have points for negative x as well.",
+        "misconceptions": [
+          "Thinks a parabola only has points to the right of the origin.",
+          "Thinks exponential growth starts at the origin, but it passes through (0, 1).",
+          "Thinks a cubic stops at the origin, but it also has a branch for negative x."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-match-function-forms",
+        "prompt": "A table shows $x=0,1,2,3$ with $y=5,10,20,40$. Which formula matches the table?",
+        "options": [
+          "$f(x)=5\\cdot 2^x$",
+          "$f(x)=5x+5$",
+          "$f(x)=5x^2+5$",
+          "$f(x)=5+2^x$"
+        ],
+        "correct_index": 0,
+        "explanation": "The output doubles each time x goes up by 1, so the function is exponential with $f(0)=5$ and base 2. Check: $5\\cdot 2^3=40$. The formula $5x+5$ fits the first two rows only, giving 15 at $x=2$.",
+        "misconceptions": [
+          "Sees the first step of +5 and assumes the table is linear.",
+          "Assumes any fast growth is a parabola, but $x=2$ gives 25, not 20.",
+          "Adds 2^x to 5 instead of multiplying; at x=1 this gives 7, not 10."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "What is the y-intercept of $f(x)=3x^2-12x+7$?",
+        "options": [
+          "$7$",
+          "$-12$",
+          "$\\frac{7}{3}$",
+          "$0$"
+        ],
+        "correct_index": 0,
+        "explanation": "The y-intercept is $f(0)$. Put in 0: $3(0)^2-12(0)+7=7$. The tempting wrong answer $-12$ is the coefficient of x, which does not give the y-intercept.",
+        "misconceptions": [
+          "Takes the coefficient of x as the y-intercept.",
+          "Solves for a zero by dividing 7 by 3 instead of computing f(0).",
+          "Assumes every graph goes through the origin."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3*0**2-12*0+7",
+          "options": [
+            "7",
+            "-12",
+            "Rational(7,3)",
+            "0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-extrema-intervals",
+        "prompt": "A graph rises from x = -4 to x = -1, falls from x = -1 to x = 2, then rises again after x = 2. Which statement is correct?",
+        "options": [
+          "There is a local maximum at $x=-1$ and a local minimum at $x=2$.",
+          "There is a local minimum at $x=-1$ and a local maximum at $x=2$.",
+          "The function is decreasing on $(-4,-1)$.",
+          "The function is increasing on $(-1,2)$."
+        ],
+        "correct_index": 0,
+        "explanation": "At x = -1 the graph changes from rising to falling, which is a peak, so a local maximum. At x = 2 it changes from falling to rising, which is a valley, so a local minimum. Mixing these up reverses the peak and valley.",
+        "misconceptions": [
+          "Swaps the peak and valley.",
+          "Reads rising parts as decreasing.",
+          "Reads the falling part as increasing."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$W(t)$ is the water in a tank in gallons, $t$ minutes after a pump is turned on. The graph of $W$ crosses the vertical axis at 80. What does this mean?",
+        "options": [
+          "The tank held 80 gallons when the pump was turned on.",
+          "The tank is empty after 80 minutes.",
+          "The pump runs for 80 minutes.",
+          "The tank gains 80 gallons each minute."
+        ],
+        "correct_index": 0,
+        "explanation": "The vertical-axis crossing is $W(0)$, the output when time is 0. So the tank had 80 gallons at the start. Saying 80 minutes mixes up the input and the output.",
+        "misconceptions": [
+          "Treats 80 as a time (input) and as an x-intercept.",
+          "Treats 80 as a time the pump runs, confusing output with input.",
+          "Treats the y-intercept as a rate of change."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-match-function-forms",
+        "prompt": "A phone plan costs $20 for up to 5 GB of data. Each extra GB costs $8. Which piecewise function gives the cost $C(g)$ for $g$ GB?",
+        "options": [
+          "$C(g)=20$ for $g\\le5$; $C(g)=20+8(g-5)$ for $g>5$",
+          "$C(g)=20$ for $g\\le5$; $C(g)=8g$ for $g>5$",
+          "$C(g)=20$ for $g\\le5$; $C(g)=20+8g$ for $g>5$",
+          "$C(g)=8g$ for $g\\le5$; $C(g)=20+8(g-5)$ for $g>5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Up to 5 GB the cost is flat at $20. Beyond 5 GB you pay $8 only for the GB over 5, so $20+8(g-5)$. At $g=6$ this gives $28$. Using $20+8g$ charges for all GB, not only the extra ones.",
+        "misconceptions": [
+          "Forgets the $20 base and charges $8 for every GB.",
+          "Charges $8 on all GB, not only those over 5.",
+          "Uses a per-GB price for the flat part."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "2f7c338581852c1076b21f6039a95c91",
+    "batch": "0b897205-8d59-4d1f-a0f4-8d2982b7d57e",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

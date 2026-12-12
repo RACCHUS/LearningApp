@@ -1,0 +1,216 @@
+{
+  "item": "obj-7-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-unit-conversion-factors",
+        "prompt": "A hallway is 4.5 yards long. How many inches long is it? (1 yd = 36 in)",
+        "options": [
+          "162 in",
+          "13.5 in",
+          "0.125 in",
+          "54 in"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply by the factor with inches on top: $4.5 \\times 36 = 162$ in. Dividing by 36 would cancel the wrong unit and give 0.125. Using 12 (feet to inches) gives 54.",
+        "misconceptions": [
+          "Used 3 (feet per yard) instead of 36 inches per yard.",
+          "Divided by 36 instead of multiplying.",
+          "Used 12 inches per foot instead of 36 inches per yard."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4.5*36",
+          "options": [
+            "162",
+            "13.5",
+            "Rational(1,8)",
+            "54"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-convert-between-systems",
+        "prompt": "A road sign says the next town is 45 kilometers away. Using 1 mi = 1.609 km, about how many miles is that?",
+        "options": [
+          "28 mi",
+          "72 mi",
+          "45 mi",
+          "0.04 mi"
+        ],
+        "correct_index": 0,
+        "explanation": "Kilometers must cancel, so divide by 1.609: $45 \\div 1.609 \\approx 28$ mi. Multiplying gives 72, which is the mistake of using the factor upside down.",
+        "misconceptions": [
+          "Multiplied by 1.609 instead of dividing.",
+          "Thought the two units are about equal and did not convert.",
+          "Divided 1.609 by 45 instead of 45 by 1.609."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "45/1.609",
+          "options": [
+            "28",
+            "72",
+            "45",
+            "0.04"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-rate-conversion",
+        "prompt": "A faucet drips 120 milliliters per hour. How many milliliters is that per day? (1 day = 24 h)",
+        "options": [
+          "2,880 mL/day",
+          "5 mL/day",
+          "120 mL/day",
+          "1,440 mL/day"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply by $\\frac{24\\text{ h}}{1\\text{ day}}$ so hours cancel: $120 \\times 24 = 2{,}880$ mL per day. Dividing by 24 gives 5, which uses the factor upside down.",
+        "misconceptions": [
+          "Divided by 24 instead of multiplying.",
+          "Did not convert the time unit.",
+          "Used 12 hours instead of 24 hours."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "120*24",
+          "options": [
+            "2880",
+            "5",
+            "120",
+            "1440"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-rate-conversion",
+        "prompt": "A machine packs 2,400 boxes per hour. How many boxes is that per second? (1 h = 3,600 s)",
+        "options": [
+          "0.67 boxes/s",
+          "8,640,000 boxes/s",
+          "1.5 boxes/s",
+          "40 boxes/s"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide by 3,600 seconds per hour: $2400 \\div 3600 \\approx 0.67$ boxes per second. Multiplying gives a huge number. Using 60 instead of 3,600 gives 40.",
+        "misconceptions": [
+          "Multiplied by 3,600 instead of dividing.",
+          "Used 1,600 seconds as the hour by mistake.",
+          "Used 60 seconds per hour instead of 3,600."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2400/3600",
+          "options": [
+            "0.67",
+            "8640000",
+            "1.5",
+            "40"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-volume-unit-conversion",
+        "prompt": "A rug has an area of 6 square yards. What is its area in square feet? (1 yd = 3 ft)",
+        "options": [
+          "54 ft²",
+          "18 ft²",
+          "2 ft²",
+          "36 ft²"
+        ],
+        "correct_index": 0,
+        "explanation": "Square the factor: $1\\text{ yd}^2 = 9\\text{ ft}^2$. So $6 \\times 9 = 54$ ft². Using 3 instead of 9 gives 18.",
+        "misconceptions": [
+          "Used 3 instead of squaring it to 9.",
+          "Divided by 3 instead of multiplying.",
+          "Multiplied by 6 again, squaring the area number."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6*9",
+          "options": [
+            "54",
+            "18",
+            "2",
+            "36"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-volume-unit-conversion",
+        "prompt": "A tank holds 270 cubic feet of water. How many cubic yards is that? (1 yd = 3 ft)",
+        "options": [
+          "10 yd³",
+          "90 yd³",
+          "30 yd³",
+          "2,430 yd³"
+        ],
+        "correct_index": 0,
+        "explanation": "Cube the factor: $1\\text{ yd}^3 = 27\\text{ ft}^3$. Divide: $270 \\div 27 = 10$ yd³. Dividing by 3 gives 90.",
+        "misconceptions": [
+          "Divided by 3 instead of cubing the factor.",
+          "Divided by 9, squaring instead of cubing.",
+          "Multiplied by 9 instead of dividing by 27."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "270/27",
+          "options": [
+            "10",
+            "90",
+            "30",
+            "2430"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-measurement-precision-rounding",
+        "prompt": "A table is 1.2 m wide, measured to the nearest tenth of a meter. Using 1 m = 3.281 ft, which width in feet has sensible precision?",
+        "options": [
+          "3.9 ft",
+          "3.9372 ft",
+          "4 ft",
+          "3.94 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "$1.2 \\times 3.281 = 3.9372$. The data has two significant digits, so round at the end to 3.9 ft. More digits claim precision the data does not have.",
+        "misconceptions": [
+          "Kept all digits from the calculator.",
+          "Rounded too much, to a whole number.",
+          "Rounded to three significant digits, more than the data supports."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "c7f81a42b6325f02cd31ea5c35509c06",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

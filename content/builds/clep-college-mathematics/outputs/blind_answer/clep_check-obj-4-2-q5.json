@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-2-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "After a 10% fall the sales are 0.9 times the start, and after a further 20% fall they are 0.9 × 0.8 = 0.72 times the start. That is a total decrease of 28%, which is option 0. Option 3 (72%) is the remaining sales, not the decrease, and the other options are simply wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ecaf8485e72240f51289fbc73251e5d0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

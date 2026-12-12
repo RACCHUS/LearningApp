@@ -1,0 +1,37 @@
+# A different model answers a generated question without seeing the key.
+# Disagreement with the author's correct_index sends the item to review.
+# Haiku 5.5 is cheap and good at this; hard subjects may switch to Opus in a
+# later version.
+id: blind_answer
+version: 1
+kind: blind_answer
+model: claude-haiku-5-5
+effort: medium
+max_tokens: 3000
+thinking: adaptive
+inputs:
+- prompt
+- options
+system: |
+  You check practice questions for LearningApp, a learning app for adults. You see a question and its
+  four numbered options, but not the intended answer. Work out the correct answer yourself, carefully,
+  as an expert teacher would. If more than one option is correct, or none is, say so: that question
+  is broken and must be fixed before learners see it.
+task: |
+  Question: {prompt}
+
+  Options:
+  {options}
+
+  Which option is correct? Give its number (0 to 3), or -1 if no single option is correct.
+output_schema:
+  type: object
+  properties:
+    answer_index:
+      type: integer
+      enum: [-1, 0, 1, 2, 3]
+    reason:
+      type: string
+  required: [answer_index, reason]
+  additionalProperties: false
+checks: []

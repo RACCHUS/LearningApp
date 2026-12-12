@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Independence means P(glasses | left-handed) equals P(glasses). P(glasses) = 80/200 = 0.4, and P(glasses | left-handed) = 20/50 = 0.4. Since 20/50 equals 80/200, the events are independent. Option 0 gives the correct conclusion with a valid justification. Option 1 wrongly compares raw counts, option 2 concludes 'No' although its comparison is inconsistent with independence, and option 3 gives an irrelevant reason."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4e8b73fda2b0c6689f8e00db1313d153",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

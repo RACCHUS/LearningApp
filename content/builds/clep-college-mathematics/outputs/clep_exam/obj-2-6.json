@@ -1,0 +1,73 @@
+{
+  "item": "obj-2-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "A fair die is rolled. You win $\\$6$ for a 6, $\\$2$ for a 4 or 5, and lose $\\$3$ for a 1, 2 or 3. What is the expected net gain per roll?",
+        "options": [
+          "$-\\$0.17$",
+          "$\\$0.17$",
+          "$\\$1.67$",
+          "$\\$5.00$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply each value by its probability: $6\\cdot\\frac{1}{6}+2\\cdot\\frac{2}{6}+(-3)\\cdot\\frac{3}{6}=1+0.667-1.5=-0.17$. A learner who treats the loss as $+\\$3$ gets 3.17 or other wrong totals. Ignoring the sign of the result gives $\\$0.17$.",
+        "misconceptions": [
+          "Dropped the negative sign on the loss, or misread the sign of the final result",
+          "Added the values and divided by 3 outcomes without using probabilities",
+          "Added only the winning amounts and ignored the loss"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6*Rational(1,6)+2*Rational(2,6)-3*Rational(3,6)",
+          "options": [
+            "-Rational(1,6)",
+            "Rational(1,6)",
+            "Rational(5,3)",
+            "5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "A charity sells 500 raffle tickets at $\\$5$ each. There is one $\\$1{,}000$ prize and two $\\$200$ prizes. What is the expected net gain for one ticket?",
+        "options": [
+          "$-\\$1.40$",
+          "$\\$1.40$",
+          "$-\\$3.60$",
+          "$\\$2.80$"
+        ],
+        "correct_index": 0,
+        "explanation": "Expected prize is $\\frac{1000+200+200}{500}=\\$2.80$. Net gain is $2.80-5=-\\$2.20$... recompute: the prize total is $1{,}400$, so $1400/500=2.80$ and net is $-\\$2.20$.",
+        "misconceptions": [
+          "Used the wrong sign",
+          "Subtracted the ticket price from only one prize",
+          "Forgot to subtract the ticket price"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "009fa8b2b0e546820672d151dbc21620",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

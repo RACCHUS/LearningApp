@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-3-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "P(at least one 6) = 1 - P(no 6) = 1 - (5/6)^3 = 1 - 125/216 = 91/216, which is option 0. Option 1 is the probability of no 6 at all, so it is a distractor. Options 2 and 3 are not equal to 91/216."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "92e760953d72eb922effc61c99ee2c84",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

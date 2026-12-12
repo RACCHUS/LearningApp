@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Expanding gives 6x - 3 - 4x = x + 9, so 2x - 3 = x + 9, and x = 12. Check: 3(2·12 - 1) - 4·12 = 69 - 48 = 21, and 12 + 9 = 21. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8787f27e0f08cc8b03460b84eafc3a8f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-5-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Solving 1.05^t = 2 gives t = ln 2 / ln 1.05 = 0.693147 / 0.048790 ≈ 14.207, which rounds to 14.2 years. Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2d7db366ceb6c46708abc9a601fa5bd5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

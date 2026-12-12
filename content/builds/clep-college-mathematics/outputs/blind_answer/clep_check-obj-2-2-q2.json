@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The three students all do the same job, so order does not matter and this is a combination: C(8,3) = 8!/(3!·5!) = 56. Option 0 (56) is correct. Option 1 (336) is the permutation P(8,3), which counts ordered choices, and option 2 (24) and option 3 (512 = 2^9, not a count of 3-person groups) do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a04b2b0d7bbaed7867beb47497ec9870",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

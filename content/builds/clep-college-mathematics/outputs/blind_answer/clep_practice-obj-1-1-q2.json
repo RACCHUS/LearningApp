@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-1-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Add 1 to all parts: -2 ≤ 2x < 8. Divide by 2: -1 ≤ x < 4, which is the interval [-1, 4). Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6d64b9352bd24070b0e9cb0cb60f20f6",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

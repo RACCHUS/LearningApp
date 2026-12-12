@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The factors of 18 are the numbers that divide 18 exactly: 1, 2, 3, 6, 9, 18. Option 0 lists exactly these. Option 1 omits 18, option 2 wrongly includes 4 (which does not divide 18) and omits 3 and 6, and option 3 omits 1 and 18. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0397e76146c75691000226f86d3c63a0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

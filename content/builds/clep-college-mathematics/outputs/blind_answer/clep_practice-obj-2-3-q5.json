@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "There are 5! = 120 equally likely orderings. Fixing Ana in position 1 and Ben in position 2 leaves 3! = 6 orderings for the other three friends. So the probability is 6/120 = 1/20, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "aec90c4e2d12929f8afd5a28df065129",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

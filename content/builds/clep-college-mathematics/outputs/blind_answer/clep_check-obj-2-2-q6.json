@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-2-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The first lock has 10 x 9 x 8 = 720 ordered codes of 3 different digits. The second lock has C(10,3) = 120 unordered button combinations. The difference is 720 - 120 = 600, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "29065c3381a7e85c1e2575a9d1ceee15",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
