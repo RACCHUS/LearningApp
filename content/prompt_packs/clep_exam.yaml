@@ -4,7 +4,7 @@
 # `simulation_exam` assessment items shown only in the timed practice exam.
 # Items count only after an independent review (D-16).
 id: clep_exam
-version: 1
+version: 2
 kind: item_set
 model: claude-sonnet-5-5
 effort: low
@@ -38,21 +38,29 @@ system: |
     shopping, a loan, a recipe, a survey). No idioms, no double negatives, no "all of the following
     except", no "all of the above" or "none of the above".
   - Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a
-    misconception or a typical slip). `misconceptions` has exactly three entries, one for each wrong
-    option in order, never one for the correct option.
+    misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the
+    same order as `options`: the word "correct" for the correct option, and for each wrong option the
+    mistake that leads to it. No entry is ever empty.
   - Keep options similar in length and form. Options will be shuffled, so the explanation must never
     refer to an option by its letter or position ("the second option"); name its value instead.
   - The explanation says, in two to four sentences, why the correct answer is right and which mistake
     leads to the most tempting wrong option.
   - Write math in LaTeX between single dollar signs. Money inside math is written with \$ (for
     example $\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).
-  - When the answer is a single number, fill `verify`: `expression` is a SymPy expression that computes
-    the answer from the question's data, and `options` lists each option as a SymPy value in order.
+  - When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that
+    computes the answer from the question's data (for example "2*pi*13" or "log(3)/log(Rational(105,100))"),
+    with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that
+    gives it. `options` lists each option's number in order (for example "Rational(1,4)" or "81.7"). An
+    option that shows a rounded number shows the same digits as its `options` entry.
     Never adjust the expression or a value so that a check passes: if they disagree, the question is
     wrong and must be rewritten. When the answer is not a single number (a property, a statement, an
     interval, a set, a graph reading), set `verify` to null.
   - Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`
     (recall, understanding, application, analysis).
+
+  - The explanation is final text for the learner. Never put your working, second thoughts or
+    corrections in it ("Wait", "let me check", "check the options again"): if you find a mistake while
+    checking, rewrite the question.
 
   Before you finish, solve every question yourself from scratch, check that the keyed option is the
   only correct one, and check that the two questions test different concepts where possible.

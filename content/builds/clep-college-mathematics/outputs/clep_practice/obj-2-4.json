@@ -1,0 +1,187 @@
+{
+  "item": "obj-2-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-joint-probability-from-data",
+        "prompt": "A store records 200 shoppers. The table shows how they paid and whether they used a coupon.\n\nCoupon and cash: 18\nCoupon and card: 42\nNo coupon and cash: 52\nNo coupon and card: 88\n\nOne shopper is chosen at random. What is P(coupon and card)?",
+        "options": [
+          "$0.21$",
+          "$0.30$",
+          "$0.47$",
+          "$0.42$"
+        ],
+        "correct_index": 0,
+        "explanation": "The cell for coupon and card has 42 shoppers. Divide by the total of 200: $42/200=0.21$. The value 0.30 comes from using all coupon users (60) instead of only those who also paid by card.",
+        "misconceptions": [
+          "",
+          "Used the whole coupon row total of 60 instead of the overlap cell.",
+          "Divided 42 by the 90 shoppers with a card-and-coupon style subset instead of the total, or added unrelated cells."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(42,200)",
+          "options": [
+            "Rational(21,100)",
+            "Rational(3,10)",
+            "Rational(47,100)",
+            "Rational(42,100)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-addition-rule",
+        "prompt": "At a gym with 120 members, 70 use the pool, 50 use the weight room, and 20 use both. One member is chosen at random. What is P(pool or weight room)?",
+        "options": [
+          "$\\frac{100}{120}$",
+          "$\\frac{120}{120}$",
+          "$\\frac{90}{120}$",
+          "$\\frac{20}{120}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the two groups and subtract the overlap: $70+50-20=100$. So the probability is $100/120$. The value 120/120 comes from adding 70 and 50 and forgetting to subtract the 20 members counted twice.",
+        "misconceptions": [
+          "",
+          "Added 70 and 50 without subtracting the overlap.",
+          "Subtracted the overlap from only one group, 70+20, or mixed up the steps."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(70+50-20,120)",
+          "options": [
+            "Rational(100,120)",
+            "Rational(120,120)",
+            "Rational(90,120)",
+            "Rational(20,120)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mutually-exclusive-events",
+        "prompt": "A bag holds 3 red, 5 blue, and 2 green marbles. One marble is drawn. What is P(red or green)?",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{3}{10}$",
+          "$\\frac{6}{100}$",
+          "$\\frac{7}{10}$"
+        ],
+        "correct_index": 0,
+        "explanation": "One marble cannot be both red and green, so the events are mutually exclusive. Just add: $3/10+2/10=5/10=1/2$. Multiplying 3/10 by 2/10 gives 6/100, which is a different rule.",
+        "misconceptions": [
+          "",
+          "Counted only the red marbles.",
+          "Multiplied the probabilities instead of adding them."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(3,10)+Rational(2,10)",
+          "options": [
+            "Rational(1,2)",
+            "Rational(3,10)",
+            "Rational(6,100)",
+            "Rational(7,10)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-addition-rule",
+        "prompt": "At a company, P(an employee works nights) = 0.35 and P(an employee has a second job) = 0.25. P(works nights or has a second job) = 0.50. What is P(works nights and has a second job)?",
+        "options": [
+          "$0.10$",
+          "$0.60$",
+          "$0.50$",
+          "$0.25$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $P(A\\text{ or }B)=P(A)+P(B)-P(A\\text{ and }B)$. Then $0.50=0.60-P(A\\text{ and }B)$, so the overlap is $0.10$. The value 0.60 is just the sum, before the overlap is removed.",
+        "misconceptions": [
+          "",
+          "Gave the sum of the two probabilities, not the overlap.",
+          "Used the union value as if it were the overlap."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "Rational(35,100)+Rational(25,100)-Rational(50,100)",
+          "options": [
+            "Rational(1,10)",
+            "Rational(3,5)",
+            "Rational(1,2)",
+            "Rational(1,4)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-joint-probability-from-data",
+        "prompt": "A survey asked 80 workers if they drive to work and if they work from home some days. 48 drive. 30 work from home some days. 12 do both. How many workers neither drive nor work from home? Then find the chance one chosen worker is in the overlap. What is P(drive and work from home)?",
+        "options": [
+          "$0.15$",
+          "$0.60$",
+          "$0.40$",
+          "$0.25$"
+        ],
+        "correct_index": 0,
+        "explanation": "The overlap is the 12 workers who do both. Divide by the total: $12/80=0.15$. The value 0.60 is P(drive) alone, found from the row total 48.",
+        "misconceptions": [
+          "",
+          "Used the total of drivers, 48/80, instead of the overlap.",
+          "Used 30/80 minus a wrong overlap, or confused who works from home with the overlap."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(12,80)",
+          "options": [
+            "Rational(3,20)",
+            "Rational(3,5)",
+            "Rational(2,5)",
+            "Rational(1,4)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mutually-exclusive-events",
+        "prompt": "For two events, P(A)=0.3, P(B)=0.4, and P(A or B)=0.5. Which statement is true?",
+        "options": [
+          "A and B are not mutually exclusive.",
+          "A and B are mutually exclusive.",
+          "P(A and B) = 0.",
+          "P(A and B) = 0.7."
+        ],
+        "correct_index": 0,
+        "explanation": "If A and B were mutually exclusive, P(A or B) would be $0.3+0.4=0.7$. It is 0.5, so the overlap is $0.7-0.5=0.2$. Since the overlap is not 0, the events can happen together.",
+        "misconceptions": [
+          "",
+          "Assumed events are exclusive without checking the sum.",
+          "Assumed the overlap is 0 without checking the sum."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank",
+    "items[1]: a misconception is blank",
+    "items[2]: a misconception is blank",
+    "items[3]: a misconception is blank",
+    "items[4]: a misconception is blank",
+    "items[5]: a misconception is blank"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "e8b0d57e0ad07b63b5bfdf2d004d5416",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

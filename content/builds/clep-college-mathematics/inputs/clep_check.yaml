@@ -552,7 +552,20 @@ items:
       - A graph is symmetric about the y-axis and contains $(4,-3)$. Which point must also be on it?
 
       - A graph is symmetric about the origin and contains $(2,5)$. Which graph feature could rule out
-      a choice?'
+      a choice?
+
+      - Let $f(x)=x^4-3x^2+7$. What is true about $f$?
+
+      - Let $f(x)=x^3-x+2$. Which statement is correct?
+
+      - Which equation has a graph that is symmetric about the x-axis?
+
+      - Which equation has a graph that is symmetric about the origin?
+
+      - The graph of an odd function contains the point $(-3,6)$. Which point must also be on the graph?
+
+      - A function $f$ is even. A table shows $f(2)=5$ and $f(-4)=1$. A graph must contain which pair
+      of points?'
     count: '7'
 - id: obj-1-8
   inputs:
@@ -631,7 +644,21 @@ items:
 
       - A sample decays by $N=100e^{-0.1t}$. At what $t$ is $N=50$, to the nearest tenth?
 
-      - A: $y=200+40t$. B: $y=5\cdot2^t$. At which time is B first larger than A?'
+      - A: $y=200+40t$. B: $y=5\cdot2^t$. At which time is B first larger than A?
+
+      - A gym had 120 members in January, 150 in February, 180 in March, and 210 in April. Which statement
+      describes the change?
+
+      - A town has 8,000 people. Its population falls 3% each year. Which formula gives the population
+      after $t$ years?
+
+      - A loan balance grows by $A=2000e^{0.06t}$, with $t$ in years. What is the balance after 10 years,
+      to the nearest dollar?
+
+      - Plan A pays $\$1{,}000+\$100t$ after $t$ years. Plan B is $\$500(1.5)^t$. Which statement is true?
+
+      - A drug in the body decays by $N=N_0e^{-kt}$ with $k=0.2$ per hour. About how many hours is its
+      half-life? (Use $\ln2\approx0.693$.)'
     count: '7'
 - id: obj-2-1
   inputs:
@@ -688,7 +715,27 @@ items:
       - A 3-digit house number cannot start with 0, and digits may repeat. How many are possible?
 
       - A password has 2 letters (26 choices each, repeats allowed) followed by 1 digit (10 choices).
-      How many passwords are there?'
+      How many passwords are there?
+
+      - A pizza shop offers 3 crust types, 5 sauces and 4 cheeses. You pick one of each. How many different
+      pizzas are possible?
+
+      - A locker code uses 4 digits. Each digit can be 0 to 9, and digits may repeat. How many codes are
+      possible?
+
+      - Seven runners race for first, second and third place. No ties are allowed. How many different
+      ways can the three medals be given?
+
+      - A 4-digit PIN cannot start with 0. Digits may repeat after the first. How many PINs are possible?
+
+      - A license plate has 3 letters (26 choices each, repeats allowed) then 2 digits. The first digit
+      cannot be 0, and the second digit can be any digit. Which count is correct?
+
+      - A club has 10 members. It picks a chair, then a secretary, then a treasurer. No one may hold two
+      jobs. Ana must be chair. How many ways are there to fill the jobs?
+
+      - A 5-character code has 2 letters first (26 choices, no repeats) then 3 digits (10 choices each,
+      repeats allowed). Which total is reasonable and correct?'
     count: '7'
 - id: obj-2-2
   inputs:
@@ -759,7 +806,20 @@ items:
       - What is the value of $\frac{6!}{4!}$?
 
       - A menu has 5 salads and 4 soups. How many ways can you choose 2 different salads and 1 soup, with
-      no order among the dishes?'
+      no order among the dishes?
+
+      - What is the value of $0! + 4!$?
+
+      - A race has 8 runners. Gold, silver and bronze medals go to three different runners. How many ways
+      can the medals be given?
+
+      - A pizza shop has 6 toppings. You pick 2 different toppings for a pizza. How many pizzas are possible?
+
+      - In Pascal''s triangle, the entry $C(7,2)$ equals which number?
+
+      - A club has 10 members. It picks 3 members for a committee with no roles. It also picks a president,
+      a secretary and a treasurer from 10 members, in a separate election. How many more ways are there
+      to fill the three offices than to form the committee?'
     count: '7'
 - id: obj-2-3
   inputs:
@@ -820,7 +880,27 @@ items:
 
       - The probability that a bus is late is $0.18$. What is the probability it is not late?
 
-      - A fair coin is tossed 4 times. What is the probability of at least one head?'
+      - A fair coin is tossed 4 times. What is the probability of at least one head?
+
+      - A bag has 5 red, 3 blue and 2 green marbles. One marble is picked at random. What is the probability
+      it is blue or green?
+
+      - Two fair dice are rolled. What is the probability that the sum is 8?
+
+      - A survey says the chance a customer pays by card is 64%. What is the chance a customer does not
+      pay by card?
+
+      - A card is drawn from a standard 52-card deck. What is the probability it is not a face card (jack,
+      queen or king)?
+
+      - A team has 6 women and 4 men. A manager picks 3 people at random for a task. What is the probability
+      all 3 are women?
+
+      - Five friends, including Ana and Ben, line up at random for a photo. What is the probability that
+      Ana is first and Ben is second?
+
+      - A quality check picks 3 phones at random from a box of 10. Exactly 2 phones in the box are faulty.
+      What is the probability that at least one picked phone is faulty?'
     count: '7'
 - id: obj-2-4
   inputs:
@@ -938,7 +1018,28 @@ items:
       - $P(A)=0.5$, $P(B)=0.4$ and $P(A \text{ and } B)=0.2$. Which statement is right?
 
       - On one roll of a die, A is ''roll a 2'' and B is ''roll an odd number''. Which description is
-      correct?'
+      correct?
+
+      - A survey of 100 workers asked how they get to work. Of 60 women, 24 drive. Of 40 men, 28 drive.
+      A worker is chosen at random. Given that the worker drives, what is the probability the worker is
+      a woman?
+
+      - For two events, $P(A \text{ and } B)=0.12$ and $P(B)=0.30$. What is $P(A|B)$?
+
+      - A shop knows 30% of customers pay with cash. Separately, 50% of customers buy a drink. Payment
+      type and buying a drink are independent. What is the probability a customer pays with cash and buys
+      a drink?
+
+      - In a town, 40% of adults own a bike. Among adults who own a car, 25% own a bike. Which statement
+      is correct?
+
+      - A card is drawn from a full deck. Event H is ''the card is a heart''. Event S is ''the card is
+      a spade''. Which statement is correct?
+
+      - Two events have $P(A)=0.5$ and $P(B)=0.2$. They are independent. What is $P(A \text{ or } B)$?
+
+      - A bag has 5 red and 3 blue marbles. Two marbles are drawn one after the other without putting
+      the first back. What is the probability the second is red, given that the first was red?'
     count: '7'
 - id: obj-2-6
   inputs:
@@ -1060,7 +1161,29 @@ items:
       What is the change from 2015 to 2020, in thousands?
 
       - Monthly data use in GB was Jan 4, Feb 6, Mar 9, Apr 8. The plan allows 7 GB. How many GB over
-      the limit in total across the months that went over?'
+      the limit in total across the months that went over?
+
+      - A table lists weekly hours worked. Row "Maria": Mon 6, Tue 8, Wed 5. Row "Luis": Mon 7, Tue 4,
+      Wed 9. How many hours did Luis work on Tuesday and Wednesday together?
+
+      - A bar graph shows cars sold. The axis label says "cars sold, in tens". The scale counts by 5.
+      The bar for Ford reaches the 30 line. How many cars did Ford sell?
+
+      - A bar graph shows daily rainfall in mm. Mon is 12, Tue is 18, Wed is 9, Thu is 15. On how many
+      days was rainfall above the average of the four days?
+
+      - A line graph shows a savings balance. It was $850 in June and $620 in September. What is the change
+      from June to September?
+
+      - A line graph shows a shop''s weekly sales in dollars: Week 1 is 400, Week 2 is 520, Week 3 is
+      510, Week 4 is 640. Which week-to-week change was the largest rise?
+
+      - A table shows a town''s population: 2000: 12,400; 2010: 13,900; 2020: 15,100. How much did the
+      population grow from 2000 to 2020?
+
+      - A line graph shows a gym''s members in hundreds: Jan 8, Feb 10, Mar 13. A bar graph shows another
+      gym: Jan 9, Feb 9, Mar 9. How many more members did the first gym gain from Jan to Mar than the
+      second gym?'
     count: '7'
 - id: obj-3-2
   inputs:
@@ -1118,7 +1241,28 @@ items:
       workers does the company have?
 
       - A graph of 600 shoppers shows $38\%$ bought shoes and $23\%$ bought hats. How many more bought
-      shoes than hats?'
+      shoes than hats?
+
+      - A circle graph shows how Maria spends her monthly pay. Rent is $45\%$, food is $20\%$, and transport
+      is $12\%$. The rest is savings. What percent is savings?
+
+      - In a circle graph of a school''s students, $28\%$ walk, $34\%$ ride a bus, and the rest come by
+      car. Which statement is true?
+
+      - A food bank gave out 2,500 boxes. A circle graph shows $18\%$ went to seniors. How many boxes
+      went to seniors?
+
+      - A circle graph shows $15\%$ of a charity''s gifts came from online donors. Online gifts were $\$4{,}500$.
+      What were the total gifts?
+
+      - A survey of 1,200 people shows $30\%$ prefer tea, $22\%$ prefer juice, and the rest prefer coffee.
+      How many prefer coffee?
+
+      - A company''s budget is $\$80{,}000$. A circle graph shows $35\%$ for pay and $20\%$ for rent.
+      How much more is spent on pay than on rent?
+
+      - A circle graph shows how a town''s recycling is sorted. Paper is $40\%$, glass is $25\%$, and
+      the rest is plastic and metal. Glass weighs 90 tons. How many tons are plastic and metal?'
     count: '7'
 - id: obj-3-3
   inputs:
@@ -1331,7 +1475,25 @@ items:
 
       - Five values have a mean of $20$. A sixth value of $20$ is added. What is the new mean?
 
-      - Data: $10, 12, 14, 16, 18$. A new value of $15$ is added. Which statement is true?'
+      - Data: $10, 12, 14, 16, 18$. A new value of $15$ is added. Which statement is true?
+
+      - A small company has 8 workers who earn $30{,}000$ to $38{,}000$ a year. The owner earns $400{,}000$.
+      A job ad wants to state a typical salary. Which measure is the fairest?
+
+      - A survey asks 60 people which color of car they own. The answers are red, blue, white, black and
+      so on. Which summary tells you the most common color?
+
+      - Five quiz scores are $70, 75, 80, 85, 90$. The mean is $80$. A student adds a sixth score of $60$.
+      What happens to the mean and the range?
+
+      - Six workers have these ages: $22, 25, 28, 30, 31, 34$. Every worker has a birthday and is $1$
+      year older. What happens to the mean and the range?
+
+      - A bakery sold these numbers of cakes over 5 days: $12, 14, 15, 16, 18$. On a sixth day it sold
+      $60$ cakes. Which statement is true?
+
+      - Four friends have a mean of $\$50$ in savings. A fifth friend joins with $\$100$ in savings. What
+      is the new mean?'
     count: '7'
 - id: obj-3-6
   inputs:
@@ -1387,7 +1549,27 @@ items:
       - Set P is $20, 20, 21, 19$. Set Q is $5, 15, 25, 35$. Which statement is correct?
 
       - Two histograms of quiz scores both center at $50$. Histogram A has its tallest bars at $48$ to
-      $52$. Histogram B has bars of equal height from $10$ to $90$. Which has the larger standard deviation?'
+      $52$. Histogram B has bars of equal height from $10$ to $90$. Which has the larger standard deviation?
+
+      - A teacher says the standard deviation of a class''s test scores is small. What does this tell
+      you about the scores?
+
+      - Which value is NOT possible for the standard deviation of a data set?
+
+      - Store A''s daily sales are $\$200, \$210, \$190, \$200$. Store B''s daily sales are $\$50, \$350,
+      \$100, \$300$. Both have the same mean. Which store has the larger standard deviation?
+
+      - Two histograms of delivery times both center at 30 minutes. Histogram X has one very tall bar
+      at 30. Histogram Y has shorter bars spread from 10 to 50. Which has the larger standard deviation?
+
+      - A data set is $7, 7, 7, 7, 7$. Each value is then increased by $3$ to give $10, 10, 10, 10, 10$.
+      What is the standard deviation of the new set?
+
+      - Set M is $48, 50, 52$. Set N is $998, 1000, 1002$. Which statement is correct?
+
+      - A worker compares two machines that fill bags with a mean of 500 g. Machine 1 fills bags from
+      495 g to 505 g. Machine 2 fills bags from 450 g to 550 g. The worker wants the most consistent weights.
+      Which choice is best?'
     count: '7'
 - id: obj-3-7
   inputs:
@@ -1449,7 +1631,24 @@ items:
       - Wait times are normal with mean 20 minutes and SD 4 minutes. About what percent of waits are longer
       than 28 minutes?
 
-      - Weights are normal with mean 50 kg and SD 5 kg. About what percent of weights are below 45 kg?'
+      - Weights are normal with mean 50 kg and SD 5 kg. About what percent of weights are below 45 kg?
+
+      - A bakery records the weight of many loaves. The weights follow a normal curve with a mean of 500
+      g. Which statement must be true?
+
+      - Two normal curves are drawn on one graph. Curve A has mean 40 and SD 3. Curve B has mean 60 and
+      SD 3. How do the curves compare?
+
+      - Delivery times are normal with a mean of 30 minutes and an SD of 5 minutes. About what percent
+      of deliveries take between 25 and 35 minutes?
+
+      - Monthly electric bills are normal with a mean of $120 and an SD of $20. About what percent of
+      bills are more than $160?
+
+      - Test scores are normal with a mean of 70 and an SD of 8. Which score would be most unusual?
+
+      - Heights of adult plants are normal with a mean of 60 cm and an SD of 4 cm. A nursery has 2,000
+      plants. About how many are taller than 64 cm?'
     count: '7'
 - id: obj-4-1
   inputs:
@@ -1565,7 +1764,23 @@ items:
       - A value of $\$200$ rises $50\%$ and then falls $50\%$. What is the final value?
 
       - A price rises $10\%$ in year one and rises $10\%$ again in year two. What is the total percent
-      increase over the two years?'
+      increase over the two years?
+
+      - A worker''s hourly pay dropped from $\$25$ to $\$20$. What is the percent change?
+
+      - A town had 4,000 people in 2010 and 5,000 people in 2020. By what percent did the population grow?
+
+      - A tablet costs $\$300$. The store raises the price by $15\%$. What is the new price?
+
+      - After a $20\%$ discount, a jacket costs $\$64$. What was the original price?
+
+      - A stock worth $\$500$ falls $10\%$ and then rises $10\%$. What is its final value?
+
+      - A rent of $\$1{,}000$ rises $20\%$ in year one and rises $10\%$ in year two. What is the rent
+      after two years?
+
+      - A price falls $25\%$ in a sale. By what percent must the sale price rise to return to the original
+      price?'
     count: '7'
 - id: obj-4-3
   inputs:
@@ -1639,7 +1854,22 @@ items:
 
       - After a 20% discount, a sweater costs $\$48$. What was the original price?
 
-      - A shop pays $\$50$ for a toy and sells it for $\$65$. What is the markup rate on cost?'
+      - A shop pays $\$50$ for a toy and sells it for $\$65$. What is the markup rate on cost?
+
+      - A bakery pays $\$12$ for a bag of coffee beans. It adds a markup of 75% of cost. How much is the
+      markup amount?
+
+      - A store takes 25% off a price, then takes 20% off the new price. What single discount gives the
+      same final price?
+
+      - A tablet costs $\$300$. It is 20% off. Sales tax of 8% is added to the sale price. What is the
+      total?
+
+      - At a register, a customer pays a total of $\$63.60$. This includes 6% sales tax. What was the
+      price before tax?
+
+      - A shop buys a chair for $\$80$ and marks it up. Then it sells the chair at 10% off the marked
+      price for $\$108$. What was the markup rate on cost?'
     count: '7'
 - id: obj-4-4
   inputs:
@@ -1698,7 +1928,25 @@ items:
       - A dealer buys a chair for $\$60$ and sells it for $\$45$. What is the loss as a percent of cost?
 
       - Deal X: cost $\$100$, sold for $\$130$. Deal Y: cost $\$20$, sold for $\$30$. Which statement
-      is true?'
+      is true?
+
+      - A baker spends $42 on supplies for 12 cakes. She sells 9 cakes for $6 each and gives 3 away free.
+      What is the result?
+
+      - A shop buys a lamp for $35 and sells it for $28. What is the result?
+
+      - A store buys a jacket for $50 and sells it for $80. The store''s profit is what percent of the
+      selling price?
+
+      - A vendor pays $24 for a box of fruit and sells it for $30. What is the percent profit?
+
+      - A seller buys 40 pens for $1.50 each. She sells all of them for $1.20 each. What is her loss as
+      a percent of cost?
+
+      - Deal A: cost $200, sold for $230. Deal B: cost $40, sold for $60. Which statement is true?
+
+      - A dealer can choose one sale. Sale 1: cost $500, sold for $450. Sale 2: cost $120, sold for $100.
+      Which has the smaller loss as a percent of cost?'
     count: '7'
 - id: obj-4-5
   inputs:
@@ -1754,7 +2002,24 @@ items:
 
       - You borrow $\$500$ and pay $\$40$ interest over 1 year. What is the simple interest rate?
 
-      - You borrow $\$2{,}000$ at $7\%$ simple interest for 3 years. What total do you repay?'
+      - You borrow $\$2{,}000$ at $7\%$ simple interest for 3 years. What total do you repay?
+
+      - A short loan lasts 90 days. The lender uses 365 days in a year. What is $t$ in years, to 4 decimal
+      places?
+
+      - A deposit stays in an account for 18 months. How many years is that?
+
+      - Maria puts $\$3{,}000$ in an account that pays $4\%$ simple interest. She leaves it for 6 months.
+      How much interest does she earn?
+
+      - A savings plan earned $\$270$ in simple interest over 3 years on a $\$1{,}500$ deposit. What was
+      the yearly rate?
+
+      - You pay $\$84$ simple interest on a loan at $8\%$ per year. The loan lasts 9 months. How much
+      did you borrow?
+
+      - A $\$2{,}400$ loan has $5\%$ simple interest. You will repay a total of $\$2{,}640$. How many
+      years is the loan?'
     count: '7'
 - id: obj-4-6
   inputs:
@@ -1826,7 +2091,21 @@ items:
       - The same sum earns 5% for 10 years under four schedules. Which gives the largest amount?
 
       - $\$1000$ at 8% for 1 year is compounded yearly, then monthly. About how much more does monthly
-      give?'
+      give?
+
+      - You deposit $5000 at 3% interest compounded yearly. You leave it for 4 years. What is the amount,
+      to the nearest cent?
+
+      - Money grows at 4% per year compounded continuously. About how many years does it take to double?
+
+      - The same sum earns 5% for 10 years. One account compounds daily. Another compounds continuously.
+      Which statement is true?
+
+      - A medicine in the body decays by $N=80e^{-0.05t}$, where $N$ is in mg and $t$ is in hours. How
+      many mg remain after 10 hours?
+
+      - You invest $4000 at 6% for 2 years. About how much more do you earn with continuous compounding
+      than with monthly compounding?'
     count: '7'
 - id: obj-4-7
   inputs:
@@ -1890,7 +2169,24 @@ items:
       higher yield?
 
       - Loan X is 6% compounded monthly (EAR 6.17%). Loan Y is 6.1% compounded yearly. Which should a
-      borrower choose?'
+      borrower choose?
+
+      - A savings account pays 6% per year, compounded semiannually. What is its effective annual rate?
+
+      - Money earns 4% per year compounded continuously. Which value is the effective annual rate, rounded
+      to two decimal places?
+
+      - A lender states a loan has 18% APR. Interest is added to the balance every month. What does the
+      18% report?
+
+      - Two cards both state 15% APR. Card P adds interest monthly. Card Q adds interest once a year.
+      Which statement is correct?
+
+      - A bank offers 5.0% compounded daily (n = 365). A credit union offers 5.1% compounded yearly. Which
+      is the better savings choice?
+
+      - You borrow $10,000 for a year. Lender A charges 9% compounded monthly. Lender B charges 9.2% compounded
+      yearly. Which is cheaper, and by how much in effective rate?'
     count: '7'
 - id: obj-4-8
   inputs:
@@ -1954,7 +2250,21 @@ items:
 
       - About how many years for money to double at 7% compounded yearly?
 
-      - $\$1000$ grows to $\$1500$ in 5 years, compounded yearly. What is the yearly rate?'
+      - $\$1000$ grows to $\$1500$ in 5 years, compounded yearly. What is the yearly rate?
+
+      - You deposit $3000 in an account that pays 2.5% interest, compounded continuously. About how much
+      is in the account after 6 years?
+
+      - You want $10,000 in 4 years. An account pays 6% compounded monthly. About how much must you deposit
+      now?
+
+      - Money grows at 5% compounded yearly. About how many years does it take to triple?
+
+      - $4000 grows to $5000 in 3 years, with interest compounded quarterly. What is the yearly rate,
+      to the nearest tenth of a percent?
+
+      - A loan paid back after 3 years must total $2700. It uses 5% simple interest. What amount was borrowed,
+      to the nearest dollar?'
     count: '7'
 - id: obj-5-1
   inputs:
@@ -2120,7 +2430,22 @@ items:
       - A floor is a 10 ft by 8 ft rectangle with a 3 ft by 2 ft rectangle cut out of one corner. What
       is the floor area in ft²?
 
-      - A rectangle has perimeter 44 cm and width 7 cm. What is its length in cm?'
+      - A rectangle has perimeter 44 cm and width 7 cm. What is its length in cm?
+
+      - A trapezoid-shaped yard has parallel sides of 20 ft and 32 ft. Its two slanted sides are 13 ft
+      and 15 ft. How many feet of fence go around the whole yard?
+
+      - A parallelogram-shaped tile has a base of 12 in and a slanted side of 9 in. The perpendicular
+      height is 8 in. What is the area of the tile?
+
+      - A triangle has a side of 10 m. The perpendicular height to that side is 6 m. Another side is 8
+      m, and the height to it is unknown. What is the area of the triangle?
+
+      - A flower bed is a trapezoid. The parallel sides are 9 ft and 15 ft. They are 7 ft apart. What
+      is its area?
+
+      - A rectangular rug has an area of 54 ft² and a length of 9 ft. A second rug is a square with the
+      same perimeter as the first rug. What is the side of the square?'
     count: '7'
 - id: obj-5-3
   inputs:
@@ -2253,7 +2578,21 @@ items:
       the big square?
 
       - A drawing of a room has a perimeter of 20 in and an area of 24 sq in. The real room is 10 times
-      larger in length. What is the real area?'
+      larger in length. What is the real area?
+
+      - Two rectangles are compared. Rectangle A is 4 cm by 10 cm. Rectangle B is 6 cm by 15 cm. Which
+      statement is true?
+
+      - A map scale says 2 inches stands for 15 miles. Two towns are 7 inches apart on the map. How many
+      miles apart are the towns?
+
+      - Two similar triangles have a scale factor of 3 from the small one to the large one. The small
+      triangle has a perimeter of 14 m and an area of 10 sq m. What is the area of the large triangle?
+
+      - Solve the proportion $\frac{x}{12}=\frac{15}{4}$.
+
+      - A photo is 8 in wide and 10 in tall. It is enlarged to a similar poster 20 in wide. A frame costs
+      $2 per inch of the poster''s tall side. How much does the frame for the tall side cost?'
     count: '7'
 - id: obj-5-5
   inputs:
@@ -2322,7 +2661,19 @@ items:
       - A rectangle 8 ft by 4 ft has a semicircle of diameter 4 ft added on one 4 ft end. What is the
       total area?
 
-      - A square plate 10 cm on a side has a circular hole of radius 2 cm cut out. What area remains?'
+      - A square plate 10 cm on a side has a circular hole of radius 2 cm cut out. What area remains?
+
+      - A bicycle wheel has a radius of 13 inches. The wheel turns once. About how far does the bike move?
+
+      - A round pizza has a diameter of 14 inches. What is its area, to the nearest square inch?
+
+      - A round table top has an area of $200$ square inches. About what is its radius?
+
+      - A track is a rectangle 50 m long and 20 m wide. A semicircle of diameter 20 m is added on each
+      20 m end. What is the total area, to the nearest square meter?
+
+      - A round garden needs 94.2 feet of fence to go all the way around it. About what is the diameter
+      of the garden?'
     count: '7'
 - id: obj-5-6
   inputs:
@@ -2438,7 +2789,28 @@ items:
       - A curved path is an arc of a circle with radius 15 m and central angle 120 degrees. What is its
       length?
 
-      - A sector of a circle with radius 8 has area $8\pi$. What is its central angle?'
+      - A sector of a circle with radius 8 has area $8\pi$. What is its central angle?
+
+      - A pizza has a diameter of 16 inches. It is cut into 8 equal slices. What is the area of one slice?
+
+      - A garden path follows an arc of a circle. The radius is 10 m and the central angle is 90 degrees.
+      What is the length of the path?
+
+      - A sprinkler sprays water over a sector with radius 10 ft. The watered area is $25\pi$ square feet.
+      What is the central angle?
+
+      - A curved track is an arc with central angle 72 degrees. The circle''s diameter is 50 m. What is
+      the length of the track?
+
+      - A curved fence is an arc of length $6\pi$ m on a circle with radius 12 m. What is the central
+      angle?
+
+      - A sector has central angle $150^\circ$. Which fraction of the circle''s area is the sector''s
+      area?
+
+      - A sector has central angle $60^\circ$ and area $24\pi$ square cm. What is the radius?
+
+      - A lawn sprinkler reaches 20 ft and turns through $135^\circ$. What area of lawn does it water?'
     count: '7'
 - id: obj-6-1
   inputs:
@@ -2512,7 +2884,20 @@ items:
 
       - Which is the negation of ''All the apples in the box are ripe''?
 
-      - Which is the negation of ''The tea is hot or sweet''?'
+      - Which is the negation of ''The tea is hot or sweet''?
+
+      - Which of these sentences is a statement that is false?
+
+      - A manager says: ''The store is not closed on Monday.'' Which sentence is the negation of the manager''s
+      statement?
+
+      - Let p be ''12 is divisible by 4'' (true) and q be ''12 is divisible by 5'' (false). Which statement
+      is false?
+
+      - A table is built for three statements p, q and r. How many rows does it need, and what is the
+      value of $p\vee(q\wedge r)$ in the row where p is F, q is T, r is F?
+
+      - A survey claim says: ''Every worker here drives to work or takes the bus.'' Which is the negation?'
     count: '7'
 - id: obj-6-2
   inputs:
@@ -2657,7 +3042,22 @@ items:
       symbolic form?
 
       - Premises: "If it is a square, it has four sides." "This shape does not have four sides." Which
-      conclusion must follow?'
+      conclusion must follow?
+
+      - Which statement is equivalent to "If the store is open, then Maria works"?
+
+      - Which statement is equivalent to "It is not true that Sam is on time or Lee is on time"?
+
+      - Premises: "If a car is a taxi, it is yellow." "This car is yellow." Conclusion: "This car is a
+      taxi." Which is true?
+
+      - Premises: "All fish can fly." "A salmon is a fish." Conclusion: "A salmon can fly." Which is true?
+
+      - Premises: "If I get the job, I will move." "If I move, I will sell my car." Which conclusion must
+      follow?
+
+      - Let $a$ = "I pay the fee" and $b$ = "I get a permit." Which is the symbolic form of "I do not
+      get a permit unless I pay the fee"?'
     count: '7'
 - id: obj-6-4
   inputs:
@@ -2843,7 +3243,30 @@ items:
 
       - Of 50 people, 15 have cats only, 10 have dogs only, 5 have birds only, 6 have exactly cats and
       dogs, 3 have exactly cats and birds, 2 have exactly dogs and birds, and 4 have all three. How many
-      have none?'
+      have none?
+
+      - A gym has 80 members. 45 use the pool, 38 use the weight room, and 15 use both. How many members
+      use the weight room but not the pool?
+
+      - In a class of 40 students, 22 have a car, 18 have a bike, and 9 have neither. How many have both
+      a car and a bike?
+
+      - A survey of 120 shoppers found 70 bought milk, 55 bought bread, and 20 bought neither. How many
+      bought milk or bread, but not both?
+
+      - In a survey, 30 people like tea, 8 like tea and coffee, 6 like tea and juice, and 3 like all three
+      drinks. How many like tea only?
+
+      - A club has 50 members. 20 join hiking, 18 join biking, 15 join swimming. 6 do hiking and biking,
+      5 do hiking and swimming, 4 do biking and swimming, and 2 do all three. How many join exactly one
+      activity?
+
+      - In a group of 100 workers, 12 speak all three of English, Spanish and French. 10 speak exactly
+      English and Spanish only, 7 exactly English and French, and 5 exactly Spanish and French. 30 speak
+      English only, 20 Spanish only, and 9 French only. How many speak none of the three?
+
+      - At a store, 64 customers used coupons, 50 used a card, and 28 used both. How many customers used
+      a coupon or a card?'
     count: '7'
 - id: obj-7-1
   inputs:
@@ -2910,7 +3333,22 @@ items:
 
       - Which statement is true?
 
-      - Which number is a counterexample to "Every real number is a fraction of two integers"?'
+      - Which number is a counterexample to "Every real number is a fraction of two integers"?
+
+      - A worker counts 0 damaged boxes on Monday. Which set of numbers contains 0 but does NOT contain
+      the counting numbers'' starting point of 1 only, that is, is the smallest set that includes 0?
+
+      - A tile is $\sqrt{49}$ feet long. Which description of this length is correct?
+
+      - A calculator shows $\frac{5}{11}=0.454545\ldots$ with the 45 repeating. A student says it is irrational
+      because the decimal goes on forever. What is the best reply?
+
+      - Which statement about number groups is true?
+
+      - Look at the numbers $-3,\ 0,\ \frac{2}{5},\ \sqrt{9},\ \sqrt{10}$. How many of them are integers?
+
+      - A student claims: ''The sum of two irrational numbers is always irrational.'' Which pair shows
+      this claim is false?'
     count: '7'
 - id: obj-7-2
   inputs:
@@ -2985,7 +3423,20 @@ items:
 
       - Which expression is a rational number?
 
-      - Which statement is always true?'
+      - Which statement is always true?
+
+      - Maria writes $7+(3+9)=(7+3)+9$. Which property does this show?
+
+      - What is the multiplicative inverse of $-\frac{2}{5}$?
+
+      - A worker checks whether order matters. Which statement is true for all real numbers $a$ and $b$?
+
+      - A shop sells 3 shirts at $12 each and 2 hats at $9 each, with a $6 coupon. Which expression gives
+      the total cost, and what is the value of $3\cdot 12+2\cdot 9-6$?
+
+      - What is the value of $48\div 6\cdot 2+3^2$?
+
+      - Which expression is an irrational number?'
     count: '7'
 - id: obj-7-3
   inputs:
@@ -3104,7 +3555,24 @@ items:
       - For $60=2^2\cdot3\cdot5$ and $90=2\cdot3^2\cdot5$, what is the GCF?
 
       - One light blinks every 8 seconds and another every 12 seconds. They blink together now. After
-      how many seconds do they next blink together?'
+      how many seconds do they next blink together?
+
+      - Which statement about the number 1 is true?
+
+      - To test whether 143 is prime, you divide by primes. Which result shows that 143 is composite?
+
+      - A storage code is the number 252. What is its prime factorization?
+
+      - A number has prime factorization $2^3\cdot5\cdot7$. Which number is a factor of it?
+
+      - For $72=2^3\cdot3^2$ and $108=2^2\cdot3^3$, what is the LCM?
+
+      - A baker has 84 muffins and 126 cookies. She packs equal boxes with no items left over. Each box
+      has only one kind of treat, and all boxes have the same count. What is the largest number of items
+      per box?
+
+      - Bus A leaves a stop every 18 minutes, bus B every 30 minutes, and bus C every 45 minutes. All
+      leave together at 6:00 AM. After how many minutes do all three next leave together?'
     count: '7'
 - id: obj-7-5
   inputs:

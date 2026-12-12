@@ -1,0 +1,216 @@
+{
+  "item": "obj-3-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-circle-graph",
+        "prompt": "A circle graph shows how Maria spends her monthly pay. Rent is $45\\%$, food is $20\\%$, and transport is $12\\%$. The rest is savings. What percent is savings?",
+        "options": [
+          "$23\\%$",
+          "$77\\%$",
+          "$33\\%$",
+          "$13\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "The known shares add to $45+20+12=77$. Savings is $100-77=23$, so $23\\%$. The tempting wrong answer $77\\%$ is the sum of the known parts, not the missing part.",
+        "misconceptions": [
+          "Gave the total of the known shares instead of subtracting from 100%.",
+          "Forgot to include one known share (subtracted only 45 and 20 plus slip), getting 33%.",
+          "Made a subtraction slip when taking the sum away from 100."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "100-(45+20+12)",
+          "options": [
+            "23",
+            "77",
+            "33",
+            "13"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-circle-graph",
+        "prompt": "In a circle graph of a school's students, $28\\%$ walk, $34\\%$ ride a bus, and the rest come by car. Which statement is true?",
+        "options": [
+          "Car riders are $38\\%$, the largest share.",
+          "Car riders are $38\\%$, more than bus riders but less than walkers.",
+          "Car riders are $62\\%$, the largest share.",
+          "Car riders are $38\\%$, and walkers are the largest share."
+        ],
+        "correct_index": 0,
+        "explanation": "Walk plus bus is $28+34=62$, so car is $100-62=38\\%$. That is larger than $34\\%$ and $28\\%$, so car is the largest share. Using $62\\%$ confuses the known sum with the missing share.",
+        "misconceptions": [
+          "Claimed $38\\%$ is between the other two, which is false since 38 is larger than both.",
+          "Used the sum of the known shares as the car share.",
+          "Said walkers are largest even though 28 is the smallest."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A food bank gave out 2,500 boxes. A circle graph shows $18\\%$ went to seniors. How many boxes went to seniors?",
+        "options": [
+          "450",
+          "180",
+          "4,500",
+          "1,800"
+        ],
+        "correct_index": 0,
+        "explanation": "Part = total times percent: $2500\\times0.18=450$. Dividing or using the wrong decimal gives a different size. Check: $10\\%$ is 250, so $18\\%$ is a bit less than double that.",
+        "misconceptions": [
+          "Used 18 as if it were 0.018 times 10000 or a decimal slip.",
+          "Divided the total by 0.18 and rounded, a wrong operation.",
+          "Used 0.72 instead of 0.18 or shifted the decimal."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2500*0.18",
+          "options": [
+            "450",
+            "180",
+            "4500",
+            "1800"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows $15\\%$ of a charity's gifts came from online donors. Online gifts were $\\$4{,}500$. What were the total gifts?",
+        "options": [
+          "$\\$30{,}000$",
+          "$\\$675$",
+          "$\\$6{,}750$",
+          "$\\$3{,}825$"
+        ],
+        "correct_index": 0,
+        "explanation": "Total = part divided by percent: $4500\\div0.15=30{,}000$. Multiplying $4500\\times0.15=675$ finds a part of the part, which is the common mistake.",
+        "misconceptions": [
+          "Multiplied the part by the percent instead of dividing.",
+          "Divided by 0.15 incorrectly using 0.10 plus slip.",
+          "Subtracted 15% of the part from the part."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4500/0.15",
+          "options": [
+            "30000",
+            "675",
+            "6750",
+            "3825"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A survey of 1,200 people shows $30\\%$ prefer tea, $22\\%$ prefer juice, and the rest prefer coffee. How many prefer coffee?",
+        "options": [
+          "576",
+          "624",
+          "264",
+          "360"
+        ],
+        "correct_index": 0,
+        "explanation": "Coffee share is $100-30-22=48\\%$. Then $1200\\times0.48=576$. The answer 624 is the number for tea and juice together, which is the part that is not coffee.",
+        "misconceptions": [
+          "Found the amount for tea and juice together ($52\\%$) instead of coffee.",
+          "Found only the juice amount.",
+          "Found only the tea amount."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "1200*(1-0.30-0.22)",
+          "options": [
+            "576",
+            "624",
+            "264",
+            "360"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A company's budget is $\\$80{,}000$. A circle graph shows $35\\%$ for pay and $20\\%$ for rent. How much more is spent on pay than on rent?",
+        "options": [
+          "$\\$12{,}000$",
+          "$\\$28{,}000$",
+          "$\\$16{,}000$",
+          "$\\$15{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "The difference in shares is $35-20=15\\%$. Then $80000\\times0.15=12{,}000$. Using $\\$28{,}000$ finds only the pay amount, and $\\$16{,}000$ is only the rent amount.",
+        "misconceptions": [
+          "Found only the pay amount and did not subtract rent.",
+          "Found only the rent amount.",
+          "Subtracted the percents but treated 15 as dollars in thousands."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "80000*(0.35-0.20)",
+          "options": [
+            "12000",
+            "28000",
+            "16000",
+            "15000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows how a town's recycling is sorted. Paper is $40\\%$, glass is $25\\%$, and the rest is plastic and metal. Glass weighs 90 tons. How many tons are plastic and metal?",
+        "options": [
+          "126",
+          "144",
+          "234",
+          "36"
+        ],
+        "correct_index": 0,
+        "explanation": "Glass is $25\\%$, so the total is $90\\div0.25=360$ tons. Plastic and metal is $100-40-25=35\\%$, and $360\\times0.35=126$. The value 144 is the paper amount.",
+        "misconceptions": [
+          "Found the paper amount instead of the missing share.",
+          "Added paper and plastic/metal or used wrong total.",
+          "Used 10% of the total, a share slip."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "90/0.25*(1-0.40-0.25)",
+          "options": [
+            "126",
+            "144",
+            "234",
+            "36"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "24b7973a27933bc7a3f134fda43ede27",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

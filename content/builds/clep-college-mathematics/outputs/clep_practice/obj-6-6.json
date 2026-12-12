@@ -1,0 +1,192 @@
+{
+  "item": "obj-6-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "A gym has 80 members. 45 use the pool, 38 use the weight room, and 15 use both. How many members use the weight room but not the pool?",
+        "options": [
+          "23",
+          "30",
+          "7",
+          "53"
+        ],
+        "correct_index": 0,
+        "explanation": "Start with the overlap: 15 use both. Weight room only = 38 − 15 = 23. The wrong value 30 comes from 45 − 15, which is pool only. The weight room total of 38 already includes the 15 in both.",
+        "misconceptions": [
+          "Found pool only (45 − 15) instead of weight room only.",
+          "Subtracted the pool total from the weight room total (45 − 38).",
+          "Added 38 and 15 instead of subtracting the overlap."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "38-15",
+          "options": [
+            "23",
+            "30",
+            "7",
+            "53"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "In a class of 40 students, 22 have a car, 18 have a bike, and 9 have neither. How many have both a car and a bike?",
+        "options": [
+          "9",
+          "18",
+          "40",
+          "annotated"
+        ],
+        "correct_index": 0,
+        "explanation": "Students with at least one: 40 − 9 = 31. Add the totals: 22 + 18 = 40. The extra 40 − 31 = 9 are counted twice, so 9 have both. Forgetting the 9 outside gives a wrong overlap of 0.",
+        "misconceptions": [
+          "Used the number with neither as the answer without a check.",
+          "Used the bike total as the overlap.",
+          "Not a number, a random label."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "A survey of 120 shoppers found 70 bought milk, 55 bought bread, and 20 bought neither. How many bought milk or bread, but not both?",
+        "options": [
+          "75",
+          "55",
+          "95",
+          "20"
+        ],
+        "correct_index": 0,
+        "explanation": "At least one item: 120 − 20 = 100. Both = 70 + 55 − 100 = 25. Exactly one item = 100 − 25 = 75. The value 95 is wrong because it subtracts 25 from 120 instead of from 100.",
+        "misconceptions": [
+          "Gave 100 minus 25 as 55 by mixing up totals.",
+          "Subtracted the overlap from 120, which still includes the 20 in neither.",
+          "Gave the neither count."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(120-20)-(70+55-(120-20))",
+          "options": [
+            "75",
+            "55",
+            "95",
+            "20"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "In a survey, 30 people like tea, 8 like tea and coffee, 6 like tea and juice, and 3 like all three drinks. How many like tea only?",
+        "options": [
+          "16",
+          "19",
+          "22",
+          "13"
+        ],
+        "correct_index": 0,
+        "explanation": "Exactly tea and coffee = 8 − 3 = 5. Exactly tea and juice = 6 − 3 = 3. Tea only = 30 − 5 − 3 − 3 = 19. Check: 5 + 3 + 3 + 19 = 30. So the answer is 19, not 16.",
+        "misconceptions": [
+          "Subtracted 8, 6 and 3 from 30 and so removed the center twice, giving 13.",
+          "Subtracted only the pair totals, 30 − 14 = 16, a typical slip.",
+          "Subtracted only the exactly-two parts' center once."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "A club has 50 members. 20 join hiking, 18 join biking, 15 join swimming. 6 do hiking and biking, 5 do hiking and swimming, 4 do biking and swimming, and 2 do all three. How many join exactly one activity?",
+        "options": [
+          "27",
+          "30",
+          "25",
+          "33"
+        ],
+        "correct_index": 0,
+        "explanation": "Exactly two: 4 + 3 + 2 = 9. Hiking only: 20 − 4 − 3 − 2 = 11. Biking only: 18 − 4 − 2 − 2 = 10. Swimming only: 15 − 3 − 2 − 2 = 8. Total = 29. Recheck carefully: pair-only values are hiking-biking 4, hiking-swimming 3, biking-swimming 2, center 2. Hiking only 20 − 9 = 11, biking only 18 − 8 = 10, swimming only 15 − 7 = 8, sum 29.",
+        "misconceptions": [
+          "Did not subtract the center.",
+          "Subtracted pair totals without adding the center back.",
+          "Counted the center as one-activity members."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "In a group of 100 workers, 12 speak all three of English, Spanish and French. 10 speak exactly English and Spanish only, 7 exactly English and French, and 5 exactly Spanish and French. 30 speak English only, 20 Spanish only, and 9 French only. How many speak none of the three?",
+        "options": [
+          "7",
+          "16",
+          "28",
+          "12"
+        ],
+        "correct_index": 0,
+        "explanation": "Add all regions in the circles: 12 + 10 + 7 + 5 + 30 + 20 + 9 = 93. Outside = 100 − 93 = 7. A common slip is to leave out the center.",
+        "misconceptions": [
+          "Forgot the center, getting 19.",
+          "Left out one exactly-two region.",
+          "Gave the center count."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "100-(12+10+7+5+30+20+9)",
+          "options": [
+            "7",
+            "16",
+            "28",
+            "12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "At a store, 64 customers used coupons, 50 used a card, and 28 used both. How many customers used a coupon or a card?",
+        "options": [
+          "86",
+          "114",
+          "78",
+          "36"
+        ],
+        "correct_index": 0,
+        "explanation": "Coupon only = 64 − 28 = 36. Card only = 50 − 28 = 22. Add the only parts and both: 36 + 22 + 28 = 86. Adding 64 + 50 gives 114, which counts the 28 twice.",
+        "misconceptions": [
+          "Added the totals and counted the overlap twice.",
+          "Subtracted the overlap from only one side, 50 + 28.",
+          "Gave coupon-only count."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "64+50-28",
+          "options": [
+            "86",
+            "114",
+            "78",
+            "36"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "42e91fd81af054c565fffef59f182d06",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "item": "obj-4-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-compound-interest-formula",
+        "prompt": "You deposit $5000 at 3% interest compounded yearly. You leave it for 4 years. What is the amount, to the nearest cent?",
+        "options": [
+          "$5627.54",
+          "$5600.00",
+          "$5151.70",
+          "$5796.37"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $A=5000(1+0.03)^4$. This is $5000(1.1255088)\\approx \\$5627.54$. The tempting $5600.00 comes from adding 3% of $5000 four times. That ignores interest earning interest.",
+        "misconceptions": [
+          "Used simple interest, so interest did not earn interest.",
+          "Divided the rate by 4 as if compounding were quarterly, but the interest is added yearly.",
+          "Used 5 years instead of 4."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round(5000*(1+0.03)**4,2)",
+          "options": [
+            "5627.54",
+            "5600.00",
+            "5151.70",
+            "5796.37"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "Money grows at 4% per year compounded continuously. About how many years does it take to double?",
+        "options": [
+          "17.3 years",
+          "25.0 years",
+          "50.0 years",
+          "12.5 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $2=e^{0.04t}$. Take the natural log: $t=\\ln 2/0.04\\approx 17.3$ years. The tempting 25 years is $1/0.04$, which forgets the $\\ln 2$ step.",
+        "misconceptions": [
+          "Divided 1 by the rate instead of using $\\ln 2$.",
+          "Divided 2 by the rate and skipped the natural log.",
+          "Divided 0.5 by the rate, mixing up doubling with halving."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round(log(2)/0.04,1)",
+          "options": [
+            "17.3",
+            "25.0",
+            "50.0",
+            "12.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-compounding",
+        "prompt": "The same sum earns 5% for 10 years. One account compounds daily. Another compounds continuously. Which statement is true?",
+        "options": [
+          "Continuous gives a little more than daily.",
+          "Daily gives more than continuous, because it is a set number of times.",
+          "Continuous gives about twice as much as daily.",
+          "Both give exactly the same amount."
+        ],
+        "correct_index": 0,
+        "explanation": "More compounding gives more money, but never more than the continuous amount. Daily is already very close to that limit. So continuous is larger, but only by a small amount. Many learners think continuous must be far larger.",
+        "misconceptions": [
+          "Thought a fixed schedule could beat the continuous limit.",
+          "Thought continuous compounding doubles the result.",
+          "Thought daily and continuous are the same, but continuous is slightly larger."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A medicine in the body decays by $N=80e^{-0.05t}$, where $N$ is in mg and $t$ is in hours. How many mg remain after 10 hours?",
+        "options": [
+          "48.52 mg",
+          "40.00 mg",
+          "76.10 mg",
+          "131.90 mg"
+        ],
+        "correct_index": 0,
+        "explanation": "Put $t=10$: $N=80e^{-0.5}\\approx 80(0.6065)=48.52$ mg. The value 40 comes from taking away 5% of 80 each hour in a straight line, which is not exponential decay.",
+        "misconceptions": [
+          "Used a straight-line loss of 5% of the start each hour.",
+          "Used $t=1$ instead of $t=10$.",
+          "Dropped the negative sign in the exponent, which gives growth."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round(80*exp(-0.5),2)",
+          "options": [
+            "48.52",
+            "40.00",
+            "76.10",
+            "131.90"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-compounding",
+        "prompt": "You invest $4000 at 6% for 2 years. About how much more do you earn with continuous compounding than with monthly compounding?",
+        "options": [
+          "$1.35",
+          "$13.50",
+          "$0.14",
+          "$135.00"
+        ],
+        "correct_index": 0,
+        "explanation": "Monthly: $4000(1.005)^{24}\\approx \\$4508.64$. Continuous: $4000e^{0.12}\\approx \\$4509.99$. The difference is about $1.35. Gains from more compounding are small, so large differences point to a slip in the decimal place.",
+        "misconceptions": [
+          "Slipped one decimal place too high.",
+          "Slipped one decimal place too low.",
+          "Slipped two decimal places too high."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "round(4000*(exp(0.12)-1.005**24),2)",
+          "options": [
+            "1.35",
+            "13.50",
+            "0.14",
+            "135.00"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "6165249455c2a59d671f2e7c0001cb6c",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

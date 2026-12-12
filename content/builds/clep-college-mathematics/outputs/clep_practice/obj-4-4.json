@@ -1,0 +1,184 @@
+{
+  "item": "obj-4-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-profit-loss-amount",
+        "prompt": "A baker spends $42 on supplies for 12 cakes. She sells 9 cakes for $6 each and gives 3 away free. What is the result?",
+        "options": [
+          "Profit of $12",
+          "Loss of $12",
+          "Profit of $30",
+          "Profit of $54"
+        ],
+        "correct_index": 0,
+        "explanation": "Sales are $9 \\times 6 = 54$ dollars. Profit is $54 - 42 = 12$ dollars. Using $54$ alone as the profit forgets to subtract the cost.",
+        "misconceptions": [
+          "Reversing the subtraction gives a loss instead of a profit.",
+          "Assuming 12 cakes sold at $6 would give $72 - 42 = 30, but only 9 sold.",
+          "Using total sales as profit ignores the cost."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-profit-loss-amount",
+        "prompt": "A shop buys a lamp for $35 and sells it for $28. What is the result?",
+        "options": [
+          "Loss of $7",
+          "Profit of $7",
+          "Loss of $28",
+          "Profit of $63"
+        ],
+        "correct_index": 0,
+        "explanation": "Profit is selling price minus cost: $28 - 35 = -7$. A negative result is a loss of $7. Dropping the sign calls it a profit.",
+        "misconceptions": [
+          "Ignoring the negative sign calls it a profit.",
+          "Using the selling price as the loss ignores the cost.",
+          "Adding cost and price is not how profit works."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-profit-percent",
+        "prompt": "A store buys a jacket for $50 and sells it for $80. The store's profit is what percent of the selling price?",
+        "options": [
+          "37.5%",
+          "60%",
+          "30%",
+          "62.5%"
+        ],
+        "correct_index": 0,
+        "explanation": "Profit is $80 - 50 = 30$. The question says the base is the selling price, so $30 \\div 80 = 0.375$, or 37.5%. Using cost as the base gives 60%, the most tempting mistake.",
+        "misconceptions": [
+          "Dividing by cost instead of selling price gives 60%.",
+          "Using the profit amount 30 as a percent ignores the base.",
+          "Dividing cost by selling price gives 62.5%, not the profit."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(80-50)/80*100",
+          "options": [
+            "37.5",
+            "60",
+            "30",
+            "62.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-profit-percent",
+        "prompt": "A vendor pays $24 for a box of fruit and sells it for $30. What is the percent profit?",
+        "options": [
+          "25%",
+          "20%",
+          "6%",
+          "80%"
+        ],
+        "correct_index": 0,
+        "explanation": "Profit is $30 - 24 = 6$. Base is cost unless told otherwise, so $6 \\div 24 = 0.25$, or 25%. Dividing by the selling price gives 20%.",
+        "misconceptions": [
+          "Dividing by selling price gives 20%.",
+          "Using the dollar profit 6 as a percent confuses amount and percent.",
+          "Dividing cost by selling price gives 80%."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(30-24)/24*100",
+          "options": [
+            "25",
+            "20",
+            "6",
+            "80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-profit-percent",
+        "prompt": "A seller buys 40 pens for $1.50 each. She sells all of them for $1.20 each. What is her loss as a percent of cost?",
+        "options": [
+          "20%",
+          "25%",
+          "$12",
+          "80%"
+        ],
+        "correct_index": 0,
+        "explanation": "Cost per pen is $1.50 and loss per pen is $0.30. So $0.30 \\div 1.50 = 0.20$, or 20%. Dividing by the selling price gives 25%.",
+        "misconceptions": [
+          "Dividing the loss by the selling price gives 25%.",
+          "$12 is the dollar loss, not a percent.",
+          "80% is selling price divided by cost, not the loss."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(1.5-1.2)/1.5*100",
+          "options": [
+            "20",
+            "25",
+            "12",
+            "80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-deals",
+        "prompt": "Deal A: cost $200, sold for $230. Deal B: cost $40, sold for $60. Which statement is true?",
+        "options": [
+          "A has greater dollar profit; B has greater percent profit.",
+          "A is better in both dollars and percent.",
+          "B is better in both dollars and percent.",
+          "Both deals have the same percent profit."
+        ],
+        "correct_index": 0,
+        "explanation": "A earns $30, or $30 \\div 200 = 15$%. B earns $20, or $20 \\div 40 = 50$%. So A wins in dollars but B wins in percent. Dollars and percents can disagree.",
+        "misconceptions": [
+          "Judging only by dollars misses B's higher percent.",
+          "Judging only by percent misses A's higher dollar profit.",
+          "The percents are 15% and 50%, not equal."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-deals",
+        "prompt": "A dealer can choose one sale. Sale 1: cost $500, sold for $450. Sale 2: cost $120, sold for $100. Which has the smaller loss as a percent of cost?",
+        "options": [
+          "Sale 1, with a 10% loss",
+          "Sale 2, with a 16.7% loss",
+          "Sale 1, because its dollar loss is bigger",
+          "Sale 2, because its dollar loss is smaller"
+        ],
+        "correct_index": 0,
+        "explanation": "Sale 1 loses $50, or $50 \\div 500 = 10$%. Sale 2 loses $20, or $20 \\div 120 \\approx 16.7$%. Sale 2 has the smaller dollar loss, but Sale 1 has the smaller percent loss, which is what the question asks.",
+        "misconceptions": [
+          "Sale 2's 16.7% is the larger percent loss.",
+          "A bigger dollar loss does not make a deal better by percent.",
+          "Smaller dollar loss answers a different question than percent."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "3192e321fd5c7b6c40e36f880e5d91d8",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

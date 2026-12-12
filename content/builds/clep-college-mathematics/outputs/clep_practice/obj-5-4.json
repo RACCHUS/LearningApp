@@ -1,0 +1,152 @@
+{
+  "item": "obj-5-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-similar-figures",
+        "prompt": "Two rectangles are compared. Rectangle A is 4 cm by 10 cm. Rectangle B is 6 cm by 15 cm. Which statement is true?",
+        "options": [
+          "They are similar, because the sides are in the same ratio $2:3$.",
+          "They are not similar, because the sides are different lengths.",
+          "They are not similar, because 6 − 4 is not equal to 15 − 10.",
+          "They are similar, because both are rectangles."
+        ],
+        "correct_index": 0,
+        "explanation": "Compare matching sides: $\\frac{4}{6}=\\frac{2}{3}$ and $\\frac{10}{15}=\\frac{2}{3}$. The ratios are equal and all angles are 90°, so the rectangles are similar. Many learners think that adding the same amount to each side is needed, but similar figures use multiplying, not adding.",
+        "misconceptions": [
+          "Different lengths do not rule out similarity; only the ratios matter.",
+          "Subtracting sides is the wrong test; ratios must match, not differences.",
+          "Equal angles alone are not enough; sides must also be proportional."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-similar-missing-lengths",
+        "prompt": "A map scale says 2 inches stands for 15 miles. Two towns are 7 inches apart on the map. How many miles apart are the towns?",
+        "options": [
+          "52.5 miles",
+          "30 miles",
+          "105 miles",
+          "0.93 miles"
+        ],
+        "correct_index": 0,
+        "explanation": "Set up $\\frac{2}{15}=\\frac{7}{x}$. Cross multiplying gives $2x=105$, so $x=52.5$. Multiplying 7 by 15 and forgetting to divide by 2 gives the tempting 105.",
+        "misconceptions": [
+          "Adding or reusing the wrong number: 30 is just 2 times 15, ignoring the 7 inches.",
+          "105 is $7\\times15$ and skips dividing by 2.",
+          "0.93 comes from putting the proportion upside down, so the ratio does not match."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "7*15/2",
+          "options": [
+            "52.5",
+            "30",
+            "105",
+            "0.93"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-scale-factor-perimeter-area",
+        "prompt": "Two similar triangles have a scale factor of 3 from the small one to the large one. The small triangle has a perimeter of 14 m and an area of 10 sq m. What is the area of the large triangle?",
+        "options": [
+          "90 sq m",
+          "30 sq m",
+          "42 sq m",
+          "126 sq m"
+        ],
+        "correct_index": 0,
+        "explanation": "Area scales by $k^2=3^2=9$. So the area is $10\\times9=90$ sq m. Multiplying by only 3 gives 30, which is the mistake of using $k$ for area.",
+        "misconceptions": [
+          "30 uses k instead of $k^2$ for area.",
+          "42 is the new perimeter, $14\\times3$, not the area.",
+          "126 is $14\\times9$, using the perimeter with the area factor."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "10*3**2",
+          "options": [
+            "90",
+            "30",
+            "42",
+            "126"
+          ]
+        }
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-5",
+        "prompt": "Solve the proportion $\\frac{x}{12}=\\frac{15}{4}$.",
+        "options": [
+          "45",
+          "5",
+          "180",
+          "3.2"
+        ],
+        "correct_index": 0,
+        "explanation": "Cross multiply: $4x=12\\times15=180$. Then $x=180\\div4=45$. Stopping at 180 forgets the final division by 4.",
+        "misconceptions": [
+          "5 comes from dividing 15 by 3 or flipping the ratio incorrectly.",
+          "180 is the cross product, before dividing by 4.",
+          "3.2 comes from computing $\\frac{12\\times4}{15}$, which flips the proportion."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12*15/4",
+          "options": [
+            "45",
+            "5",
+            "180",
+            "3.2"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-similar-missing-lengths",
+        "prompt": "A photo is 8 in wide and 10 in tall. It is enlarged to a similar poster 20 in wide. A frame costs $2 per inch of the poster's tall side. How much does the frame for the tall side cost?",
+        "options": [
+          "$50",
+          "$40",
+          "$25",
+          "$20"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $\\frac{8}{20}=\\frac{10}{h}$. Then $8h=200$, so $h=25$ in. The cost is $25\\times2=\\$50$. Answering 25 forgets to multiply by the price.",
+        "misconceptions": [
+          "$40 comes from 20 in wide times $2, using the wrong side.",
+          "$25 is the height in inches, not the cost.",
+          "$20 comes from adding 12 to the height instead of using a ratio, then misusing the price."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "10*20/8*2",
+          "options": [
+            "50",
+            "40",
+            "25",
+            "20"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "79f313e7843d5bb4a2d30ae902dc01d8",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

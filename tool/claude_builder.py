@@ -421,6 +421,21 @@ def option_decimals(text: str) -> int:
 OPTION_LETTER = re.compile(r"^(\s*\$?\s*)[A-Za-z]\s*=\s*")
 
 
+def shown_number(option: str, verify_text: str):
+    """(value, decimal places) of the number an option shows, or None. A number-only option
+    shows itself; an option with words shows its verify value when that value is a plain decimal
+    written in the option ("About 81.7 inches" with "81.7")."""
+    import sympy
+
+    if option_number(option) is not None:
+        return option_number(option), option_decimals(option)
+    plain = str(verify_text).strip()
+    if re.fullmatch(r"-?[0-9]+(\.[0-9]+)?", plain) and re.search(
+            r"(?<![0-9.])" + re.escape(plain) + r"(?![0-9])", visible_text(str(option)).replace(",", "")):
+        return sympy.Rational(plain), len(plain.split(".")[1]) if "." in plain else 0
+    return None
+
+
 def option_number(text: str):
     """The number an option shows, when the option is only a number: digits with $, commas
     or %, or a fraction such as "$\\frac{2}{15}$", optionally after "x =" ("$t=8$")."""
@@ -451,11 +466,13 @@ def repair_output(pack: dict[str, Any], output: Any) -> list[str]:
     """
     if not isinstance(output, dict):
         return []
-    if any("lesson" in c for c in pack.get("checks") or []):
+    sets = {"lesson": "questions", "item_set": "items"}
+    field = next((sets[name] for c in pack.get("checks") or [] for name in c if name in sets), None)
+    if field:
         notes = []
-        for i, q in enumerate(output.get("questions") or []):
+        for i, q in enumerate(output.get(field) or []):
             if isinstance(q, dict) and _repair_misconceptions(q, 3):
-                notes.append(f"questions[{i}]: dropped the keyed option's misconception slot")
+                notes.append(f"{field}[{i}]: dropped the keyed option's misconception slot")
         return notes
     wanted = next((c["misconceptions_count"] for c in pack.get("checks") or []
                    if "misconceptions_count" in c), None)
@@ -764,17 +781,20 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
                         # fractions or roots that cannot be read as a plain number.
                         values = [option_number(shown) if option_number(shown) is not None else value
                                   for shown, value in zip(output.get("options") or [], values)]
+                        # The number each option shows, if any, and its decimal places: a number-only
+                        # option, or one whose verify value is a plain decimal written in the option's
+                        # words ("About 81.7 inches" with "81.7").
+                        shown_numbers = [shown_number(o, v) for o, v in zip(output.get("options") or [],
+                                                                             verify["options"])]
                         key = output["correct_index"]
-                        keyed = (output.get("options") or [])[key]
                         if sympy.simplify(answer - values[key]) != 0:
-                            # A number-only key may show the answer rounded to the places it shows;
-                            # then no other option may round to the same value.
-                            places = option_decimals(keyed)
-                            if option_number(keyed) is None or _sympy_round(answer, places) != values[key]:
+                            # A key that shows a number may show the answer rounded to the places it
+                            # shows; then no other option may round to the same value.
+                            if (shown_numbers[key] is None
+                                    or _sympy_round(answer, shown_numbers[key][1]) != shown_numbers[key][0]):
                                 problems.append("SymPy: the keyed option does not equal the answer")
-                            elif any(_sympy_round(answer, option_decimals(o)) == v
-                                     for i, (o, v) in enumerate(zip(output.get("options") or [], values))
-                                     if i != key and option_number(o) is not None):
+                            elif any(n is not None and _sympy_round(answer, n[1]) == n[0]
+                                     for i, n in enumerate(shown_numbers) if i != key):
                                 problems.append("SymPy: another option also rounds to the answer")
                         for i, v in enumerate(values):
                             for j in range(i):

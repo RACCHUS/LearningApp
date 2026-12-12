@@ -1,0 +1,215 @@
+{
+  "item": "obj-4-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-percent-change",
+        "prompt": "A worker's hourly pay dropped from $\\$25$ to $\\$20$. What is the percent change?",
+        "options": [
+          "$20\\%$ decrease",
+          "$25\\%$ decrease",
+          "$20\\%$ increase",
+          "$25\\%$ increase"
+        ],
+        "correct_index": 0,
+        "explanation": "The change is $20-25=-5$. Divide by the old value: $-5/25=-0.20$, a $20\\%$ decrease. Dividing by the new value, $20$, gives $25\\%$, which is the most tempting mistake.",
+        "misconceptions": [
+          "Correct option.",
+          "Divided the change by the new value instead of the old value.",
+          "Gave the right size but called a decrease an increase."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(20-25)/25*100",
+          "options": [
+            "-20",
+            "-25",
+            "20",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-percent-change",
+        "prompt": "A town had 4,000 people in 2010 and 5,000 people in 2020. By what percent did the population grow?",
+        "options": [
+          "$20\\%$",
+          "$25\\%$",
+          "$1{,}000\\%$",
+          "$80\\%$"
+        ],
+        "correct_index": 1,
+        "explanation": "The increase is $5000-4000=1000$. Divide by the old value: $1000/4000=0.25$, or $25\\%$. Using the new value, $5000$, gives $20\\%$, which is the wrong base.",
+        "misconceptions": [
+          "Divided by the new value instead of the old value.",
+          "Gave the change in people as if it were a percent.",
+          "Compared old to new as $4000/5000$, which is not the change."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(5000-4000)/4000*100",
+          "options": [
+            "20",
+            "25",
+            "1000",
+            "80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-new-value-after-change",
+        "prompt": "A tablet costs $\\$300$. The store raises the price by $15\\%$. What is the new price?",
+        "options": [
+          "$\\$315$",
+          "$\\$345$",
+          "$\\$255$",
+          "$\\$450$"
+        ],
+        "correct_index": 1,
+        "explanation": "For an increase, multiply by $1+0.15=1.15$. So $300\\times1.15=345$. Adding only $15$ treats $15\\%$ as $15$ dollars, which gives $315$.",
+        "misconceptions": [
+          "Added 15 dollars instead of 15 percent of the price.",
+          "Used a decrease factor of $0.85$ instead of an increase.",
+          "Multiplied by $1.5$ instead of $1.15$."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "300*1.15",
+          "options": [
+            "315",
+            "345",
+            "255",
+            "450"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-new-value-after-change",
+        "prompt": "After a $20\\%$ discount, a jacket costs $\\$64$. What was the original price?",
+        "options": [
+          "$\\$76.80$",
+          "$\\$80$",
+          "$\\$84$",
+          "$\\$51.20$"
+        ],
+        "correct_index": 1,
+        "explanation": "The sale price is $80\\%$ of the original, so original $\\times0.80=64$. Then original $=64/0.80=80$. Adding $20\\%$ of $64$ gives $76.80$, but the $20\\%$ was taken from the original, not from $64$.",
+        "misconceptions": [
+          "Raised the sale price by $20\\%$, using the wrong base.",
+          "Added $20$ dollars to the sale price.",
+          "Took $20\\%$ off the sale price again."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "64/0.8",
+          "options": [
+            "76.8",
+            "80",
+            "84",
+            "51.2"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "A stock worth $\\$500$ falls $10\\%$ and then rises $10\\%$. What is its final value?",
+        "options": [
+          "$\\$500$",
+          "$\\$495$",
+          "$\\$550$",
+          "$\\$450$"
+        ],
+        "correct_index": 1,
+        "explanation": "Multiply the factors: $500\\times0.90\\times1.10=495$. The second change applies to $450$, not $500$, so the rise is smaller than the fall. Thinking the changes cancel gives $500$.",
+        "misconceptions": [
+          "Assumed the $10\\%$ fall and rise cancel out.",
+          "Ignored the fall and applied only the rise.",
+          "Ignored the rise and applied only the fall."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "500*0.9*1.1",
+          "options": [
+            "500",
+            "495",
+            "550",
+            "450"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "A rent of $\\$1{,}000$ rises $20\\%$ in year one and rises $10\\%$ in year two. What is the rent after two years?",
+        "options": [
+          "$\\$1{,}300$",
+          "$\\$1{,}320$",
+          "$\\$1{,}200$",
+          "$\\$1{,}100$"
+        ],
+        "correct_index": 1,
+        "explanation": "Multiply the factors: $1000\\times1.20\\times1.10=1320$. Adding the percents to get $30\\%$ gives $1300$, but the second rise applies to the bigger rent of $1200$.",
+        "misconceptions": [
+          "Added $20\\%$ and $10\\%$ instead of multiplying the factors.",
+          "Applied only the first rise.",
+          "Applied only the second rise."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1000*1.2*1.1",
+          "options": [
+            "1300",
+            "1320",
+            "1200",
+            "1100"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "A price falls $25\\%$ in a sale. By what percent must the sale price rise to return to the original price?",
+        "options": [
+          "$25\\%$",
+          "$33\\frac{1}{3}\\%$",
+          "$75\\%$",
+          "$20\\%$"
+        ],
+        "correct_index": 1,
+        "explanation": "Let the original be $100$. After the fall it is $75$. To get back, the rise is $25$ on a base of $75$: $25/75=1/3$, about $33.3\\%$. Choosing $25\\%$ ignores that the base is now smaller.",
+        "misconceptions": [
+          "Assumed the rise equals the fall, forgetting the base changed.",
+          "Used the sale price as a percent of the original.",
+          "Divided the change by the original price instead of the sale price."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "eff1bd7b7876e5869fdca891c74f3da4",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

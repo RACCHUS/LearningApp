@@ -1,0 +1,154 @@
+{
+  "item": "obj-3-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-mean",
+        "prompt": "A driver filled her gas tank 4 times. She paid $38, $42, $45 and $55. What was the mean cost per fill-up?",
+        "options": [
+          "$45",
+          "$42",
+          "$44",
+          "$180"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the costs: 38 + 42 + 45 + 55 = 180. Divide by 4 fill-ups to get $45. The value $180 is only the sum; you must divide by the count. The value $43.50 would be the median, not the mean.",
+        "misconceptions": [
+          "Gave the median instead: the middle two values 42 and 45 average to 43.5, not the mean.",
+          "Divided or estimated incorrectly and got a value that is lower than the true sum divided by 4.",
+          "Stopped after adding and forgot to divide by the count."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(38+42+45+55)/4",
+          "options": [
+            "45",
+            "42",
+            "44",
+            "180"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-median",
+        "prompt": "A nurse recorded the number of patients seen each day: 18, 25, 12, 30, 22, 16, 27, 20. What is the median?",
+        "options": [
+          "21",
+          "22",
+          "20",
+          "23.5"
+        ],
+        "correct_index": 0,
+        "explanation": "Order the data: 12, 16, 18, 20, 22, 25, 27, 30. There are 8 values, so average the 4th and 5th: (20 + 22) ÷ 2 = 21. Picking one middle value, like 20 or 22, ignores that the count is even.",
+        "misconceptions": [
+          "Chose only the 5th value in order instead of averaging the two middle values.",
+          "Chose only the 4th value in order instead of averaging the two middle values.",
+          "Found the middle of the range (12 and 30 average to 21) is not it; this value comes from averaging the wrong pair of numbers."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(20+22)/2",
+          "options": [
+            "21",
+            "22",
+            "20",
+            "23.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mode",
+        "prompt": "Shoe sizes sold in one hour were 8, 9, 9, 10, 8, 11, 12. Which statement is true?",
+        "options": [
+          "There are two modes: 8 and 9.",
+          "The mode is 9 only.",
+          "There is no mode.",
+          "The mode is 12."
+        ],
+        "correct_index": 0,
+        "explanation": "Size 8 appears two times and size 9 appears two times. No other size appears more than once. When two values tie for most often, both are modes.",
+        "misconceptions": [
+          "Picked only one of the tied values and ignored the other.",
+          "Thought no mode exists because no value stands out, but two values tie for most often.",
+          "Chose the largest value instead of the most frequent value."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-summaries-from-tables-graphs",
+        "prompt": "A table shows the number of pets per home in a survey. 0 pets: 4 homes. 1 pet: 6 homes. 2 pets: 5 homes. 3 pets: 5 homes. What is the mean number of pets per home?",
+        "options": [
+          "1.6",
+          "1.5",
+          "1.9",
+          "2"
+        ],
+        "correct_index": 0,
+        "explanation": "Weight each value by its count: 0·4 + 1·6 + 2·5 + 3·5 = 31. There are 4 + 6 + 5 + 5 = 20 homes. The mean is 31 ÷ 20 = 1.55, which is closest to 1.6 only if rounded, so the exact value must be checked.",
+        "misconceptions": [
+          "Averaged the four values 0, 1, 2, 3 without using the frequencies.",
+          "Divided by a wrong count.",
+          "Used the largest frequency's value."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(0*4+1*6+2*5+3*5)/20",
+          "options": [
+            "1.6",
+            "1.5",
+            "1.9",
+            "2"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-value-for-mean",
+        "prompt": "Maria wants a mean of 85 on 5 quizzes. Her first four scores are 90, 78, 84 and 82. What must she score on the fifth quiz?",
+        "options": [
+          "91",
+          "85",
+          "94",
+          "89"
+        ],
+        "correct_index": 0,
+        "explanation": "The total needed is 85 × 5 = 425. Her known scores add to 90 + 78 + 84 + 82 = 334. The fifth score must be 425 − 334 = 91. Just using 85 forgets that her earlier scores average below 85.",
+        "misconceptions": [
+          "Assumed the last score equals the target mean.",
+          "Made a subtraction slip, getting a score too high.",
+          "Made an addition slip in the known scores, getting a score too low."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "85*5-(90+78+84+82)",
+          "options": [
+            "91",
+            "85",
+            "94",
+            "89"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[3]: SymPy: another option also rounds to the answer"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "1795429175bf5bdffd69791efad6b759",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

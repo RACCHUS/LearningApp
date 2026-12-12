@@ -1,0 +1,189 @@
+{
+  "item": "obj-7-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "A virus is 0.00000012 meters wide. How is this written in scientific notation?",
+        "options": [
+          "$1.2\\times10^{-7}$",
+          "$1.2\\times10^{-6}$",
+          "$1.2\\times10^{7}$",
+          "$12\\times10^{-8}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Move the decimal point 7 places right to get 1.2. Moving right for a small number gives a negative exponent, so the answer is $1.2\\times10^{-7}$. Counting only 6 places gives the tempting wrong value $10^{-6}$.",
+        "misconceptions": [
+          "Miscounted the decimal places by one.",
+          "Used a positive exponent for a number smaller than 1.",
+          "Coefficient 12 is not between 1 and 10, so the form is not fixed."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "A city has 3,400,000 people. Which shows this in scientific notation?",
+        "options": [
+          "$3.4\\times10^{6}$",
+          "$3.4\\times10^{5}$",
+          "$34\\times10^{5}$",
+          "$3.4\\times10^{-6}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Move the decimal point 6 places left to get 3.4. A big number has a positive exponent, so it is $3.4\\times10^{6}$. The form $34\\times10^{5}$ has the right value but the coefficient is too large.",
+        "misconceptions": [
+          "Counted only 5 places.",
+          "Value is correct but the coefficient is not between 1 and 10.",
+          "Used a negative exponent for a big number."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A machine makes $6\\times10^{5}$ parts each day. How many parts does it make in $7\\times10^{2}$ days?",
+        "options": [
+          "$4.2\\times10^{8}$",
+          "$4.2\\times10^{7}$",
+          "$42\\times10^{7}$",
+          "$1.3\\times10^{8}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply coefficients: $6\\times7=42$. Add exponents: $5+2=7$, so $42\\times10^{7}$. The coefficient must be below 10, so write $4.2\\times10^{8}$. Stopping at $42\\times10^{7}$ forgets to fix the form.",
+        "misconceptions": [
+          "Fixed the coefficient but did not change the exponent.",
+          "Did not adjust the form after multiplying.",
+          "Added the coefficients and exponents instead of multiplying the coefficients."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6*10**5*7*10**2",
+          "options": [
+            "42*10**7",
+            "42*10**6",
+            "42*10**7",
+            "13*10**7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "What is $\\dfrac{2\\times10^{-3}}{8\\times10^{-6}}$?",
+        "options": [
+          "$2.5\\times10^{2}$",
+          "$2.5\\times10^{-9}$",
+          "$2.5\\times10^{3}$",
+          "$4\\times10^{2}$"
+        ],
+        "correct_index": 2,
+        "explanation": "Divide coefficients: $2\\div8=0.25$. Subtract exponents: $-3-(-6)=3$, giving $0.25\\times10^{3}$. Fix the form: $2.5\\times10^{2}$. Wait, moving the decimal one place right lowers the exponent by 1, so the answer is $2.5\\times10^{2}$.",
+        "misconceptions": [
+          "",
+          "Added the exponents instead of subtracting.",
+          "Did not lower the exponent when fixing the coefficient.",
+          "Divided the coefficients upside down."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "Which list is in order from smallest to largest?",
+        "options": [
+          "$9.1\\times10^{-5},\\ 2.0\\times10^{-4},\\ 3.5\\times10^{-4}$",
+          "$3.5\\times10^{-4},\\ 2.0\\times10^{-4},\\ 9.1\\times10^{-5}$",
+          "$2.0\\times10^{-4},\\ 9.1\\times10^{-5},\\ 3.5\\times10^{-4}$",
+          "$9.1\\times10^{-5},\\ 3.5\\times10^{-4},\\ 2.0\\times10^{-4}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Compare exponents first. $-5$ is larger than $-4$? No: $10^{-5}$ is smaller than $10^{-4}$, so $9.1\\times10^{-5}$ is smallest. For the two with $10^{-4}$, compare coefficients: 2.0 then 3.5.",
+        "misconceptions": [
+          "This is largest to smallest.",
+          "Ignored the exponents and put the 9.1 in the middle.",
+          "Compared coefficients only for the first number and misordered the last two."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "Star A is $4.8\\times10^{7}$ km away. Star B is $5.2\\times10^{6}$ km away. Which statement is true?",
+        "options": [
+          "A is farther, because 7 is greater than 6.",
+          "B is farther, because 5.2 is greater than 4.8.",
+          "They are the same distance.",
+          "B is farther, because 6 is less than 7."
+        ],
+        "correct_index": 0,
+        "explanation": "Compare exponents first. Since 7 is greater than 6, $4.8\\times10^{7}$ is larger, so A is farther. Comparing coefficients first, 5.2 against 4.8, gives the wrong answer.",
+        "misconceptions": [
+          "Compared the coefficients before the exponents.",
+          "Thought the numbers are close because the coefficients are close.",
+          "Thought a smaller exponent means a larger number."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A company earns $\\$3.6\\times10^{9}$ in a year from $1.2\\times10^{6}$ customers. About how much is that per customer?",
+        "options": [
+          "$\\$3\\times10^{3}$",
+          "$\\$3\\times10^{15}$",
+          "$\\$3\\times10^{2}$",
+          "$\\$4.8\\times10^{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide the total by the customers. Coefficients: $3.6\\div1.2=3$. Exponents: $9-6=3$. So each customer is $\\$3\\times10^{3}$, or $\\$3{,}000$. Adding the exponents would give $10^{15}$.",
+        "misconceptions": [
+          "Added exponents instead of subtracting them.",
+          "Subtracted the exponents incorrectly and got 2.",
+          "Added the coefficients instead of dividing."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3.6*10**9/(1.2*10**6)",
+          "options": [
+            "3*10**3",
+            "3*10**15",
+            "3*10**2",
+            "4.8*10**3"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[2]: SymPy: options 0 and 2 are equal",
+    "items[3]: needs 3 misconceptions, one per wrong option",
+    "items[3]: a misconception is blank",
+    "items[3]: explanation: a drafting remark was left in ('Wait,')"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "f714abd14ec0a477593292924b7b65e0",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

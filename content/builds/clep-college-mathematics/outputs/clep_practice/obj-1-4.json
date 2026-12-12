@@ -1,0 +1,165 @@
+{
+  "item": "obj-1-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-basic-function-graphs",
+        "prompt": "A graph starts at the point (0, 0). It rises slowly and curves to the right. It never turns back down, and it only exists for $x \\ge 0$. Which function fits best?",
+        "options": [
+          "$f(x)=\\sqrt{x}$",
+          "$f(x)=x^2$",
+          "$f(x)=\\log(x)$",
+          "$f(x)=2^x$"
+        ],
+        "correct_index": 0,
+        "explanation": "A square root graph starts at (0, 0) and rises more slowly as x grows. It is only defined for $x \\ge 0$. The parabola $x^2$ also passes through (0, 0), but it exists for negative x and rises faster and faster.",
+        "misconceptions": [
+          "",
+          "Confuses the parabola, which also passes through the origin, with the square root curve.",
+          "Confuses the logarithm, which has no point at x = 0 and starts at x = 1 on the x-axis."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "What is the y-intercept of $f(x)=3x^2-5x+8$?",
+        "options": [
+          "$(0, 8)$",
+          "$(8, 0)$",
+          "$(0, -5)$",
+          "$(0, 6)$"
+        ],
+        "correct_index": 0,
+        "explanation": "The y-intercept is where $x=0$. Compute $f(0)=3(0)^2-5(0)+8=8$, so the point is (0, 8). Writing (8, 0) swaps the coordinates.",
+        "misconceptions": [
+          "",
+          "Swaps the x and y coordinates of the point.",
+          "Picks the coefficient of x instead of computing f(0)."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3*0**2-5*0+8",
+          "options": [
+            "8",
+            "-5",
+            "0",
+            "6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-match-function-forms",
+        "prompt": "A table shows $x=0,1,2,3$ and $y=5,10,20,40$. Which formula matches?",
+        "options": [
+          "$f(x)=5\\cdot 2^x$",
+          "$f(x)=5x+5$",
+          "$f(x)=5+5x^2$",
+          "$f(x)=10x-5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Each output is 2 times the one before, so the function is exponential. Starting at 5 gives $5\\cdot 2^x$. A line like $5x+5$ adds 5 each time, which gives 5, 10, 15, 20, not 20, 40.",
+        "misconceptions": [
+          "",
+          "Treats the first step (adding 5) as a constant change, but later steps double.",
+          "Fits x = 0 and x = 1 only, but gives 25 at x = 2 instead of 20."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-extrema-intervals",
+        "prompt": "The graph of a function rises from $x=-4$ to $x=-1$, falls from $x=-1$ to $x=3$, then rises again. Which statement is correct?",
+        "options": [
+          "There is a local maximum at $x=-1$ and a local minimum at $x=3$.",
+          "There is a local minimum at $x=-1$ and a local maximum at $x=3$.",
+          "The function is decreasing on $(-4,-1)$.",
+          "The function is increasing on $(-1,3)$."
+        ],
+        "correct_index": 0,
+        "explanation": "At $x=-1$ the graph changes from rising to falling, so it is a peak, a local maximum. At $x=3$ it changes from falling to rising, so it is a valley, a local minimum. Rising and falling are read left to right.",
+        "misconceptions": [
+          "Reverses peak and valley.",
+          "Reads rising parts as decreasing.",
+          "Reads a falling part as increasing."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$P(t)$ is the number of people in line at a store $t$ minutes after it opens. A graph of $P$ has a y-intercept of (0, 12). What does this mean?",
+        "options": [
+          "12 people are in line when the store opens.",
+          "12 minutes pass before anyone is in line.",
+          "The line is empty after 12 minutes.",
+          "The line grows by 12 people each minute."
+        ],
+        "correct_index": 0,
+        "explanation": "The y-intercept is $P(0)$, the output when the input is 0 minutes. So at opening time, 12 people are in line. Mixing up the input and output gives the wrong idea of 12 minutes.",
+        "misconceptions": [
+          "Swaps input and output, reading 12 as minutes.",
+          "Confuses the y-intercept with an x-intercept, where output is zero.",
+          "Confuses the starting value with a rate of change."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "A gym member's account balance is $B(m)=240-30m$ dollars after $m$ months of payments. After how many months is the balance zero? Which is the x-intercept of $B$?",
+        "options": [
+          "$m=8$",
+          "$m=240$",
+          "$m=7$",
+          "$m=0.125$"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $B(m)=0$: $240-30m=0$, so $30m=240$ and $m=8$. The balance is zero after 8 months. Using 240 mixes up the y-intercept with the x-intercept.",
+        "misconceptions": [
+          "",
+          "Gives the starting balance, which is the y-intercept value, instead of the month.",
+          "Makes an arithmetic slip in the division."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "solve(240-30*m,m)[0]",
+          "options": [
+            "8",
+            "240",
+            "7",
+            "0.125"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank",
+    "items[1]: a misconception is blank",
+    "items[2]: a misconception is blank",
+    "items[5]: SymPy check failed: not a plain expression: 'solve(240-30*m,m)[0]'",
+    "items[5]: a misconception is blank"
+  ],
+  "repairs": [
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "137a8e72785f00aa1277c3163dd3c298",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

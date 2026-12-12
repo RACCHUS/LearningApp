@@ -1,0 +1,1474 @@
+# The 21 practice sets that failed their checks in batch d424f33a (v1), sent again with pack v2.
+# A copy of their items in inputs/clep_practice.yaml.
+items:
+- id: obj-1-1
+  inputs:
+    course: CLEP College Mathematics
+    objective: '1.1 Solve linear equations and linear inequalities, both by algebra and from a graph (core).
+      Domain: Algebra and Functions. Solve one-variable linear equations and inequalities step by step,
+      and show inequality solutions on a number line. Also find a solution by reading where a graph crosses
+      a line or lies above or below it, and set up and solve these from word problems.'
+    concepts:
+    - '- alg-linear-equations: Solving Linear Equations in One Variable - Algebraic methods for solving
+      equations of the form ax + b = c using inverse operations. Includes: Clearing denominators with
+      the LCD, expanding parentheses with the distributive property, collecting like terms, and isolating
+      the variable. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)'
+    - '- alg-linear-inequalities: Linear Inequalities and Interval Notation - Solving single and compound
+      linear inequalities and representing solution sets in interval notation. Includes: Remembering to
+      reverse inequality direction when multiplying or dividing by a negative number. Representing solutions
+      using parentheses and brackets. (Also taught in CLEP College Algebra; keep it consistent and teach
+      it fully here.)'
+    - '- alg-linear-models: Linear Applications and Rate Models - Translating verbal descriptions into
+      linear equations y = mx + b where m represents constant rate of change and b represents initial
+      value. Includes: Formulating models for cost, revenue, distance-rate-time, and mixture problems.
+      (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)'
+    - '- math-equation-solutions-from-graph: Reading solutions from a graph - Find where a graph crosses
+      a line or another graph to solve an equation. Includes: Solve f(x) = c or f(x) = g(x) by finding
+      the x-values where graphs meet or cross a horizontal line. Applies to linear, polynomial, radical,
+      exponential, logarithmic and piecewise graphs, with approximate readings from a picture. (Needs
+      first: alg-function-evaluation.)'
+    - '- math-graph-above-below-solution: Inequalities from a graph - Find where one graph lies above
+      or below a line or another graph. Includes: Read the x-values where f(x) is greater or less than
+      a value or another function from a graph, and state them as an interval. Includes showing the answer
+      on a number line. (Needs first: math-equation-solutions-from-graph, alg-linear-inequalities.)'
+    lesson: 'Key idea: Solve equations and inequalities by undoing operations on both sides, and reverse
+      an inequality sign whenever you multiply or divide by a negative. On a graph, the solution of an
+      equation is the x-value of a crossing, and the solution of an inequality is the stretch of x-values
+      where one graph is above or below the other.
+
+
+      Summary:
+
+      - Solve linear equations: clear fractions with the LCD, distribute, combine like terms, isolate
+      $x$.
+
+      - Inequalities follow the same steps but flip the sign when dividing by a negative.
+
+      - Write answers in interval notation: brackets include the endpoint, parentheses do not.
+
+      - Models use $y=mx+b$ with rate $m$ and starting value $b$.
+
+      - Solve $f(x)=c$ or $f(x)=g(x)$ by reading the x-values of crossings.
+
+      - Solve $f(x)>c$ or $f(x)<g(x)$ by finding where one graph is above or below, and write the interval.
+
+
+      Terms:
+
+      - linear equation: An equation where the variable appears only to the first power, such as $2x+3=11$.
+
+      - inverse operation: An operation that undoes another one, like subtracting undoes adding.
+
+      - LCD: The least common denominator, the smallest number every denominator divides into evenly.
+
+      - interval notation: A way to write a set of numbers using endpoints, with brackets for included
+      endpoints and parentheses for excluded ones.
+
+      - compound inequality: Two inequalities joined together, such as $1<x+2\le 7$.
+
+      - rate of change: How much the output changes for each 1 unit increase in the input; the slope $m$
+      in $y=mx+b$.
+
+      - initial value: The output when the input is 0; the starting amount $b$ in $y=mx+b$.
+
+      - intersection point: The point where two graphs cross; its x-value solves $f(x)=g(x)$.
+
+      - above or below a graph: A graph is above another where its y-values are larger for the same x,
+      and below where they are smaller.'
+    avoid: '- Solve $2(x+3)=\frac{x}{3}+11$.
+
+      - Which interval is the solution of $-4x+3>15$?
+
+      - A gym charges a $\$30$ sign-up fee plus $\$15$ per month. After how many months has a member paid
+      exactly $\$180$?
+
+      - The graph of $f$ crosses the line $y=4$ at the points $(-2,4)$ and $(3,4)$. What are the solutions
+      of $f(x)=4$?
+
+      - Graph $f$ is above graph $g$ for x-values between their crossings at $x=-1$ and $x=4$, and below
+      elsewhere. Which interval solves $f(x)<g(x)$ for these graphs?'
+    count: '6'
+- id: obj-1-2
+  inputs:
+    course: CLEP College Mathematics
+    objective: '1.2 Solve a system of two linear equations by substitution, elimination or graphing (core).
+      Domain: Algebra and Functions. Find the point where two lines meet using substitution, elimination
+      or a graph, and tell when a system has one solution, no solution or infinitely many solutions. Write
+      and solve systems from real situations, such as comparing two pricing plans.'
+    concepts:
+    - '- alg-linear-systems: Linear Systems in Two Variables - Solving pairs of linear equations a1 x
+      + b1 y = c1 and a2 x + b2 y = c2 using substitution and elimination. Includes: Finding the simultaneous
+      point of intersection (x, y) that satisfies both linear equations. (Also taught in CLEP College
+      Algebra; keep it consistent and teach it fully here.)'
+    - '- alg-system-classification: Classification: Consistent, Inconsistent, and Dependent Systems -
+      Determining whether a system has one unique solution, no solution (parallel lines), or infinitely
+      many solutions (coincident lines). Includes: Consistent independent: unique point; Inconsistent:
+      parallel lines, no solution; Consistent dependent: identical line, infinitely many solutions. (Also
+      taught in CLEP College Algebra; keep it consistent and teach it fully here.)'
+    - '- math-system-by-graphing: Solving a system by graphing - Find the solution of two linear equations
+      as the point where their lines cross. Includes: Graph two lines and read the intersection point
+      as the solution, and check it in both equations. Parallel lines show no solution and the same line
+      shows infinitely many. (Needs first: math-equation-solutions-from-graph, alg-linear-systems.)'
+    - '- math-system-word-problems: Systems from real situations - Write two linear equations from a story
+      and solve them, such as comparing pricing plans. Includes: Define two variables, write an equation
+      for each condition, solve, and interpret the point (such as when two plans cost the same). Linear
+      systems only. (Needs first: alg-linear-systems, alg-linear-models.)'
+    lesson: 'Key idea: The solution of a system is the point that satisfies both equations, which is where
+      the lines cross. Solving can give one point, no point ($0=5$ type), or infinitely many ($0=0$ type).
+
+
+      Summary:
+
+      - A solution of a system is an $(x,y)$ pair that makes both equations true.
+
+      - Substitution: solve for one variable, plug into the other equation.
+
+      - Elimination: make coefficients opposite, add, solve.
+
+      - Graphing: draw both lines and read the crossing point, then check it.
+
+      - One solution means crossing lines, no solution means parallel lines, infinitely many means the
+      same line.
+
+      - For word problems, define variables, write one equation per condition, solve, and interpret.
+
+
+      Terms:
+
+      - system of linear equations: Two or more linear equations that use the same variables and are solved
+      together.
+
+      - substitution: A method where you solve one equation for a variable and put that expression into
+      the other equation.
+
+      - elimination: A method where you add or subtract the equations so that one variable cancels.
+
+      - consistent independent system: A system whose lines cross at exactly one point, so it has one
+      solution.
+
+      - inconsistent system: A system of parallel lines that never meet, so it has no solution.
+
+      - dependent system: A system whose two equations describe the same line, so it has infinitely many
+      solutions.
+
+      - point of intersection: The point where two graphs cross; its (x, y) values satisfy both equations.
+
+      - break-even point: The input value where two plans or quantities are equal, such as the same cost.'
+    avoid: '- What is the solution of $x+y=7$ and $x-y=3$?
+
+      - Solve $y=3x$ and $x+y=12$. What is $y$?
+
+      - Elimination on a system gives $0=6$. What does this tell you?
+
+      - How many solutions do $y=2x+3$ and $2y=4x+6$ have?
+
+      - Line 1 is $y=x+2$ and line 2 is $y=-2x+8$. Where do they cross?
+
+      - Plan A costs $\$10+\$2$ per visit. Plan B costs $\$4$ per visit. After how many visits do they
+      cost the same?'
+    count: '5'
+- id: obj-1-3
+  inputs:
+    course: CLEP College Mathematics
+    objective: '1.3 Evaluate a function given as a formula, table, graph or description (core). Domain:
+      Algebra and Functions. Find outputs such as f(3) from a formula, a table, a graph or words, including
+      piecewise-defined functions. Use the calculator to evaluate radical, exponential and logarithmic
+      expressions. Explain what an input and output mean in a real situation.'
+    concepts:
+    - '- alg-function-definition: Definition of a Function - A relation pairing each input x in the domain
+      with exactly one output y in the range. Includes: Verified graphically using the Vertical Line Test:
+      no vertical line may intersect the graph in more than one point. (Also taught in CLEP College Algebra;
+      keep it consistent and teach it fully here.)'
+    - '- alg-function-evaluation: Evaluating Functions and Solving f(x) = c - Substituting an input into
+      a function''s formula to find f(a), and working backwards to find the inputs x for which f(x) equals
+      a given value. Includes: Evaluate by replacing every x with the input in parentheses, so the whole
+      negative number is squared and gives a positive result; to solve f(x) = c, set the formula equal
+      to c, solve for x and check the domain. (Also taught in CLEP College Algebra; keep it consistent
+      and teach it fully here.)'
+    - '- math-evaluate-from-table-graph: Evaluating from a table or graph - Find f(a) by looking up the
+      input in a table, or reading the height of a graph at x = a. Includes: Find outputs from a table
+      of values, a graph, or a verbal rule. Includes reading values that are not exactly on the grid as
+      estimates. (Needs first: alg-function-definition.)'
+    - '- math-piecewise-functions: Piecewise-defined functions - A function with different formulas for
+      different input intervals. Includes: Pick the correct formula for a given input by checking which
+      interval it is in, then evaluate. Includes simple real-life rules such as tiered rates. (Needs first:
+      alg-function-evaluation.)'
+    - '- math-function-context-meaning: Meaning of input and output in context - Say what an input and
+      an output stand for in a real situation, with units. Includes: Translate a statement like f(3) =
+      40 into words, naming the quantities and units. Also interpret intercepts and increasing or decreasing
+      parts in context. (Needs first: alg-function-definition.)'
+    lesson: 'Key idea: A function gives exactly one output for each input, and $f(a)$ is that output.
+      Find it by substituting, looking up, or reading a graph, using the right piece for a piecewise rule,
+      and always say what it means with units.
+
+
+      Summary:
+
+      - A function gives one output per input; the Vertical Line Test checks a graph.
+
+      - To find $f(a)$, replace $x$ with $a$ in parentheses.
+
+      - To solve $f(x)=c$, set the formula equal to $c$, solve, and check the domain.
+
+      - Tables and graphs give outputs by lookup; estimate between gridlines.
+
+      - Piecewise: choose the interval first.
+
+      - $f(3)=40$ is read as a sentence with units.
+
+      - The TI-30XS evaluates roots, powers, log, and ln.
+
+
+      Terms:
+
+      - Function: A rule that gives each input exactly one output.
+
+      - Domain: The set of all allowed inputs.
+
+      - Range: The set of outputs the function actually produces.
+
+      - Vertical Line Test: A graph is a function if no vertical line touches it more than once.
+
+      - f(a): The output of the function f when the input is a.
+
+      - Piecewise function: A function that uses different formulas on different intervals of inputs.
+
+      - Intercept: A point where a graph crosses an axis; the y-intercept is the output when the input
+      is 0.'
+    avoid: '- Which description shows a graph that is NOT a function of $x$?
+
+      - If $f(x)=x^2-2x$, what is $f(-3)$?
+
+      - For $f(x)=3x-4$, which input gives $f(x)=11$?
+
+      - A table gives $f(1)=5$, $f(2)=8$, $f(3)=13$, $f(4)=20$. What is $f(3)-f(2)$?
+
+      - $h(x)=x+4$ if $x<2$, and $h(x)=3x-1$ if $x\ge2$. What is $h(2)$?
+
+      - $C(m)$ is the cost in dollars of a taxi ride of $m$ miles, and $C(6)=21$. What does this mean?'
+    count: '5'
+- id: obj-1-4
+  inputs:
+    course: CLEP College Mathematics
+    objective: '1.4 Move between a function''s formula, table, graph and verbal description (core). Domain:
+      Algebra and Functions. Given one form of a linear, polynomial, radical, exponential, logarithmic
+      or piecewise function, choose the matching table, graph or description. Read key facts such as intercepts
+      and where the function increases or decreases from the graph, and interpret them in context.'
+    concepts:
+    - '- math-basic-function-graphs: Shapes of basic function graphs - Recognize the typical graph shape
+      of linear, polynomial, radical, exponential, logarithmic and piecewise functions. Includes: Know
+      the general look of lines, parabolas and cubics, square root, exponential growth and decay, and
+      logarithmic curves, and how piecewise graphs join pieces. Used for sketching and matching, not for
+      plotting with technology. (Needs first: alg-function-evaluation.)'
+    - '- math-match-function-forms: Matching formula, table, graph and description - Choose the table,
+      graph or words that go with a given formula, and the reverse. Includes: Test a few input values
+      or key features such as intercepts, growth pattern and end behavior to match representations of
+      the same function. Limited to the listed function types. (Needs first: math-basic-function-graphs,
+      math-evaluate-from-table-graph.)'
+    - '- alg-function-intercepts: Intercepts of Functions - Algebraic determination of y-intercept f(0)
+      and x-intercepts f(x) = 0. Includes: The y-intercept is where graph crosses the y-axis (at most
+      one for functions); x-intercepts are real zeros of the function. (Also taught in CLEP College Algebra;
+      keep it consistent and teach it fully here.)'
+    - '- alg-extrema-intervals: Extrema and Increasing/Decreasing Intervals - Identifying local maxima,
+      local minima, and intervals where f(x) rises or falls. Includes: A function is increasing on an
+      interval if f(a) < f(b) whenever a < b, and decreasing if f(a) > f(b). (Also taught in CLEP College
+      Algebra; keep it consistent and teach it fully here.)'
+    - '- math-function-context-meaning: Meaning of input and output in context - Say what an input and
+      an output stand for in a real situation, with units. Includes: Translate a statement like f(3) =
+      40 into words, naming the quantities and units. Also interpret intercepts and increasing or decreasing
+      parts in context. (Needs first: alg-function-definition.)'
+    lesson: 'Key idea: Each function type has a recognizable shape, and you match forms by testing a few
+      points, the intercepts and the growth pattern. In context, always name the input, the output and
+      their units.
+
+
+      Summary:
+
+      - Know the shapes: line, parabola, cubic, square root, exponential, logarithmic, piecewise.
+
+      - Match forms by testing $f(0)$, a few values, growth pattern and end behavior.
+
+      - y-intercept: $f(0)$. x-intercepts: solve $f(x)=0$.
+
+      - Read left to right: rising is increasing, falling is decreasing; peaks and valleys are local extrema.
+
+      - Interpret $f(a)=b$ with units, and read intercepts and trends in context.
+
+
+      Terms:
+
+      - Linear function: A function whose graph is a straight line, written $f(x)=mx+b$.
+
+      - Exponential function: A function like $f(x)=a\cdot b^x$ where the input is in the exponent, giving
+      growth if $b>1$ and decay if $0<b<1$.
+
+      - Piecewise function: A function made of different formulas on different input intervals.
+
+      - End behavior: What the graph does as $x$ gets very large or very negative.
+
+      - y-intercept: The point where the graph crosses the y-axis, found by computing $f(0)$.
+
+      - x-intercept: A point where the graph meets the x-axis, found by solving $f(x)=0$.
+
+      - Local maximum or minimum: A peak or valley of the graph: the highest or lowest output among nearby
+      inputs.
+
+      - Increasing / decreasing: A function is increasing on an interval if the graph rises left to right,
+      and decreasing if it falls.
+
+      - Input and output: The input is the quantity you choose or plug in; the output is the quantity
+      the function gives back.'
+    avoid: '- Which function has a graph that starts high on the left, falls quickly, then flattens toward
+      the x-axis without touching it?
+
+      - A table shows $x=0,1,2,3$ with $y=4,7,10,13$. Which formula matches?
+
+      - What are the x-intercepts of $f(x)=x^2-9$?
+
+      - A graph falls from $x=-3$ to $x=1$, then rises from $x=1$ to $x=5$. Which statement is correct?
+
+      - $C(d)$ is the cost in dollars of renting a car for $d$ days, and $C(3)=135$. What does this mean?'
+    count: '6'
+- id: obj-1-5
+  inputs:
+    course: CLEP College Mathematics
+    objective: '1.5 Solve simple exponential, logarithmic, quadratic and radical equations (recommended).
+      Domain: Algebra and Functions. Solve equations of the listed function types that a calculator-supported
+      course for non-math majors expects, such as finding the time for money to double with a logarithm,
+      solving a quadratic by factoring or the quadratic formula, and checking answers to a radical equation.
+      Includes reading these solutions from a graph.'
+    concepts:
+    - '- alg-quadratic-methods: Solving Quadratic Equations - Factoring, square root property, completing
+      the square, and the quadratic formula. Includes: Methods to solve ax^2 + bx + c = 0. The quadratic
+      formula x = (-b ± sqrt(b^2 - 4ac)) / (2a) solves any quadratic equation. (Also taught in CLEP College
+      Algebra; keep it consistent and teach it fully here.)'
+    - '- alg-exponential-equations: Solving Exponential Equations - Techniques for solving b^u = b^v and
+      a^u = c using logarithms. Includes: If bases match, equate exponents. If bases differ, take the
+      natural logarithm of both sides and isolate the variable. (Also taught in CLEP College Algebra;
+      keep it consistent and teach it fully here.)'
+    - '- alg-logarithmic-equations: Solving Logarithmic Equations - Using condensing properties and converting
+      to exponential form to solve equations with log terms. Includes: Condense multiple log terms into
+      a single log, convert to exponential form, and reject any solution yielding a non-positive argument.
+      (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)'
+    - '- alg-radical-equations: Solving Radical Equations - Techniques isolating radicals and raising
+      both sides to powers to eliminate roots. Includes: Squaring both sides can introduce extraneous
+      solutions; all candidate roots must be tested in the original equation. (Also taught in CLEP College
+      Algebra; keep it consistent and teach it fully here.)'
+    - '- math-extraneous-solution-check: Checking for extraneous solutions - Substitute answers back into
+      a radical equation to reject those that do not work. Includes: After squaring both sides, check
+      every answer in the original equation because some may fail. Also applies to log equations with
+      arguments that become non-positive. (Needs first: alg-radical-equations.)'
+    - '- math-equation-solutions-from-graph: Reading solutions from a graph - Find where a graph crosses
+      a line or another graph to solve an equation. Includes: Solve f(x) = c or f(x) = g(x) by finding
+      the x-values where graphs meet or cross a horizontal line. Applies to linear, polynomial, radical,
+      exponential, logarithmic and piecewise graphs, with approximate readings from a picture. (Needs
+      first: alg-function-evaluation.)'
+    lesson: 'Key idea: Each equation type has a standard first move: factor or use the formula, take logs,
+      convert to exponents, or isolate and square. Always check answers in the original equation when
+      roots or logs are involved.
+
+
+      Summary:
+
+      - Quadratics: factor, square root, complete the square, or use $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$.
+
+      - Exponentials: same base, equate exponents; otherwise take ln and divide.
+
+      - Logs: condense, convert to exponential form, reject non-positive arguments.
+
+      - Radicals: isolate, square, solve, then test all answers.
+
+      - Extraneous answers fail the original equation and must be thrown out.
+
+      - Graphs: solutions are the x-values where graphs cross.
+
+
+      Terms:
+
+      - quadratic equation: An equation that can be written as $ax^2+bx+c=0$ with $a\neq 0$.
+
+      - quadratic formula: The formula $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ that solves any quadratic equation.
+
+      - exponential equation: An equation where the unknown is in an exponent, such as $2^x=20$.
+
+      - logarithm: The exponent needed on a base to get a number: $\log_b M=y$ means $b^y=M$.
+
+      - radical equation: An equation with the unknown under a root sign, such as $\sqrt{x+2}=x$.
+
+      - extraneous solution: An answer that appears during solving but fails when put back into the original
+      equation.
+
+      - intersection: A point where two graphs meet; its x-value solves $f(x)=g(x)$.'
+    avoid: '- What are the solutions of $x^2-x-12=0$?
+
+      - Solve $3^x=20$. Round to two decimals.
+
+      - Solve $\log_2(x)+\log_2(x-2)=3$.
+
+      - Solve $\sqrt{2x+3}=5$.
+
+      - Solving $\sqrt{x+2}=x$ gives $x^2-x-2=0$. Which answer(s) work in the original equation?
+
+      - The graph of $f$ crosses the line $y=4$ at the points $(-1,4)$ and $(3,4)$. What are the solutions
+      of $f(x)=4$?'
+    count: '5'
+- id: obj-1-6
+  inputs:
+    course: CLEP College Mathematics
+    objective: '1.6 Shift and reflect the graph of a function (core). Domain: Algebra and Functions. Describe
+      and sketch how a graph changes under vertical and horizontal translations and under reflections
+      across the x-axis or y-axis. Match the new equation, such as f(x - 2) + 3 or -f(x), to its graph,
+      using the listed function types.'
+    concepts:
+    - '- alg-shifts: Vertical and Horizontal Shifts - Translations f(x) + k shifting vertically and f(x
+      - h) shifting horizontally. Includes: Adding k shifts up (k>0) or down (k<0); subtracting h inside
+      the function shifts right (h>0) or left (h<0). (Also taught in CLEP College Algebra; keep it consistent
+      and teach it fully here.)'
+    - '- alg-reflections: Reflections Across Axes - -f(x) reflects across the x-axis; f(-x) reflects across
+      the y-axis. Includes: Negating the outside negates y-coordinates; negating the inside negates x-coordinates.
+      (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)'
+    - '- math-combined-transformations: Combined shifts and reflections - Describe and sketch a graph
+      changed by a shift and a reflection together, such as f(x - 2) + 3 or -f(x). Includes: Read an equation
+      to find the horizontal shift, vertical shift and reflection, and match it to a graph. Uses the listed
+      function types only, no stretches. (Needs first: alg-shifts, alg-reflections, math-basic-function-graphs.)'
+    lesson: 'Key idea: Changes outside the function act on y (up/down, flip over the x-axis); changes
+      inside act on x in the opposite way you might expect (minus moves right, plus moves left, and $f(-x)$
+      flips over the y-axis). For combined changes, track one key point.
+
+
+      Summary:
+
+      - $f(x)+k$ moves the graph up (or down if $k<0$).
+
+      - $f(x-h)$ moves it right (or left if $h<0$).
+
+      - $-f(x)$ flips it across the x-axis: $(a,b)\to(a,-b)$.
+
+      - $f(-x)$ flips it across the y-axis: $(a,b)\to(-a,b)$.
+
+      - For combined equations, read the inside, the reflection, and the outside, then follow a key point.
+
+      - These moves keep the shape the same.
+
+
+      Terms:
+
+      - translation (shift): A move of a whole graph up, down, left or right without changing its shape.
+
+      - vertical shift: A shift caused by adding a number k outside the function, as in f(x) + k.
+
+      - horizontal shift: A shift caused by changing x inside the function, as in f(x - h).
+
+      - reflection: A flip of a graph across an axis, like a mirror image.
+
+      - reflection across the x-axis: The flip given by -f(x), which changes every y-coordinate to its
+      opposite.
+
+      - reflection across the y-axis: The flip given by f(-x), which changes every x-coordinate to its
+      opposite.
+
+      - combined transformation: A graph change that uses a shift and a reflection together, such as -f(x
+      - 2) + 3.'
+    avoid: '- How does the graph of $y=f(x+4)-5$ compare with the graph of $y=f(x)$?
+
+      - The point $(3,-2)$ is on the graph of $y=f(x)$. Which point is on the graph of $y=f(-x)$?
+
+      - The graph of $f(x)=x^2$ opens upward with its vertex at $(0,0)$. What does the graph of $y=-x^2$
+      look like?
+
+      - The graph of $f(x)=|x|$ has its vertex at $(0,0)$. Where is the vertex of $y=-|x-2|+3$?
+
+      - Which equation moves the graph of $f$ right 1, reflects it across the x-axis, and moves it down
+      2?
+
+      - The point $(4,1)$ is on $y=f(x)$. Which point is on $y=-f(x-2)+3$?'
+    count: '5'
+- id: obj-2-4
+  inputs:
+    course: CLEP College Mathematics
+    objective: '2.4 Find probabilities of unions and intersections, including mutually exclusive events
+      (core). Domain: Counting and Probability. Find P(A or B) with the addition rule and P(A and B) from
+      tables, diagrams or counts. Recognize mutually exclusive events, which cannot both happen, so their
+      union is simply the sum of their probabilities.'
+    concepts:
+    - '- math-joint-probability-from-data: P(A and B) from tables and counts - Find the probability that
+      both events happen by counting outcomes in both from a table, diagram or list. Includes: Read the
+      cell or overlap that shows A and B together, and divide by the total. Also read P(A) and P(B) from
+      the same data. (Needs first: math-basic-probability.)'
+    - '- math-addition-rule: Addition rule for P(A or B) - P(A or B) = P(A) + P(B) - P(A and B). Includes:
+      Subtract the overlap so it is not counted twice. Used with tables, diagrams and counts. (Needs first:
+      math-joint-probability-from-data, math-set-union-intersection.)'
+    - '- math-mutually-exclusive-events: Mutually exclusive events - Events that cannot both happen, so
+      P(A or B) = P(A) + P(B). Includes: Recognize when two events share no outcomes, so P(A and B) =
+      0. Use the simplified addition rule. (Needs first: math-addition-rule.)'
+    lesson: 'Key idea: A or B means add the two probabilities and subtract the overlap, so nothing is
+      counted twice. If the events cannot both happen, the overlap is 0 and you just add.
+
+
+      Summary:
+
+      - P(A and B) is the overlap count divided by the total.
+
+      - Read P(A) and P(B) from row and column totals.
+
+      - $P(A \text{ or } B)=P(A)+P(B)-P(A \text{ and } B)$.
+
+      - Mutually exclusive events cannot both happen, so $P(A \text{ and } B)=0$.
+
+      - For exclusive events, $P(A \text{ or } B)=P(A)+P(B)$.
+
+
+      Terms:
+
+      - Joint probability: The probability that both event A and event B happen, written P(A and B).
+
+      - Intersection: The outcomes that are in both A and B at the same time.
+
+      - Union: The outcomes that are in A, in B, or in both; this is the meaning of A or B.
+
+      - Addition rule: The formula P(A or B) = P(A) + P(B) - P(A and B).
+
+      - Mutually exclusive events: Events that cannot both happen at the same time, so they share no outcomes.'
+    avoid: '- In a class of 40 students, 25 are in band, 15 are in choir, and 6 are in both. What is P(band
+      and choir)?
+
+      - For a group, P(A)=0.5, P(B)=0.4 and P(A and B)=0.2. What is P(A or B)?
+
+      - In a survey of 100 people, 60 own a cat, 30 own a dog, and 10 own both. How many people have a
+      cat or a dog?
+
+      - One card is drawn from a 52-card deck. What is P(king or queen)?
+
+      - A die is rolled once. Which pair of events is mutually exclusive?'
+    count: '6'
+- id: obj-2-6
+  inputs:
+    course: CLEP College Mathematics
+    objective: '2.6 Calculate and interpret expected value (recommended). Domain: Counting and Probability.
+      Find the expected value of a game, bet or decision by multiplying each outcome''s value by its probability
+      and adding the results. Use it to judge whether a situation is fair or worth it in real-life word
+      problems.'
+    concepts:
+    - '- math-expected-value: Expected value - The sum of each outcome''s value times its probability.
+      Includes: Build a table of outcomes, values (including net gain or loss) and probabilities, then
+      multiply and add. Interpret it as a long-run average. (Needs first: math-basic-probability.)'
+    - '- math-fair-game-decision: Judging fairness and worth with expected value - A game is fair if its
+      expected value is 0; a positive or negative value shows whether it favors you. Includes: Compare
+      expected value to the cost to play, and decide among options in real situations such as raffles
+      or insurance. (Needs first: math-expected-value.)'
+    lesson: 'Key idea: Expected value is the sum of (net value × probability) over all outcomes. Zero
+      means fair, positive favors you, and negative favors the house.
+
+
+      Summary:
+
+      - List outcomes, net values and probabilities.
+
+      - Multiply each value by its probability and add.
+
+      - EV is a long-run average per play.
+
+      - $EV=0$ means a fair game.
+
+      - Compare expected prize with cost to decide if it is worth it.
+
+      - For choices, pick the option with the higher EV.
+
+
+      Terms:
+
+      - Expected value: The long-run average result, found by multiplying each outcome''s value by its
+      probability and adding.
+
+      - Outcome: One possible result of a game or event, such as winning a prize or losing your bet.
+
+      - Net gain: What you win minus what you paid to play; it is negative if you lose money.
+
+      - Fair game: A game whose expected value is 0, so nobody has an edge in the long run.
+
+      - Cost to play: The price paid to enter a game, which must be compared with the expected winnings.'
+    avoid: '- You pay $\$1$ to flip a fair coin. Heads pays you $\$3$ back; tails pays nothing. What is
+      the expected net gain per play?
+
+      - A spinner gives $\$10$ with probability $0.2$, $\$4$ with probability $0.3$, and $\$0$ otherwise.
+      What is the expected value of the prize?
+
+      - A game costs $\$4$ to play and the expected prize is $\$3$. What is the expected net value, and
+      who is favored?
+
+      - A raffle has 200 tickets and one $\$100$ prize. What ticket price makes the raffle fair?
+
+      - Option A gives $\$50$ for sure. Option B gives $\$120$ with probability $0.4$ and $\$0$ otherwise.
+      Which has the higher expected value, and what is it?'
+    count: '6'
+- id: obj-3-3
+  inputs:
+    course: CLEP College Mathematics
+    objective: '3.3 Read histograms and scatterplots to describe how data is spread and related (core).
+      Domain: Data Analysis and Statistics. Use a histogram to count how many values fall in each range
+      and describe the shape of the data, and use a scatterplot to read points and tell whether two quantities
+      rise together, move opposite ways, or show no clear pattern. Questions may also ask which graph
+      type best fits a given set of data.'
+    concepts:
+    - '- math-read-histogram: Reading histograms - A histogram shows how many values fall in each range,
+      with bars touching. Includes: Read counts per interval, add bars to find totals, and describe the
+      shape (symmetric, skewed, peaks). (Needs first: math-read-table-bar-line.)'
+    - '- math-read-scatterplot: Reading scatterplots - A scatterplot shows pairs of values as points to
+      reveal whether two quantities rise together, move opposite ways, or are unrelated. Includes: Read
+      the coordinates of points and describe the pattern as positive, negative or none. Association is
+      not proof of cause. (Needs first: math-read-table-bar-line.)'
+    - '- math-choose-graph-type: Choosing the best graph type - Pick the graph that best fits the data:
+      bar, line, circle, histogram or scatterplot. Includes: Match the data type and question (categories,
+      change over time, parts of a whole, distribution, relationship) to a graph. (Needs first: math-read-histogram,
+      math-read-scatterplot, math-read-circle-graph, math-trends-changes.)'
+    lesson: 'Key idea: A histogram counts values in ranges and shows the shape of one data set. A scatterplot
+      shows how two quantities go together, but never proves cause. Pick the graph that matches the question.
+
+
+      Summary:
+
+      - Histogram bar height is the count in that interval; add bars for totals.
+
+      - Describe shape as symmetric, skewed right, skewed left, or by its peaks.
+
+      - A scatterplot point is an $(x, y)$ pair.
+
+      - Rising points mean positive, falling points mean negative, and no direction means no pattern.
+
+      - Association is not proof of cause.
+
+      - Bar: categories. Line: time. Circle: parts of a whole. Histogram: distribution. Scatterplot: relationship.
+
+
+      Terms:
+
+      - histogram: A graph with touching bars that shows how many values fall in each range of numbers.
+
+      - interval: A range of values, such as 10 to 19, that one histogram bar covers.
+
+      - skewed: A shape with a long tail on one side, so the data stretch out in that direction.
+
+      - scatterplot: A graph that shows each pair of values as one point.
+
+      - positive association: A pattern where points rise from left to right, so both quantities increase
+      together.
+
+      - negative association: A pattern where points fall from left to right, so one quantity goes up
+      as the other goes down.
+
+      - distribution: The way data values are spread out across their possible range.'
+    avoid: '- A histogram of ages has bar heights 6 (0-9), 10 (10-19), 8 (20-29), 4 (30-39). How many
+      people are 20 or older?
+
+      - A histogram has its tallest bars on the left and a long tail stretching toward large values. How
+      is it best described?
+
+      - A scatterplot of car age ($x$) and resale price ($y$) has points falling from left to right. What
+      does this show?
+
+      - A manager wants to see whether hours of overtime and number of errors are related for 40 workers.
+      Which graph fits best?
+
+      - A school wants to show how its yearly budget is split among teachers, buildings and supplies.
+      Which graph fits best?'
+    count: '6'
+- id: obj-3-4
+  inputs:
+    course: CLEP College Mathematics
+    objective: '3.4 Find the mean, median, mode and range of a data set (core). Domain: Data Analysis
+      and Statistics. Compute each summary from a list, a table or a graph of values, using the built-in
+      calculator when it helps. The exam asks both direct calculations and reverse problems, such as finding
+      a missing value that gives a stated mean.'
+    concepts:
+    - '- math-mean: Mean - The mean is the sum of the values divided by how many there are. Includes:
+      Add the values and divide by the count, with a calculator if needed. Also called the average. (Needs
+      first: none.)'
+    - '- math-median: Median - The median is the middle value of an ordered list, or the average of the
+      two middle values. Includes: Order the data, then find the middle for odd or even counts. (Needs
+      first: none.)'
+    - '- math-mode: Mode - The mode is the value that occurs most often. Includes: Find the most frequent
+      value, and recognize data with two modes or no mode. (Needs first: none.)'
+    - '- math-range: Range - The range is the largest value minus the smallest value. Includes: Find the
+      maximum and minimum and subtract. The range shows total spread but uses only two values. (Needs
+      first: none.)'
+    - '- math-summaries-from-tables-graphs: Summaries from tables and graphs of data - Find the mean,
+      median, mode and range when data is given in a frequency table or graph. Includes: Use frequencies
+      as repeated values, for example weighting each value by its count. Read the values from a graph
+      first. (Needs first: math-mean, math-median, math-mode, math-range, math-read-table-bar-line.)'
+    - '- math-missing-value-for-mean: Finding a missing value for a given mean - Find the unknown data
+      value that makes the mean a stated number. Includes: Multiply the target mean by the count to get
+      the needed total and subtract the known values. Includes test-score examples. (Needs first: math-mean,
+      alg-linear-equations.)'
+    lesson: 'Key idea: Mean uses all values, median is the middle of the ordered list, mode is the most
+      common, and range is largest minus smallest. For a missing value, find the total needed with mean
+      times count, then subtract what you have.
+
+
+      Summary:
+
+      - Mean = sum ÷ count.
+
+      - Median = middle of ordered data; average the two middle values if the count is even.
+
+      - Mode = most frequent value; there can be two modes or none.
+
+      - Range = maximum − minimum.
+
+      - For tables and graphs, treat frequencies as repeats and weight each value by its count.
+
+      - Missing value = (target mean × count) − known sum.
+
+
+      Terms:
+
+      - Mean: The sum of the values divided by how many values there are, also called the average.
+
+      - Median: The middle value of a list put in order, or the average of the two middle values when
+      the count is even.
+
+      - Mode: The value that occurs most often in a data set.
+
+      - Range: The largest value minus the smallest value.
+
+      - Frequency: The number of times a value appears in a data set.
+
+      - Target mean: The mean you want to reach, used to work out the total needed and so a missing value.'
+    avoid: '- What is the mean of 8, 12, 5, 10 and 15?
+
+      - What is the median of 14, 3, 9, 20, 6, 11?
+
+      - Which value is a mode of 4, 7, 7, 9, 4, 2, 7, 4?
+
+      - A shop''s daily sales (in dollars) were 240, 180, 310, 275 and 205. What is the range?
+
+      - A table shows scores 1 (frequency 2), 2 (frequency 3), 3 (frequency 5). What is the mean score?
+
+      - Four test scores are 70, 82, 76 and 88. What score on a fifth test gives a mean of 80?'
+    count: '5'
+- id: obj-4-1
+  inputs:
+    course: CLEP College Mathematics
+    objective: '4.1 Find percents of amounts and convert between percents, decimals and fractions (core).
+      Domain: Financial Mathematics. Find a percent of a number, find what percent one number is of another,
+      and find the whole when a part and percent are given. Expect both direct calculations and word problems
+      where you must decide which of these three questions is being asked.'
+    concepts:
+    - '- open-openstax-prealgebra-1e-6-1: Understand Percent - Use the definition of percent; Convert
+      percents to fractions and decimals; Convert decimals and fractions to percents. Includes:  (Also
+      taught in Prealgebra (open textbook); keep it consistent and teach it fully here.)'
+    - '- math-percent-of-amount: Finding a percent of an amount - Find a percent of a number by converting
+      to a decimal and multiplying. Includes: Convert the percent, then multiply by the whole. Examples:
+      15% of 80. (Needs first: open-openstax-prealgebra-1e-6-1.)'
+    - '- math-what-percent: Finding what percent one number is of another - Divide the part by the whole
+      and write the result as a percent. Includes: Find the percent that a part is of a whole, for example
+      12 is what percent of 48. (Needs first: math-percent-of-amount.)'
+    - '- math-whole-from-percent: Finding the whole from a part and percent - Divide the part by the percent
+      (as a decimal) to find the whole. Includes: Solve part = percent x whole for the whole, for example
+      30 is 20% of what number. (Needs first: math-percent-of-amount, alg-linear-equations.)'
+    - '- math-identify-percent-question: Deciding which percent question is asked - Decide whether a problem
+      asks for the part, the percent, or the whole. Includes: Identify the known and unknown quantities
+      in word problems and choose the matching method. (Needs first: math-what-percent, math-whole-from-percent.)'
+    lesson: 'Key idea: Every percent problem is $\text{part} = \text{percent} \times \text{whole}$ with
+      one piece missing. Work out which piece is missing, then multiply or divide to find it.
+
+
+      Summary:
+
+      - Percent means out of 100; move the decimal point 2 places to change between percent and decimal.
+
+      - Percent of an amount: decimal × whole.
+
+      - What percent: part ÷ whole, then convert to a percent.
+
+      - Whole: part ÷ percent (as a decimal).
+
+      - In word problems, identify the part, percent and whole first.
+
+
+      Terms:
+
+      - percent: A percent is a number out of 100, written with the symbol %.
+
+      - percent of an amount: The part you get by changing the percent to a decimal and multiplying by
+      the whole.
+
+      - part: The piece of the whole that the percent describes.
+
+      - whole: The full amount, which is 100% and the number that follows ''of''.
+
+      - percent equation: The relationship part = percent × whole, with the percent written as a decimal.'
+    avoid: '- What is $6\%$ written as a decimal?
+
+      - What is $35\%$ of $60$?
+
+      - A student answered $18$ of $24$ questions correctly. What percent is that?
+
+      - $45$ is $30\%$ of what number?
+
+      - A store has $\$40$ in sales tax collected, which is $8\%$ of its sales. What were the total sales?'
+    count: '6'
+- id: obj-5-1
+  inputs:
+    course: CLEP College Mathematics
+    objective: '5.1 Find unknown angles and slopes using parallel and perpendicular lines (core). Domain:
+      Geometry. Use the angles formed when a line crosses two parallel lines (equal and supplementary
+      pairs), and the right angles formed by perpendicular lines, to find missing angle measures. Also
+      decide whether lines are parallel or perpendicular from given angles, both in simple diagrams and
+      in unfamiliar figures or real layouts such as streets and frames. Also use slopes: parallel lines
+      have equal slopes, and perpendicular lines have slopes whose product is -1.'
+    concepts:
+    - '- math-complementary-supplementary-angles: Complementary and supplementary angles - Complementary
+      angles add to 90 degrees and supplementary angles add to 180 degrees. Includes: Find a missing angle
+      on a straight line or in a right angle, and use vertical angles. (Needs first: none.)'
+    - '- math-perpendicular-angles: Perpendicular lines and right angles - Perpendicular lines meet at
+      90 degrees, making four right angles. Includes: Use right angles to find other angles in a figure,
+      and tell when lines are perpendicular from angles. (Needs first: math-complementary-supplementary-angles.)'
+    - '- math-transversal-angle-pairs: Angles formed by a transversal - A line crossing two parallel lines
+      makes equal angle pairs and supplementary pairs. Includes: Use corresponding, alternate interior
+      and alternate exterior angles (equal) and same-side interior angles (supplementary). (Needs first:
+      math-complementary-supplementary-angles.)'
+    - '- math-parallel-from-angles: Deciding parallel lines from angles - Two lines are parallel if a
+      transversal makes equal corresponding or alternate angles. Includes: Check angle pairs in diagrams
+      and real layouts such as streets and frames. (Needs first: math-transversal-angle-pairs.)'
+    - '- math-slopes-parallel-perpendicular: Slopes of parallel and perpendicular lines - Parallel lines
+      have equal slopes; perpendicular lines have slopes whose product is -1. Includes: Compare slopes
+      to decide how two lines relate, and find the slope of a line parallel or perpendicular to a given
+      one. (Needs first: alg-line-through-two-points.)'
+    lesson: 'Key idea: Angles on a line total $180^\circ$, in a right angle total $90^\circ$, and a transversal
+      across parallel lines makes equal pairs or supplementary pairs. Parallel lines share a slope, and
+      perpendicular slopes multiply to $-1$.
+
+
+      Summary:
+
+      - Complementary: $90^\circ$. Supplementary: $180^\circ$. Vertical angles are equal.
+
+      - Perpendicular lines make four $90^\circ$ angles.
+
+      - With parallel lines: corresponding and alternate angles are equal; same-side interior angles add
+      to $180^\circ$.
+
+      - Equal corresponding or alternate angles show the lines are parallel.
+
+      - Parallel slopes are equal; perpendicular slopes are negative reciprocals.
+
+
+      Terms:
+
+      - complementary angles: Two angles whose measures add to $90^\circ$.
+
+      - supplementary angles: Two angles whose measures add to $180^\circ$.
+
+      - vertical angles: The equal angles that sit opposite each other when two lines cross.
+
+      - perpendicular lines: Lines that cross at a $90^\circ$ angle.
+
+      - transversal: A line that crosses two or more other lines.
+
+      - corresponding angles: Angles in the same position at each crossing of a transversal; equal when
+      the lines are parallel.
+
+      - alternate interior angles: Angles between the two lines on opposite sides of the transversal;
+      equal when the lines are parallel.
+
+      - same-side interior angles: Angles between the two lines on the same side of the transversal; they
+      add to $180^\circ$ when the lines are parallel.
+
+      - parallel lines: Lines in the same plane that never meet and point in the same direction.
+
+      - slope: How steep a line is: rise divided by run, $m=\frac{y_2-y_1}{x_2-x_1}$.
+
+      - negative reciprocal: The number you get by flipping a fraction and changing its sign, such as
+      $\frac{2}{3}$ and $-\frac{3}{2}$.'
+    avoid: '- Two angles lie side by side on a straight line. One is $118^\circ$. What is the other?
+
+      - A right angle is split into two parts. One part is $(3x)^\circ$ and the other is $36^\circ$. What
+      is $x$?
+
+      - Parallel lines are cut by a transversal. One interior angle is $110^\circ$. What is the same-side
+      interior angle on the other line?
+
+      - A transversal crosses two lines. Alternate interior angles are $(4x+5)^\circ$ and $65^\circ$.
+      For what $x$ are the lines parallel?
+
+      - A line has slope $\frac{2}{5}$. What is the slope of a line perpendicular to it?
+
+      - Line $A$ is $y=3x+1$. Line $B$ passes through $(0,4)$ and $(3,3)$. How are the lines related?'
+    count: '5'
+- id: obj-5-3
+  inputs:
+    course: CLEP College Mathematics
+    objective: '5.3 Use the Pythagorean theorem to find missing sides of right triangles (core). Domain:
+      Geometry. Find a missing side of a right triangle with a² + b² = c², using the calculator for square
+      roots, and tell whether three lengths form a right triangle. Use it in unfamiliar settings such
+      as ladders, diagonals of rectangles, distances, or heights needed for an area.'
+    concepts:
+    - '- math-pythagorean-theorem: Pythagorean theorem - In a right triangle, a^2 + b^2 = c^2, where c
+      is the hypotenuse. Includes: Find a missing leg or hypotenuse, using the calculator''s square root
+      key. (Needs first: alg-exponent-rules, alg-linear-equations.)'
+    - '- math-right-triangle-test: Testing for a right triangle - Three lengths form a right triangle
+      if a^2 + b^2 = c^2 for the longest side c. Includes: Check whether the sums of squares match. (Needs
+      first: math-pythagorean-theorem.)'
+    - '- math-pythagorean-applications: Pythagorean theorem in real settings - Use the theorem for ladders,
+      rectangle diagonals, distances and heights. Includes: Spot the hidden right triangle in a situation,
+      then find the side, sometimes needed for an area. (Needs first: math-pythagorean-theorem, math-area-triangle.)'
+    lesson: 'Key idea: In a right triangle, $a^2+b^2=c^2$ with $c$ the longest side. Add squares to find
+      the hypotenuse, subtract to find a leg, and always finish with the square root.
+
+
+      Summary:
+
+      - The theorem: $a^2+b^2=c^2$, where $c$ is the hypotenuse.
+
+      - Hypotenuse: add the squares, then take the square root.
+
+      - Leg: subtract the squares, then take the square root.
+
+      - Test three lengths by comparing the two smaller squares added with the largest squared.
+
+      - Draw ladders, diagonals and distances as right triangles.
+
+      - Use a found height in $A=\frac12bh$ when an area is asked.
+
+
+      Terms:
+
+      - Right triangle: A triangle with one square corner, an angle of 90 degrees.
+
+      - Hypotenuse: The longest side of a right triangle, directly across from the right angle.
+
+      - Leg: One of the two shorter sides that meet at the right angle.
+
+      - Pythagorean theorem: In a right triangle, the squares of the legs add up to the square of the
+      hypotenuse: $a^2+b^2=c^2$.
+
+      - Right triangle test: Three lengths make a right triangle only if the two smaller ones squared
+      and added equal the longest one squared.
+
+      - Hidden right triangle: A right triangle you must see inside a picture or story, such as a ladder
+      against a wall or half of a rectangle cut by its diagonal.'
+    avoid: '- A right triangle has legs 9 and 12. What is the hypotenuse?
+
+      - The hypotenuse of a right triangle is 17 and one leg is 8. What is the other leg?
+
+      - Which set of lengths forms a right triangle?
+
+      - A rectangle is 20 m long and 15 m wide. How long is its diagonal?
+
+      - A triangle has base 16 cm and two equal sides of 10 cm. What is its area?'
+    count: '6'
+- id: obj-5-6
+  inputs:
+    course: CLEP College Mathematics
+    objective: '5.6 Find central angles, inscribed angles and their arcs (core). Domain: Geometry. Use
+      the facts that a central angle equals its arc and an inscribed angle is half its intercepted arc
+      to find missing angle and arc measures. Handle both direct diagram questions and less familiar figures,
+      such as an inscribed angle that stands on a diameter.'
+    concepts:
+    - '- math-central-angle-arc: Central angles and arcs - A central angle has the same degree measure
+      as the arc it cuts off. Includes: Find missing angle and arc measures; a full circle is 360 degrees.
+      (Needs first: math-complementary-supplementary-angles.)'
+    - '- math-inscribed-angle: Inscribed angles - An inscribed angle is half of its intercepted arc. Includes:
+      Find an angle from its arc, or the arc from the angle, in diagrams. (Needs first: math-central-angle-arc.)'
+    - '- math-inscribed-angle-diameter: Inscribed angle on a diameter - An inscribed angle that stands
+      on a diameter is a right angle. Includes: Use the 180-degree arc to see the 90-degree angle, and
+      apply it to less familiar figures. (Needs first: math-inscribed-angle.)'
+    lesson: 'Key idea: A central angle equals its arc, and an inscribed angle is half its arc. An angle
+      that stands on a diameter sees a $180^\circ$ arc, so it is $90^\circ$.
+
+
+      Summary:
+
+      - A central angle has its point at the center and equals its arc.
+
+      - A full circle is $360^\circ$; a half circle is $180^\circ$.
+
+      - An inscribed angle has its point on the circle and is half its intercepted arc.
+
+      - An arc is twice its inscribed angle.
+
+      - An inscribed angle on a diameter is $90^\circ$.
+
+      - Use triangle angle sums ($180^\circ$) with these facts in unfamiliar figures.
+
+
+      Terms:
+
+      - arc: A piece of the circle''s edge between two points on the circle.
+
+      - central angle: An angle whose point (vertex) is at the center of the circle and whose sides reach
+      the circle.
+
+      - inscribed angle: An angle whose point (vertex) is on the circle and whose sides are two chords
+      of the circle.
+
+      - intercepted arc: The arc that lies inside an angle, between the points where the angle''s sides
+      meet the circle.
+
+      - diameter: A chord through the center of the circle; it cuts the circle into two arcs of 180 degrees.'
+    avoid: '- Two radii of a circle form a central angle of $85^\circ$. What is the measure of the arc
+      it cuts off, in degrees?
+
+      - An inscribed angle intercepts an arc of $140^\circ$. What is the angle, in degrees?
+
+      - An inscribed angle measures $32^\circ$. What is the measure of its intercepted arc, in degrees?
+
+      - Triangle $ABC$ is inscribed in a circle and $AC$ is a diameter. Angle $A=25^\circ$. What is angle
+      $C$, in degrees?
+
+      - Points $P$ and $Q$ are ends of a diameter. $R$ is on the circle with arc $PR=50^\circ$ (not containing
+      $Q$). What is angle $PQR$, in degrees?'
+    count: '6'
+- id: obj-6-2
+  inputs:
+    course: CLEP College Mathematics
+    objective: '6.2 Work with conditional statements and their converse, inverse and contrapositive (core).
+      Domain: Logic and Sets. Name the hypothesis and conclusion of an if-then statement, write its converse,
+      inverse and contrapositive, and tell which ones are logically equivalent to the original. Learners
+      should also find a counterexample that shows a conditional statement is false.'
+    concepts:
+    - '- math-conditional-statement: If-then statements - A conditional ''if p then q'' has a hypothesis
+      p and a conclusion q, and is false only when p is true and q is false. Includes: Name the parts
+      and decide the truth value of a conditional. (Needs first: math-logical-statement.)'
+    - '- math-converse-inverse-contrapositive: Converse, inverse and contrapositive - Three related if-then
+      statements; only the contrapositive is equivalent to the original. Includes: Write each form, and
+      tell which are equivalent to the original: the converse and inverse are equivalent to each other.
+      (Needs first: math-conditional-statement, math-negation.)'
+    - '- math-counterexample: Counterexamples - A case where the hypothesis is true and the conclusion
+      is false shows a conditional is false. Includes: Find a counterexample to an if-then or an ''all''
+      statement. (Needs first: math-conditional-statement, math-negate-quantified-statements.)'
+    lesson: 'Key idea: A conditional is false only when $p$ is true and $q$ is false, and one such case
+      is a counterexample. Only the contrapositive always has the same truth value as the original.
+
+
+      Summary:
+
+      - ''If $p$, then $q$'': $p$ is the hypothesis, $q$ the conclusion.
+
+      - It is false only for $p$ true, $q$ false.
+
+      - Converse: if $q$, then $p$. Inverse: if $\neg p$, then $\neg q$. Contrapositive: if $\neg q$,
+      then $\neg p$.
+
+      - The contrapositive is equivalent to the original; converse and inverse are equivalent to each
+      other.
+
+      - One counterexample proves a conditional or ''all'' statement false.
+
+
+      Terms:
+
+      - conditional statement: An if-then statement ''if p, then q'' that is false only when p is true
+      and q is false.
+
+      - hypothesis: The ''if'' part of a conditional, called p.
+
+      - conclusion: The ''then'' part of a conditional, called q.
+
+      - converse: The statement made by swapping the hypothesis and conclusion: if q, then p.
+
+      - inverse: The statement made by negating both parts: if not p, then not q.
+
+      - contrapositive: The statement made by swapping and negating both parts: if not q, then not p;
+      it is equivalent to the original.
+
+      - counterexample: A single case where the hypothesis is true and the conclusion is false, proving
+      the statement false.'
+    avoid: '- In ''If a number ends in 0, then it is divisible by 5,'' what is the conclusion?
+
+      - Which conditional is false?
+
+      - What is the contrapositive of ''If it is a cat, then it is a mammal''?
+
+      - The original statement is true. Which statement must also be true?
+
+      - Which number is a counterexample to ''If a number is a multiple of 3, then it is odd''?
+
+      - Which example shows ''All birds can fly'' is false?'
+    count: '5'
+- id: obj-6-4
+  inputs:
+    course: CLEP College Mathematics
+    objective: '6.4 Describe how sets relate using subsets, equal sets, disjoint sets and Venn diagrams
+      (core). Domain: Logic and Sets. List and describe sets, decide whether one set is a subset of another,
+      whether two sets are equal, or whether they are disjoint, and show these relationships in a Venn
+      diagram. The exam expects learners to read relationships from a diagram and to draw the right diagram
+      from a description.'
+    concepts:
+    - '- math-set-notation: Sets and set notation - A set is a collection of items, written in braces
+      by listing or by describing them. Includes: Use roster and description forms, element symbols, and
+      the empty set. (Needs first: none.)'
+    - '- math-subset-equal-sets: Subsets and equal sets - A is a subset of B if every element of A is
+      in B; sets are equal if they have exactly the same elements. Includes: Decide these relationships
+      and list the subsets of a small set. (Needs first: math-set-notation.)'
+    - '- math-disjoint-sets: Disjoint sets - Sets with no elements in common. Includes: Decide whether
+      two listed or described sets are disjoint. (Needs first: math-set-notation.)'
+    - '- math-venn-diagram-basics: Venn diagrams - A diagram of overlapping circles in a rectangle showing
+      how sets relate. Includes: Draw nested, overlapping and separate circles for subset, overlap and
+      disjoint cases, and read relationships from them. (Needs first: math-subset-equal-sets, math-disjoint-sets.)'
+    lesson: 'Key idea: Subset means every element of A is in B; disjoint means no element is shared. Venn
+      circles show these: inside, crossing, or apart.
+
+
+      Summary:
+
+      - A set is written in braces by listing or describing; $\in$ marks elements.
+
+      - The empty set has no elements.
+
+      - $A\subseteq B$ if all of A is in B; equal sets have the same elements.
+
+      - A set with $n$ elements has $2^n$ subsets.
+
+      - Disjoint sets share nothing.
+
+      - Venn diagrams: nested for subset, crossing for overlap, apart for disjoint.
+
+
+      Terms:
+
+      - Set: A collection of items, called elements, written inside braces.
+
+      - Element: An item that belongs to a set, shown with the symbol $\in$.
+
+      - Empty set: The set with no elements, written $\{\}$ or $\varnothing$.
+
+      - Subset: Set A is a subset of B, written $A \subseteq B$, if every element of A is also in B.
+
+      - Equal sets: Sets that have exactly the same elements, in any order.
+
+      - Disjoint sets: Sets that have no elements in common.
+
+      - Venn diagram: A picture of circles inside a rectangle that shows how sets relate.'
+    avoid: '- Let $A=\{2,4,6,8\}$. Which statement is true?
+
+      - How many subsets does $\{x,y,z,w\}$ have?
+
+      - Let $A=\{1,2,3\}$ and $B=\{3,2,1,1\}$. Which describes A and B?
+
+      - Which pair of sets is disjoint?
+
+      - All nurses are healthcare workers. Which Venn diagram shows this?'
+    count: '6'
+- id: obj-6-5
+  inputs:
+    course: CLEP College Mathematics
+    objective: '6.5 Find the union, intersection and complement of sets (core). Domain: Logic and Sets.
+      Combine sets using union, intersection and complement, including several operations together, and
+      shade or read the matching region of a Venn diagram. Learners should handle both listed sets and
+      sets described in words.'
+    concepts:
+    - '- math-set-union-intersection: Union and intersection - A union B has the elements in either set;
+      A intersect B has the elements in both. Includes: Find them for listed sets and for sets described
+      in words. (Needs first: math-set-notation.)'
+    - '- math-set-complement: Complement of a set - The complement of A is everything in the universal
+      set that is not in A. Includes: Find complements for listed sets and sets described in words. (Needs
+      first: math-set-notation.)'
+    - '- math-combined-set-operations: Combining several set operations - Work out expressions mixing
+      union, intersection and complement, such as (A union B)''. Includes: Evaluate step by step, using
+      parentheses first. (Needs first: math-set-union-intersection, math-set-complement.)'
+    - '- math-venn-region-shading: Shading and reading Venn regions - Shade or read the region of a Venn
+      diagram that matches a set expression. Includes: Match regions with unions, intersections and complements
+      in two- and three-circle diagrams. (Needs first: math-venn-diagram-basics, math-combined-set-operations.)'
+    lesson: 'Key idea: Union means "or" (everything combined), intersection means "and" (only the shared
+      part), and complement means "not in the set" within $U$. Do parentheses first, then the complement,
+      and build Venn shading one piece at a time.
+
+
+      Summary:
+
+      - $A \cup B$ holds elements in A or B or both; list each once.
+
+      - $A \cap B$ holds elements in both.
+
+      - $A''$ is everything in $U$ not in A.
+
+      - In combined expressions, work parentheses first and write each step.
+
+      - In Venn diagrams, shade each part, then combine: union adds shading, intersection keeps overlap
+      of shadings.
+
+      - Sets in words follow the same rules: or, and, not.
+
+
+      Terms:
+
+      - Union: The union $A \cup B$ is the set of elements that are in A, in B, or in both.
+
+      - Intersection: The intersection $A \cap B$ is the set of elements that are in both A and B.
+
+      - Universal set: The universal set $U$ is the set of all elements being considered in a problem.
+
+      - Complement: The complement $A''$ is the set of elements in $U$ that are not in A.
+
+      - Venn region: A part of a Venn diagram, such as the overlap of two circles, that stands for a set
+      expression.'
+    avoid: '- Let $A=\{2,4,6,8\}$ and $B=\{4,8,12\}$. What is $A \cap B$?
+
+      - Let $U=\{1,2,3,4,5,6,7,8,9\}$ and $A=\{1,3,5,7,9\}$. What is $A''$?
+
+      - Let $U=\{1,2,3,4,5,6\}$, $A=\{1,2,3\}$, $B=\{3,4\}$. What is $(A \cup B)''$?
+
+      - Of 50 students, 20 take French (F) and 15 take Spanish (S), with 5 taking both. How many students
+      are in $(F \cup S)''$?
+
+      - In a two-circle Venn diagram of A and B, which region is $A'' \cap B$?
+
+      - In a three-circle Venn diagram, which region is $A \cap (B \cup C)$?'
+    count: '5'
+- id: obj-7-3
+  inputs:
+    course: CLEP College Mathematics
+    objective: '7.3 Find factors and test divisibility, and tell odd from even (core). Domain: Numbers.
+      List the factors and multiples of a whole number, use divisibility rules, and reason about odd and
+      even results of sums and products. The exam includes both quick checks and problems that ask you
+      to reason about any integer.'
+    concepts:
+    - '- math-factors-multiples: Factors and multiples - Factors divide a number evenly; multiples are
+      the products of a number with whole numbers. Includes: List factors and multiples of a whole number.
+      (Needs first: none.)'
+    - '- math-divisibility-rules: Divisibility rules - Quick tests for divisibility by 2, 3, 4, 5, 6,
+      8, 9 and 10. Includes: Use digit rules to check divisibility without dividing. (Needs first: math-factors-multiples.)'
+    - '- math-odd-even-reasoning: Odd and even reasoning - Reason about whether sums and products of integers
+      are odd or even. Includes: For example even plus odd is odd, and any product with an even factor
+      is even. Apply to any integer. (Needs first: math-factors-multiples.)'
+    lesson: 'Key idea: Factors divide a number evenly, and digit rules let you test this quickly. For
+      odd and even, one even factor makes a product even, and two numbers of the same type add to an even
+      number.
+
+
+      Summary:
+
+      - Factors divide evenly; multiples are the number times 1, 2, 3, ...
+
+      - Find factors in pairs, starting with 1 and the number.
+
+      - 3 and 9 use the digit sum; 4 uses the last two digits; 8 the last three.
+
+      - 6 needs both 2 and 3.
+
+      - Even + even and odd + odd are even; even + odd is odd.
+
+      - A product is even if any factor is even.
+
+
+      Terms:
+
+      - Factor: A whole number that divides another number with no remainder.
+
+      - Multiple: The result of multiplying a number by a whole number such as 1, 2, 3, and so on.
+
+      - Divisible: A number is divisible by another if dividing leaves no remainder.
+
+      - Digit sum: The total you get by adding all the digits of a number.
+
+      - Even number: An integer that is a multiple of 2, such as -4, 0 or 10.
+
+      - Odd number: An integer that leaves remainder 1 when divided by 2, such as -3, 1 or 7.'
+    avoid: '- How many factors does 20 have?
+
+      - Which number is divisible by 9?
+
+      - The number 7,3_6 has a missing middle digit. Which digit makes it divisible by 3?
+
+      - If $a$ is odd and $b$ is even, which expression is always odd?'
+    count: '7'
+- id: obj-7-5
+  inputs:
+    course: CLEP College Mathematics
+    objective: '7.5 Find and use the absolute value of a number (recommended). Domain: Numbers. Find the
+      absolute value of a number or expression, and read it as the distance from zero or between two numbers
+      on a number line. Use it in simple real situations such as differences in temperature or elevation.'
+    concepts:
+    - '- alg-absolute-value-definition: Piecewise Definition of Absolute Value - Algebraic definition
+      |x| = x for x >= 0 and |x| = -x for x < 0. Includes: Geometrically represents distance from zero
+      on the real number line, which is always non-negative. (Also taught in CLEP College Algebra; keep
+      it consistent and teach it fully here.)'
+    - '- alg-distance-real-line: Distance on the Real Number Line - The distance between any two points
+      a and b on the real line is given by d(a, b) = |a - b| = |b - a|. Includes: Allows geometric inequalities
+      and intervals to be represented compactly using absolute value notation. (Also taught in CLEP College
+      Algebra; keep it consistent and teach it fully here.)'
+    - '- math-absolute-value-real-situations: Absolute value in real situations - Use absolute value for
+      differences such as temperature or elevation. Includes: Find |a - b| as a distance between two readings,
+      and interpret it with units. (Needs first: alg-distance-real-line.)'
+    lesson: 'Key idea: Absolute value is distance from zero, so it is never negative: keep non-negative
+      numbers, flip negative ones. The distance between any two numbers is $|a-b|$, and in real situations
+      give it with units.
+
+
+      Summary:
+
+      - $|x|=x$ if $x\ge0$ and $|x|=-x$ if $x<0$.
+
+      - Work out the expression inside the bars first.
+
+      - $|x|$ is the distance from $0$ and is never negative.
+
+      - Distance between $a$ and $b$ is $|a-b|=|b-a|$.
+
+      - $|x-c|<r$ means $x$ is within $r$ of $c$.
+
+      - For temperatures and elevations, subtract, take absolute value, and add units.
+
+
+      Terms:
+
+      - absolute value: The absolute value of a number is its distance from zero on the number line, written
+      $|x|$, and it is never negative.
+
+      - piecewise definition: A rule that uses one formula for some inputs and a different formula for
+      others, like $|x|=x$ when $x\ge 0$ and $|x|=-x$ when $x<0$.
+
+      - distance between two points: The distance between $a$ and $b$ on the number line is $|a-b|$, which
+      equals $|b-a|$.
+
+      - difference of readings: The size of the gap between two measurements, found as $|a-b|$ and given
+      with units.'
+    avoid: '- What is the value of $|4-11|$?
+
+      - What is the value of $-|-9|+|2|$?
+
+      - What is the distance between $-6$ and $5$ on the number line?
+
+      - A submarine is at $-85$ meters and a boat is at $+3$ meters relative to sea level. How far apart
+      are they vertically?
+
+      - On Monday the low was $-4^\circ$F and on Tuesday the low was $-15^\circ$F. By how many degrees
+      did the low differ?'
+    count: '6'
+- id: obj-7-6
+  inputs:
+    course: CLEP College Mathematics
+    objective: '7.6 Write and compute with numbers in scientific notation (core). Domain: Numbers. Change
+      numbers between standard form and scientific notation, and multiply, divide and compare them, with
+      or without the built-in TI-30XS calculator. Apply this to very large or very small real-world quantities.'
+    concepts:
+    - '- alg-scientific-notation: Scientific Notation - Expression of numbers in the form a * 10^n where
+      1 <= |a| < 10 and n is an integer. Includes: Facilitates calculation with extremely large or small
+      quantities through exponent addition and subtraction. (Also taught in CLEP College Algebra; keep
+      it consistent and teach it fully here.)'
+    - '- math-sci-notation-multiply-divide: Multiplying and dividing in scientific notation - Multiply
+      the coefficients and add exponents, or divide coefficients and subtract exponents, then fix the
+      form. Includes: Adjust the result so the coefficient is between 1 and 10. Includes doing these calculations
+      on the built-in TI-30XS calculator and reading its scientific notation display. (Needs first: alg-scientific-notation,
+      alg-exponent-rules.)'
+    - '- math-sci-notation-compare: Comparing numbers in scientific notation - Compare exponents first,
+      then coefficients. Includes: Order very large or very small real-world quantities. (Needs first:
+      alg-scientific-notation.)'
+    lesson: 'Key idea: Scientific notation is $a\times10^n$ with $1\le a<10$. Multiply or divide the coefficients,
+      add or subtract the exponents, then fix the form. To compare, look at exponents first and coefficients
+      second.
+
+
+      Summary:
+
+      - Write numbers as $a\times10^n$ with $1\le|a|<10$.
+
+      - Big numbers have positive $n$; small numbers between 0 and 1 have negative $n$.
+
+      - Multiply: multiply coefficients, add exponents.
+
+      - Divide: divide coefficients, subtract exponents.
+
+      - Always fix the coefficient afterward.
+
+      - On the TI-30XS use the $\times10^n$ key; read $E$ as "times 10 to the".
+
+      - Compare exponents first, then coefficients.
+
+
+      Terms:
+
+      - Scientific notation: A way to write a number as $a \times 10^n$ with $1 \le |a| < 10$ and $n$
+      an integer.
+
+      - Coefficient: The number $a$ in front of the power of 10; it must be at least 1 and less than 10.
+
+      - Exponent: The power $n$ of 10, which tells how many places the decimal point moves.
+
+      - Adjusting the form: Moving the decimal point in the coefficient and changing the exponent to match,
+      so the coefficient is back between 1 and 10.
+
+      - $\times10^n$ key: The TI-30XS key that enters "times 10 to a power" in one step.
+
+      - Order of magnitude: The size of a number as shown by its power of 10, used to compare numbers
+      quickly.'
+    avoid: '- Which is $0.000075$ written in scientific notation?
+
+      - What is $(5\times10^4)(8\times10^6)$ in scientific notation?
+
+      - What is $\dfrac{9\times10^{3}}{3\times10^{-2}}$?
+
+      - Which number is the largest?'
+    count: '7'
+- id: obj-7-7
+  inputs:
+    course: CLEP College Mathematics
+    objective: '7.7 Convert units and report measurements with sensible precision (core). Domain: Numbers.
+      Convert between units in the same system and between systems, including rates and squared or cubed
+      units, using conversion factors. Round results to a precision that fits the measurement, and solve
+      measurement word problems with the built-in calculator when helpful.'
+    concepts:
+    - '- math-unit-conversion-factors: Converting units with conversion factors - Multiply by fractions
+      equal to 1 so the unwanted unit cancels. Includes: Convert within a system, such as feet to inches.
+      (Needs first: open-openstax-prealgebra-1e-6-5.)'
+    - '- math-convert-between-systems: Converting between measurement systems - Convert between metric
+      and US customary units with conversion factors. Includes: For example miles to kilometers or pounds
+      to kilograms. (Needs first: math-unit-conversion-factors.)'
+    - '- math-rate-conversion: Converting rates - Convert both units in a rate, such as miles per hour
+      to feet per second. Includes: Chain several conversion factors. (Needs first: math-unit-conversion-factors.)'
+    - '- math-area-volume-unit-conversion: Converting squared and cubed units - Square or cube the conversion
+      factor when converting area or volume. Includes: For example 1 yd^2 = 9 ft^2. (Needs first: math-unit-conversion-factors.)'
+    - '- math-measurement-precision-rounding: Sensible precision in measurements - Round results to a
+      precision that matches the given measurements. Includes: Do not report more digits than the data
+      supports. Round only at the end. (Needs first: none.)'
+    lesson: 'Key idea: Multiply by fractions equal to 1 so the unwanted unit cancels, and square or cube
+      the factor for area or volume. Round only at the end, to match the data.
+
+
+      Summary:
+
+      - A conversion factor is a fraction equal to 1.
+
+      - Cancel the old unit, keep the new one.
+
+      - Use known factors to cross between metric and US units.
+
+      - For rates, chain factors for each unit.
+
+      - Square the factor for area, cube it for volume.
+
+      - Round only at the end, to a sensible precision.
+
+
+      Terms:
+
+      - conversion factor: A fraction equal to 1 that relates two units, such as $\frac{12\text{ in}}{1\text{
+      ft}}$.
+
+      - unit cancelling: Multiplying so that the same unit appears on top and bottom and removes itself.
+
+      - metric system: Measurement units based on tens, such as meters, grams and liters.
+
+      - US customary system: The units used in the US, such as feet, pounds and gallons.
+
+      - rate: A comparison of two different units, such as miles per hour.
+
+      - square unit: A unit that measures area, such as square feet ($\text{ft}^2$).
+
+      - cubic unit: A unit that measures volume, such as cubic feet ($\text{ft}^3$).
+
+      - precision: How finely a measurement is given, shown by its last digit or decimal place.
+
+      - significant digits: The meaningful digits of a measurement, which limit how many digits an answer
+      should show.'
+    avoid: '- How many inches are in 5.5 ft?
+
+      - Using 1 in = 2.54 cm, how many centimeters are in 10 in?
+
+      - A car goes 30 m/s. How many meters per minute is that?
+
+      - A patio is 50 $\text{ft}^2$. What is its area in $\text{yd}^2$? (1 yd = 3 ft)
+
+      - A wall is 3.4 m long. Using 1 m = 3.281 ft, which answer has sensible precision?'
+    count: '6'

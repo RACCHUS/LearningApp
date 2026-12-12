@@ -1,0 +1,179 @@
+{
+  "item": "obj-4-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-1",
+        "prompt": "Which fraction is equal to $0.35$ written as a percent, $35\\%$, in simplest form?",
+        "options": [
+          "$\\frac{7}{20}$",
+          "$\\frac{35}{10}$",
+          "$\\frac{3}{5}$",
+          "$\\frac{7}{10}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Percent means out of 100, so $35\\% = \\frac{35}{100}$. Divide top and bottom by 5 to get $\\frac{7}{20}$. The option $\\frac{35}{10}$ comes from dividing by 10 instead of 100.",
+        "misconceptions": [
+          "",
+          "Divided by 10 instead of 100.",
+          "Used 35 as 3 tenths and 5 as a fraction part, mixing the digits."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-1",
+        "prompt": "A recipe uses $\\frac{3}{8}$ of a bag of flour. What percent of the bag is that?",
+        "options": [
+          "$37.5\\%$",
+          "$3.75\\%$",
+          "$62.5\\%$",
+          "$38\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide: $3 \\div 8 = 0.375$. Move the decimal point 2 places right to get $37.5\\%$. Moving it only 1 place gives $3.75\\%$, which is too small.",
+        "misconceptions": [
+          "Moved the decimal only 1 place.",
+          "Used the part left over, $\\frac{5}{8}$, instead of $\\frac{3}{8}$.",
+          "Rounded 37.5 and also mixed up the digits, not an exact value."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(3,8)*100",
+          "options": [
+            "Rational(75,2)",
+            "Rational(15,4)",
+            "Rational(125,2)",
+            "38"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-percent-of-amount",
+        "prompt": "A jacket costs $\\$85$. It is on sale for $20\\%$ off. How many dollars do you save?",
+        "options": [
+          "$\\$17$",
+          "$\\$68$",
+          "$\\$4.25$",
+          "$\\$170$"
+        ],
+        "correct_index": 0,
+        "explanation": "The savings is $20\\%$ of $85$. Multiply $0.20 \\times 85 = 17$. The value $\\$68$ is the sale price, not the savings.",
+        "misconceptions": [
+          "",
+          "Found the sale price, not the amount saved.",
+          "Divided by 20 instead of multiplying by 0.20."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(20,100)*85",
+          "options": [
+            "17",
+            "68",
+            "Rational(17,4)",
+            "170"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-what-percent",
+        "prompt": "A worker earns $\\$1{,}600$ a month and pays $\\$400$ in rent. What percent of the pay goes to rent?",
+        "options": [
+          "$25\\%$",
+          "$4\\%$",
+          "$40\\%$",
+          "$75\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Rent is the part and pay is the whole. Divide $400 \\div 1600 = 0.25$, which is $25\\%$. Dividing the whole by the part gives 4, which is wrong.",
+        "misconceptions": [
+          "",
+          "Divided whole by part and called it 4%.",
+          "Wrote 400 as 40% by dropping zeros."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(400,1600)*100",
+          "options": [
+            "25",
+            "4",
+            "40",
+            "75"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-whole-from-percent",
+        "prompt": "A survey found that $162$ people prefer tea. This is $45\\%$ of all people asked. How many people were asked?",
+        "options": [
+          "$360$",
+          "$72.9$",
+          "$207$",
+          "$3.6$"
+        ],
+        "correct_index": 0,
+        "explanation": "Tea drinkers are the part, and the whole is unknown. Divide the part by the decimal: $162 \\div 0.45 = 360$. Multiplying $162 \\times 0.45$ gives $72.9$, which is a smaller number than the part and cannot be the whole.",
+        "misconceptions": [
+          "",
+          "Multiplied part by percent instead of dividing.",
+          "Added 45 to 162."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "162/Rational(45,100)",
+          "options": [
+            "360",
+            "Rational(729,10)",
+            "207",
+            "Rational(18,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-percent-question",
+        "prompt": "A store had $\\$2{,}500$ in sales. Of this, $\\$300$ was returned. Which question finds the percent of sales returned?",
+        "options": [
+          "$300 \\div 2500$, then write as a percent",
+          "$0.30 \\times 2500$",
+          "$300 \\div 0.25$",
+          "$2500 \\div 300$, then write as a percent"
+        ],
+        "correct_index": 0,
+        "explanation": "The returns are the part and the sales are the whole, and the percent is unknown. So divide part by whole: $300 \\div 2500 = 0.12$, or $12\\%$. Dividing whole by part flips the ratio and gives a number over 8, which is not a percent of the sales.",
+        "misconceptions": [
+          "",
+          "Treated 300 as a percent and multiplied, which finds a part.",
+          "Divided the whole by the part."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank",
+    "items[2]: a misconception is blank",
+    "items[3]: a misconception is blank",
+    "items[4]: a misconception is blank",
+    "items[5]: a misconception is blank",
+    "items[5]: option lengths differ too much (35/10)"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "3d71d5cc1209acda8c7b5e53ea4045b5",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "item": "obj-7-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-real-number-subsets",
+        "prompt": "A worker counts 0 damaged boxes on Monday. Which set of numbers contains 0 but does NOT contain the counting numbers' starting point of 1 only, that is, is the smallest set that includes 0?",
+        "options": [
+          "Whole numbers",
+          "Natural numbers",
+          "Irrational numbers",
+          "Negative integers"
+        ],
+        "correct_index": 0,
+        "explanation": "Whole numbers are the natural numbers 1, 2, 3... together with 0. Natural numbers start at 1, so they leave out 0. Irrational numbers are not fractions, and 0 is the fraction 0/1, so it is not irrational.",
+        "misconceptions": [
+          "Thinking that counting numbers include 0.",
+          "Thinking 0 cannot be written as a fraction, so it is irrational.",
+          "Thinking 0 is a negative number."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "A tile is $\\sqrt{49}$ feet long. Which description of this length is correct?",
+        "options": [
+          "Rational, because $\\sqrt{49}=7$",
+          "Irrational, because it has a square root sign",
+          "Irrational, because 49 is not a fraction",
+          "Rational, but not a real number"
+        ],
+        "correct_index": 0,
+        "explanation": "49 is a perfect square, so $\\sqrt{49}=7$. The number 7 is an integer, and it can be written as $\\frac{7}{1}$, so it is rational. A square root sign alone does not make a number irrational; only roots of non-perfect squares are irrational.",
+        "misconceptions": [
+          "Believing every square root is irrational.",
+          "Confusing the number under the root with the answer.",
+          "Thinking rational numbers are not real numbers."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "A calculator shows $\\frac{5}{11}=0.454545\\ldots$ with the 45 repeating. A student says it is irrational because the decimal goes on forever. What is the best reply?",
+        "options": [
+          "It is rational, because the decimal repeats",
+          "It is irrational, because it never ends",
+          "It is irrational, because 11 is not a perfect square",
+          "It is rational only if it ends"
+        ],
+        "correct_index": 0,
+        "explanation": "A decimal that repeats is rational. Here the number is already written as the fraction $\\frac{5}{11}$ of two integers. Going on forever is not enough to be irrational; the decimal must also never repeat.",
+        "misconceptions": [
+          "Thinking any decimal that never ends is irrational.",
+          "Applying the perfect square rule to a fraction.",
+          "Thinking only ending decimals are rational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which statement about number groups is true?",
+        "options": [
+          "Every integer is a rational number",
+          "Every rational number is an integer",
+          "Every real number is a rational number",
+          "Some irrational numbers are integers"
+        ],
+        "correct_index": 0,
+        "explanation": "Any integer n can be written as $\\frac{n}{1}$, so every integer is rational. The statement 'every rational is an integer' fails for $\\frac{1}{2}$. 'Every real is rational' fails for $\\pi$. No integer is irrational.",
+        "misconceptions": [
+          "Reversing the nesting of integers and rationals.",
+          "Forgetting that irrational numbers are real but not rational.",
+          "Thinking a few integers are irrational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-real-number-subsets",
+        "prompt": "Look at the numbers $-3,\\ 0,\\ \\frac{2}{5},\\ \\sqrt{9},\\ \\sqrt{10}$. How many of them are integers?",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "$-3$ and $0$ are integers. $\\sqrt{9}=3$ is also an integer. $\\frac{2}{5}$ is not an integer, and $\\sqrt{10}$ is irrational. So 3 numbers are integers. The tempting answer 2 forgets that $\\sqrt{9}$ simplifies to 3.",
+        "misconceptions": [
+          "Not simplifying the square root of a perfect square.",
+          "Counting the fraction or leaving out one negative or zero.",
+          "Counting every number except the irrational one."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "A student claims: 'The sum of two irrational numbers is always irrational.' Which pair shows this claim is false?",
+        "options": [
+          "$\\sqrt{2}$ and $-\\sqrt{2}$",
+          "$\\sqrt{2}$ and $\\sqrt{3}$",
+          "$\\pi$ and $\\sqrt{5}$",
+          "$\\sqrt{2}$ and $2\\sqrt{2}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Both $\\sqrt{2}$ and $-\\sqrt{2}$ are irrational, but their sum is 0, which is rational. One such counterexample disproves an 'always' statement. The other pairs give irrational sums, so they do not disprove it.",
+        "misconceptions": [
+          "Choosing a pair that fits the claim instead of breaking it.",
+          "Thinking pi sums must be rational.",
+          "Thinking a multiple of a root becomes rational."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "8ed7d8b60345eb73c32c553af5ce1bdc",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

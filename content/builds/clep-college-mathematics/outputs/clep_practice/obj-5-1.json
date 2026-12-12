@@ -1,0 +1,152 @@
+{
+  "item": "obj-5-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-complementary-supplementary-angles",
+        "prompt": "Two lines cross. One angle is $(2x+10)^\\circ$. The angle opposite it is $64^\\circ$. What is $x$?",
+        "options": [
+          "$27$",
+          "$54$",
+          "$37$",
+          "$13$"
+        ],
+        "correct_index": 0,
+        "explanation": "Opposite angles are vertical angles, so they are equal. Set $2x+10=64$, so $2x=54$ and $x=27$. The tempting answer $54$ forgets to divide by 2.",
+        "misconceptions": [
+          "Stops at $2x=54$ and forgets to divide by 2.",
+          "Treats the angles as supplementary: $2x+10=116$ gives $x=53$, or mixes up the steps and gets $37$.",
+          "Subtracts 64 and 10 wrongly, or uses supplementary angles incorrectly."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(64-10)/2",
+          "options": [
+            "27",
+            "54",
+            "37",
+            "13"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-perpendicular-angles",
+        "prompt": "Two streets meet at a corner. Street A is perpendicular to Street B. A path splits the corner into two angles. One angle is $\\left(5x\\right)^\\circ$ and the other is $\\left(2x+20\\right)^\\circ$. What is $x$?",
+        "options": [
+          "$10$",
+          "$30$",
+          "$15$",
+          "$25$"
+        ],
+        "correct_index": 0,
+        "explanation": "Perpendicular streets make a $90^\\circ$ angle, so the two parts add to $90$. Then $7x+20=90$, so $7x=70$ and $x=10$. Using $180$ instead gives $x\\approx 22.9$, which is a common slip.",
+        "misconceptions": [
+          "Uses $5x = 2x+20$, treating the parts as equal, giving about $6.7$, or other slips.",
+          "Subtracts 20 but divides by the wrong number.",
+          "Uses $180$ instead of $90$ and rounds."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(90-20)/7",
+          "options": [
+            "10",
+            "30",
+            "15",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-transversal-angle-pairs",
+        "prompt": "A transversal crosses two parallel lines. Two same-side interior angles are $(3x+15)^\\circ$ and $(2x+25)^\\circ$. What is the measure of the larger angle?",
+        "options": [
+          "$96^\\circ$",
+          "$84^\\circ$",
+          "$78^\\circ$",
+          "$102^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Same-side interior angles add to $180$. So $5x+40=180$, giving $x=28$. The angles are $99$ and $81$... check: $3(28)+15=99$ and $2(28)+25=81$, so the larger is $99^\\circ$.",
+        "misconceptions": [
+          "",
+          "",
+          ""
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-parallel-from-angles",
+        "prompt": "A window frame has a diagonal bar crossing two side bars. Corresponding angles measure $72^\\circ$ and $78^\\circ$. What can you say about the side bars?",
+        "options": [
+          "They are not parallel.",
+          "They are parallel.",
+          "They are perpendicular.",
+          "They are parallel if the angles add to $150^\\circ$."
+        ],
+        "correct_index": 0,
+        "explanation": "Lines are parallel only if corresponding angles are equal. Here $72^\\circ\\ne78^\\circ$, so the bars are not parallel. Being close in size is not enough.",
+        "misconceptions": [
+          "Thinks nearly equal angles are good enough.",
+          "Confuses unequal angles with a right angle.",
+          "Uses a sum rule that applies to a different angle pair."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "A road on a map has slope $-\\frac{4}{3}$. A new road is built perpendicular to it. What is the new road's slope?",
+        "options": [
+          "$\\frac{3}{4}$",
+          "$-\\frac{3}{4}$",
+          "$\\frac{4}{3}$",
+          "$-\\frac{4}{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Perpendicular slopes are negative reciprocals, so their product is $-1$. Flip $-\\frac{4}{3}$ to get $\\frac{3}{4}$ and change the sign to positive. Check: $-\\frac{4}{3}\\cdot\\frac{3}{4}=-1$.",
+        "misconceptions": [
+          "Flips the fraction but keeps the negative sign.",
+          "Changes the sign but does not flip.",
+          "Gives the parallel slope."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "-1/(-Rational(4,3))",
+          "options": [
+            "Rational(3,4)",
+            "-Rational(3,4)",
+            "Rational(4,3)",
+            "-Rational(4,3)"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[2]: a misconception is blank"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "3223ca3ef974954573988f3e1b1448ca",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

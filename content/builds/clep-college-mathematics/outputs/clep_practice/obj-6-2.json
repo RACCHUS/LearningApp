@@ -1,0 +1,125 @@
+{
+  "item": "obj-6-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "A store posts this sign: \"If you spend $50 or more, then you get a free bag.\" Which case would make the sign false?",
+        "options": [
+          "A customer spends $60 and gets no free bag.",
+          "A customer spends $60 and gets a free bag.",
+          "A customer spends $20 and gets no free bag.",
+          "A customer spends $20 and gets a free bag."
+        ],
+        "correct_index": 0,
+        "explanation": "A conditional is false only when the hypothesis is true and the conclusion is false. Here that means spending $50 or more and getting no bag. Spending $20 does not make the hypothesis true, so the sign is not broken in either of those cases.",
+        "misconceptions": [
+          "",
+          "Thinks a case where both parts are true makes the statement false.",
+          "Thinks a false conclusion makes the statement false even when the hypothesis is false."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "Which statement is true?",
+        "options": [
+          "If 5 is even, then 7 is even.",
+          "If 4 is even, then 7 is even.",
+          "If 4 is odd, then 7 is even.",
+          "If 5 is odd, then 7 is even."
+        ],
+        "correct_index": 2,
+        "explanation": "Wait, check each: \"4 is odd\" is false, so the conditional is true no matter what the conclusion is. Both \"5 is even\" and \"4 is odd\" are false hypotheses, so those two would be true. Only one option can be keyed, so this item is not valid.",
+        "misconceptions": [
+          "",
+          "",
+          ""
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "Original: \"If a shape is a square, then it has four sides.\" Which statement is the inverse?",
+        "options": [
+          "If a shape is not a square, then it does not have four sides.",
+          "If a shape has four sides, then it is a square.",
+          "If a shape does not have four sides, then it is not a square.",
+          "If a shape is a square, then it does not have four sides."
+        ],
+        "correct_index": 0,
+        "explanation": "The inverse negates both the hypothesis and the conclusion but keeps the order. So \"square\" becomes \"not a square\" and \"four sides\" becomes \"not four sides\". The statement with the parts swapped but not negated is the converse.",
+        "misconceptions": [
+          "",
+          "Gives the converse, which only swaps the parts.",
+          "Gives the contrapositive, which swaps and negates."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "A manager says: \"If a worker is full time, then the worker gets health insurance.\" This is true. Which statement must also be true?",
+        "options": [
+          "If a worker gets health insurance, then the worker is full time.",
+          "If a worker is not full time, then the worker does not get health insurance.",
+          "If a worker does not get health insurance, then the worker is not full time.",
+          "If a worker is not full time, then the worker gets health insurance."
+        ],
+        "correct_index": 2,
+        "explanation": "The contrapositive swaps and negates both parts, so it always has the same truth value as the original. The converse and the inverse can be false: a part-time worker might also get insurance. Those two are equivalent to each other, not to the original.",
+        "misconceptions": [
+          "Picks the converse, which is not always true.",
+          "Picks the inverse, which is not always true.",
+          "Changes only the hypothesis and keeps the conclusion, which does not follow."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "Claim: \"If a whole number is greater than 10, then it is divisible by 2.\" Which number is a counterexample?",
+        "options": [
+          "12",
+          "9",
+          "15",
+          "8"
+        ],
+        "correct_index": 2,
+        "explanation": "A counterexample makes the hypothesis true and the conclusion false. 15 is greater than 10 but not divisible by 2. The number 9 and 8 are not greater than 10, so they cannot disprove the claim, and 12 fits the claim.",
+        "misconceptions": [
+          "Picks a case where both parts are true.",
+          "Picks a number that fails the hypothesis, which cannot disprove a conditional.",
+          "Picks a number that fails the hypothesis, which cannot disprove a conditional."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank",
+    "items[1]: a misconception is blank",
+    "items[1]: explanation: a drafting remark was left in ('Wait,')",
+    "items[2]: a misconception is blank"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "1b48b3a5eaf2df483d0496f78070a4a6",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
