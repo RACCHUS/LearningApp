@@ -12795,6 +12795,26 @@
       "request_file": "requests/clep_check-v2-5.json",
       "status": "accepted"
     },
+    "clep_check:obj-1-7-topup5": {
+      "custom_id": "clep_check-v2-obj-1-7-topup5",
+      "fingerprint": "dc1d0e85b26751411962883d68d33ccf",
+      "inputs": {
+        "avoid": "- Which statement is true about $f(x)=x^3+2x$?\n- Which equation has y-axis symmetry?\n- The equation $x^2+y^2=9$ has which symmetry?\n- A graph is symmetric about the y-axis and contains $(4,-3)$. Which point must also be on it?\n- A graph is symmetric about the origin and contains $(2,5)$. Which graph feature could rule out a choice?\n- Let $f(x)=x^4-3x^2+7$. What is true about $f$?\n- Let $f(x)=x^3-x+2$. Which statement is correct?\n- Which equation has a graph that is symmetric about the x-axis?\n- Which equation has a graph that is symmetric about the origin?\n- The graph of an odd function contains the point $(-3,6)$. Which point must also be on the graph?\n- A function $f$ is even. A table shows $f(2)=5$ and $f(-4)=1$. A graph must contain which pair of points?\n- Let $f(x)=5x^5-4x^3$. Which statement is true about $f$?\n- Let $f(x)=\\frac{x}{x^2+1}$. Which statement is true?\n- Let $f(x)=x^2+x$. Which value of $f(-3)$ and $f(3)$ shows that $f$ is neither even nor odd?\n- Which equation has a graph symmetric about the origin but not about the y-axis?\n- Which equation has a graph symmetric about the x-axis?\n- A graph is a curve that is unchanged when you replace both x with -x and y with -y, but changes if you replace only x with -x. Which symmetry does it have?\n\nExpressions from the lesson and these questions; a check must not use any of them, and must not repeat their wording:\n- $f(x)=x^2+3$\n- $f(-x)=(-x)^2+3=x^2+3=f(x)$\n- $x=(-y)^2-4=y^2-4$\n- $-x=y^2-4$\n- $(-x)(-y)=xy=6$\n- $f(-x)=-x^3+1$\n- $g(x)=\\frac{x^3}{x^2+1}$\n- $g(-x)=\\frac{(-x)^3}{(-x)^2+1}=\\frac{-x^3}{x^2+1}=-g(x)$\n- $f(x)=x^3+2x$\n- $f(-x)=(-x)^3+2(-x)=-x^3-2x=-f(x)$\n- $x^2+y^2=9$\n- $f(x)=x^4-3x^2+7$\n- $(-x)^4-3(-x)^2+7=x^4-3x^2+7$\n- $f(x)=x^3-x+2$\n- $f(-x)=-x^3+x+2$\n- $-f(x)=-x^3+x-2$\n- $-y=x^2-4$\n- $-y=4/(-x)$\n- $f(x)=5x^5-4x^3$\n- $f(x)=\\frac{x}{x^2+1}$\n\nEvery option must have a different value: no wrong option may equal the key or another option when simplified (for example 10\\times10^5 and 1\\times10^6).",
+        "concepts": [
+          "- math-use-symmetry: Using symmetry to find points and rule out choices - Use a known symmetry to find mirror-image points or discard graphs that cannot match. Includes: Given a point on a symmetric graph, find the matching points across an axis or the origin. Use symmetry to eliminate answer choices. (Needs first: math-symmetry-tests.)"
+        ],
+        "count": "2",
+        "course": "CLEP College Mathematics",
+        "lesson": "Key idea: Replace $x$ with $-x$ for the y-axis, $y$ with $-y$ for the x-axis, and both for the origin; if the equation is unchanged, the symmetry holds. Then each point $(a,b)$ gives a mirror partner you can use to find points or reject choices.\n\nSummary:\n- Even: $f(-x)=f(x)$, y-axis symmetry.\n- Odd: $f(-x)=-f(x)$, origin symmetry.\n- Most functions are neither.\n- Equation tests: $y\\to-y$ for x-axis, $x\\to-x$ for y-axis, both for origin.\n- A function graph has x-axis symmetry only when $y=0$.\n- Mirror points: $(a,-b)$, $(-a,b)$, $(-a,-b)$.\n- Use these to find missing points and eliminate choices.\n\nTerms:\n- Even function: A function where f(-x) = f(x) for every x, so its graph is symmetric about the y-axis.\n- Odd function: A function where f(-x) = -f(x) for every x, so its graph is symmetric about the origin.\n- Symmetry: A graph has symmetry when a flip or turn leaves it looking exactly the same.\n- Symmetry about the x-axis: The graph is unchanged when flipped over the x-axis; (x, y) on it means (x, -y) is on it.\n- Symmetry about the origin: The graph is unchanged when turned half a circle about (0, 0); (x, y) on it means (-x, -y) is on it.\n- Mirror-image point: The matching point you get by reflecting a point across an axis or through the origin.",
+        "objective": "1.7 Decide whether a graph is symmetric about the x-axis, the y-axis or the origin (recommended). Domain: Algebra and Functions. Test a graph or equation for symmetry about the x-axis, the y-axis or the origin, both by looking at the graph and by substituting -x or -y. Use symmetry to find missing points or to rule out answer choices."
+      },
+      "item": "obj-1-7-topup5",
+      "model": "claude-sonnet-5-5",
+      "pack": "clep_check",
+      "pack_version": 2,
+      "request_file": "requests/clep_check-v2-6.json",
+      "status": "pending"
+    },
     "clep_check:obj-1-8": {
       "batch": "40779761-df79-471c-976c-ab53c086baa0",
       "custom_id": "clep_check-v2-obj-1-8",

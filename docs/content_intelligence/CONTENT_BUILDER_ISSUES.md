@@ -24,13 +24,15 @@ The source of most entries is the first course built this way, CLEP College Math
 | A8 | Markup shows as typed text: `{,}`, `\$`, `$$90` | Money and thousands separators written in LaTeX habits | Write money as `$40` in text, or inside math | `MARKUP_OUTSIDE_MATH`; `check_notation.py` ignores an escaped `\$` |
 | A9 | Math written as plain text ("x^2", "3/4") in explanations or flashcard backs | Default prose habits | Write the math as LaTeX (`FLASHCARD_BACKS` in the generator). Never raise the notation baseline to pass | `check_notation.py` `plain_math` baseline |
 | A10 | The key's position clusters (0,1,2,3 in file order) | Generation order | A seeded, balanced shuffle in the assembler | `verify_practice_items.py` |
+| A11 (open) | `lint_manifest.dart` warns `correct-answer-length-bias` on 3 College Mathematics questions (`math-fmt-1-1-5`, `clep-math-pr-1-1-f`, `clep-math-pr-6-5-d`), found by the production dry run 2026-12-12 | Two causes. (1) The linter measures raw LaTeX, so `$(-\infty,-3)\cup(1,\infty)$` looks 3 times longer than `$(-3,1)$`. (2) A real cue: only the key has the compound form, a union of intervals or a nested set expression | To do: measure the shown text, not the markup, in the linter and in the builder's option-length check. Have the pack give at least one distractor in the key's form (another union, another nested expression). Then fix the 3 questions through the fix queue | `lint_manifest.dart` (warning only) |
 
 ## B. Batches and top-ups
 
 | # | Symptom | Cause | Fix | Caught by |
 |---|---|---|---|---|
 | B1 | A whole set is lost to one bad question | Sets were accepted or rejected as a whole | `sound_questions()` keeps every question no problem names, when the set has no problem beyond its count | builder tests |
-| B2 | Four top-up rounds, each with its own owner yes, PR and merge | Checker false positives (C1–C4) found one at a time; top-ups asked for the exact shortfall | Fix the checkers before sending. Ask for about 1.5 times the shortfall. Run every checker and list the gaps before rendering a request | (planned: one gap-report command) |
+| B2 | Four top-up rounds, each with its own owner yes, PR and merge | Checker false positives (C1–C4) found one at a time; top-ups asked for the exact shortfall | Fix the checkers before sending. Top-ups ask for 1.5 times the shortfall (`TOPUP_FACTOR`); a concept with no check gets its own request about only that concept, with a spare. Run `course_builder.py gaps` before rendering any request | `course_builder.py gaps`; `test_course_builder.py` |
+| B4 | Each course grew its own copies of the inputs, banks and generator scripts, and the batch, review and adjudication steps lived in a session's scratchpad | Built for one course under time pressure | One tool for every course, `tool/course_builder.py` (inputs, gaps, review-packet, review-record, banks, manifest), reading `content/builds/<slug>/course.yaml` for everything course-specific. `tool/claude_builder_batch.py` runs the workflow's submit/status/results and never approves without the owner's words | `test_course_builder.py` (every course.yaml complete, banks current); `test_claude_builder_batch.py` |
 | B3 | An inputs file changed after its batch was sent | Regenerating inputs | Inputs are frozen once sent | test compares inputs with the ledger |
 
 ## C. Independence checks (held-out and practice)
@@ -43,7 +45,7 @@ The checks keep held-out questions from repeating what learners see. Each false 
 | C2 | `$f(x)=g(x)$` counted as reused | Notation without numbers was counted | Only segments containing a digit count (exponents removed first) | same |
 | C3 | $4.2\times10^8$ equalled $42\times10^8$ | `_option_norm` dropped decimal points | A `.` before a digit is kept | same |
 | C4 | The same sentence around a different expression counted as copied wording ("changed to $y=f(-x)$" and "… $y=f(x+2)$") | The 8-word shingles split math into its letters and digits | Each `$…$` is one word (its normalized content) in the shingles | same |
-| C5 | A practice question mirrors a held-out check | Generated separately | Practice segments are checked as substrings of the normalized held-out prompts | `verify_practice_items.py`; `clep_math_item_banks.py` |
+| C5 | A practice question mirrors a held-out check | Generated separately | Practice segments are checked as substrings of the normalized held-out prompts | `verify_practice_items.py`; `course_builder.py banks` |
 
 ## D. Assembly and pipeline
 
@@ -60,11 +62,12 @@ The checks keep held-out questions from repeating what learners see. Each false 
 |---|---|---|---|---|
 | E1 | Questions that pass every check are still wrong (35 of 704: wrong keys, no correct option, ambiguity) | Checks test form, not sense | A blind review by a model other than the author is a required stage. The reviewer solves every question without the key. Disagreements are settled and recorded in `reviews/items.yaml` | the review itself; the banks only take approved items |
 | E2 | The bank's count is overstated | Rejected questions stay in the file as review records | Count and report only `review_status: approved`; the ingest skips the rest | `verify_held_out_items.py` (≥6 approved per objective) |
+| E3 | Production had no diagnostic question for concept `math-use-symmetry`, though the verifier passed | `verify_held_out_items.py` counted rejected items toward depth, concept coverage and diagnostic reach; the concept's only check was rejected in review | The verifier counts only items the ingest loads (`loads()`: approved for content and rights) and still checks every item. Top-up 5 asks for the missing check; the course needs a new version with it | `test_verify_held_out_items.py` (`test_only_items_the_ingest_loads_count`); `course_builder.py gaps` |
 
 ## F. Loading into the database
 
 | # | Symptom | Cause | Fix | Caught by |
 |---|---|---|---|---|
 | F1 | The held-out ingest fails with check constraint 23514 on `assessment_items` | The packs say `foundational` / `understanding`; the database takes `beginner` / `comprehension` | `verify_held_out_items.app_vocab()` maps them, and the banks tool and the generator use it | `check_vocab` in `verify_held_out_items.py` (CI) |
-| F2 | A local load fails: "canonical_concept … does not exist in knowledge_concepts" | The course reuses concepts from other courses (College Mathematics uses 25 from CLEP College Algebra and 3 from OpenStax Prealgebra) | Load those manifests first on a local stack. Production already has them | the ingest RPC (fails closed) |
+| F2 | A local load fails: "canonical_concept … does not exist in knowledge_concepts" | The course reuses concepts from other courses (College Mathematics uses 25 from CLEP College Algebra and 3 from OpenStax Prealgebra) | Load those manifests first on a local stack (`reused_concepts_from` in course.yaml lists them). Production already has them | the ingest RPC (fails closed) |
 | F3 | A problem shows up only in production | The dry run does not touch the database constraints | Rehearse the whole production sequence on your own local stack before the production run: draft, held-out, review-ready, publish with retire | this checklist |

@@ -637,6 +637,20 @@ def check_vocab(item: dict) -> list[str]:
     return problems
 
 
+def loads(item: dict) -> bool:
+    """Whether the production ingest loads the item (tool/ingest_curriculum.dart --held-out): only
+    reviewed items approved for content and rights. Depth, concept coverage and diagnostic reach
+    count only these; a rejected item kept as a review record must not make a gap look covered
+    (CONTENT_BUILDER_ISSUES.md E3)."""
+    review = item.get("review")
+    return (isinstance(review, dict) and review.get("review_status") == "approved"
+            and review.get("rights_review_status") == "approved")
+
+
+def loaded_items(data: dict) -> list[dict]:
+    return [i for i in data.get("items") or [] if loads(i)]
+
+
 def check_review(item: dict, author: str) -> list[str]:
     """An optional review block must be complete and by someone else (D-14)."""
     review = item.get("review")
@@ -775,7 +789,8 @@ def check_file(path: Path) -> list[str]:
             if shared:
                 run = " ".join(sorted(shared)[0])
                 problems.append(f"{name}: {iid} shares the words '{run}' with the lessons, so it isn't held out")
-        per_objective[item.get("objective")] += 1
+        if loads(item):
+            per_objective[item.get("objective")] += 1
         if item.get("interaction_type") == "single_choice":
             keyed_positions[(item.get("scoring_spec") or {}).get("correct_index")] += 1
         problems += [f"{name}: {p}" for p in check_item(item)]
@@ -817,6 +832,13 @@ DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT = 2
 # Prealgebra was listed here until 2026-12-09, when it gained five single-choice
 # checks (10 on all 5 concepts).
 KNOWN_DIAGNOSTIC_GAPS: dict[str, str] = {}
+# Concepts known to have no servable held-out item, with the fix under way. Each entry fails the
+# check once the concept is covered, so it cannot outlive its fix.
+KNOWN_CONCEPT_GAPS: dict[tuple[str, str], str] = {
+    ("clep-college-mathematics", "math-use-symmetry"): (
+        "its only check was rejected in review (CONTENT_BUILDER_ISSUES.md E3); top-up 5 "
+        "(requests/clep_check-v2-6.json) asks for it and waits for the owner's yes; then a new version"),
+}
 
 
 def is_protected(item: dict) -> bool:
@@ -841,7 +863,7 @@ def diagnostic_reach(held_out_files: list[dict]) -> dict[str, tuple[int, int]]:
         slug = data.get("target_slug") or ""
         mapped = data.get("objective_concepts") or {}
         served[slug] += 0  # a target with no served item must still be reported
-        for i in data.get("items") or []:
+        for i in loaded_items(data):
             if i.get("interaction_type") in DIAGNOSTIC_TYPES:
                 served[slug] += 1
                 concepts.setdefault(slug, set()).update(item_concepts(i, mapped))
@@ -877,26 +899,31 @@ def check_diagnostic_reach(held_out_files: list[dict], known_gaps: dict[str, str
     return problems
 
 
-def check_concept_depth(held_out_files: list[dict], known_gaps: dict[str, str] | None = None) -> list[str]:
+def check_concept_depth(held_out_files: list[dict], known_gaps: dict[str, str] | None = None,
+                        known_concept_gaps: dict[tuple[str, str], str] | None = None) -> list[str]:
     """Every concept needs an item the diagnostic can serve; without one no
     check can tell a learner anything about it (11 College Algebra concepts
     had only typed-number items, or none, until 2026-R5). In a course with few
     concepts each needs two. In a wider one (the CLEP courses have 52 and 60)
     one sitting does not reach each concept twice, however many there are."""
     known = KNOWN_DIAGNOSTIC_GAPS if known_gaps is None else known_gaps
+    concept_gaps = KNOWN_CONCEPT_GAPS if known_concept_gaps is None else known_concept_gaps
     problems = []
     for data in held_out_files:
         mapped = data.get("objective_concepts") or {}
         if data.get("target_slug") not in known:
-            served = {c for i in data.get("items") or [] if i.get("interaction_type") in DIAGNOSTIC_TYPES
+            served = {c for i in loaded_items(data) if i.get("interaction_type") in DIAGNOSTIC_TYPES
                       for c in item_concepts(i, mapped)}
             missing = {c for concepts in mapped.values() for c in concepts} - served
-            problems += [f"{data.get('target_slug')}: concept {c} has no single-choice or multi-select item, so the "
-                         "diagnostic can never ask about it" for c in sorted(missing)]
+            slug = data.get("target_slug")
+            problems += [f"{slug}: concept {c} has no single-choice or multi-select item, so the "
+                         "diagnostic can never ask about it" for c in sorted(missing) if (slug, c) not in concept_gaps]
+            problems += [f"{slug}: concept {c} is covered now; remove it from KNOWN_CONCEPT_GAPS"
+                         for (s, c) in sorted(concept_gaps) if s == slug and c not in missing]
         wanted = {c for concepts in mapped.values() if len(concepts) > 1 for c in concepts}
         if len(wanted) * DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT > DIAGNOSTIC_ITEMS_ASKED:
             continue
-        per_concept = Counter(c for i in data.get("items") or [] if i.get("interaction_type") in DIAGNOSTIC_TYPES
+        per_concept = Counter(c for i in loaded_items(data) if i.get("interaction_type") in DIAGNOSTIC_TYPES
                               for c in set(item_concepts(i, mapped)))
         for c in sorted(wanted):
             if 0 < per_concept[c] < DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT:

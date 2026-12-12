@@ -128,9 +128,22 @@ Each stage writes files under `content/builds/<slug>/`. Each records a **fingerp
 | 5. Before and after | Sonnet 5.5, `low` | Concept map, lessons | Prerequisite checks for `needs_first`, Bridge drafts for missing prerequisites, diagnostic sample, flashcards, "put it to use" task, next-step links by slug | Bridge rules (`content/bridges/README.md`), templates only for Bridge checks, slugs exist |
 | 6. Links | Sonnet 5.5 with web search (`allowed_domains` = approved publishers) and web fetch | Objectives with fewer than 1 good resource | `data/external_resources/*.yaml` and `data/resource_maps/*` with `review_status: pending` | `verify_external_resources.py`, `check_external_links.py`, owner or AI review |
 | 7. Simulations | Sonnet 5.5, `low` | Template schema (§6) + objectives | Scenario files for built templates | Per-template validator + SymPy |
-| 8. Assemble | none (a script) | All of the above | `content/<slug>.yaml` via a generator script like `tool/generate_clep_*_course.py` | Full CI, then the PR |
+| 8. Assemble | none (a script) | All of the above | `content/<slug>.yaml` via `tool/course_builder.py manifest --course <slug>` | Full CI, then the PR |
 
 Every generated item carries the provenance fields from the API guide §9.
+
+### 4A. Building a course, step by step (since 2026-12-12)
+
+The first course, CLEP College Mathematics, was built with one-off scripts. It is now built with tools that work for any course. Everything course-specific lives in `content/builds/<slug>/course.yaml`: names, file paths, packs, id prefixes, counts, the courses whose concepts it reuses, further-reading books, flashcard backs, the target and the source releases. Read `docs/content_intelligence/CONTENT_BUILDER_ISSUES.md` first. Every engine change adds an entry there.
+
+1. **Blueprint, concept map, lessons** (stages 1–3): `claude_builder.py render`, then send with `claude_builder_batch.py submit <request> --owner-said "<the owner's words>"`. Wait and download with `claude_builder_batch.py wait`, then run `claude_builder.py import`. Each batch needs its own owner yes naming what it is and what it costs. The owner approves each stage file (`*.approved.yaml`).
+2. **Item inputs** (stages 4 and 7): `course_builder.py inputs --course <slug>`, then render and send the practice pack. After that, render the checks and exam candidates; their "Already seen" list includes the accepted practice.
+3. **Blind review**: `course_builder.py review-packet --course <slug> --out <scratchpad>` writes every unreviewed sound question without its key, plus a reviewer prompt. A Claude Code subagent on a model other than the author's answers it ($0). `course_builder.py review-record` approves agreements and lists every disagreement or flag. The session settles those by hand in `reviews/items.yaml`.
+4. **Banks**: `course_builder.py banks --course <slug>`.
+5. **Gaps**: `course_builder.py gaps --course <slug>` lists every shortfall in one report. If anything is short, `inputs --topup N` asks for it with spares, and steps 3–5 repeat.
+6. **Manifest**: `course_builder.py manifest --course <slug>`, then the full local CI.
+7. **Rehearse the production load** on a local stack. Load the `reused_concepts_from` manifests first. Then run apply, held-out, review-ready and publish with retire, and walk the course as a guest and signed in (issues F3).
+8. **Production**: run the ingestion workflow's dry run, then publish with `held_out` and `retire_previous`. Both need the owner's yes.
 
 ## 5. Generate once, fix only what needs it
 

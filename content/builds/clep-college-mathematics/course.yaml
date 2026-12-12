@@ -1,0 +1,133 @@
+# What makes this build CLEP College Mathematics. tool/course_builder.py reads it; everything
+# else (inputs, banks, the manifest, the gap report, review packets) is the same for every course.
+# A new course gets its own content/builds/<slug>/course.yaml (copy this one) and nothing else
+# course-specific. See docs/content_intelligence/CONTENT_BUILDER_ISSUES.md before changing it.
+slug: clep-college-mathematics
+title: CLEP College Mathematics
+manifest: content/clep_college_mathematics.yaml
+practice: content/practice/clep_college_mathematics.yaml
+held_out: content/held_out/clep_college_mathematics.yaml
+# Every citation starts with this: "<cite>, objective 1.1".
+cite: College Board CLEP College Mathematics
+# Prompt packs used per stage.
+packs: {lesson: clep_lesson, practice: clep_practice, check: clep_check, exam: clep_exam}
+# Id prefixes. Never change them once a version is published: ids are how practice items are
+# matched to the manifest and how the database keeps a learner's history.
+ids: {lesson_question: math-fmt, practice: clep-math-pr, check: clep-math-ho, exam: math-sim}
+counts:
+  graded_per_objective: 10   # tool/verify_practice_items.py min_practice_per_objective
+  checks_per_objective: 6    # content/held_out/ min_items_per_objective
+  exam_per_objective: 2      # candidates; the banks pick exam_questions by domain weight
+  exam_questions: 60
+  spare: 1                   # asked for on top of each count
+author_ref: ai-drafted-by-claude-sonnet-5-5
+# Courses whose concepts the approved concept map reuses (canonical_concept). Load them first on
+# a local stack before rehearsing a production load (issues F2).
+reused_concepts_from:
+  - content/clep_college_algebra.yaml
+  - content/open_openstax_prealgebra_1e.yaml
+  - content/open_openstax_college_algebra_1e.yaml
+  - content/credit_reports_and_scores.yaml
+# Further-reading lines in inputs/<lesson pack>.yaml read "<book>, Section <n name>[, <url>]".
+# The first book whose `match` is in <book> is used ("" matches any).
+further_reading:
+  - match: Contemporary
+    name: OpenStax Contemporary Mathematics
+    license: CC BY-NC-SA 4.0
+  - match: ""
+    name: OpenStax College Algebra
+    cite_name: OpenStax College Algebra 1e
+    license: CC BY 4.0
+    base_url: https://openstax.org/books/college-algebra/pages/
+    section_slugs:
+      "2.6 Other Types of Equations": 2-6-other-types-of-equations
+      "3.5 Transformation of Functions": 3-5-transformation-of-functions
+      "6.6 Exponential and Logarithmic Equations": 6-6-exponential-and-logarithmic-equations
+      "6.7 Exponential and Logarithmic Models": 6-7-exponential-and-logarithmic-models
+# Flashcard backs for concepts whose short definition writes math as plain text (issues A9): the
+# same words, in the course's LaTeX.
+flashcard_backs:
+  alg-exponential-equations: Techniques for solving $b^u=b^v$ and $a^u=c$ using logarithms.
+  math-exponential-growth-factor: Model growth or decay with $y=a\cdot b^t$, where $b$ is the factor per step.
+  alg-growth-decay-models: Continuous compounding $A=Pe^{rt}$ and exponential decay $N(t)=N_0e^{-kt}$ models.
+  math-compound-interest-formula: $A=P\left(1+\frac{r}{n}\right)^{nt}$ gives the amount after $n$ compoundings a year for $t$ years.
+  math-pythagorean-theorem: In a right triangle, $a^2+b^2=c^2$, where $c$ is the hypotenuse.
+  math-right-triangle-test: Three lengths form a right triangle if $a^2+b^2=c^2$ for the longest side $c$.
+  math-circle-area: Area $=\pi r^2$.
+  math-sector-area: Sector area $=\frac{\text{central angle}}{360}\times\pi r^2$.
+  alg-absolute-value-definition: 'Algebraic definition: $|x|=x$ for $x\ge0$ and $|x|=-x$ for $x<0$.'
+  alg-scientific-notation: Expression of numbers in the form $a\times10^n$ where $1\le|a|<10$ and $n$ is an integer.
+target:
+  slug: clep-college-mathematics
+  title: CLEP College Mathematics
+  target_type: standardized_exam
+  needs_first: [reading, numbers, open-openstax-prealgebra-1e]
+  # 2026-R1 (2026-12-12): 49 lessons from the Claude content builder, one per objective, with
+  # formative questions. 2026-R2 (2026-12-12): reviewed graded practice to 10 per objective and a
+  # 60-question practice exam at the blueprint's domain weights; the held-out checks (at least 6
+  # per objective) load separately for the diagnostic.
+  version_code: {lessons: 2026-R1, full: 2026-R2}
+  version_title: CLEP College Mathematics (2026)
+  version_description:
+    lessons: "Lessons for all 7 topic areas of the College Board's CLEP College Mathematics exam. "
+    full: "Lessons, graded practice and a 60-question practice exam for all 7 topic areas of the College Board's CLEP College Mathematics exam. "
+    suffix: Made by LearningApp with AI help, with links to OpenStax Contemporary Mathematics for further reading. Not a College Board course.
+  volatility_class: V3
+  review_by: '2027-06-30'
+# The release the blueprint follows comes first; held-out files name it as source_release_id.
+source_releases:
+  - id: college-board-clep-math-2026
+    publisher: College Board
+    title: CLEP College Mathematics exam description
+    version: 2026-12
+    source_url: https://clep.collegeboard.org/clep-exams/college-mathematics
+    retrieved_at: '2026-12-11T00:00:00Z'
+    license: College Board Proprietary (Educational Reference Blueprint)
+    license_name: Proprietary Examination Blueprint
+    rights_note: Referenced for objective alignment only; the domains and weights follow the official exam description. CLEP and College Board are registered trademarks of the College Board.
+    metadata:
+      use: reference
+      role: blueprint_authority
+      checksum_status: unverified_remote_document
+      checksum_verification_note: Online exam description, read 2026-12-11 (content/builds/clep-college-mathematics/inputs/clep_blueprint.yaml).
+      total_domains: null   # filled in from the blueprint
+      exam_code: CLEP-MATH
+      passing_score: 50
+      time_limit_minutes: 90
+      question_count_approx: 60
+      practice_time_limit_minutes: 90
+      default_question_count: 60
+      allowed_tools: [calculator]
+      recommending_body: ACE
+      # From data/catalog/clep_official_catalog_2026.json (verified 2026-11-07).
+      recommended_credits: 3
+      credit_disclaimer: The American Council on Education (ACE) recommends 3 semester hours of college credit for a scaled score of 50. Each college decides its own credit policy, minimum score and course equivalency.
+  - id: openstax-contemporary-mathematics
+    publisher: OpenStax / Rice University
+    title: Contemporary Mathematics (OpenStax)
+    version: web edition, read 2026-12-12
+    source_url: https://openstax.org/books/contemporary-mathematics/pages/preface
+    retrieved_at: '2026-12-12T00:00:00Z'
+    license: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+    license_name: CC BY-NC-SA 4.0
+    rights_note: 'Further reading only: lessons name its sections and link to them. None of its text is copied or adapted; the lessons were written independently by the content builder.'
+    metadata:
+      use: link
+      role: further_reading
+      cc_license: CC BY-NC-SA 4.0
+      checksum_status: unverified_remote_document
+      checksum_verification_note: Section names from the book's table of contents, read 2026-12-12.
+  - id: openstax-college-algebra-1e
+    publisher: OpenStax / Rice University
+    title: College Algebra (OpenStax 1st Edition)
+    version: 1st Edition (2015)
+    source_url: https://openstax.org/books/college-algebra/pages/preface
+    retrieved_at: '2026-11-08T00:00:00Z'
+    license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    license_name: CC BY 4.0
+    rights_note: Further reading for four objectives that Contemporary Mathematics does not cover. Section names only; no text adapted.
+    metadata:
+      use: reference
+      role: further_reading
+      cc_license: CC BY 4.0
+      checksum_status: unverified_remote_document
