@@ -11,7 +11,7 @@ Status: **for owner review**. Pack `clep_lesson` v1 (Sonnet 5.5, low effort). Ba
    - math answers are checked with SymPy, as the learner sees them;
    - text that would show as math, a bare `|` inside a table cell, and leftover drafting are all caught.
 2. **Five AI reviews** (Claude Code subagents, not a person) re-solved every worked example, real-world figure and question with Python.
-3. **Hand corrections**: 100 exact edits, listed with reasons in `corrections/clep_lesson.yaml`. Each output file keeps Claude's original text as `raw_output`. Who found them: builder checks 36, AI review 63, pilot review page 1.
+3. **Hand corrections**: 101 exact edits, listed with reasons in `corrections/clep_lesson.yaml`. Each output file keeps Claude's original text as `raw_output`. Who found them: builder checks 36, AI review 63, pilot review page 1, notation check 1.
 
 What the corrections fixed:
 - **Wrong answer keys: 4.** Lesson 1.8 (t = 7, not 8), 5.7 (45°, not 90°), 7.3 (digit 2) and 7.7 (11 ft, matching the lesson's own rounding rule).
@@ -7535,7 +7535,7 @@ A worker cuts a round table top with diameter 2 ft. The edge length is $2\pi$ ft
 | Natural | 1, 7, 50 | 0, -2, 0.5 |
 | Whole | 0, 4 | -3, 1/2 |
 | Integer | -5, 0, 8 | 2.5 |
-| Rational | 1/2, -0.3, 0.\overline{6}, 9 | $\sqrt{3}$, $\pi$ |
+| Rational | 1/2, -0.3, $0.\overline{6}$, 9 | $\sqrt{3}$, $\pi$ |
 | Irrational | $\sqrt{2}$, $\pi$ | 0.5, $\sqrt{16}$ |
 | Real | all of the above | $\sqrt{-4}$ |
 

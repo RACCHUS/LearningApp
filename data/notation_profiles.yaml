@@ -14,6 +14,7 @@ manifests:
   open_openstax_college_algebra_1e.yaml: {<<: *en_us, math_markup: latex, interval_notation: brackets, function_notation: f(x)}
   open_openstax_prealgebra_1e.yaml: {<<: *en_us, math_markup: latex}
   clep_college_algebra.yaml: {<<: *en_us, math_markup: latex, interval_notation: brackets, function_notation: f(x)}
+  clep_college_mathematics.yaml: {<<: *en_us, math_markup: latex, interval_notation: brackets, function_notation: f(x)}
   clep_introductory_psychology.yaml: {<<: *en_us, math_markup: latex}
   excel_fundamentals.yaml: {<<: *en_us, math_markup: plain, excel_function_case: upper}
   word_fundamentals.yaml: {<<: *en_us, math_markup: plain}

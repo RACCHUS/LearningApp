@@ -250,11 +250,17 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
     - `abs`, `gcd` and `lcm` are allowed in SymPy checks;
     - option lengths are compared as seen (LaTeX removed), and only a gap of 16 or more characters counts;
     - new checks catch a blank misconception, an option ending in `...`, a bare `|` inside math in a table row, and leftover drafting ("wait,");
-  - **hand corrections**: `content/builds/clep-college-mathematics/corrections/clep_lesson.yaml` holds 100 exact edits, each with its reason and finder:
+  - **hand corrections**: `content/builds/clep-college-mathematics/corrections/clep_lesson.yaml` holds 101 exact edits, each with its reason and finder:
     - `import` applies them after parsing and before the checks; the output file keeps Claude's text as `raw_output`;
     - each correction names its batch, so a regenerated lesson never receives it;
     - a test checks that the corrections reproduce every saved lesson;
-  - all 49 lessons pass. Review page: `content/builds/clep-college-mathematics/lessons.md`. The course is not yet assembled into a manifest.
+  - all 49 lessons pass. Review page: `content/builds/clep-college-mathematics/lessons.md`.
+- **Stage 8, first version (assembled 2026-12-12 after the owner's "Approve, assemble it"):** `tool/generate_clep_mathematics_course.py` writes `content/clep_college_mathematics.yaml` (version 2026-R1) from the approved blueprint and concept map and the accepted lessons; `--check` fails when it is out of date, and `tool/tests/test_generate_clep_mathematics_course.py` checks it.
+  - 7 topic areas, 49 objectives, 49 lessons, 248 formative questions, 169 concepts. The 141 new concepts are declared in full. The 28 reused ones name `canonical_concept` with their published words, so loading links to them and changes nothing;
+  - Claude put the answer first in 73% of questions. The generator spreads the answers over the four positions, with ties settled by a hash of the question id so the result stays the same between runs. A question whose explanation names a position ("the second option is the converse") keeps its order;
+  - each lesson ends with a "Further reading" block that links to its OpenStax sections. Contemporary Mathematics is registered in `data/content_sources.json` for link and reference use;
+  - migration `20261213610000_clep_mathematics_course_subject.sql` sets only the subject (Mathematics & Statistics);
+  - lessons only. Practice, held-out checks, flashcards and the 60-item practice exam are stages 4–5, and they need further batches, each with its own owner yes. Loading into production also needs its own owner yes.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)

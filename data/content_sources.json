@@ -137,6 +137,29 @@
       "notes": ""
     },
     {
+      "id": "openstax-contemporary-mathematics",
+      "publisher": "OpenStax, Rice University",
+      "title": "Contemporary Mathematics",
+      "url_prefixes": [
+        "https://openstax.org/books/contemporary-mathematics/",
+        "https://openstax.org/details/books/contemporary-mathematics"
+      ],
+      "license": "cc_by_nc_sa_4",
+      "license_evidence": {
+        "url": "https://openstax.org/books/contemporary-mathematics/pages/preface",
+        "checked_at": "2026-12-12",
+        "statement": "The book's page data names the Creative Commons Attribution-NonCommercial-ShareAlike License 4.0"
+      },
+      "allowed_uses": [
+        "link",
+        "reference"
+      ],
+      "attribution": "{title}, OpenStax, Rice University, {section_url}, CC BY-NC-SA 4.0.",
+      "status": "approved",
+      "decided_by": "default for CC BY-NC-SA until the owner decides on non-commercial status",
+      "notes": "Further reading for CLEP College Mathematics (content builder, 2026-12-12): section names and links only."
+    },
+    {
       "id": "openstax-intro-python-programming",
       "publisher": "OpenStax, Rice University",
       "title": "Introduction to Python Programming",

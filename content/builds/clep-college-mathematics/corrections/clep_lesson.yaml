@@ -501,6 +501,13 @@ corrections:
   replace: press 2nd then $x^2$ (the $\sqrt{}$ key), then 36, then ENTER
   reason: 'TI-30XS: square root is 2nd + x^2'
   found_by: AI review (Claude Code) 2026-12-12
+- item: obj-7-1
+  batch: 0ee1ef3f
+  at: sections[6].text
+  find: '| Rational | 1/2, -0.3, 0.\overline{6}, 9 |'
+  replace: '| Rational | 1/2, -0.3, $0.\overline{6}$, 9 |'
+  reason: LaTeX outside $...$ shows as raw backslashes
+  found_by: notation check (tool/check_notation.py) 2026-12-12
 - item: obj-7-2
   batch: 0ee1ef3f
   at: questions[3].explanation

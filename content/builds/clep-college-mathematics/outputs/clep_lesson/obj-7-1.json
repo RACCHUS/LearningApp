@@ -76,7 +76,7 @@
       {
         "kind": "comparison_table",
         "title": "Number groups side by side",
-        "text": "| Group | Examples | Not in the group |\n|---|---|---|\n| Natural | 1, 7, 50 | 0, -2, 0.5 |\n| Whole | 0, 4 | -3, 1/2 |\n| Integer | -5, 0, 8 | 2.5 |\n| Rational | 1/2, -0.3, 0.\\overline{6}, 9 | $\\sqrt{3}$, $\\pi$ |\n| Irrational | $\\sqrt{2}$, $\\pi$ | 0.5, $\\sqrt{16}$ |\n| Real | all of the above | $\\sqrt{-4}$ |"
+        "text": "| Group | Examples | Not in the group |\n|---|---|---|\n| Natural | 1, 7, 50 | 0, -2, 0.5 |\n| Whole | 0, 4 | -3, 1/2 |\n| Integer | -5, 0, 8 | 2.5 |\n| Rational | 1/2, -0.3, $0.\\overline{6}$, 9 | $\\sqrt{3}$, $\\pi$ |\n| Irrational | $\\sqrt{2}$, $\\pi$ | 0.5, $\\sqrt{16}$ |\n| Real | all of the above | $\\sqrt{-4}$ |"
       },
       {
         "kind": "pitfalls",
@@ -191,7 +191,8 @@
   "problems": [],
   "repairs": [],
   "corrections": [
-    "sections[2].text: TI-30XS: square root is 2nd + x^2"
+    "sections[2].text: TI-30XS: square root is 2nd + x^2",
+    "sections[6].text: LaTeX outside $...$ shows as raw backslashes"
   ],
   "raw_output": {
     "title": "Sorting Numbers: Integers to Real Numbers",
