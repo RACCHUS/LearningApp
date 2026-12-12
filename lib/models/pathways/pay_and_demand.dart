@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 
 /// Typical pay and projected job openings from the U.S. Bureau of Labor
 /// Statistics (GJ-4, docs/product/CHOOSING_GOALS_AND_AFTER_LEARNING.md
-/// Part 4), as `get_pay_and_demand` returns them (migration 20261213610000).
+/// Part 4), as `get_pay_and_demand` returns them (migration 20261213630000).
 
 /// One published BLS release: the yearly wage release or the projections.
 class PayRelease {
