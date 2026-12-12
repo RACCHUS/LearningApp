@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-1-q5",
+  "output": {
+    "answer_index": 2,
+    "reason": "The percent passed is (28 ÷ 40) × 100 = 70%. Option 2, 28 ÷ 0.40, equals 28 × 100 ÷ 40 = 70, so it gives the percent directly. Option 0 gives 0.7, a proportion rather than a percent. Option 1 gives 11.2 and option 3 gives 1.43, neither of which is relevant."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a1a21b0e97fe185e5a0420508c740fbe",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

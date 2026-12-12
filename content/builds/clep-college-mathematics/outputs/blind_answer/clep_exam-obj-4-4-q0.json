@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Cost is 25 × $6 = $150. Revenue is 18 × $11 = $198 plus 7 × $4 = $28, totaling $226. Profit is $226 − $150 = $76, so option 0 is correct. Option 1 ($48) is wrong, option 2 wrongly says loss, and option 3 ($226) is total revenue, not profit."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d2451398ae47fa164b969d0e9292e095",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

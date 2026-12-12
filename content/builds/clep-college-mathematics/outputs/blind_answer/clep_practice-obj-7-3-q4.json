@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-3-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The number is 248d, so the last three digits 48d must be divisible by 8. Since 480 = 8 × 60, d must itself be divisible by 8, so d = 0 or 8. Of the options, only 8 (option 0) works. 2, 4 and 6 do not."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c55759dc1ddb43a87b24c4704737b643",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

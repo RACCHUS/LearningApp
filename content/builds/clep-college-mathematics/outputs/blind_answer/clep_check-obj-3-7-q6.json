@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-7-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both curves are normal with the same SD, so they have the same spread and shape. Curve B's mean (45) is larger than curve A's (25), so B is A shifted to the right. Option 1 reverses the direction, and options 2 and 3 wrongly change width or height while keeping the center fixed."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "efa5dc885cff4b67d355cfe2fddebd1c",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

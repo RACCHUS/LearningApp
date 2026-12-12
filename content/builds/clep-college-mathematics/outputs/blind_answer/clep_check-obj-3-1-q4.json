@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-1-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The water level drops each day: 80 to 74 to 69 to 63 cm. That is a consistent fall, so 'Falling' (option 0) is correct. 'Rising' and 'Rising then falling' do not match the data, and 'Steady' is wrong because the level changes every day."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e333bc451e87a7b32586660bf30a7327",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

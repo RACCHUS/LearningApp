@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-6-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Using inclusion-exclusion: customers who used a coupon or a card = 64 + 50 - 28 = 86, which is option 0. The other options (114 is the sum without removing the overlap, 78 and 36 match no correct calculation) are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fc05ffde18bde0f7128af337b7b10b3c",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

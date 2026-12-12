@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-2-q3",
+  "output": {
+    "answer_index": 2,
+    "reason": "After elimination, getting 0=0 means the equations are dependent: every equation reduces to the same constraint, so the system has infinitely many solutions. Option 2 is correct; the others (no solution, unique solution at (0,0), exactly two solutions) do not follow from 0=0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6b3d2a2f0f5aa8c8f272f682ca3a844a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

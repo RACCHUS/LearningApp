@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-3-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "T(h) is the temperature after h hours, so T(2)=95 means that 2 hours after the coffee was poured, its temperature is 95 degrees Fahrenheit. Option 1 reverses the roles of input and output, option 2 wrongly claims a cooling amount (the temperature value is 95, not a change), and option 3 misreads the function as a comparison over time. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "307a8c2998e2f853ab0cd7aec727b452",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

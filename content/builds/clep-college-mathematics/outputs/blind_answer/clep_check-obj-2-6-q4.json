@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "An expected net value of +$0.50 per play means that, on average over many plays, you gain $0.50 each time, so the game favors you in the long run. Option 1 is wrong because a fair game has expected value 0. Option 2 is wrong because the house would be the one with a negative expectation. Option 3 is wrong because positive expected value does not guarantee a win on every play."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "56b1e28ed8d3522b9d0f8d86c82201a9",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-8-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Town A after 5 years adds 100 each year: 1000 + 5×100 = 1500. Town B doubles each year: 400 × 2^5 = 12,800. So Town B is larger, with 12,800 to 1,500, which matches option 0. Options 1 and 2 wrongly say Town A is larger, and option 3 gives the wrong figure of 5,000 for Town A."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "14c14cad7af6948d54415caec16c1db8",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

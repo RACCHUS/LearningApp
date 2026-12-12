@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-7-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "52 minutes is exactly 2 SDs above the mean (40 + 2×6). About 95% of values fall within 2 SDs of the mean, so about 47.5% fall between the mean and 2 SDs above it, which is option 0. The other options don't match: 95% covers both sides, 68% is within 1 SD, and 34% is only the 0 to 1 SD half."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "58e5ddc15951e362696946a8ed0e89b7",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

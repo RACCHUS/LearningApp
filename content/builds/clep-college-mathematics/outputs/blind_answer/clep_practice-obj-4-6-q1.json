@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "With continuous compounding, A = P·e^(rt). Doubling requires e^(rt) = 2, so t = ln(2)/r = 0.6931/0.04 ≈ 17.33 years, which matches option 0 (17.3 years). The other options are not close: 25.0, 50.0 and 12.5 years do not match this calculation, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "14c5dfcd7c6419df319c751fa6f3a968",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

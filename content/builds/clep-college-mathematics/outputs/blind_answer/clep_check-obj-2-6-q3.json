@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Taking the win payoff as the $60,000 profit and the loss payoff as -$8,000 (the bid cost, only stated for the losing case), the expected value is 0.25(60,000) + 0.75(-8,000) = 15,000 - 6,000 = $9,000, which is option 0. The question is ambiguous, though: if the $8,000 bid cost is paid in both cases, the answer would be 0.25(52,000) + 0.75(-8,000) = $7,000 (option 2), so the wording should be clarified."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1f707033caeb232b6f6ad499d48f5471",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

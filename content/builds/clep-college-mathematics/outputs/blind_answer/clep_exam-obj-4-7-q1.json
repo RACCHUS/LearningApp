@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-7-q1",
+  "output": {
+    "answer_index": 1,
+    "reason": "Bank A's effective annual yield is (1 + 0.035/4)^4 - 1 ≈ 0.035462, or 3.5462%, which rounds to 3.55%. Bank B's yield is exactly 3.55% since it compounds yearly. Bank B is slightly higher (3.55% vs 3.5462%), so option 1 is correct. Option 0 wrongly names Bank A as higher, option 2 gives A's nominal rate rather than its yield, and option 3 misstates B's yield as 3.54%."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d547e4d6fba04d863e44d3db1556bd18",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

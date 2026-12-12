@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "If (a,b) lies on y=f(x), then f(-a)=b, so the point (-a,b) lies on y=f(-x). Applying this to (-3,-4) gives (3,-4), which is option 0. The other options do not follow: (-3,4) and (3,4) change the sign of the y-value, and (-4,-3) swaps the coordinates."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9afd0383ac053dfc717d74885632535d",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

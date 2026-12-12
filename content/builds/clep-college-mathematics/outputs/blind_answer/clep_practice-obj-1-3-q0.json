@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "A relation is a function only if each input maps to exactly one output. Here the input 2 is paired with both 7 and 9, so the table is not a function. Option 1 is wrong because repeated outputs are allowed in a function (input 1 and input 3 both give 4). Option 2 is wrong because input order does not matter. Option 3 is wrong because output size relative to input is irrelevant."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "73d19d5df8f0aa633ecd6bc0b785ad00",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

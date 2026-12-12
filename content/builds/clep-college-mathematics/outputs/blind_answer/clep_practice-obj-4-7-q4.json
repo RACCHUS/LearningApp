@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-7-q4",
+  "output": {
+    "answer_index": 1,
+    "reason": "The bank's 5.0% compounded daily gives an effective annual yield of (1 + 0.05/365)^365 - 1 ≈ e^0.05 - 1 ≈ 5.127%, about 5.13%. The credit union's 5.1% compounded yearly yields exactly 5.10%. The bank therefore pays more, so option 1 is correct. Option 0 wrongly picks the credit union, option 2 is wrong because the rates differ, and option 3's 5.2% figure is incorrect."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c6496c45dc6919786e4b133da9f04d5f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

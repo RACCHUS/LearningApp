@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "4.6 × 10^9 = 4.6 × 1,000,000,000 = 4,600,000,000, which is option 0. The other options are 4.6 × 10^8, 4.6 × 10^10 and 4.6 × 10^6."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "99df40158c325c078c0bcca8cd3002f4",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

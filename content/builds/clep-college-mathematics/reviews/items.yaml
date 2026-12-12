@@ -1,0 +1,4317 @@
+# Review of every College Mathematics practice, check and exam question (D-16). See tool/clep_math_item_banks.py.
+review:
+  reviewer_model: claude-opus-5-5
+  reviewed_on: '2026-12-12'
+  method: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out and exam items: a model other
+    than the author (author Claude Sonnet 5.5) solved every question blind, with its own Python/SymPy where numeric,
+    and flagged ambiguity, level, wording and display; Claude Haiku 5.5 also answered blind (blind_answer pack);
+    every disagreement or flag was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline
+    cited for alignment only.'
+questions:
+- source: clep_practice:obj-1-1:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5x/6=10 gives x=12.
+- source: clep_practice:obj-1-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3x+8=19 gives x=11/3.
+- source: clep_practice:obj-1-1:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: -2<=2x<8 gives [-1,4).
+- source: clep_practice:obj-1-1:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (235-45)/38=5 hours.
+- source: clep_practice:obj-1-1:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: f(x)=2x+1=5 gives x=2.
+- source: clep_practice:obj-1-1:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: Above y=2 for x<-3 and x>=1 gives (-inf,-3) U [1,inf).
+- source: clep_practice:obj-1-2:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Adding gives 3x=15, x=5.
+- source: clep_practice:obj-1-2:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: First equation is x-2y=3, parallel to x-2y=5, so no solution.
+- source: clep_practice:obj-1-2:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2x-1=-x+5 gives (2,3).
+- source: clep_practice:obj-1-2:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 20+15m=25m gives m=2; Plain-text dollar amounts use unescaped $, so prose between them renders as math.
+- source: clep_practice:obj-1-2:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 12a+8(40-a)=400 gives a=20; Plain-text dollar amounts use unescaped $, so prose between them renders as
+    math.
+- source: clep_practice:obj-1-3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Input 2 maps to 7 and 9.
+- source: clep_practice:obj-1-3:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2(16)-20=12.
+- source: clep_practice:obj-1-3:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Midpoint of 10 and 16 is 13.
+- source: clep_practice:obj-1-3:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 20+3(4)=32; Plain-text dollar amounts use unescaped $, so prose between them renders as math.
+- source: clep_practice:obj-1-3:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Input 2 hours, output 95 degrees.
+- source: clep_practice:obj-1-4:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(x) starts at origin, defined for x>=0, rises slowly.
+- source: clep_practice:obj-1-4:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Values double from 5: 5*2^x.'
+- source: clep_practice:obj-1-4:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: f(0)=7.
+- source: clep_practice:obj-1-4:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Rise then fall at -1 is a max; fall then rise at 2 is a min.
+- source: clep_practice:obj-1-4:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: W(0)=80 is the starting amount.
+- source: clep_practice:obj-1-4:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 'Extra GB beyond 5 at $8 each: 20+8(g-5); Plain-text dollar amounts use unescaped $, so prose between them
+    renders as math.'
+- source: clep_practice:obj-1-5:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: w^2+3w-40=0 gives w=5 (positive).
+- source: clep_practice:obj-1-5:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x=(-4±sqrt(12))/2=-2±sqrt(3).
+- source: clep_practice:obj-1-5:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: t=ln2/ln1.05≈14.2.
+- source: clep_practice:obj-1-5:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (x+1)(x-2)=10 gives x=4 or -3; -3 is invalid.
+- source: clep_practice:obj-1-5:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(16)=4 works; sqrt(1)=1≠-1.
+- source: clep_practice:obj-1-6:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Left 6 is f(x+6).
+- source: clep_practice:obj-1-6:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Reflect over x-axis: (-5,-2).'
+- source: clep_practice:obj-1-6:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Right 3, down 4: (2,1).'
+- source: clep_practice:obj-1-6:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'f(-x) reflects across y-axis: (-2,7).'
+- source: clep_practice:obj-1-6:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '-f(x+2)+3 at x=-1: -(-2)+3=5.'
+- source: clep_practice:obj-1-7:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Only even powers: even.'
+- source: clep_practice:obj-1-7:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: f(-x)=-x^3+x+2, neither.
+- source: clep_practice:obj-1-7:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: Replacing y with -y leaves y^2=x+5 unchanged.
+- source: clep_practice:obj-1-7:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 4/(-x)=-4/x, odd.
+- source: clep_practice:obj-1-7:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 'Odd: (3,-6).'
+- source: clep_practice:obj-1-7:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Even: f(-2)=5, f(4)=1.'
+- source: clep_practice:obj-1-8:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Constant difference of 30: linear.'
+- source: clep_practice:obj-1-8:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Decay factor 0.97.
+- source: clep_practice:obj-1-8:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2000e^0.6≈3644.
+- source: clep_practice:obj-1-8:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 't=2: A 1200, B 1125; t=8: A 1800, B≈12814.'
+- source: clep_practice:obj-1-8:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.693/0.2≈3.47≈3.5 hours.
+- source: clep_practice:obj-2-1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 3*5*4 = 60.
+- source: clep_practice:obj-2-1:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 10^4 = 10000.
+- source: clep_practice:obj-2-1:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: P(7,3) = 210.
+- source: clep_practice:obj-2-1:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 9*10^3 = 9000.
+- source: clep_practice:obj-2-1:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 26^3 * 9 * 10.
+- source: clep_practice:obj-2-1:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: Ana fixed; 9*8 = 72.
+- source: clep_practice:obj-2-1:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 26*25*10^3 = 650,000.
+- source: clep_practice:obj-2-2:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 1 + 24 = 25.
+- source: clep_practice:obj-2-2:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 8*7*6 = 336.
+- source: clep_practice:obj-2-2:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 3
+  note: C(6,2) = 15.
+- source: clep_practice:obj-2-2:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 3
+  note: C(7,2) = 21.
+- source: clep_practice:obj-2-2:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 720 - 120 = 600.
+- source: clep_practice:obj-2-3:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5/10 = 1/2.
+- source: clep_practice:obj-2-3:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5 of 36 outcomes sum to 8.
+- source: clep_practice:obj-2-3:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 100% - 64% = 36%.
+- source: clep_practice:obj-2-3:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 40/52 = 10/13.
+- source: clep_practice:obj-2-3:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(6,3)/C(10,3) = 20/120 = 1/6.
+- source: clep_practice:obj-2-3:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (1/5)(1/4) = 1/20.
+- source: clep_practice:obj-2-3:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 - C(8,3)/C(10,3) = 1 - 56/120 = 8/15.
+- source: clep_practice:obj-2-4:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 45/200.
+- source: clep_practice:obj-2-4:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 30 + 45 - 15 = 60%.
+- source: clep_practice:obj-2-4:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (8+5)/20 = 13/20.
+- source: clep_practice:obj-2-4:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 28 + 22 = 50 covers everyone, so P = 1.
+- source: clep_practice:obj-2-4:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 35 + 30 - 50 = 15 read both; P = 15/80 (prompt asks 'how many' but options only give the probability).
+- source: clep_practice:obj-2-4:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '0.3 + 0.5 = 0.8 = P(A or B), so P(A and B) = 0: mutually exclusive.'
+- source: clep_practice:obj-2-5:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 24/(24+28) = 24/52.
+- source: clep_practice:obj-2-5:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.12/0.30 = 0.40.
+- source: clep_practice:obj-2-5:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.3*0.5 = 0.15.
+- source: clep_practice:obj-2-5:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: P(bike|car) = 25% differs from P(bike) = 40%, so not independent.
+- source: clep_practice:obj-2-5:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'P(H and S) = 0 but P(H)P(S) = 1/16: mutually exclusive, not independent.'
+- source: clep_practice:obj-2-5:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.5 + 0.2 - 0.1 = 0.6.
+- source: clep_practice:obj-2-5:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '4 red of 7 left: 4/7.'
+- source: clep_practice:obj-2-6:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (6 + 2)/6 = $1.33.
+- source: clep_practice:obj-2-6:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.05*20 + 0.10*5 = $1.50.
+- source: clep_practice:obj-2-6:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 900/500 - 3 = -$1.20.
+- source: clep_practice:obj-2-6:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.1*200 - 30 = -$10.
+- source: clep_practice:obj-2-6:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 + 0.9 - 2 = -$0.10.
+- source: clep_practice:obj-3-1:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Luis: 4 + 9 = 13.'
+- source: clep_practice:obj-3-1:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 30 tens = 300 cars.
+- source: clep_practice:obj-3-1:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Average 13.5; only 18 and 15 are above it.
+- source: clep_practice:obj-3-1:q3
+  verdict: rejected
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: '"$1{,}470" outside math shows its braces'
+- source: clep_practice:obj-3-1:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Changes +120, -10, +130; largest rise is Week 3 to Week 4.
+- source: clep_practice:obj-3-1:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 15,100 - 12,400 = 2,700.
+- source: clep_practice:obj-3-1:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: First gym gains 5 hundred = 500, second gains 0, so 500 more.
+- source: clep_practice:obj-3-2:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 100 - 45 - 20 - 12 = 23%.
+- source: clep_practice:obj-3-2:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Car = 38%, larger than 34% and 28%.
+- source: clep_practice:obj-3-2:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.18 x 2,500 = 450.
+- source: clep_practice:obj-3-2:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4,500 / 0.15 = 30,000.
+- source: clep_practice:obj-3-2:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Coffee is 48% of 1,200 = 576.
+- source: clep_practice:obj-3-2:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 15% of 80,000 = 12,000.
+- source: clep_practice:obj-3-2:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 25% = 90 tons so total 360; 35% of 360 = 126.
+- source: clep_practice:obj-3-3:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12 + 18 = 30.
+- source: clep_practice:obj-3-3:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Peak in middle, equal tapering: symmetric.'
+- source: clep_practice:obj-3-3:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Long tail to the left: skewed left.'
+- source: clep_practice:obj-3-3:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x = 6 hours, y = 85 score.
+- source: clep_practice:obj-3-3:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Positive association does not prove causation.
+- source: clep_practice:obj-3-3:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Change over time: line graph.'
+- source: clep_practice:obj-3-4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Sorted middle values 47 and 50; median 48.5.
+- source: clep_practice:obj-3-4:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (0 + 4 + 6)/10 = 1.
+- source: clep_practice:obj-3-4:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 8 and 9 each appear twice.
+- source: clep_practice:obj-3-4:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 610 - 450 = 160. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside math
+    or no $).
+- source: clep_practice:obj-3-5:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Outlier owner pay distorts the mean; median is fairest.
+- source: clep_practice:obj-3-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Categorical data: mode.'
+- source: clep_practice:obj-3-5:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Mean becomes 460/6 = 76.7 (down); range 30 (up).
+- source: clep_practice:obj-3-5:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Adding 1 to all shifts mean by 1, range unchanged.
+- source: clep_practice:obj-3-5:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Mean 15 -> 22.5, median 15 -> 15.5.
+- source: clep_practice:obj-3-5:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (200 + 100)/5 = 60.
+- source: clep_practice:obj-3-6:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Small SD means values cluster near the mean.
+- source: clep_practice:obj-3-6:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: SD cannot be negative.
+- source: clep_practice:obj-3-6:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: B's values are much farther from 200.
+- source: clep_practice:obj-3-6:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Y is more spread out.
+- source: clep_practice:obj-3-6:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'All values equal: SD 0.'
+- source: clep_practice:obj-3-6:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Same spacing gives same SD; N has larger mean.
+- source: clep_practice:obj-3-6:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Narrower range, smaller SD, more consistent.
+- source: clep_practice:obj-3-7:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Normal is symmetric: median = mean = 500.'
+- source: clep_practice:obj-3-7:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Same SD, B shifted right by 20.
+- source: clep_practice:obj-3-7:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Within 1 SD: about 68%.'
+- source: clep_practice:obj-3-7:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: '160 is 2 SD above: about 2.5%. Raw unescaped $ used for dollars will pair up as math delimiters (should
+    be \$ inside math or no $).'
+- source: clep_practice:obj-3-7:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 94 is 3 SD above the mean.
+- source: clep_practice:obj-3-7:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Above +1 SD is about 16% of 2,000 = 320.
+- source: clep_practice:obj-4-1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3/8 = 0.375 = 37.5%.
+- source: clep_practice:obj-4-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.7% = 0.7/100 = 0.007.
+- source: clep_practice:obj-4-1:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 15% of $120 = $18.
+- source: clep_practice:obj-4-1:q3
+  verdict: rejected
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: '"$1{,}400" outside math shows its braces'
+- source: clep_practice:obj-4-1:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 72/0.40 = 180.
+- source: clep_practice:obj-4-1:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3/0.04 = $75.
+- source: clep_practice:obj-4-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (20-25)/25 = -20%, a 20% decrease.
+- source: clep_practice:obj-4-2:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 1000/4000 = 25%.
+- source: clep_practice:obj-4-2:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 300 x 1.15 = $345.
+- source: clep_practice:obj-4-2:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 64/0.80 = $80.
+- source: clep_practice:obj-4-2:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 500 x 0.9 x 1.1 = $495.
+- source: clep_practice:obj-4-2:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 1000 x 1.2 x 1.1 = $1,320.
+- source: clep_practice:obj-4-2:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 0.75 x (1+r) = 1 gives r = 1/3 = 33 1/3%.
+- source: clep_practice:obj-4-3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.75 x 12 = $9.
+- source: clep_practice:obj-4-3:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 - 0.75 x 0.8 = 0.40 = 40%.
+- source: clep_practice:obj-4-3:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 300 x 0.8 x 1.08 = $259.20.
+- source: clep_practice:obj-4-3:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 63.60/1.06 = $60.
+- source: clep_practice:obj-4-3:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Marked price 108/0.9 = 120; 40/80 = 50% markup.
+- source: clep_practice:obj-4-4:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Revenue 9 x 6 = 54; 54 - 42 = $12 profit.
+- source: clep_practice:obj-4-4:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 28 - 35 = -7, a $7 loss.
+- source: clep_practice:obj-4-4:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Profit 30/80 = 37.5% of selling price.
+- source: clep_practice:obj-4-4:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6/24 = 25%.
+- source: clep_practice:obj-4-4:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Loss 0.30/1.50 = 20% of cost.
+- source: clep_practice:obj-4-4:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'A: $30 (15%); B: $20 (50%).'
+- source: clep_practice:obj-4-4:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Sale 1 loses 50/500 = 10%; Sale 2 loses 20/120 = 16.7%.
+- source: clep_practice:obj-4-5:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 90/365 = 0.2466.
+- source: clep_practice:obj-4-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 18/12 = 1.5 years.
+- source: clep_practice:obj-4-5:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3000 x 0.04 x 0.5 = $60.
+- source: clep_practice:obj-4-5:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 270/(1500 x 3) = 6%.
+- source: clep_practice:obj-4-5:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 84/(0.08 x 0.75) = $1,400.
+- source: clep_practice:obj-4-5:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Interest 240 = 2400 x 0.05 x t gives t = 2.
+- source: clep_practice:obj-4-6:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5000 x 1.03^4 = 5627.54.
+- source: clep_practice:obj-4-6:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln2/0.04 = 17.33 years.
+- source: clep_practice:obj-4-6:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: e^0.5 = 1.64872 vs (1+0.05/365)^3650 = 1.64866; continuous slightly more.
+- source: clep_practice:obj-4-6:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 80e^-0.5 = 48.52 mg.
+- source: clep_practice:obj-4-6:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4000(e^0.12 - 1.005^24) = $1.35.
+- source: clep_practice:obj-4-7:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1.03^2 - 1 = 6.09%.
+- source: clep_practice:obj-4-7:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: e^0.04 - 1 = 4.08%.
+- source: clep_practice:obj-4-7:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: APR is the nominal yearly rate, ignoring compounding.
+- source: clep_practice:obj-4-7:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Monthly compounding gives higher effective rate (16.08% vs 15%).
+- source: clep_practice:obj-4-7:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: (1+0.05/365)^365 - 1 = 5.13% > 5.10%.
+- source: clep_practice:obj-4-7:q5
+  verdict: rejected
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 'wrong key: Lender B is cheaper (about 0.18 points), keyed Lender A'
+- source: clep_practice:obj-4-8:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3000e^0.15 = 3485.50.
+- source: clep_practice:obj-4-8:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 10000/1.005^48 = 7871.
+- source: clep_practice:obj-4-8:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln3/ln1.05 = 22.5 years.
+- source: clep_practice:obj-4-8:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4((1.25)^(1/12) - 1) = 7.5%.
+- source: clep_practice:obj-4-8:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2700/1.15 = 2347.83, about $2,348.
+- source: clep_practice:obj-5-1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Vertical angles are equal: 52 degrees.'
+- source: clep_practice:obj-5-1:q1
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 'wrong key: the larger angle is 60 degrees, keyed 55'
+- source: clep_practice:obj-5-1:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Alternate exterior angles equal: x=25, each angle 105.'
+- source: clep_practice:obj-5-1:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Corresponding angles unequal, so not parallel.
+- source: clep_practice:obj-5-1:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Perpendicular slope 4/3 through origin contains (3,4).
+- source: clep_practice:obj-5-2:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 20+32+13+15=80 ft.
+- source: clep_practice:obj-5-2:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Base times height 12*8=96.
+- source: clep_practice:obj-5-2:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (1/2)(10)(6)=30.
+- source: clep_practice:obj-5-2:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (9+15)/2*7=84.
+- source: clep_practice:obj-5-2:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Width 6, perimeter 30, square side 7.5.
+- source: clep_practice:obj-5-3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(85)=9.22, about 9.2 in.
+- source: clep_practice:obj-5-3:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(676-100)=24.
+- source: clep_practice:obj-5-3:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 49+576=625=25^2, so yes.
+- source: clep_practice:obj-5-3:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 81+144=225 is not 196, so not square.
+- source: clep_practice:obj-5-3:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(169-25)=12.
+- source: clep_practice:obj-5-3:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Height sqrt(289-225)=8, area 30*8/2=120.
+- source: clep_practice:obj-5-4:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4/6=10/15=2/3, so similar.
+- source: clep_practice:obj-5-4:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 7 * 7.5 = 52.5 miles.
+- source: clep_practice:obj-5-4:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Area scales by 9: 90.'
+- source: clep_practice:obj-5-4:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x=12*15/4=45.
+- source: clep_practice:obj-5-4:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: Scale 2.5, tall side 25 in, cost $50; but unescaped $ in '$2' and options '$50' etc. would be read as math
+    delimiters.
+- source: clep_practice:obj-5-5:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2*pi*13 = 81.7 in.
+- source: clep_practice:obj-5-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: pi*49 = 153.9, rounds to 154.
+- source: clep_practice:obj-5-5:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(200/pi)=7.98, about 8.0.
+- source: clep_practice:obj-5-5:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1000 + 100*pi = 1314.2.
+- source: clep_practice:obj-5-5:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 94.2/pi = 30.0.
+- source: clep_practice:obj-5-6:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 360-235=125.
+- source: clep_practice:obj-5-6:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 72/360=1/5.
+- source: clep_practice:obj-5-6:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Inscribed angle is half of arc AB: 35.'
+- source: clep_practice:obj-5-6:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3x=(5x+20)/2 gives x=20, angle 60.
+- source: clep_practice:obj-5-6:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Angle at P is 90, so PNM=25 and PMN=65.
+- source: clep_practice:obj-5-6:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Angle inscribed in a semicircle is 90.
+- source: clep_practice:obj-5-7:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 64*pi/8 = 8*pi.
+- source: clep_practice:obj-5-7:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 20*pi/4 = 5*pi.
+- source: clep_practice:obj-5-7:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 25pi/100pi = 1/4 of the circle, 90 degrees.
+- source: clep_practice:obj-5-7:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: r=25, (72/360)*50pi = 10pi.
+- source: clep_practice:obj-5-7:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6pi/24pi = 1/4, so 90 degrees.
+- source: clep_practice:obj-5-7:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 150/360 = 5/12.
+- source: clep_practice:obj-5-7:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: pi r^2/6 = 24pi gives r=12.
+- source: clep_practice:obj-5-7:q7
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (135/360)*400pi = 150pi.
+- source: clep_practice:obj-6-1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 9 is odd, so 'The number 9 is even' is a false statement.
+- source: clep_practice:obj-6-1:q1
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - ambiguous
+  blind_answer_index_original_order: 1
+  note: 'two defensible options: "not open on Monday" means the same as "closed on Monday"'
+- source: clep_practice:obj-6-1:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 3
+  note: q is false, so 'p and q' is false; the others are true.
+- source: clep_practice:obj-6-1:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2^3 = 8 rows; q AND r is F, p is F, so F.
+- source: clep_practice:obj-6-1:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Negation of 'every x (D or B)' is 'some x (not D and not B)'.
+- source: clep_practice:obj-6-2:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 3
+  note: Spending $60 with no bag breaks the promise, but bare unescaped $ signs in prompt and options (one per string)
+    would start/garble math mode.
+- source: clep_practice:obj-6-2:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: Inverse negates both parts.
+- source: clep_practice:obj-6-2:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Converse: even implies divisible by 6, false (e.g. 4).'
+- source: clep_practice:obj-6-2:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 15 > 10 and is odd.
+- source: clep_practice:obj-6-2:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 3
+  note: Hypothesis 'multiple of 4'; statement true.
+- source: clep_practice:obj-6-3:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Contrapositive is equivalent.
+- source: clep_practice:obj-6-3:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'De Morgan: not (S or L) = not S and not L.'
+- source: clep_practice:obj-6-3:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Affirming the consequent is invalid.
+- source: clep_practice:obj-6-3:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Form is valid; first premise is false.
+- source: clep_practice:obj-6-3:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Hypothetical syllogism.
+- source: clep_practice:obj-6-3:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '''Not b unless a'' means ~a -> ~b, equivalent to b -> a.'
+- source: clep_practice:obj-6-4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Whole numbers strictly between 3 and 8: 4,5,6,7.'
+- source: clep_practice:obj-6-4:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 10 is an element of C.
+- source: clep_practice:obj-6-4:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(3,2) = 3.
+- source: clep_practice:obj-6-4:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A is a subset of B, and B = C (order does not matter).
+- source: clep_practice:obj-6-4:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 14 is even and a multiple of 7.
+- source: clep_practice:obj-6-4:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Bike owners are a proper subset of helmet owners.
+- source: clep_practice:obj-6-5:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Complement within all workers: those who do not drive.'
+- source: clep_practice:obj-6-5:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A' = {5,6,7,8}; intersect B gives {5,6}.
+- source: clep_practice:obj-6-5:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Union minus intersection = symmetric difference.
+- source: clep_practice:obj-6-5:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 80 - (45+30-10) = 15.
+- source: clep_practice:obj-6-6:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 38 - 15 = 23.
+- source: clep_practice:obj-6-6:q1
+  verdict: rejected
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: an option is a stray word ("annotated")
+- source: clep_practice:obj-6-6:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Union 100, both 25, exactly one 75.
+- source: clep_practice:obj-6-6:q3
+  verdict: rejected
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - ambiguous
+  blind_answer_index_original_order: 1
+  note: 'wrong key: tea only is 19, keyed 16'
+- source: clep_practice:obj-6-6:q4
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - none_correct
+  blind_answer_index_original_order: -1
+  note: 'no correct option: exactly one activity is 29'
+- source: clep_practice:obj-6-6:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 100 - 93 = 7.
+- source: clep_practice:obj-6-6:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 64 + 50 - 28 = 86.
+- source: clep_practice:obj-7-1:q0
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - unclear
+  blind_answer_index_original_order: 0
+  note: garbled stem
+- source: clep_practice:obj-7-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(49)=7, a rational number.
+- source: clep_practice:obj-7-1:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A repeating decimal is rational (5/11).
+- source: clep_practice:obj-7-1:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Every integer n equals n/1, so it is rational.
+- source: clep_practice:obj-7-1:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '-3, 0 and sqrt(9)=3 are integers: 3.'
+- source: clep_practice:obj-7-1:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt2 + (-sqrt2) = 0, which is rational.
+- source: clep_practice:obj-7-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Regrouping addends is the associative property.
+- source: clep_practice:obj-7-2:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (-2/5)(-5/2)=1.
+- source: clep_practice:obj-7-2:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Addition is commutative; option 3 uses an undefined c but is false anyway.
+- source: clep_practice:obj-7-2:q3
+  verdict: rejected
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  - unclear
+  blind_answer_index_original_order: 0
+  note: asks for an expression but the options are values
+- source: clep_practice:obj-7-2:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 48/6=8, 8*2=16, 16+9=25.
+- source: clep_practice:obj-7-2:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1/2+sqrt3 is irrational; the others are 1, 3, 0.
+- source: clep_practice:obj-7-3:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Factors of 18: 1,2,3,6,9,18.'
+- source: clep_practice:obj-7-3:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: -1
+  note: 12, 24, 36, 48.
+- source: clep_practice:obj-7-3:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Last two digits 16 are divisible by 4.
+- source: clep_practice:obj-7-3:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4716 is even with digit sum 18.
+- source: clep_practice:obj-7-3:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Last three digits 488 = 8*61; 484, 482, 486 are not multiples of 8.
+- source: clep_practice:obj-7-3:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: n(n+1) is a product of consecutive integers, always even.
+- source: clep_practice:obj-7-3:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Odd + odd is even.
+- source: clep_practice:obj-7-4:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 is neither prime nor composite.
+- source: clep_practice:obj-7-4:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 143 = 11*13 shows it is composite.
+- source: clep_practice:obj-7-4:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 252 = 2^2*3^2*7.
+- source: clep_practice:obj-7-4:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 280 = 2^3*5*7 has 35 = 5*7 as a factor.
+- source: clep_practice:obj-7-4:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: LCM = 2^3*3^3 = 216.
+- source: clep_practice:obj-7-4:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: GCD(84,126) = 42.
+- source: clep_practice:obj-7-4:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: LCM(18,30,45) = 90.
+- source: clep_practice:obj-7-5:q0
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - unclear
+  blind_answer_index_original_order: 0
+  note: garbled stem
+- source: clep_practice:obj-7-5:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5 - 2*4 = -3.
+- source: clep_practice:obj-7-5:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Within 4 units of 10 is |x-10|<4.
+- source: clep_practice:obj-7-5:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '|-7.5-(-2)| = 5.5.'
+- source: clep_practice:obj-7-5:q4
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - ambiguous
+  blind_answer_index_original_order: 2
+  note: 'ambiguous: -165 and 165 feet both defensible as the change'
+- source: clep_practice:obj-7-5:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Noon is 7 degrees off; 6 pm is 2 degrees off.
+- source: clep_practice:obj-7-6:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.00000012 = 1.2e-7.
+- source: clep_practice:obj-7-6:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4,200,000,000 = 4.2e9.
+- source: clep_practice:obj-7-6:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 9.1e-5 < 2e-4 < 3e-4.
+- source: clep_practice:obj-7-6:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 340,000 > 89,000.
+- source: clep_practice:obj-7-6-topup1:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 3.0e-7 is the smallest.
+- source: clep_practice:obj-7-7:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 252/36 = 7 yd.
+- source: clep_practice:obj-7-7:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5*0.4536 = 2.268 kg.
+- source: clep_practice:obj-7-7:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 8*60 = 480 gal/h.
+- source: clep_practice:obj-7-7:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2*27 = 54 ft^3.
+- source: clep_practice:obj-7-7:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '2.5*3.281 = 8.2025, kept to 2 significant figures: 8.2 ft.'
+- source: clep_practice:obj-7-7:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6*5280/3600 = 8.8 ft/s.
+- source: clep_check:obj-1-1:q0
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - none_correct
+  blind_answer_index_original_order: -1
+  note: 'no correct option: x = -1'
+- source: clep_check:obj-1-1:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2x-3=x+9 gives x=12.
+- source: clep_check:obj-1-1:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: -2x<=6 gives x>=-3.
+- source: clep_check:obj-1-1:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 25/2.5=10 miles.
+- source: clep_check:obj-1-1:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: y=90-6x.
+- source: clep_check:obj-1-1:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: Solutions are the x-coordinates -1 and 5.
+- source: clep_check:obj-1-1:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: f<=g on [-2,3).
+- source: clep_check:obj-1-2:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3(y+2)+2y=16 gives y=2.
+- source: clep_check:obj-1-2:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: Parallel lines, no solution.
+- source: clep_check:obj-1-2:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 0=0 means dependent equations, infinitely many solutions.
+- source: clep_check:obj-1-2:q4
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - none_correct
+  blind_answer_index_original_order: -1
+  note: 'no correct option: the lines cross at (1.5, 4)'
+- source: clep_check:obj-1-2:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 30+5g=50+3g gives g=10; Plain-text dollar amounts use unescaped $, so prose between them renders as math.
+- source: clep_check:obj-1-2:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 3c+2(50-c)=130 gives c=30; Plain-text dollar amounts use unescaped $, so prose between them renders as math.
+- source: clep_check:obj-1-3:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Only table 2 has each input once.
+- source: clep_check:obj-1-3:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4+6+1=11.
+- source: clep_check:obj-1-3:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5x+2=27 gives x=5.
+- source: clep_check:obj-1-3:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 50-18=32.
+- source: clep_check:obj-1-3:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 5+2(4)=13; Plain-text dollar amounts use unescaped $, so prose between them renders as math.
+- source: clep_check:obj-1-3:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: W(0)=500 is the amount when filled.
+- source: clep_check:obj-1-3:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Midpoint speed 40 mph.
+- source: clep_check:obj-1-4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(x) is the only one starting at origin with domain x>=0.
+- source: clep_check:obj-1-4:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Line x+1 up to x=2, then constant 5.
+- source: clep_check:obj-1-4:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3,6,12,24.
+- source: clep_check:obj-1-4:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: f(0)=7.
+- source: clep_check:obj-1-4:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4x=10 gives x=2.5.
+- source: clep_check:obj-1-4:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Peak at x=0 is a local max; falls after.
+- source: clep_check:obj-1-4:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: H(0)=12 is the starting height.
+- source: clep_check:obj-1-5:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: -16t(t-4)=0 gives t=4.
+- source: clep_check:obj-1-5:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x=(6±sqrt(28))/2=3±sqrt(7).
+- source: clep_check:obj-1-5:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4^(x+1)=4^3 gives x=2.
+- source: clep_check:obj-1-5:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln0.5/ln0.9≈6.58≈6.6.
+- source: clep_check:obj-1-5:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x^2+6x-27=0 gives x=3 (x=-9 invalid).
+- source: clep_check:obj-1-5:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x^2+x-6=0; x=2 works, x=-3 gives 2≠-2.
+- source: clep_check:obj-1-5:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x=-1 makes log(x) undefined; x=4 works.
+- source: clep_check:obj-1-5:q7
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x-coordinates 1 and 4.
+- source: clep_check:obj-1-6:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Right 5, down 3: f(x-5)-3.'
+- source: clep_check:obj-1-6:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'x+4=6 gives x=2: (2,2).'
+- source: clep_check:obj-1-6:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Reflect across y-axis: (3,-4).'
+- source: clep_check:obj-1-6:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Reflection over x-axis turns rising into falling.
+- source: clep_check:obj-1-6:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Vertex (-3,1), opens down.
+- source: clep_check:obj-1-6:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x+1=2 gives x=1; y=-5-2=-7.
+- source: clep_check:obj-1-7:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'f(-x)=-f(x): odd.'
+- source: clep_check:obj-1-7:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'f(-3)=6, f(3)=12: neither equal nor opposite.'
+- source: clep_check:obj-1-7:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x^3-4x is odd and not even.
+- source: clep_check:obj-1-7:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x=y^2-5 unchanged when y becomes -y.
+- source: clep_check:obj-1-7:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Origin symmetry without y-axis symmetry rules out x-axis symmetry too.
+- source: clep_check:obj-1-7:q6
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - unclear
+  blind_answer_index_original_order: 0
+  note: garbled stem and option
+- source: clep_check:obj-1-8:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Each value is 1/3 of the previous.
+- source: clep_check:obj-1-8:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: Doubling is exponential; option 1 has unescaped $50 ... $30 that renders as math.
+- source: clep_check:obj-1-8:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 300(1.08)^t.
+- source: clep_check:obj-1-8:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.693/0.04≈17.3 days.
+- source: clep_check:obj-1-8:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3000e^0.35≈4257.
+- source: clep_check:obj-1-8:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'A: 1500; B: 400*2^5=12800.'
+- source: clep_check:obj-2-1:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 5*3*4 = 60.
+- source: clep_check:obj-2-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 10*9*8 = 720.
+- source: clep_check:obj-2-1:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 4*6*2 = 48.
+- source: clep_check:obj-2-1:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 2^6 = 64.
+- source: clep_check:obj-2-1:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 8*10^4 = 80000.
+- source: clep_check:obj-2-1:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 4! = 24.
+- source: clep_check:obj-2-1:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 26*9*9*8 = 16,848 (second digit may be 0).
+- source: clep_check:obj-2-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4! = 24.
+- source: clep_check:obj-2-2:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 9*8*7 = 504.
+- source: clep_check:obj-2-2:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(8,3) = 56.
+- source: clep_check:obj-2-2:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(6,6) = 1.
+- source: clep_check:obj-2-2:q4
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - unclear
+  blind_answer_index_original_order: 0
+  note: '"choosing which 4 people sit" reads as a combination'
+- source: clep_check:obj-2-2:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(7,2)*P(5,3) = 21*60 = 1260.
+- source: clep_check:obj-2-2:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 720 - 120 = 600.
+- source: clep_check:obj-2-3:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '4, 6, 8: 3/8.'
+- source: clep_check:obj-2-3:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'HT or TH: 2/4 = 1/2.'
+- source: clep_check:obj-2-3:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(5,2)/C(12,2) = 10/66 (option 3 equals 40/132, not the same).
+- source: clep_check:obj-2-3:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1/10^4.
+- source: clep_check:obj-2-3:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 - 3/8 = 5/8.
+- source: clep_check:obj-2-3:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 39/52 = 3/4.
+- source: clep_check:obj-2-3:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 - (5/6)^3 = 91/216.
+- source: clep_check:obj-2-4:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 24/150.
+- source: clep_check:obj-2-4:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5/12.
+- source: clep_check:obj-2-4:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (90 + 70 - 30)/200 = 0.65.
+- source: clep_check:obj-2-4:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 48 + 60 - 20 = 88.
+- source: clep_check:obj-2-4:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.6 + 0.7 - 0.9 = 0.4.
+- source: clep_check:obj-2-4:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 7/10 = 0.7.
+- source: clep_check:obj-2-4:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: P(A or B) = 0.7 < 0.8 means P(A and B) = 0.1 > 0.
+- source: clep_check:obj-2-5:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3/(3+15) = 3/18.
+- source: clep_check:obj-2-5:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.08/0.40 = 0.20.
+- source: clep_check:obj-2-5:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '5 black of 9 left: 5/9.'
+- source: clep_check:obj-2-5:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (1/6)(1/2) = 1/12.
+- source: clep_check:obj-2-5:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '20/50 = 0.4 = 80/200: independent.'
+- source: clep_check:obj-2-5:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.9*0.8 = 0.72.
+- source: clep_check:obj-2-5:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Disjoint events with positive probabilities cannot be independent.
+- source: clep_check:obj-2-6:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (10 + 6)/10 = $1.60.
+- source: clep_check:obj-2-6:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12/6 - 3 = -$1.
+- source: clep_check:obj-2-6:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Long-run average interpretation.
+- source: clep_check:obj-2-6:q3
+  verdict: rejected
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - ambiguous
+  blind_answer_index_original_order: 0
+  note: 'ambiguous: unclear whether the $60,000 profit is net of the bid'
+- source: clep_check:obj-2-6:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Positive expected value favors the player.
+- source: clep_check:obj-2-6:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 1000/500 - 5 = -$3; option 0 writes the minus sign outside the math (-$\$3$), unlike the other options.
+- source: clep_check:obj-3-1:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Monday: 275 - 240 = 35, Route 5.'
+- source: clep_check:obj-3-1:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 150 hundreds = 15,000.
+- source: clep_check:obj-3-1:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 1,400 - 900 = 500. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside
+    math or no $).
+- source: clep_check:obj-3-1:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 450 - 560 = -110. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside
+    math or no $).
+- source: clep_check:obj-3-1:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Level drops every day.
+- source: clep_check:obj-3-1:q5
+  verdict: rejected
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  - unclear
+  blind_answer_index_original_order: -1
+  note: 'unclear: "counting rises and falls together"'
+- source: clep_check:obj-3-1:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 5,000 lost over 4 years = 1,250 per year. Raw unescaped $ used for dollars will pair up as math delimiters
+    (should be \$ inside math or no $).
+- source: clep_check:obj-3-2:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 100 - 77 = 23%.
+- source: clep_check:obj-3-2:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Phone 25% vs online 30%: 5 points smaller.'
+- source: clep_check:obj-3-2:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.15 x 2,400 = 360.
+- source: clep_check:obj-3-2:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 14 / 0.08 = 175.
+- source: clep_check:obj-3-2:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 33% of 1,500 = 495.
+- source: clep_check:obj-3-2:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Total 230/0.46 = 500; 28% = 140.
+- source: clep_check:obj-3-2:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 35% of 3,200 = 1,120.
+- source: clep_check:obj-3-3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 9 + 11 = 20.
+- source: clep_check:obj-3-3:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Long tail toward low ages: skewed left.'
+- source: clep_check:obj-3-3:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (15 + 6)/40 = 21/40.
+- source: clep_check:obj-3-3:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Points fall: negative association.'
+- source: clep_check:obj-3-3:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'B: 55 > 40 hours, 90 < 120 cost.'
+- source: clep_check:obj-3-3:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Distribution of numeric data across ranges: histogram.'
+- source: clep_check:obj-3-3:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Comparing categories: bar graph.'
+- source: clep_check:obj-3-4:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 252 / 6 = 42. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside math
+    or no $).
+- source: clep_check:obj-3-4:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Middle values 30 and 32; median 31.
+- source: clep_check:obj-3-4:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 8, 9 and 10 each appear twice.
+- source: clep_check:obj-3-4:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Range 16 -> 22, up by 6.
+- source: clep_check:obj-3-4:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 28 / 20 = 1.4.
+- source: clep_check:obj-3-4:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 10th and 11th of 20 scores are both 8.
+- source: clep_check:obj-3-4:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 440 - 345 = 95. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside math
+    or no $).
+- source: clep_check:obj-3-5:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Outlier 150 inflates mean; median 15 is typical.
+- source: clep_check:obj-3-5:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: No outliers, so the mean is a good summary.
+- source: clep_check:obj-3-5:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 'Categorical: mode. ''café'' appears as a broken replacement character in the text.'
+- source: clep_check:obj-3-5:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Mean 150/6 = 25 (down); range 30 (up).
+- source: clep_check:obj-3-5:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 'Adding 2 to all: median +2, range same. Raw unescaped $ used for dollars will pair up as math delimiters
+    (should be \$ inside math or no $).'
+- source: clep_check:obj-3-5:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 250 / 5 = 50. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside math
+    or no $).
+- source: clep_check:obj-3-5:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Median 34 -> 35, mean 34 -> 41.7.
+- source: clep_check:obj-3-6:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Large SD relative to mean: widely scattered.'
+- source: clep_check:obj-3-6:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Smaller SD: closer to 8.'
+- source: clep_check:obj-3-6:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'No variation: SD 0.'
+- source: clep_check:obj-3-6:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A is far more spread out.
+- source: clep_check:obj-3-6:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Y spaced by 4 vs X by 2: Y has larger SD.'
+- source: clep_check:obj-3-6:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Route 1 varies less.
+- source: clep_check:obj-3-7:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Symmetric bell: median about equal to mean.'
+- source: clep_check:obj-3-7:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Short and wide means larger SD.
+- source: clep_check:obj-3-7:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '76 to 84 is within 2 SD: about 95%.'
+- source: clep_check:obj-3-7:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: '400 is 2 SD below: about 2.5%. Raw unescaped $ used for dollars will pair up as math delimiters (should
+    be \$ inside math or no $).'
+- source: clep_check:obj-3-7:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '0 to +2 SD: 95/2 = 47.5%.'
+- source: clep_check:obj-3-7:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '(90 - 60)/10 = 3 SD above: very unusual.'
+- source: clep_check:obj-3-7:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Same SD, B shifted right.
+- source: clep_check:obj-4-1:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 85/100 = 17/20.
+- source: clep_check:obj-4-1:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 7/20 = 35%.
+- source: clep_check:obj-4-1:q2
+  verdict: rejected
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: '"$2{,}400" outside math shows its braces'
+- source: clep_check:obj-4-1:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 45/180 = 25%.
+- source: clep_check:obj-4-1:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 180/0.15 = $1,200.
+- source: clep_check:obj-4-1:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 28/40 = 0.70 = 70%.
+- source: clep_check:obj-4-1:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 270/0.9 = $300.
+- source: clep_check:obj-4-2:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 15/60 = 25%.
+- source: clep_check:obj-4-2:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5000/20000 = 25% decrease.
+- source: clep_check:obj-4-2:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 18 x 1.05 = $18.90.
+- source: clep_check:obj-4-2:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 120 x 0.65 = $78.
+- source: clep_check:obj-4-2:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 50 x 1.2 x 0.8 = $48.
+- source: clep_check:obj-4-2:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 - 0.9 x 0.8 = 28%.
+- source: clep_check:obj-4-2:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1.3 x 0.7 = 0.91, 9% below.
+- source: clep_check:obj-4-3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 64 x 1.35 = $86.40.
+- source: clep_check:obj-4-3:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 140 x 0.15 = $21.
+- source: clep_check:obj-4-3:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 200 x 0.7 x 0.9 = $126.
+- source: clep_check:obj-4-3:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 - 0.6 x 0.5 = 70%.
+- source: clep_check:obj-4-3:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 75 x 0.8 x 1.07 = $64.20.
+- source: clep_check:obj-4-3:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 90/1.25 = $72.
+- source: clep_check:obj-4-3:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12/80 = 15%.
+- source: clep_check:obj-4-4:q0
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: options written "$$90" show a doubled dollar sign
+- source: clep_check:obj-4-4:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 120 - 145 = -25, a $25 loss.
+- source: clep_check:obj-4-4:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 30/120 = 25%.
+- source: clep_check:obj-4-4:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 45/225 = 20%.
+- source: clep_check:obj-4-4:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 50/250 = 20%.
+- source: clep_check:obj-4-4:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Deal 1 $60 (20%); Deal 2 $25 (50%).
+- source: clep_check:obj-4-4:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: P loses $40 (10%), Q loses $9 (10%).
+- source: clep_check:obj-4-5:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4500 x 0.06 x 4 = $1,080.
+- source: clep_check:obj-4-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 450/(2500 x 3) = 6%.
+- source: clep_check:obj-4-5:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 45/360 = 0.125.
+- source: clep_check:obj-4-5:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 30/12 = 2.5 years.
+- source: clep_check:obj-4-5:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6000 x 0.09 x 120/365 = $177.53.
+- source: clep_check:obj-4-5:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 135/(0.045 x 0.5) = $6,000.
+- source: clep_check:obj-4-5:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 840/(8000 x 0.035) = 3 years.
+- source: clep_check:obj-4-6:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1500 x 1.01^12 = 1690.24.
+- source: clep_check:obj-4-6:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2500(1+0.03/365)^730 = 2654.58, nearest dollar $2,655.
+- source: clep_check:obj-4-6:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6000e^0.175 = 7147.
+- source: clep_check:obj-4-6:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln2/0.07 = 9.90.
+- source: clep_check:obj-4-6:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: ln2/0.035 = 19.8 days; the formula has a garbled character ('N0�e^') and is plain text, not LaTeX.
+- source: clep_check:obj-4-6:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: More frequent compounding raises the amount slightly.
+- source: clep_check:obj-4-6:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 10000(e^0.05 - 1.05) = $12.71.
+- source: clep_check:obj-4-7:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Most frequent compounding (daily) gives the largest effective rate.
+- source: clep_check:obj-4-7:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1.01^12 - 1 = 12.68%.
+- source: clep_check:obj-4-7:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: APR is the stated nominal yearly rate.
+- source: clep_check:obj-4-7:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 'A: (1+0.04/12)^12 - 1 = 4.07% < 4.10%, so B.'
+- source: clep_check:obj-4-7:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: X effective 1.025^4 - 1 = 10.38% > 10.20%, so Y is cheaper.
+- source: clep_check:obj-4-7-topup1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: (1.002)^12 - 1 = 2.43%.
+- source: clep_check:obj-4-8:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1500 x 1.0025^60 = 1742.43.
+- source: clep_check:obj-4-8:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1200(1 + 0.045 x 1.5) = $1,281.00.
+- source: clep_check:obj-4-8:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 20000e^-0.4 = 13,406.40.
+- source: clep_check:obj-4-8:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: PV = 15000/(1.025)^12.
+- source: clep_check:obj-4-8:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln1.6/ln1.06 = 8.07, about 8.1 years.
+- source: clep_check:obj-4-8:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (3200/2500)^(1/4) - 1 = 6.4%.
+- source: clep_check:obj-4-8:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln2/0.05 = 13.9 years.
+- source: clep_check:obj-5-1:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5x=90, x=18, larger 72.
+- source: clep_check:obj-5-1:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Adjacent angles form a linear pair: 5x+10=180, x=34.'
+- source: clep_check:obj-5-1:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 90-35=55.
+- source: clep_check:obj-5-1:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Perpendicular lines make four right angles.
+- source: clep_check:obj-5-1:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Same-side interior supplementary: 8x-4=180, x=23.'
+- source: clep_check:obj-5-1:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Alternate interior angles must be equal for parallel lines; 64 and 116 are not.
+- source: clep_check:obj-5-1:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Slope 2, perpendicular slope -1/2.
+- source: clep_check:obj-5-2:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 35+48+29=112.
+- source: clep_check:obj-5-2:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 15*8=120.
+- source: clep_check:obj-5-2:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (1/2)(9)(12)=54.
+- source: clep_check:obj-5-2:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (40+60)/2*30=1500.
+- source: clep_check:obj-5-2:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 60+10=70.
+- source: clep_check:obj-5-2:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2*60/15=8.
+- source: clep_check:obj-5-2:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 9h=90, h=10.
+- source: clep_check:obj-5-3:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(225-144)=9.
+- source: clep_check:obj-5-3:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 64+225=289=17^2.
+- source: clep_check:obj-5-3:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 100+121=221 is not 225.
+- source: clep_check:obj-5-3:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(576+324)=30.
+- source: clep_check:obj-5-3:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(625-576)=7.
+- source: clep_check:obj-5-3:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Height 5, area 24*5/2=60.
+- source: clep_check:obj-5-4:q0
+  verdict: rejected
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - ambiguous
+  blind_answer_index_original_order: 0
+  note: 'impossible data: equal angles with sides that are not proportional'
+- source: clep_check:obj-5-4:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Rectangles with sides in ratio 2 are similar.
+- source: clep_check:obj-5-4:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4/3*18=24.
+- source: clep_check:obj-5-4:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12*15/9=20.
+- source: clep_check:obj-5-4:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Area scales by 16: 80.'
+- source: clep_check:obj-5-4:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 90/3=30.
+- source: clep_check:obj-5-4:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3*50/20=7.5.
+- source: clep_check:obj-5-5:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2*pi*9=56.5.
+- source: clep_check:obj-5-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 16*pi=50.3, rounds to 50.
+- source: clep_check:obj-5-5:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(120/pi)=6.18, about 6.2.
+- source: clep_check:obj-5-5:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 44/pi=14.0.
+- source: clep_check:obj-5-5:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 120-4pi=107.4, rounds to 107.
+- source: clep_check:obj-5-5:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 24+2pi=30.3, rounds to 30.
+- source: clep_check:obj-5-5:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 60+16pi=110.3, rounds to 110.
+- source: clep_check:obj-5-6:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 360-275=85.
+- source: clep_check:obj-5-6:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4 of 12 hours is 1/3 of 360 = 120.
+- source: clep_check:obj-5-6:q2
+  verdict: rejected
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - unclear
+  blind_answer_index_original_order: 0
+  note: garbled stem (an unused x)
+- source: clep_check:obj-5-6:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Inscribed angle is half of 116: 58.'
+- source: clep_check:obj-5-6:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Arc AD = 360-270 = 90, angle 45.
+- source: clep_check:obj-5-6:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Angle G is 90, so 4*GFE=90, GFE=22.5.
+- source: clep_check:obj-5-6:q6
+  verdict: rejected
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - unclear
+  blind_answer_index_original_order: 0
+  note: garbled stem
+- source: clep_check:obj-5-7:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (40/360)*81pi = 9pi.
+- source: clep_check:obj-5-7:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: r=5, half of 25pi = 12.5pi.
+- source: clep_check:obj-5-7:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (45/360)*32pi = 4pi.
+- source: clep_check:obj-5-7:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (210/360)*60pi = 35pi.
+- source: clep_check:obj-5-7:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 9pi/36pi = 1/4, 90 degrees.
+- source: clep_check:obj-5-7:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5pi/18pi of 360 = 100.
+- source: clep_check:obj-5-7:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: pi r^2/3 = 48pi gives r=12.
+- source: clep_check:obj-6-1:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: A triangle has three sides is a true statement.
+- source: clep_check:obj-6-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: Negation of 'some are' is 'none are'.
+- source: clep_check:obj-6-1:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 3
+  note: p is true so 'p or q' is true.
+- source: clep_check:obj-6-1:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: not(p or q) is true only when both are false.
+- source: clep_check:obj-6-1:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: Some employee lacks a badge or lacks a key.
+- source: clep_check:obj-6-1:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 'De Morgan: not(~r and ~w) = r or w.'
+- source: clep_check:obj-6-1:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 2^4 = 16.
+- source: clep_check:obj-6-2:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: True hypothesis, false conclusion.
+- source: clep_check:obj-6-2:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: False hypothesis makes the conditional true.
+- source: clep_check:obj-6-2:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Inverse is equivalent to the converse, so it is false.
+- source: clep_check:obj-6-2:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2 is prime and even.
+- source: clep_check:obj-6-2:q6
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 25 ends in 5 but is not divisible by 10.
+- source: clep_check:obj-6-2-topup1:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: Contrapositive is equivalent.
+- source: clep_check:obj-6-3:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Contrapositive.
+- source: clep_check:obj-6-3:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'De Morgan: not(H and F) = not H or not F.'
+- source: clep_check:obj-6-3:q2
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Modus ponens is valid.
+- source: clep_check:obj-6-3:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Valid with true premises gives a true conclusion.
+- source: clep_check:obj-6-3:q4
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Modus tollens.
+- source: clep_check:obj-6-3:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Denying the antecedent (hypothesis) is invalid.
+- source: clep_check:obj-6-3:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '''q only if ~p'' is q -> ~p.'
+- source: clep_check:obj-6-4:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 10 is in S.
+- source: clep_check:obj-6-4:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: No month has 32 days.
+- source: clep_check:obj-6-4:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(3,2) = 3.
+- source: clep_check:obj-6-4:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: P = Q and R is a subset of P.
+- source: clep_check:obj-6-4:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 10 is in both.
+- source: clep_check:obj-6-4:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A is a subset of B.
+- source: clep_check:obj-6-4:q6
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Disjoint sets: circles do not touch.'
+- source: clep_check:obj-6-5:q0
+  verdict: rejected
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - ambiguous
+  blind_answer_index_original_order: -1
+  note: a set listed with repeats is the same set, so two options are correct
+- source: clep_check:obj-6-5:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Intersection means both.
+- source: clep_check:obj-6-5:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 40 - 14 = 26.
+- source: clep_check:obj-6-5:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A' = {5,6,7,8}; intersect B = {5,6}.
+- source: clep_check:obj-6-5:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 60 - 43 = 17.
+- source: clep_check:obj-6-5-topup1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: A and B overlap outside C.
+- source: clep_check:obj-6-6:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 90 - (52+41-18) = 15.
+- source: clep_check:obj-6-6:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 60 - 35 = 25.
+- source: clep_check:obj-6-6:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 28 + 20 - 45 = 3.
+- source: clep_check:obj-6-6:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 75 + 55 - 2*30 = 70.
+- source: clep_check:obj-6-6:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 14 - 10 = 4.
+- source: clep_check:obj-6-6:q5
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 40 - 12 - 10 + 5 = 23.
+- source: clep_check:obj-6-6:q6
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - none_correct
+  blind_answer_index_original_order: -1
+  note: 'impossible data: the regions add to 61 of 60 people'
+- source: clep_check:obj-7-1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: -4 is an integer, rational and real.
+- source: clep_check:obj-7-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0 is whole but not natural.
+- source: clep_check:obj-7-1:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 20 is not a perfect square, so sqrt20 is irrational.
+- source: clep_check:obj-7-1:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Non-terminating, non-repeating decimal is irrational.
+- source: clep_check:obj-7-1:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: The calculator rounds; pi's decimal never ends or repeats.
+- source: clep_check:obj-7-1:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3/4 is rational but not an integer.
+- source: clep_check:obj-7-2:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Reordering and regrouping factors uses commutative and associative properties.
+- source: clep_check:obj-7-2:q1
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - multiple_correct
+  blind_answer_index_original_order: -1
+  note: 'two correct options: a+(-a)=0 and a+0=a*1'
+- source: clep_check:obj-7-2:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6*15+1*15 = (6+1)*15.
+- source: clep_check:obj-7-2:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 18 - 2*49/7 = 18-14 = 4.
+- source: clep_check:obj-7-2:q4
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6 + 4*2 - 1 = 13.
+- source: clep_check:obj-7-2:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (3+sqrt5)+(3-sqrt5) = 6.
+- source: clep_check:obj-7-2:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A nonzero rational times an irrational is irrational.
+- source: clep_check:obj-7-3:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 30 is not divisible by 8.
+- source: clep_check:obj-7-3:q1
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - multiple_correct
+  blind_answer_index_original_order: -1
+  note: 'three correct options: 14, 21 and 28'
+- source: clep_check:obj-7-3:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Digit sum 15: divisible by 3, not 9.'
+- source: clep_check:obj-7-3:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 3128 = 8*391; the others' last three digits are not multiples of 8.
+- source: clep_check:obj-7-3:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: Divisible by 4 and 5 means divisible by 20, hence by 10.
+- source: clep_check:obj-7-3:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2m+3 = 2(m+1)+1 is always odd.
+- source: clep_check:obj-7-3:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: Odd + odd is even; the other three are odd.
+- source: clep_check:obj-7-4:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 89 is prime; 91=7*13, 87=3*29, 93=3*31.
+- source: clep_check:obj-7-4:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 15 = 3*5 is odd and composite.
+- source: clep_check:obj-7-4:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 360 = 2^3*3^2*5.
+- source: clep_check:obj-7-4:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: N=588 = 6*98; 54, 210, 25 do not divide it.
+- source: clep_check:obj-7-4:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'GCF takes lowest powers: 2^2*3*5.'
+- source: clep_check:obj-7-4:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: LCM = 2^3*3^2*5 = 360.
+- source: clep_check:obj-7-4:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: GCD(48,72) = 24 kits.
+- source: clep_check:obj-7-5:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6 + 4 = 10.
+- source: clep_check:obj-7-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '|2(-3)+1| = |-5| = 5.'
+- source: clep_check:obj-7-5:q2
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Absolute value is always nonnegative.
+- source: clep_check:obj-7-5:q3
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Distance is |-12-9| = 21.
+- source: clep_check:obj-7-5:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '|x-5|<3 means within 3 units of 5.'
+- source: clep_check:obj-7-5:q5
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 38 - (-62) = 100 ft.
+- source: clep_check:obj-7-6:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.00000012 = 1.2e-7.
+- source: clep_check:obj-7-6:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4.6e9 = 4,600,000,000.
+- source: clep_check:obj-7-6:q2
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 18e2 = 1.8e3 kg in scientific notation.
+- source: clep_check:obj-7-6:q3
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.24/8e-6 = 3e4.
+- source: clep_check:obj-7-6:q4
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: E-4 means times 10^-4.
+- source: clep_check:obj-7-6:q5
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: A at 3.2e-4 g is heaviest.
+- source: clep_check:obj-7-6:q6
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 5e-6 < 2e-3 < 1e2.
+- source: clep_check:obj-7-7:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4.5*36 = 162 in.
+- source: clep_check:obj-7-7:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 45/1.609 = 27.97, about 28 mi.
+- source: clep_check:obj-7-7:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 120*24 = 2,880 mL.
+- source: clep_check:obj-7-7:q3
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2400/3600 = 0.67 boxes/s.
+- source: clep_check:obj-7-7:q4
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6*9 = 54 ft^2.
+- source: clep_check:obj-7-7:q5
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 270/27 = 10 yd^3.
+- source: clep_check:obj-7-7:q6
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '1.2*3.281 = 3.9372, kept to 2 significant figures: 3.9 ft.'
+- source: clep_exam:obj-1-1:q0
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - none_correct
+  blind_answer_index_original_order: -1
+  note: 'no correct option: x = 31/7'
+- source: clep_exam:obj-1-1:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3+2m<=25 gives m<=11.
+- source: clep_exam:obj-1-2:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: x+2y=5 matches when k=5.
+- source: clep_exam:obj-1-3:q0
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - multiple_correct
+  blind_answer_index_original_order: -1
+  note: 'two correct options: x = 10 and x = 20'
+- source: clep_exam:obj-1-3:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 100+3(22)=166; Plain-text dollar amounts use unescaped $, so prose between them renders as math.
+- source: clep_exam:obj-1-4:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 500, 520, 540.8≈541.
+- source: clep_exam:obj-1-4:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 18h=270 gives h=15.
+- source: clep_exam:obj-1-6:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'f(x-7) shifts right 7: (17,900).'
+- source: clep_exam:obj-1-6:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: x+3=-2 gives x=-5; y=4+1=5; flipped low becomes high.
+- source: clep_exam:obj-1-7:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'g(-x)=-g(x): odd.'
+- source: clep_exam:obj-1-7:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (3,4) and (-2,-5) required; (-3,4) not.
+- source: clep_exam:obj-1-8:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Ratio 1.5 each week: exponential.'
+- source: clep_exam:obj-2-1:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: 5^3 = 125.
+- source: clep_exam:obj-2-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 8*10^3 = 8000.
+- source: clep_exam:obj-2-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 9*8*7*6 = 3024.
+- source: clep_exam:obj-2-3:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: C(7,2)/C(12,2) = 21/66 = 7/22.
+- source: clep_exam:obj-2-3:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1 - 0.6^3 = 0.784.
+- source: clep_exam:obj-2-5:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 35/(20+35+30) = 35/85.
+- source: clep_exam:obj-2-5:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 0.04^2 = 0.0016.
+- source: clep_exam:obj-2-6:q1
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - none_correct
+  blind_answer_index_original_order: -1
+  note: 'no correct option: the expected net gain is -$2.20'
+- source: clep_exam:obj-3-1:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: (17 + 12) x 18 = 522. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside
+    math or no $).
+- source: clep_exam:obj-3-1:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 440 - 500 = -60, a fall of 60.
+- source: clep_exam:obj-3-2:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12% of 2,400 = 288.
+- source: clep_exam:obj-3-3:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (21 + 10 + 5)/60 = 60%.
+- source: clep_exam:obj-3-3:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Falling points: colder days, more soup.'
+- source: clep_exam:obj-3-4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12 nurses; 6th and 7th values are both 12.
+- source: clep_exam:obj-3-4:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 750 - 605 = 145. Raw unescaped $ used for dollars will pair up as math delimiters (should be \$ inside math
+    or no $).
+- source: clep_exam:obj-3-5:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Outlier distorts mean; median 22.
+- source: clep_exam:obj-3-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Mean 90/6 = 15; median (12+14)/2 = 13.
+- source: clep_exam:obj-3-6:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Small SD: most batches near 40 minutes.'
+- source: clep_exam:obj-3-6:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Spreads: C smallest, then A, then B.'
+- source: clep_exam:obj-3-7:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '-2 SD to +1 SD: 47.5% + 34% = 81.5% -> 815.'
+- source: clep_exam:obj-3-7:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 'Same mean, larger SD: wider and lower. Raw unescaped $ used for dollars will pair up as math delimiters
+    (should be \$ inside math or no $).'
+- source: clep_exam:obj-4-1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 64 x 1.18 = $75.52.
+- source: clep_exam:obj-4-1:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 40/250 = 16%.
+- source: clep_exam:obj-4-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (200-250)/250 = 20% decrease.
+- source: clep_exam:obj-4-2:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2000 x 0.9 x 1.3 = $2,340.
+- source: clep_exam:obj-4-3:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 169.60/1.06/0.8 = $200.
+- source: clep_exam:obj-4-3:q1
+  verdict: rejected
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '"\$400" outside math shows a backslash'
+- source: clep_exam:obj-4-4:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 198 + 28 - 150 = $76 profit.
+- source: clep_exam:obj-4-4:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Deal 1 $60 (15%); Deal 2 $15 (30%).
+- source: clep_exam:obj-4-5:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 4800 x 0.075 x 120/360 = $120.
+- source: clep_exam:obj-4-5:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 375/(6000 x 1.25) = 5%.
+- source: clep_exam:obj-4-6:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 8000 x 1.003^60 = 9575.
+- source: clep_exam:obj-4-6:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln1.5/0.05 = 8.1 years.
+- source: clep_exam:obj-4-7:q1
+  verdict: rejected
+  reviewer_answer_index: 2
+  reviewer_flags:
+  - ambiguous
+  - unclear
+  blind_answer_index_original_order: 1
+  note: 'confusing: both yields round to 3.55%'
+- source: clep_exam:obj-4-8:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 6000 x 1.0225^20 = 9363.
+- source: clep_exam:obj-4-8:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: ln1.5/0.05 = 8.1 years.
+- source: clep_exam:obj-5-1:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Slope 2, perpendicular slope -1/2.
+- source: clep_exam:obj-5-1:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 3x+45=180, x=45.
+- source: clep_exam:obj-5-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: Area 108+18=126, cost 378; but unescaped $ in '$3 per ft' and options '$342' etc. would be read as math
+    delimiters.
+- source: clep_exam:obj-5-2:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 15h=90, h=6.
+- source: clep_exam:obj-5-3:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: sqrt(64+225)=17.0.
+- source: clep_exam:obj-5-3:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 121+3600=3721=61^2.
+- source: clep_exam:obj-5-4:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: First tree 24 ft, second 19 ft.
+- source: clep_exam:obj-5-5:q0
+  verdict: rejected
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: an option is a stray word ("staging")
+- source: clep_exam:obj-5-5:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 108-4pi=95.4, rounds to 95.
+- source: clep_exam:obj-5-6:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 360-253=107.
+- source: clep_exam:obj-5-6:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Arc AD = 360-245 = 115, angle 57.5.
+- source: clep_exam:obj-5-7:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: (225/360)*16pi = 10pi = 31.4.
+- source: clep_exam:obj-5-7:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 20pi/60pi = 1/3, 120 degrees.
+- source: clep_exam:obj-6-1:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: not(G and P) = not G or not P.
+- source: clep_exam:obj-6-1:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: not p is F and q is F, so the OR is F and the AND is F.
+- source: clep_exam:obj-6-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Contrapositive: can be returned -> not on sale.'
+- source: clep_exam:obj-6-2:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: More than 40 hours with no overtime.
+- source: clep_exam:obj-6-3:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'De Morgan: not(L or W) = not L and not W.'
+- source: clep_exam:obj-6-3:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Modus tollens.
+- source: clep_exam:obj-6-4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 2^5 = 32.
+- source: clep_exam:obj-6-4:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 'Disjoint sets: circles do not touch.'
+- source: clep_exam:obj-6-5:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '{2,4} union {1,2,3,8,9,10} = {1,2,3,4,8,9,10}.'
+- source: clep_exam:obj-6-5:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Union 68; 45 + 38 - 68 = 15.
+- source: clep_exam:obj-6-6:q0
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - none_correct
+  blind_answer_index_original_order: -1
+  note: 'no correct option: carpool only is 23'
+- source: clep_exam:obj-6-6:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12 - 5 = 7.
+- source: clep_exam:obj-7-1:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 20 is not a perfect square, so sqrt20 is irrational.
+- source: clep_exam:obj-7-1:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Every integer is rational.
+- source: clep_exam:obj-7-2:q0
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 35+72-30 = 77; but unescaped $35/$12/$15 in the stem break the math delimiters.
+- source: clep_exam:obj-7-2:q1
+  verdict: approved
+  reviewer_answer_index: 3
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: Nonzero rational times irrational is irrational; s*s can be rational.
+- source: clep_exam:obj-7-3:q0
+  verdict: rejected
+  reviewer_answer_index: -1
+  reviewer_flags:
+  - multiple_correct
+  blind_answer_index_original_order: -1
+  note: 'two correct options: 0 and 3'
+- source: clep_exam:obj-7-3:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 2
+  note: Even times any integer is even.
+- source: clep_exam:obj-7-4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 221 = 13*17.
+- source: clep_exam:obj-7-4:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 60, 90, 168 share 2*3 = 6.
+- source: clep_exam:obj-7-5:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: '|-5| - |-7| = 5-7 = -2.'
+- source: clep_exam:obj-7-5:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 1460 - (-28) = 1,488 m.
+- source: clep_exam:obj-7-6:q1
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: 1
+  note: 1.2e6 = 1,200,000 is largest.
+- source: clep_exam:obj-7-7:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags:
+  - rendering
+  blind_answer_index_original_order: 0
+  note: 180/9 = 20 yd^2 * $24 = $480; but the lone unescaped $ in '$24' and the options unbalance the math delimiters.
+- source: clep_exam:obj-7-7:q1
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: 0
+  note: 12*3.785/60 = 0.757, about 0.76 L/min.

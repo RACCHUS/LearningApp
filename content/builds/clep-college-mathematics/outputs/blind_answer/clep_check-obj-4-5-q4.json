@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Simple interest is I = P × r × t = 6000 × 0.09 × (120/365) = 64800/365 ≈ 177.53, which matches option 0. Option 1 ($180.00) would result from using a 360-day year, which the question rules out."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7005d3e3b4b687cf59fce654a359d3ba",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

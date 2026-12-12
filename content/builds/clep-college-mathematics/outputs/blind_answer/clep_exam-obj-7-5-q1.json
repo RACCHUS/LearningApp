@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The elevation change is the pass elevation minus the town elevation: 1460 - (-28) = 1488 m. Option 0 matches this, and no other option does."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "685de1734b9a29cd0dad258573faf41a",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The total number of drivers is 24 women + 28 men = 52. So P(woman | drives) = 24/52, which is option 0. Option 1 uses all women as the denominator, option 2 uses the whole sample, and option 3 gives P(man | drives), so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3ab22f836f4d09c7e972ba218606e149",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

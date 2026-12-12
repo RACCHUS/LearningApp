@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The most common category in categorical data such as car colors is given by the mode. The mean and median require numerical values, and the range measures spread, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f575395a0ff9614a93bee71ec2dbb29e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

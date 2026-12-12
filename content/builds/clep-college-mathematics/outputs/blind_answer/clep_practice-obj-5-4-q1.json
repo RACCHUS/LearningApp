@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The scale is 2 inches to 15 miles, so 1 inch equals 7.5 miles. Seven inches therefore equals 7 × 7.5 = 52.5 miles, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5377a2751734ca07b14417972653bb88",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

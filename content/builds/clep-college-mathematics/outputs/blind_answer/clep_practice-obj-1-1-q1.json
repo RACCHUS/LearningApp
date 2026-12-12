@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Expanding gives 5x - 2x + 8 = 19, so 3x = 11 and x = 11/3. Only option 0 matches; checking the others: x = 9 gives 37, x = 27/7 does not satisfy the equation, and x = 11/7 does not either."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4591ee86a3816c906478f4644528e458",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

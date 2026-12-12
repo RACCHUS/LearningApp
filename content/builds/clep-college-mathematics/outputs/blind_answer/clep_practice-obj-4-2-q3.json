@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-2-q3",
+  "output": {
+    "answer_index": 1,
+    "reason": "After a 20% discount the jacket costs 80% of the original price, so 0.8P = 64, which gives P = 80. Option 1 ($80) is correct. Check: 20% of $80 is $16, and $80 - $16 = $64."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b2d6d4ea978708997eda292c70dfc56d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

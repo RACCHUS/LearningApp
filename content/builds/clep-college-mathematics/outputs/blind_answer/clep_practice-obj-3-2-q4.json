@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-2-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Coffee is the remainder: 100% - 30% - 22% = 48%. Then 48% of 1,200 = 0.48 × 1,200 = 576, which is option 0. The other options do not match: 624 would be 52%, 264 is 22% of 1,200, and 360 is 30% of 1,200."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "de6e157f263177ab574197f9a305128d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

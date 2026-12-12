@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-4-q0",
+  "output": {
+    "answer_index": 2,
+    "reason": "89 is prime: it has no divisors other than 1 and itself. The others are composite: 91 = 7 x 13, 87 = 3 x 29, and 93 = 3 x 31."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1a803c6d5a41ab9758ba6231b53473bd",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

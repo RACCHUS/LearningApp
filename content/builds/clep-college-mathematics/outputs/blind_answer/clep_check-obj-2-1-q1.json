@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-1-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "A locker code is ordered and letters cannot repeat, so the count is the number of permutations of 3 letters from 10: 10 × 9 × 8 = 720. Option 0 would allow repeats, option 1 is not a valid count, and option 3 (504) matches no standard counting formula here. Only option 2 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2452f3c11242d4653b591a71659f96ad",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

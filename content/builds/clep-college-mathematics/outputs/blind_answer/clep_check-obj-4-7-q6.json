@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-7-q6",
+  "output": {
+    "answer_index": 2,
+    "reason": "Lender X's effective annual rate is (1.025)^4 - 1 = 10.38%. Lender Y's effective rate is 10.2% since it compounds yearly. Lender Y is cheaper, and option 2 states this correctly. Option 0 has the right figure for X but wrongly implies X is cheaper, option 1 misstates X's effective rate, and option 3 misstates Y's rate as 10.38%."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "149e55da5fd6a9feb664bf227d3674b9",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

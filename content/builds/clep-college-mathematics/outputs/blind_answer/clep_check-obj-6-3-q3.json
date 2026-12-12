@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "A valid argument is one where it is impossible for all premises to be true and the conclusion false. If all the premises are true, the conclusion must therefore be true, so option 0 is correct. Option 1 is wrong, option 2 is wrong because the conclusion is not open when the premises are true, and option 3 is wrong because a conclusion need not repeat a premise."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ff0cd11517a5dda8d028e55510bc9cd1",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

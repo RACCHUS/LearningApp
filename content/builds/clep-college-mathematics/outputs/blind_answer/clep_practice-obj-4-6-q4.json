@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Monthly: 4000(1.005)^24 ≈ 4508.64. Continuous: 4000e^0.12 ≈ 4509.99. Difference ≈ $1.35, which matches option 0. The other options are off by a factor of 10 or 100 or are unrelated."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "63981cb7f0284027e7ed70cce57c239e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

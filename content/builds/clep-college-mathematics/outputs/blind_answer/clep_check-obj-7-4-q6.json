@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The greatest number of identical kits is the GCD of 48 and 72, which is 24. Each kit then gets 2 pens and 3 pencils, using all items. Option 0 is correct and no other option fits."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "60389f376b6314407d1b4e52f9177f6a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

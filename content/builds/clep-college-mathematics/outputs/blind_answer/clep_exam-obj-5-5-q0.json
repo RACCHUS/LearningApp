@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Circumference = π × 26 in ≈ 81.68 in. 100 ft = 1200 in. 1200 / 81.68 ≈ 14.69, which rounds to 15 as the question instructs. Option 0 (15) is correct. Option 1 (147) and option 2 (29) do not match, and option 3 ('staging') is not a number."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1a154c8d5fca548bf30553d1bfab2cfd",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

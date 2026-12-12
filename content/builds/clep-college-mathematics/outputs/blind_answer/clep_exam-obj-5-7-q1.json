@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Arc length s = r·θ, so θ = s/r = 20π/30 = 2π/3 radians, which equals 120°. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ea6f678b5918c56f787396ce1367dafb",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

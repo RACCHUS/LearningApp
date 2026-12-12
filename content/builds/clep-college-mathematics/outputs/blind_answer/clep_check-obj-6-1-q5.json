@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-1-q5",
+  "output": {
+    "answer_index": 1,
+    "reason": "The statement 'It is not raining and it is not windy' has the form ¬R ∧ ¬W. By De Morgan's law, its negation is ¬(¬R ∧ ¬W), which equals R ∨ W, i.e. 'It is raining or it is windy.' That is option 1. Option 0 is R ∧ W, which is not equivalent. Option 2 is ¬R ∨ ¬W, which is the negation of R ∧ W, not of the original. Option 3 is not the negation of the original statement either. Only option 1 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4338941c4e5ac75c02db45391e40dcf8",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

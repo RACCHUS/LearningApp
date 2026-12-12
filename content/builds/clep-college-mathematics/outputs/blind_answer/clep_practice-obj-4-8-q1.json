@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-8-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Present value = 10000 / (1 + 0.06/12)^(12×4) = 10000 / 1.005^48. Since 1.005^48 ≈ 1.27049, the deposit is about $7,871, which matches option 0. No other option is close."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f63c93c79819a5948aefee4b8dcc4816",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "18% of 2,500 is 0.18 × 2,500 = 450, which matches option 0. No other option equals 450, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0eb79ec16fd4461be1c33366b64626e3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

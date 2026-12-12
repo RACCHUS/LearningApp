@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-7-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sector area is (θ/360)·πr². With r = 6, πr² = 36π, so (θ/360)·36π = 9π gives θ/360 = 1/4, so θ = 90°. Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "151c804d33786968124a449f310eb018",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

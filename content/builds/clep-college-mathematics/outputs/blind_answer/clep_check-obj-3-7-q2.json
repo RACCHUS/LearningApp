@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "76 mm and 84 mm are each exactly 2 SD from the mean of 80 mm (80 ± 2×2). By the empirical rule, about 95% of a normal distribution lies within ±2 SD, so option 0 (95%) is correct. Option 1 (68%) corresponds to ±1 SD, option 2 (99.7%) to ±3 SD, and option 3 (50%) matches no interval here."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fc9c6cd5368e489e95dc474c4f53c739",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

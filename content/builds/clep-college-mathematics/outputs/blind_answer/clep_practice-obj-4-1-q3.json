@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Rent as a share of income is 210 ÷ 1400 = 0.15, which is 15%. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9e653248a133e2a0b0e86cf93e89426b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

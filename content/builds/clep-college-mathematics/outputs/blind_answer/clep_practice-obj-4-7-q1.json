@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The effective annual rate for continuous compounding is e^r - 1. With r = 0.04, e^0.04 is about 1.040811, so the EAR is about 4.0811%, which rounds to 4.08%. Option 0 is correct. Option 3 (4.07%) is a truncation error, and the others ignore the compounding effect."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "03bf220d31dad0f41250959622389e79",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

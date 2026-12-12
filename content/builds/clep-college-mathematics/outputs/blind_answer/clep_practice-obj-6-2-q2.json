@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The converse swaps the hypothesis and conclusion: 'If a number is even, then it is divisible by 6.' This is false, since 2 is even but not divisible by 6. Option 0 is the only correct choice. Option 1 wrongly calls the converse true, option 2 is the inverse rather than the converse, and option 3 is the contrapositive, which is actually true despite being labelled false."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f366d230ab405e2ed4a38e16454d8019",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

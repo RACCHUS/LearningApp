@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-7-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "APR is the yearly cost of borrowing expressed as a nominal (non-compounded) annual rate, and it includes certain fees. Option 1 describes an effective annual rate, not APR. Option 2 is a dollar total, not a percentage. Option 3 has no connection to APR."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8629aaae9db89b4988014ba073d7e0be",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

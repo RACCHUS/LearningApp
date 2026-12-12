@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The universal set has 40 items and S has 14, so the complement S' has 40 - 14 = 26 items. Only option 0 (26) is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "60eacf78f2030ce3fcae0de8e7032494",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

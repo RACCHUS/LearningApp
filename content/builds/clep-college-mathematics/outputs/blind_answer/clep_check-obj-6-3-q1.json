@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "By De Morgan's law, not (H and F) is equivalent to (not H) or (not F). Option 0, 'The soup is not hot or the bread is not fresh,' matches this exactly. Option 1 uses 'and' instead of 'or', which is wrong. Options 2 and 3 each negate only one part, so they are not equivalent."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "16ea6e05c9e64c174c9ae215e369949d",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

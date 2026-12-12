@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The discriminant is 4^2 - 4(1)(1) = 12, so x = (-4 ± √12)/2 = (-4 ± 2√3)/2 = -2 ± √3. Substituting x = -2 + √3 gives 7 - 4√3 - 8 + 4√3 + 1 = 0, which confirms it. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "43750e0514da5519d4a08bf5a383e19e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

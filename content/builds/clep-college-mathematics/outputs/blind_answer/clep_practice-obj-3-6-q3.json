@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both histograms have a mean of 30, but standard deviation measures spread around the mean. Histogram Y's values range from 10 to 50, so they lie farther from 30 on average than X's values, which are concentrated at 30. Y therefore has the larger standard deviation. Option 1 is wrong because a tall bar means many values at one point, which lowers spread. Option 2 is wrong because the center alone does not determine spread. Option 3 is wrong because equal centers do not imply equal spread."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "84b23d8ba2f36dce15989eac02a0779f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "15% of $2,400 is 0.15 × 2400 = $360, which matches option 0. The other options do not match this calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d41c0ad69b3e01d41d3a9c800036e196",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

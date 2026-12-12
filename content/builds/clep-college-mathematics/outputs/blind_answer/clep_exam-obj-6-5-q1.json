@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Shoppers who bought at least one item = 80 - 12 = 68. By inclusion-exclusion, both = 45 + 38 - 68 = 15, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "07d83e683122defd628e3773623b8eac",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

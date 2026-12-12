@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-3-q1",
+  "output": {
+    "answer_index": -1,
+    "reason": "Option 0 (12, 24, 36, 48) is the standard answer for the first four positive multiples of 12. Option 3 (0, 12, 24, 36) is also defensibly correct, since 0 is a multiple of 12 (12 x 0). The question does not say positive multiples, so two options can be justified and the question should be fixed, e.g. by specifying 'positive multiples'."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "610a666911cde31c89b5fded66f01385",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

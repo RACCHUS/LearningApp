@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The data sorted are 15, 18, 20, 20, 22, 25, 26, 28, 240. The median is the 5th value, 22 minutes. Because the 240-minute outlier is an error, the median is the best measure of a usual wait, since the mean (46) is pulled up by that outlier. The mode (20) and range (225) are not measures of a typical wait. Option 0 is the only correct answer."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "666b65005fc36fab9f2d8eef7874af5a",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

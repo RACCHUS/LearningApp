@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "For x^2-6x+2=0, a=1, b=-6, c=2, so the discriminant is 36-8=28. Then x=(6±√28)/2=(6±2√7)/2=3±√7, which matches option 0. The other options are wrong: option 1 has the wrong sign on the 3, option 2 has √11 instead of √7, and option 3 divides incorrectly."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e090c2545f6e2f1af7515bceecd9aa3f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

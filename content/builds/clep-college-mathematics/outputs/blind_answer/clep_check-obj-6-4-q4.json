@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "X = {2, 4, 6, 8, 10} and Y = {5, 10}. They share 10, so they are not disjoint. Option 0 is correct. Option 1 is wrong because the sets are not disjoint. Option 2 is wrong because the sets are not equal. Option 3 is wrong because having different sizes does not make sets disjoint."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c0755c46bf0facdbaa89ae3d209c508e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

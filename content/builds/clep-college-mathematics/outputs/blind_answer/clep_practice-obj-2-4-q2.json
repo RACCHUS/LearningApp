@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "There are 8 red and 5 green marbles, so 13 of the 20 are red or green. P(red or green) = 13/20, which is option 0. Option 1 (12/20) is wrong, option 2 (40/20) is greater than 1, and option 3 (13/40) uses the wrong denominator."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "05c5fde81bb0ea7acd84d3fe2352466f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

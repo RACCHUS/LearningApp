@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The point (-2,-4) maps to x = -2 - 3 = -5 and y = -(-4) + 1 = 5, giving (-5,5). The negative sign reflects the graph in the x-axis, so the low point becomes a high point. Option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8551a242f96fde1c171b7928922e533e",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

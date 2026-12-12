@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The lawn area is 12 × 10 = 120 m². The pond area is π × 2² ≈ 12.566 m². The grass left is 120 − 12.566 ≈ 107.43 m², which rounds to 107 m². Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5c5777a2dd6897698199c2eb32f40f59",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

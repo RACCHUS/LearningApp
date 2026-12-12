@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-6-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "With yearly compounding, $10,000 at 5% grows to $10,500, so interest is $500. With continuous compounding, the amount is 10000 × e^0.05 ≈ $10,512.71, so interest is $512.71. The difference is about $12.71, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8a2dad94cedc31f03f9d3fe53ad59fc8",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

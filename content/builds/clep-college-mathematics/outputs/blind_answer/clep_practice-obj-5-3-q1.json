@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "By the Pythagorean theorem, the other leg is √(26² − 10²) = √(676 − 100) = √576 = 24 cm. Option 0 is correct. Option 3 is the squared value, not the length, and the other options do not satisfy the theorem."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c5dc12828d79660cc5840fd5737223fb",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

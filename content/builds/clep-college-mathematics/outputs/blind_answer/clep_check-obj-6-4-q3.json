@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "P and Q contain the same elements {1,2,3,4}, so P=Q. R={1,2} is a subset of P. Option 0 is true. Option 1 is false because P is not a subset of R. Option 2 is false because R≠P. Option 3 is false because P=Q."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "45469ce44ae79586e3f0d91a92240020",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-1-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The first gym gained 13 - 8 = 5 hundred, or 500 members, from Jan to Mar. The second gym gained 9 - 9 = 0. The difference is 500 - 0 = 500, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "66eb665c653eb64a9a1ae5ea0eee8af6",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

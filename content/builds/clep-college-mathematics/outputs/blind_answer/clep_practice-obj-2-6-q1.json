@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The expected value is the sum of each prize multiplied by its probability: 20 × 0.05 = 1.00 and 5 × 0.10 = 0.50, giving 1.50 in total. Winning nothing adds 0. Option 0 ($1.50) is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e4f3bc6eba5a7b7a43a0fb927bec4fdf",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

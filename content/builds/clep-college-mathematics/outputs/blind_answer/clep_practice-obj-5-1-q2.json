@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-1-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Alternate exterior angles are equal when the lines are parallel, so 5x-20 = 3x+30, giving x = 25. Each angle is then 5(25)-20 = 105 degrees, and 3(25)+30 = 105 checks out. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a6a6cc3934f2525bae5b6eef9a5fc13e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

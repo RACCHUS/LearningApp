@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The area of a parallelogram is base times perpendicular height, so 12 in × 8 in = 96 in². The 9 in slanted side is not needed and is a distractor. Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d1bec74a0fd75b3ff8ada9e99a270888",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

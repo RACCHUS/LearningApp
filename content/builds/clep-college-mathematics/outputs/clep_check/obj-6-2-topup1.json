@@ -1,0 +1,42 @@
+{
+  "item": "obj-6-2-topup1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "A true statement says: 'If a car is parked here, then it has a permit.' Which statement is always true, even without knowing anything else?",
+        "options": [
+          "If a car has no permit, then it is not parked here.",
+          "If a car has a permit, then it is parked here.",
+          "If a car is not parked here, then it has no permit.",
+          "If a car is parked here, then it has no permit."
+        ],
+        "correct_index": 0,
+        "explanation": "The contrapositive swaps and negates both parts: 'If a car has no permit, then it is not parked here.' It always has the same truth value as the original. The converse, 'If a car has a permit, then it is parked here,' is the most tempting wrong choice, but it can be false because a car with a permit may be parked elsewhere.",
+        "misconceptions": [
+          "Converse: swaps the parts but does not negate them, and is not always equivalent.",
+          "Inverse: negates both parts but does not swap them, and is not always equivalent.",
+          "Negates only the conclusion, which is not a related form and contradicts the original."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "a8e5884f1f557bc8f11ecf479c1aaf84",
+    "batch": "aae5e69f-906d-438e-ae62-f6a071a7ed4d",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

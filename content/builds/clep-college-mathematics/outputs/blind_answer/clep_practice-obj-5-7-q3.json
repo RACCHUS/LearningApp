@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-7-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The diameter is 50 m, so the radius is 25 m. The arc length is (72/360) × 2π × 25 = (1/5) × 50π = 10π m, which matches option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a080bd9d62f723c89d44f66aaa55b7bd",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

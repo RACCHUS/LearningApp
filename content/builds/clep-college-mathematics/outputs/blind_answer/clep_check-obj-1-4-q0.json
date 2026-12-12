@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The square root function f(x)=√x passes through (0, 0), is defined only for x ≥ 0, and rises to the right. x² is defined for all reals and does not start at the origin. 2^x is defined for all reals and never reaches (0, 0), since 2^0 = 1. log(x) is defined only for x > 0 and does not include (0, 0)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6e48616347d3ccdeb18ceaf6ddfc3761",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

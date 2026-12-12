@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-7-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The z-score is (90 - 60) / 10 = 3, so the score is 3 SD above the mean. A value that far out is very unusual, since only about 0.13% of normal scores lie above 3 SD. Option 1 wrongly calls it typical, option 2 misstates the distance as 30 SD, and option 3 misstates it as 1 SD."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9534930329ddd3f5b0e19a561a4149b0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

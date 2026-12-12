@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The scale factor is 20/8 = 2.5, so the poster's tall side is 10 × 2.5 = 25 in. At $2 per inch, the frame for the tall side costs 25 × $2 = $50, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "257e9aaa0b7bd7ba853a2682bf20f126",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

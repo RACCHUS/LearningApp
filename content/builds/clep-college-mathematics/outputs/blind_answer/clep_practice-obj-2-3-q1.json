@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sum of 8 can occur in 5 of the 36 equally likely outcomes: (2,6), (3,5), (4,4), (5,3), (6,2). So the probability is 5/36, which is option 0. The other options are wrong: 1/6 is 6/36, 5/12 is 15/36, and 8/36 is not the count of favourable outcomes."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d280a120c99c23600f15d7e90f767f1e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

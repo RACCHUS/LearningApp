@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Sorted, the values are 38, 42, 47, 50, 55, 61. With six values, the median is the mean of the middle two, (47 + 50) / 2 = 48.5, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d8b30684d2885d4bde93054e1bc61f4f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

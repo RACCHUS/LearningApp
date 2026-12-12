@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The expected prize is (1/6)(6) + (1/6)(2) + (4/6)(0) = 1 + 1/3 = 4/3, which is about $1.33. Option 0 matches. The other options ($2.00, $4.00, $8.00) do not match the calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "257f79d85ce4496d8fa21dfbb2e8959a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

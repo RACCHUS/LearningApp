@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "By inclusion-exclusion, |D ∪ C| = 45 + 30 − 10 = 65. The complement has 80 − 65 = 15 people who own neither, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ebe6ed988b75ff77e97b4fb3171949ad",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

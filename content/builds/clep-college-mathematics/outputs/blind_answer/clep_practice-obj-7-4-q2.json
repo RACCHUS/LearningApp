@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "252 = 4 × 63 = 2² × 3² × 7, and 2, 3, and 7 are all prime, so option 0 is the prime factorization. Option 1 gives 882, option 2 uses the composite factor 21, and option 3 uses composite factors 4 and 9, so none of those is a prime factorization."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3de109642bdd3ef544ce1ca228ef26de",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

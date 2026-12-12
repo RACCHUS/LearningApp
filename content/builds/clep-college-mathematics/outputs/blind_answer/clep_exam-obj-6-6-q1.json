@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The number who own both a phone and a tablet is 12, but this includes the 5 who also own a laptop. Those owning exactly a phone and a tablet but not a laptop = 12 - 5 = 7, which is option 0. Option 1 (12) ignores the 5 who own all three, so it is wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "43689d7080ec4dd55eaff6cca4444f18",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

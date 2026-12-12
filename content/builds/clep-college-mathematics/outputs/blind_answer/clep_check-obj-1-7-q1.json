@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "f(3)=9+3=12 and f(-3)=9-3=6. Since f(-3)≠f(3), f is not even, and since f(-3)≠-f(3) (6≠-12), f is not odd. Only option 0 gives these correct values; the others have wrong computations."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "bd5fe336fa7c2c6d5ea815cb6d04a78b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

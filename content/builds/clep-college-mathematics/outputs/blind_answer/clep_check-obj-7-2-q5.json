@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-2-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Option 0 simplifies to (3+√5)+(3−√5) = 6, which is rational. Option 1 (√5 + 1/2), option 2 (3√5), and option 3 (√5/2) are each irrational because they contain √5 with a nonzero rational coefficient, and √5 is irrational. So exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c58113309c46535f2044c1c784072be0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

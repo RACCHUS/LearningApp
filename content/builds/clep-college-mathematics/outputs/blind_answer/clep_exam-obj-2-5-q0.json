@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Only employees who take the bus are considered, and there are 20 + 35 + 30 = 85 of them. Of these, 35 work in the office, so the probability is 35/85. Option 1 (35/70) is the chance a random office worker takes the bus, option 2 (35/200) is the chance a random employee both works in the office and takes the bus, and option 3 (85/200) is the chance a random employee takes the bus."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "541a66407d48ccfc71d6c92fa437a4d3",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

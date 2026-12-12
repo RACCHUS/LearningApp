@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Simple interest is I = P·r·t. Here P = 6000, I = 375, and t = 15/12 = 1.25 years. So r = 375 / (6000 × 1.25) = 375 / 7500 = 0.05, which is 5%. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fa76a5ef0e41130fc514686f68178b05",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

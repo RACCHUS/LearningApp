@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The even numbers from 1 to 8 are 2, 4, 6 and 8. Those greater than 3 are 4, 6 and 8, which is 3 outcomes out of 8 equal sections, so the probability is 3/8. That matches option 0, and no other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b06ef0df1c273f54658e655c89629409",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

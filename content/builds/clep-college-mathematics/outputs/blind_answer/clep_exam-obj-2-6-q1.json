@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-6-q1",
+  "output": {
+    "answer_index": -1,
+    "reason": "Expected prize per ticket is (1000 + 200 + 200)/500 = $2.80, and the ticket costs $5, so the expected net gain per ticket is 2.80 - 5 = -$2.20. None of the options equals -$2.20. Option 3 ($2.80) is the expected prize value before subtracting the ticket price, so the question is broken and needs corrected options."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e62307deb76843665f4716a814851e91",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

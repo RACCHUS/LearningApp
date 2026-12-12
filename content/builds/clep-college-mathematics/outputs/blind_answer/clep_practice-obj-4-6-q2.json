@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Continuous compounding gives e^(0.05×10) = e^0.5 ≈ 1.648721 per unit. Daily compounding gives (1+0.05/365)^3650, whose exponent is about 0.5 minus roughly 0.0000342, so it is slightly less, about 1.648666. Continuous therefore gives a little more than daily, which is option 0. Option 1 is backwards, option 2 is wrong because the difference is tiny, and option 3 is wrong because the amounts differ slightly."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c13def7f8b4bf3d97016a921095a1a78",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

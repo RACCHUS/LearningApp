@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Checking each option against the table: f(x)=5·2^x gives 5, 10, 20, 40 for x=0,1,2,3, which matches exactly. The other options give 5,10,15,20 (5x+5), 5,10,25,50 (5x²+5), and 6,7,9,13 (5+2^x), none of which match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5ece77d3646ba0f4cf2c839357a3f3e5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

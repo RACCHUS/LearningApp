@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The circumference is C = πd, so d = C/π = 94.2/3.14159 ≈ 29.98, which is about 30 feet. Option 0 is correct. Option 1 (15 feet) would give a circumference of about 47.1 feet, and options 2 and 3 do not match the calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5ff274c5e4e01ad7ae2beb425ef8f621",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The new data set is 8, 10, 12, 14, 16, 30. Its sum is 90, so the mean is 90/6 = 15. Sorted, the two middle values are 12 and 14, so the median is (12+14)/2 = 13. Option 0 matches; the other options get the mean or median wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4372823ee4b65ac09fb22f2565fca2e8",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

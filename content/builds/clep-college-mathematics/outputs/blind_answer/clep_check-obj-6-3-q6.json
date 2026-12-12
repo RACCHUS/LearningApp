@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-3-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "\"A only if B\" means A → B. Here A is \"I eat out\" (q) and B is \"I do not work late\" (~p), so the statement is q → ~p. Option 1 reverses the direction, option 2 claims that working late implies not eating out, and option 3 claims that not eating out implies working late. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "491e4fd96e3f4bbd3c3574c28f57b0e3",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

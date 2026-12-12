@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sector area is (225/360) × π × 4² = 0.625 × 16π = 10π ≈ 31.4 square feet, which matches option 0. Option 1 is the full circle area (16π ≈ 50.3), option 2 is 8π ≈ 25.1, and option 3 matches no exact value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f108efac48045e56f09323b61896e28f",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

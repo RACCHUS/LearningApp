@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-1-q5",
+  "output": {
+    "answer_index": 1,
+    "reason": "Ana is fixed as chair, so 9 members remain for secretary and 8 for treasurer. That gives 9 × 8 = 72 ways, which is option 1."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "fa7e649d8be98d8fe7605cf9b8290b2c",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

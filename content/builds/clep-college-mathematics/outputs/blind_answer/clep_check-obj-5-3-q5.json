@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "By the Pythagorean theorem, the distance from the foot of the ladder to the wall is sqrt(25^2 - 24^2) = sqrt(625 - 576) = sqrt(49) = 7 ft, which is option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b08353bd3615ff9ba9a9dff8749d1b21",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

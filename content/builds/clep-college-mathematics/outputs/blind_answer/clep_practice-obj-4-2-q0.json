@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The percent change is (20 - 25) / 25 = -0.20, which is a 20% decrease. Option 0 is correct; option 1 wrongly uses the new value's difference over the wrong base, and options 2 and 3 describe an increase."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f15608e61e4d9bea329555a8a131f5dc",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

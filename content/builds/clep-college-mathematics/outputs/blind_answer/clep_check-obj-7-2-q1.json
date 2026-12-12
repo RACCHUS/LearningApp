@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-2-q1",
+  "output": {
+    "answer_index": -1,
+    "reason": "Two options are true for all real numbers: option 0 (a+(-a)=0 is the additive inverse property) and option 3 (a+0=a and a·1=a, so a+0=a·1). Option 1 fails (e.g., a=1, b=2), and option 2 fails (e.g., a=1, b=2 gives 1/2 vs 2). Because more than one option is correct, the question is broken and must be fixed."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6a7e6fe304e164f66058d58421e8ae9a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

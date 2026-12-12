@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The four cells sum to 200 (45+25+75+55), so P(coupon and card) is the joint probability 45/200. Option 1 (45/70) is P(card | coupon), option 2 (45/120) is P(coupon | card), and option 3 (70/200) matches no cell or total, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "186d5b2f6adc95b967ca112ea3b29c11",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-1-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "12.5% of $2,400 is 0.125 × 2,400 = $300, which matches option 0. No other option equals $300, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b2c5eb40e6a02cb199cb705c5c2a39ec",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

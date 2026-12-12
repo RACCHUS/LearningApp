@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Solving 45 + 38h = 235 gives 38h = 190, so h = 5. Option 0 (5 hours) is the only correct choice; 6 hours gives $273, 4 hours gives $197, and 7.4 hours gives about $326.20."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c3d8d698b4453d6bab49fb36405517ef",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

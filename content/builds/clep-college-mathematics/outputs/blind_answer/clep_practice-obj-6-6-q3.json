@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-6-q3",
+  "output": {
+    "answer_index": 1,
+    "reason": "Using the standard inclusive reading, 30 people like tea in total, 8 like tea and coffee (including those who like all three), 6 like tea and juice (including those who like all three), and 3 like all three. Tea-and-coffee-only is 8-3=5, tea-and-juice-only is 6-3=3, so tea only is 30-5-3-3=19 (option 1). Option 3 (13) would only be right if the 8 and 6 excluded the triple-overlap group, which is a less common reading of the wording; the question should state that to avoid ambiguity."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2fd20c733b6b20a5a038d78fdf96092b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

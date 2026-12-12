@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-3-q4",
+  "output": {
+    "answer_index": 1,
+    "reason": "If a number is divisible by both 4 and 5, it is divisible by their least common multiple, 20. Since 20 is a multiple of 10, the number must be divisible by 10. It need not be divisible by 8 (e.g., 20), by 9 (e.g., 20), or by 6 (e.g., 20), so only option 1 must be true."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ab46d489f4dbc56bd3d474ea3b8c8a5f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

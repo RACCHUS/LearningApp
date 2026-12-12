@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-2-q3",
+  "output": {
+    "answer_index": 2,
+    "reason": "Maria's claim is an 'if greater than 10, then divisible by 2' statement, so a counterexample must be greater than 10 and not divisible by 2. Option 15 meets both conditions. Option 12 is greater than 10 but divisible by 2, so it supports the claim. Options 8 and 9 are not greater than 10, so they cannot disprove it. Only option 2 works."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0aa850645995476ca7fe54cac1bb2906",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The four groups sum to 150 (30+50+24+46), so the table is consistent. P(40 or older and pool) is the count in that group divided by the total, 24/150, which is option 0. Option 1 uses the wrong denominator (70), option 2 is the total for pool users (30+24=54) rather than the 40-or-older pool group, and option 3 is the conditional probability P(40 or older | pool), not the joint probability asked for."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d95d959ac250abc8c1fc57ee549c26ee",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

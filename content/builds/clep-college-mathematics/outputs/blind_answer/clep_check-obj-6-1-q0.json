@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-1-q0",
+  "output": {
+    "answer_index": 1,
+    "reason": "Option 1, 'A triangle has three sides,' is a declarative statement that is true. Option 0 is an imperative command, option 2 is a question, and option 3 is an opinion that cannot be judged true or false as a fact. Only option 1 fits."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "bf1c931ad4f1a771594447f9a8d9b820",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

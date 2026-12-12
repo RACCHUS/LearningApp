@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-7-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "One cubic yard equals 3 x 3 x 3 = 27 cubic feet, so 270 cubic feet divided by 27 gives 10 cubic yards. Option 0 (10 yd³) is correct. Option 1 (90) divides by only 3, option 2 (30) divides by about 9, and option 3 (2,430) multiplies by 9, so they are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ad905623215adddbe94b44aade9c28e5",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

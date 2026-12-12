@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Using the deviations from the mean of 70, Set C has squared deviations summing to 10 (population SD about 1.41), Set A sums to 250 (SD about 7.07), and Set B sums to 1000 (SD about 14.14). Ordering from smallest to largest gives C, A, B, which is option 0. The sample SD gives the same ordering since all sets have 5 values."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c688fd31b59b7a15a775ac39b6f4b773",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

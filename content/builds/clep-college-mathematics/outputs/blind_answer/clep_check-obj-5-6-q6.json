@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-6-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "A right triangle inscribed in a circle has its hypotenuse as a diameter (Thales' theorem: the angle opposite a diameter is a right angle, so the hypotenuse must pass through the center). The hypotenuse is 10 cm, so the circle's radius is 5 cm. Option 0 is correct; the hypotenuse is not a radius, not shorter than the radius, and not a chord missing the center."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "24266942eb404f48145c18d31d62bbbb",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

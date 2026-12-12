@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-8-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Compounded semiannually, the balance is A = 6000(1 + 0.045/2)^(2·10) = 6000(1.0225)^20. Since (1.0225)^20 ≈ 1.56051, A ≈ $9,363, which matches option 0. The other options are not close: $9,318 is off by about $45, and $8,700 and $7,495 are far too low."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e0a11a47816813f121e3264b6acc696a",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

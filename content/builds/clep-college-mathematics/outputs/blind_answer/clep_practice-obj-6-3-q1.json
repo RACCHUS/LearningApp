@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "By De Morgan's law, not (S or L) is equivalent to (not S) and (not L). Option 0 states exactly this. Option 1 is 'not S or not L', which is not equivalent, since it is true when only one of them is late. Options 2 and 3 are also not equivalent."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7bac304690f83da008a0cbc2fcecc474",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

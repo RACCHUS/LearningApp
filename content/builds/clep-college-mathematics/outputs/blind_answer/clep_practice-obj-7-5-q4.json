@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-5-q4",
+  "output": {
+    "answer_index": 2,
+    "reason": "Change in elevation is final minus initial: -45 - 120 = -165 feet. Option 2 (-165 feet) gives the signed change, which matches the downward direction. Option 0 (165 feet) is only the magnitude, not the signed change, so it is not the best answer."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "018b259c11e1f8bcd01ab5bb582d74c4",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

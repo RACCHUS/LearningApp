@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Simple interest is I = P × r × t. Here r = 0.08 and t = 9/12 = 0.75, so 84 = P × 0.08 × 0.75 = 0.06P, giving P = 84 / 0.06 = 1400. Check: 1400 × 0.08 × 0.75 = 84. Option 0 ($1,400) is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2ec7b42b4176509ab4770858bff7d440",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

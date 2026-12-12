@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both stores have mean $200. Store A's deviations are 0, 10, -10, 0, so its standard deviation is about $7 (population) or $8 (sample). Store B's deviations are -150, 150, -100, 100, so its standard deviation is about $127 (population) or $147 (sample). Store B has the larger standard deviation because its sales are farther from the mean, so option 0 is correct and the others are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "64c520a78cf10cc85632fb2823f07b61",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

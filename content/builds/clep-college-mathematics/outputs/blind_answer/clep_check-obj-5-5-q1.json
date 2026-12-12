@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The diameter is 8 feet, so the radius is 4 feet. Area = πr² = π × 16 ≈ 50.27, which rounds to 50 square feet. Option 1 (201) comes from using the diameter as the radius, and options 2 and 3 are not valid calculations for this window."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2133615a62ce1fc201c51ff939b25c5e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

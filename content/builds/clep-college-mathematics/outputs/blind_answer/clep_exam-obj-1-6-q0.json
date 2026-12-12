@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Replacing x with x-7 shifts the graph of f 7 units to the right, so the peak moves from (10, 900) to (17, 900). Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b55b1f5090f3da6301aa8c304e4d9be7",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

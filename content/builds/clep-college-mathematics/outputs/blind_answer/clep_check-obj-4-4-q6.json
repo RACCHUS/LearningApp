@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Sale P loses $40 on a $400 cost, which is 10%. Sale Q loses $9 on a $90 cost, which is also 10%. So both lose 10% of cost, and P loses more dollars ($40 vs $9). Option 1 fails because the percent losses are equal. Option 2 fails because P has the larger dollar loss. Option 3 fails because the dollar losses differ."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6ca2a1d8a637b07bdb67c99e6de9708c",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

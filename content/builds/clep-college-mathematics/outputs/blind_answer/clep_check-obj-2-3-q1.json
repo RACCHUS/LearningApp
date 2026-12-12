@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sample space for two fair coins is {HH, HT, TH, TT}, each with probability 1/4. Exactly one head and one tail occurs in HT and TH, so the probability is 2/4 = 1/2, which is option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4f78c5ec152d8139c5b5151d50fcf108",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

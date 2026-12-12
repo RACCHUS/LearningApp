@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Number of drops = (2.4×10^-1) / (8×10^-6) = 0.3×10^5 = 3×10^4. Check: 8×10^-6 × 3×10^4 = 24×10^-2 = 0.24 liters. Option 0 is correct; the other options are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2f1765d638ad939a1fdd224c713f3af4",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

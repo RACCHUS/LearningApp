@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-7-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The fraction of the circle's area covered by a sector equals its central angle divided by 360°, so 150/360 = 5/12, which is option 0. Option 3 (15π/36) is 5π/12 and is not a fraction of the circle's area (it is not even a number between 0 and 1), so it is wrong. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1ed2bbda803bb5075fae120bf2eaaaf9",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

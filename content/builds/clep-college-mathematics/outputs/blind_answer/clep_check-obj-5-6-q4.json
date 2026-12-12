@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The arcs AB, BC, CD sum to 80+100+90=270°, so the remaining arc DA (not containing B or C) is 360-270=90°. The inscribed angle ABD intercepts arc AD not containing B, so it equals half that arc: 90/2=45°. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1f99948522af783d5dd9553dbe938527",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

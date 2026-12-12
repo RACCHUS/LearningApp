@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "0.7% means 0.7 divided by 100, which equals 0.007 as a decimal. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cb4146ec4cb292d98ce93ae9b837d667",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

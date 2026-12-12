@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The vertical axis is where t = 0, so W(0) = 80 means the tank held 80 gallons when the pump was turned on. Option 1 confuses the axis crossing with W = 0, option 2 misreads the meaning of t, and option 3 confuses the initial amount with a rate of change."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "54e23a96f4bcadb9f11b1d7b1bd8529d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

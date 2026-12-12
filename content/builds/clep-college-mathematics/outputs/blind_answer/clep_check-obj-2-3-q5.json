@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "A standard deck has 52 cards, 13 of which are hearts, so 39 are not hearts. The probability is 39/52 = 3/4, which is option 0. Option 2 (39/13) equals 3, which is not a valid probability, and options 1 and 3 do not match the count of non-hearts."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e0578180e7b34838027cbde70298df3c",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

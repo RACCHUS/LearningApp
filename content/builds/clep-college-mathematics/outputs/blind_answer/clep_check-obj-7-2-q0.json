@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Going from 25·7·4 to (25·4)·7 takes two steps. Commutativity swaps the 7 and 4 to get 25·4·7, and associativity regroups it as (25·4)·7. Then 25·4 = 100 and 100·7 = 700. The distributive, identity, and inverse properties are not what changes the grouping or order here."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "76369291afbd7f320e00729a73c1afc4",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

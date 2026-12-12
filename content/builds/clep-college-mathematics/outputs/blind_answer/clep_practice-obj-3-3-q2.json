@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-3-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The bulk of the data sits on the high (right) side and the long tail extends toward low incomes on the left. A histogram whose tail points left is skewed left (negatively skewed), so option 0 is correct. Option 1 is wrong because the tail is not on the right. Option 2 is wrong because the shape is not symmetric. Option 3 is wrong because a histogram shows distribution, not cause."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6b3f88df2fda064af1922fab71c147c5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

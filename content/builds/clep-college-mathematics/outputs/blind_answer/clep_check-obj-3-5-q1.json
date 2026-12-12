@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The data have no outliers and are fairly evenly spread (range 9, mean about 82.6, median 83), so the mean is a good summary. Option 1 is wrong because differing scores do not stop the mean being used. Option 2 is wrong because there is no repeated value, so the mode is not useful here. Option 3 is wrong because the median does not ignore high scores; it is the middle value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c4558b4c4a425dacabd392792bf3c326",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

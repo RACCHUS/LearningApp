@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-7-q5",
+  "output": {
+    "answer_index": 1,
+    "reason": "Lender A's effective rate is (1+0.09/12)^12 - 1, about 9.38%. Lender B's effective rate is 9.2%. So Lender B is cheaper, by about 0.18 percentage points. Option 1 is the closest match, though 0.18 is only loosely described as 'about 0.20', so the wording is a little imprecise."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5a9c137e454afd71a6da6c3baf251143",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

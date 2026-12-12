@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-8-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "A(10) = 2000e^(0.06×10) = 2000e^0.6 ≈ 2000 × 1.82212 ≈ 3644.24, which rounds to $3,644. Option 0 is correct; the other options do not match this value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9ee8a854a40fedf89643a62f6fa1d46f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Substituting -x gives f(-x) = x^4 - 3x^2 + 7 = f(x), so f is even and its graph is symmetric about the y-axis. It is not odd, since f(-x) ≠ -f(x) (the constant 7 rules this out), so option 1 is false. A nonzero function cannot be both even and odd, so option 2 is false. Option 3 is false because f is even. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ce9b622198356925b1697ced3d0f94d0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

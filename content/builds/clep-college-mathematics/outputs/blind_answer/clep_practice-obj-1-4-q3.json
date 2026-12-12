@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph rises up to x = -1 and then falls, so x = -1 is a local maximum. It falls until x = 2 and then rises, so x = 2 is a local minimum. Option 0 matches this. Option 1 reverses the two extrema, option 2 is wrong because the function increases on (-4, -1), and option 3 is wrong because the function decreases on (-1, 2)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "190d23a38586615a1869f103c59659d7",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

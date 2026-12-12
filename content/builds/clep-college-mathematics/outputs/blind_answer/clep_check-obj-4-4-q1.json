@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The man pays $145 and sells for $120, so he receives $25 less than he paid. That is a loss of $25, which matches option 0. Option 1 wrongly states a profit, and options 2 and 3 use $265, which is the sum of the two prices rather than their difference."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "241c6e1c69eb3be8f7f1b96054ee82fd",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

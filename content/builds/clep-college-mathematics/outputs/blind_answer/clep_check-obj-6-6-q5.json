@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Using the standard reading that the pairwise counts include students who like all three: math only = 40 - 12 - 10 + 5 = 23, which is option 0. If the pairwise counts were meant as exactly two subjects, the answer would be 13, which is not among the options, so the intended reading is the inclusive one."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "643b918a1f7b97e9df0ba0e1c99ba062",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

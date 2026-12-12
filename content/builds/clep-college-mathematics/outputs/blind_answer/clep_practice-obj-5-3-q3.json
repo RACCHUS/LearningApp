@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sides 9 ft and 12 ft are the legs, and 14 ft is the diagonal. Squareness requires 9^2 + 12^2 = 14^2, but 81 + 144 = 225 while 14^2 = 196. Since 225 ≠ 196, the corner is not square. Option 0 states this correctly. Option 1 wrongly claims 225 equals 196. Option 2 uses the irrelevant comparison 9 + 12 > 14. Option 3 tests the wrong pairing, treating 12 as the hypotenuse."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4bd11602bdcf5ae4ae765d128db5acff",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

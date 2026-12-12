@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Using the given formula for v > 10: C(14) = 20 + 3(14 - 10) = 20 + 12 = 32, so option 0 ($32) is correct. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c8ac50dd8452409ea5239ef62e21d6a3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

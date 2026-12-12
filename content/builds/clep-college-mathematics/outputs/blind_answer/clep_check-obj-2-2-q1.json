@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Arranging 3 distinct books chosen from 9 in a row is a permutation: 9 × 8 × 7 = 504. Option 0 is correct. Option 1 (84) is C(9,3), which ignores order, and options 2 and 3 are powers of 3 that don't fit the problem."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "35a6e24a7a3293ee1fc72d8584db8b31",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

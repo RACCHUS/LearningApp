@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The axis is labelled 'cars sold, in tens', so the bar's value of 30 means 30 tens, which is 30 × 10 = 300 cars. Option 0 (300) is correct. Option 1 ignores the 'in tens' unit, and options 2 and 3 do not follow from the reading of 30."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "aad68a0a9df539cbe56bcba936fcc4a5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

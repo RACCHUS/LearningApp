@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "With the new 10-minute delivery the data become 10, 20, 25, 30, 35, 40. The sum is 160, so the mean is 160/6 ≈ 26.7, which is lower than 30. The range was 40 − 20 = 20 and is now 40 − 10 = 30, so it goes up. Only option 0 matches. Option 1 is wrong because the range changes, option 2 is wrong because the mean goes down, and option 3 is wrong because the mean changes."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3e4f1cbd4b5eda5f65b5d976e5dbeb6e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

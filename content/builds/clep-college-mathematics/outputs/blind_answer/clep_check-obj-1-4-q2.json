@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "For f(x)=3·2^x: f(0)=3, f(1)=6, f(2)=12, f(3)=24. Option 0 matches exactly. Option 2 gives 6, 12, 24, 48, which is 3·2^(x+1), not 3·2^x. Options 1 and 3 do not follow the doubling pattern."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2b4d2d1e0988b453b30279605ad2599e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

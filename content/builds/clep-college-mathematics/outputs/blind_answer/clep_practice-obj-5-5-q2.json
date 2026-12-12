@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-5-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Area = πr², so r = √(200/π) ≈ √63.66 ≈ 7.98, which is about 8.0 inches. Option 0 is correct. Option 1 is 100/π, which is roughly half the area divided by π, not the radius. Option 2 is 200/π, which is r² rather than r. Option 3 is not consistent with the area."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "105d840765147e4037cd24c4b2006953",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

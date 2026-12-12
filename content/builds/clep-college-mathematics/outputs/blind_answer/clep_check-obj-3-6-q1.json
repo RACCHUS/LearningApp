@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both workers have a mean of 8 hours, so option 3 is false (their means are equal) and option 1 is not supported (equal means imply equal average totals over the same number of days). Worker A's standard deviation of 0.5 is much smaller than B's 3, so A's daily hours cluster more tightly around 8. Option 0 is the only true statement, and option 2 is its reverse."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cc412c9634a6fb6f0b75344defb31184",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

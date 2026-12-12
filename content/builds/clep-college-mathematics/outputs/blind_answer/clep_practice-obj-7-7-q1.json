@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Multiplying 5 lb by 0.4536 kg per lb gives 2.268 kg, which rounds to 2.27 kg (option 0). The other options are wrong: 11.02 kg is about 5 divided by 0.4536 (kg per lb is inverted), 0.91 kg is about 2 lb, and 5.4536 kg is 5 + 0.4536 rather than 5 × 0.4536."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8e9c7a35dbd56bfeef05d6f3ae62dcf9",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

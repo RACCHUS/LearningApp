@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The chance of winning with one ticket is 1/500, so the expected prize is 1000/500 = $2. The ticket costs $5, so the expected net gain is 2 - 5 = -$3, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "49fee99052d3b7df432f2f1a6fdfecb6",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

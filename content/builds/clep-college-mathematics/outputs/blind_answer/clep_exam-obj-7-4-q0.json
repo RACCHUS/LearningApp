@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "13 times 17 equals 221, so 221 is composite and the clerk is wrong. Option 0 gives a valid factorization as the reason. Option 1 is wrong because being odd does not make a number prime. Option 2 is wrong because checking only 3, 5 and 7 is insufficient (primes up to 14.9 must be checked, and 11 and 13 divide 221). Option 3 is wrong because ending in 1 does not imply primality or compositeness."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0cb649d0cd8a55f4d01de03cad04f1aa",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

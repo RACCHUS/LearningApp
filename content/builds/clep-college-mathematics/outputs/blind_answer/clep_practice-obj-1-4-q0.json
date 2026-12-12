@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The square root function f(x)=√x is defined only for x ≥ 0, passes through (0, 0), and rises increasingly slowly as x grows. The other options are wrong: x² and x³ are defined for all real x, and 2^x passes through (0, 1), not (0, 0)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a3011da07dbce35bb2df7430874acddd",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

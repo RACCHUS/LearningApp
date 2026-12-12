@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Setting 2x-1 = -x+5 gives 3x = 6, so x = 2 and y = 2(2)-1 = 3. The intersection is (2,3), which is option 0. Checking the others: (1,4) gives 2(1)-1 = 1, not 4; (3,2) fails both equations; (0,-1) lies on y=2x-1 but not on y=-x+5, since that gives 5."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6bfe77f8deea00f334f832d36d83e02b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

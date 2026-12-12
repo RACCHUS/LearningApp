@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "8 gallons per minute times 60 minutes per hour equals 480 gallons per hour, so option 0 (480 gal/h) is correct. Option 2 (96) is wrong arithmetic, and options 1 and 3 do not convert the rate correctly."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ac5cb1952b9019cbe713647684eeb9f8",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

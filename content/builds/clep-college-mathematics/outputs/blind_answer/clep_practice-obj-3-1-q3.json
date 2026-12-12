@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The change from June to September is the September value minus the June value: $620 - $850 = -$230. Option 0 matches this. Option 1 gives the size of the drop but not its direction, and options 2 and 3 do not follow from the subtraction."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "93a393ce7ae3e46dbe8b8df5e3a85d58",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

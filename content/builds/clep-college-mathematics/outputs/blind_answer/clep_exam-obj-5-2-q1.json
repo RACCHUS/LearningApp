@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Trapezoid area is (a+b)/2 × h. With a = 11 and b = 19, (11+19)/2 = 15, so 15h = 90 gives h = 6, which is option 0. No other option works."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b5d2787982464235baa9edd8c8d32d9f",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

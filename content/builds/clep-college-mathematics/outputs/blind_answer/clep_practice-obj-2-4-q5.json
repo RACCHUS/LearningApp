@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-4-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "By the addition rule, P(A or B) = P(A) + P(B) - P(A and B). So 0.8 = 0.3 + 0.5 - P(A and B), which gives P(A and B) = 0. Events with zero probability of both occurring are mutually exclusive, so option 0 is correct. Option 1 is wrong because the overlap is 0, not 0.2. Option 2 is wrong because the events have different probabilities (0.3 and 0.5). Option 3 is wrong because P(A and B) is 0, not 0.8, which is P(A or B)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6ddc92a972d9dcfa948efe1049226f4c",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

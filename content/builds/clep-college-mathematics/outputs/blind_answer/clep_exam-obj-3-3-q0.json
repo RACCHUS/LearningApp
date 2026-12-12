@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The bar counts total 9+15+21+10+5 = 60. Workers earning at least $400 are in the 400-499, 500-599, and 600-699 bars: 21+10+5 = 36. 36/60 = 60%, which is option 0. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7826ba96f1b5ee219a9881c6a5913319",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "With a mean of 40 minutes and a standard deviation of 2 minutes, most batches fall within about 2 standard deviations (roughly 36 to 44 minutes), so most take close to 40 minutes, within a few minutes. Option 1 wrongly says every batch is identical, option 2 confuses standard deviation with a total, and option 3 wrongly claims the times are strictly limited to 38 to 42 minutes."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "06ed3ae4e0258a3242e86adc871d1645",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

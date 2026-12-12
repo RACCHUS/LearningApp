@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Simple interest is I = P × r × t = 4500 × 0.06 × 4 = 1080, so the owner pays $1,080. Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "94e5e4af9961eed721d737c7c828c3c0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

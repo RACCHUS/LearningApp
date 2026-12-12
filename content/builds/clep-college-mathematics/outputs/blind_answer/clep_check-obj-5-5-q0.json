@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The trim goes around the edge, so it is the circumference: C = 2πr = 2π(9) = 18π ≈ 56.5 inches. Option 1 (28.3) is only half the circumference, option 2 (254.5) is the area of the face, and option 3 (18.0) is the diameter."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8c29c37f1d4e409bd25203f8d30eca36",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

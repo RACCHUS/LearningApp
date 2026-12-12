@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "One full turn moves the bike a distance equal to the wheel's circumference: 2 × π × 13 ≈ 81.7 inches. Option 1 is only half the circumference (πr), option 2 is the area (πr²), and option 3 is 4πr, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ccdad1082d9a89264c3069e1cafac27e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

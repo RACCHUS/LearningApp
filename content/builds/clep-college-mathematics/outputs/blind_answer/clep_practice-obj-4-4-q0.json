@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Revenue is 9 cakes x $6 = $54. The 3 free cakes bring in nothing, and the $42 supply cost is already the full cost for all 12 cakes. Profit = $54 - $42 = $12, so option 0 is correct. Option 1 has the wrong direction, option 2 is wrong, and option 3 ignores the cost."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ad07d577de27b968d20869463310c8d1",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

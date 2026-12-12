@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-3-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The 20% discount gives a sale price of 75 × 0.80 = $60.00. Sales tax is 7% of $60.00, which is $4.20. The total is $60.00 + $4.20 = $64.20, matching option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "640ac01e3f5296379edc106df87c9481",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

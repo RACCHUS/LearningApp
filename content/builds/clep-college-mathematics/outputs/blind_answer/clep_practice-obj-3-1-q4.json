@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-1-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Week-to-week changes are: Week 1 to 2 is +120, Week 2 to 3 is -10, and Week 3 to 4 is +130. The largest rise is Week 3 to Week 4 (option 0). Option 3 spans several weeks rather than one week-to-week change, so it doesn't qualify."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "71192148095243b9ee0bf30e5a41011f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

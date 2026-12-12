@@ -581,6 +581,13 @@ class ItemSetTest(unittest.TestCase):
         self.assertEqual(cb.repair_output(pack, out), ["items[0]: dropped the keyed option's misconception slot"])
         self.assertEqual(q["misconceptions"], ["added wrong", "subtracted", "joined digits"])
 
+    def test_markup_outside_math_and_leftover_working(self):
+        self.assertTrue(any("'{,}' is outside math" in p for p in cb.text_problems([("p", "She earns $2{,}400 a month.")])))
+        self.assertTrue(any("is outside math" in p for p in cb.text_problems([("o", "$$90")])))
+        self.assertTrue(any("is outside math" in p for p in cb.text_problems([("p", "A \\$400 desk.")])))
+        self.assertEqual(cb.text_problems([("p", "It costs $\\$2{,}400$, or $20 a day.")]), [])
+        self.assertTrue(any("drafting remark" in p for p in cb.text_problems([("e", "So x=1.5, which is not listed, so recheck.")])))
+
     def test_sound_questions_of_a_failed_set(self):
         items = [self.question("k-one", "A?"), self.question("k-two", "B?"), self.question("k-one", "C?")]
         record = {"status": "failed", "output": {"items": items},

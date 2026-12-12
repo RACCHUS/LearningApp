@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-5-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "A card cannot be both a heart and a spade, so H and S are mutually exclusive. P(H)=P(S)=13/52=1/4, but P(H and S)=0, not (1/4)(1/4)=1/16, so they are not independent. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "18cda49082270dcf1f181fd9fd886380",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

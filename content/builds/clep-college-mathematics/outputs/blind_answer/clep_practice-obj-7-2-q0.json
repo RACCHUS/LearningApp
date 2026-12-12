@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The equation regroups the same three addends, 7, 3, and 9, by moving the parentheses while keeping the order unchanged. That is the associative property of addition (both sides equal 19). The commutative property would change the order, the distributive property involves multiplication over addition, and the identity property involves adding zero, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1ddbbd792235093f94a88276e9e464cc",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

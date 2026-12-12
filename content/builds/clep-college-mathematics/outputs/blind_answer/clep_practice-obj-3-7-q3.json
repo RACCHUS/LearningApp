@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-7-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "$160 is 2 SDs above the mean of $120 (z = (160-120)/20 = 2). Under a normal distribution, about 95% of values fall within 2 SDs, leaving about 5% in both tails, so about 2.5% lie above 160. The exact value is about 2.3%, and 2.5% is the closest option. Option 1 (5%) gives the two-tailed figure, and options 2 and 3 are not correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f9bfca85789fe446b4bda843034eccb9",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

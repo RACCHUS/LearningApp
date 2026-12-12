@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "76 mm is 2 SD below the mean and 82 mm is 1 SD above it. The normal area between these is about 0.8413 - 0.0228 = 0.8185, so about 818 of the 1,000 bolts. The empirical rule gives 68% between 78 and 82 plus 13.5% between 76 and 78, or 81.5%, about 815. Option 0 (815) is the closest, and the other options are far off."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9097045441d7a42b4fccbf4f280e404d",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

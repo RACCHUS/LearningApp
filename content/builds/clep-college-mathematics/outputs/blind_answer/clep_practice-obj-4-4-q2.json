@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Profit is $80 - $50 = $30. As a percent of the selling price: 30 / 80 = 0.375 = 37.5%, which is option 0. Option 1 (60%) is the profit as a percent of cost, not of selling price, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4d855e713fee5460f985f7a3abafc5c4",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

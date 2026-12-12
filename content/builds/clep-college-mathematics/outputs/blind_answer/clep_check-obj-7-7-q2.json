@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Multiply the hourly rate by the number of hours in a day: 120 mL/h × 24 h = 2,880 mL/day. Only option 0 matches. Option 3 (1,440) is half the correct value, and options 1 and 2 do not apply the 24-hour conversion."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f254654f76fc8b0c53b7ca90ff206d9e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

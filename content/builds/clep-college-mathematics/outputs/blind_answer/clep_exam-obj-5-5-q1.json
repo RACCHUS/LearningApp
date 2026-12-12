@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The lawn area is 12 × 9 = 108 m². The flower bed area is π × 2² = 4π ≈ 12.57 m². The grass area is 108 − 12.57 ≈ 95.43 m², which rounds to 95 m². Option 0 is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6800b9037bd3ea9ea12ab3e85f2130ef",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

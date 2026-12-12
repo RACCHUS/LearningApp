@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "After a 25% discount the price is 75% of the original. A further 20% off leaves 80% of that, so the final price is 0.75 × 0.80 = 0.60 of the original. That is a single 40% discount, which is option 0. The other options (45%, 35%, 60%) do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1a4d386a8020570c962ac4e4a5b168fe",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

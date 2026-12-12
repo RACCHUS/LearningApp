@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-3-q0",
+  "output": {
+    "answer_index": 2,
+    "reason": "30 divided by 8 is 3.75, which is not a whole number, so 8 muffins per row leaves muffins over. The other options divide 30 evenly: 5 gives 6 rows, 6 gives 5 rows, and 10 gives 3 rows. Only option 2 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "69d4651b341665ade5749c4182d1c24b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph crosses the vertical axis where t = 0, so H(0) = 12: at the moment of takeoff (the start) the drone was 12 feet high. Option 1 is wrong because hitting the ground corresponds to H = 0 (horizontal axis crossing), not a time of 12. Option 2 is wrong because a constant rate is not indicated by the vertical intercept. Option 3 is wrong because the highest point is a maximum, not the intercept."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "515aec86e683b44f70e6ca9904ea3ccd",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

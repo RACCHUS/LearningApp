@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The next time all three buses leave together is the least common multiple of 18, 30 and 45. Since 18 = 2×3², 30 = 2×3×5 and 45 = 3²×5, the LCM is 2×3²×5 = 90 minutes. Option 0 ($90$) is correct, and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "381bfd025605c4f1d0459a4dad7c9c28",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

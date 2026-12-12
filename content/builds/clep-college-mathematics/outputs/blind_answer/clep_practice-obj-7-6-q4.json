@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Converting to decimals: 9.1×10^-5 = 0.000091, 2×10^-4 = 0.0002, and 3×10^-4 = 0.0003. In increasing order these are 9.1×10^-5, 2×10^-4, 3×10^-4, which is option 0. Option 1 is in descending order, and options 2 and 3 are out of order."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "32a2d45a30ac777dd05de3241e760f66",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

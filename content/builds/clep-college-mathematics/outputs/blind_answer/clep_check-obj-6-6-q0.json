@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "By inclusion-exclusion, the number who take the bus or carpool (or both) is 52 + 41 - 18 = 75. So the number who use neither is 90 - 75 = 15, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7d1f1860bd493bc8530877fda9786604",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

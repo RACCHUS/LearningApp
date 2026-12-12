@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-1-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Same-side interior angles along parallel lines are supplementary, so (6x-8)+(2x+4)=180, giving 8x-4=180 and x=23. Check: 6(23)-8=130 and 2(23)+4=50, which sum to 180. Options 1, 2 and 3 give angle sums of 92, 164 and 148, so none works."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "92f214d5ed0f66498946b1177b176b7a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

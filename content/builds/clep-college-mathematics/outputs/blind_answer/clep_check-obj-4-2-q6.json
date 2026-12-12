@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-2-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Starting at 100, a 30% rise gives 130, and a 30% fall from 130 gives 91. The final value is 9% below the starting value, so option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a46c37489ea3d76fa28c8888f31350e0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

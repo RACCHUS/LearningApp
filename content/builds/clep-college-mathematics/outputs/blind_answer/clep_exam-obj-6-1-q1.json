@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-1-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "With p true, q false, r true: ¬p is false and q is false, so ¬p ∨ q is false. Then (false) ∧ r is false. Option 2 gives the correct value and a correct reason. Option 3 gives the correct value but a wrong reason, since r being true does not make the conjunction false."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "458b83e456253c250dad2afcbadabe5e",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

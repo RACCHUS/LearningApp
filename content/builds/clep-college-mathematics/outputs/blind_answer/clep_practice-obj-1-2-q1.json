@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-2-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Dividing 3x-6y=9 by 3 gives x-2y=3, which has the same left side as x-2y=5 but a different constant. The two lines are parallel and distinct, so they never meet and the system has no solution. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9c503d6a6421e8fa543eb9f698148edb",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

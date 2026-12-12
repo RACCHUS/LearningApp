@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The policy is S → not R (on sale implies cannot be returned). Its contrapositive is not-not R → not S, i.e. R → not S: 'If an item can be returned, then it is not on sale.' That is option 0. Option 1 is the converse, option 2 is the inverse, and option 3 contradicts the policy."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "564b4c5a8558db4d284d366c7a24cdd5",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
