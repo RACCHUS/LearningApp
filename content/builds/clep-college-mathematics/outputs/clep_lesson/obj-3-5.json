@@ -1,0 +1,402 @@
+{
+  "item": "obj-3-5",
+  "output": {
+    "title": "Choosing and Comparing Data Summaries",
+    "description": "You will be able to pick the best measure of center for a real data set and predict how adding, removing or changing a value changes the mean, median, mode and range.",
+    "emoji": "📊",
+    "cognitive_level": "analysis",
+    "terms": [
+      {
+        "term": "Mean",
+        "definition": "The mean is the sum of all values divided by how many values there are.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Median",
+        "definition": "The median is the middle value when the data are listed in order (or the average of the two middle values).",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Mode",
+        "definition": "The mode is the value that appears most often.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Outlier",
+        "definition": "An outlier is a value that is unusually large or small compared with the rest of the data.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Resistant",
+        "definition": "A summary is resistant if an outlier changes it very little; the median is resistant, the mean is not.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Range",
+        "definition": "The range is the largest value minus the smallest value.",
+        "concept_slug": "math-effect-of-changing-data"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Which center fits the data?",
+        "text": "A **measure of center** is one number that describes a typical value. The three common ones are the mean (the sum divided by the count), the median (the middle value in order) and the mode (the most common value).\n\nAn **outlier** is a value far from the others. The mean uses every value, so an outlier pulls it toward the outlier. The median only depends on the middle position, so it barely moves.\n\nHow to choose:\n1. Look for an outlier or a very lopsided set of values.\n2. If there is one, the median usually describes a typical value better.\n3. If the values are fairly even, the mean is good because it uses all the data.\n4. If the data are categories (favorite color, shoe size sold) or the question asks 'what is most common', use the mode."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Salaries with an outlier",
+        "text": "Five employees earn $\\$30{,}000$, $\\$32{,}000$, $\\$34{,}000$, $\\$36{,}000$ and $\\$218{,}000$ (the owner). Which center describes a typical pay best?\n\n1. Mean: the sum is $350{,}000$. Divide by 5: $70{,}000$.\n2. Median: the values are in order. The middle (3rd) value is $34{,}000$.\n3. Compare: $70{,}000$ is higher than four of the five people earn. The owner's pay pulled it up.\n\nAnswer: the median, $\\$34{,}000$, describes a typical pay best. On the TI-30XS, press data to type the values into list L1, then press 2nd, stat and choose 1-Var Stats to see the mean and the median."
+      },
+      {
+        "kind": "explanation",
+        "title": "How changing data changes the summaries",
+        "text": "Reason first, then calculate only if needed.\n\n**Mean:** adding a value above the current mean raises the mean. Adding a value below it lowers it. A value equal to the mean leaves it unchanged. The farther the new value is from the mean, the bigger the change, and the more values there are, the smaller the change.\n\n**Median:** adding or removing a value moves the median only to the next middle position. Making the largest value even larger does not change the median at all.\n\n**Mode:** it changes only if the count of some value changes enough to make it the most common.\n\n**Range:** it changes only if the new value is above the maximum or below the minimum (or if you remove the max or min). A value inside the current spread leaves the range unchanged.\n\nIf every value rises by the same amount, the mean, median and mode rise by that amount, but the range stays the same. If every value is multiplied by $k$, all four are multiplied by $k$ (for $k>0$)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Predict, then check",
+        "text": "Test scores: $70, 75, 80, 85, 90$. The mean is 80, the median is 80 and the range is 20. A student then adds a score of $100$.\n\n1. Mean: 100 is above 80, so the mean rises. Check: sum $=400+100=500$, divided by 6 is about $83.3$.\n2. Median: now 6 values, so average the 3rd and 4th: $(80+85)/2=82.5$. It rose, but less than the mean's change in size terms.\n3. Mode: no value repeats, so there is still no mode.\n4. Range: 100 is a new maximum, so the range becomes $100-70=30$.\n\nAnswer: the mean is about 83.3, the median is 82.5 and the range is 30."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Removing an outlier",
+        "text": "Home prices (thousands): $200, 210, 220, 230, 1000$. The mean is $372$ and the median is $220$. Remove the $1000$.\n\n1. New data: $200, 210, 220, 230$.\n2. Mean: $860/4=215$. It dropped a lot, from 372 to 215.\n3. Median: $(210+220)/2=215$. It moved only from 220 to 215.\n4. Range: from $800$ down to $30$.\n\nAnswer: removing the outlier changes the mean and range greatly and the median slightly."
+      },
+      {
+        "kind": "real_world",
+        "title": "Reading a news headline",
+        "text": "A town reports 'average rent is $\\$2{,}400$'. Most apartments rent for about $\\$1{,}500$, but a few luxury towers rent for over $\\$9{,}000$. The mean was pulled up by those few high values. A renter looking for a typical price should ask for the median, which would be near $\\$1{,}500$. A landlord who wants rents to look high may quote the mean."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Mean, median and mode compared",
+        "text": "| Measure | Best used when | Effect of an outlier | Can it be a non-data value? |\n|---|---|---|---|\n| Mean | Data are fairly even; total matters | Pulled strongly toward it | Yes |\n| Median | Outliers or lopsided data | Barely changes | Sometimes (average of two middles) |\n| Mode | Categories; most common item | Usually none | No, always a data value |\n| Range | Describing total spread | Changes strongly | Yes |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Using the mean with a big outlier.** It gives a number that few values are near. Check for outliers first and prefer the median.\n- **Thinking the median changes when the maximum grows.** The median depends on position, not size, so it stays the same.\n- **Forgetting to sort before finding the median.** Always order the data first.\n- **Saying the range changes whenever a value is added.** It changes only when the new value is outside the current minimum and maximum.\n- **Using the mode for number data without thinking.** The mode may be a rare repeated value that says little about the center. Use it for 'most common' questions.\n- **Assuming adding a value always raises the mean.** It raises it only if the value is above the current mean."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The mean follows outliers, while the median resists them, so use the median when there is an unusually large or small value. To predict a change, ask where the new value sits compared with the mean, the middle and the minimum and maximum."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Mean: sum divided by count; pulled by outliers.\n- Median: middle value; resists outliers.\n- Mode: most common value; best for categories.\n- Use the median for lopsided data with outliers and the mean for even data.\n- Adding a value above the mean raises the mean; below lowers it.\n- The median moves only a little to the next middle position.\n- The range changes only if a new maximum or minimum appears or is removed.\n- Adding the same amount to every value shifts the center but not the range."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "Five houses sold for $\\$180$k, $\\$190$k, $\\$200$k, $\\$210$k and $\\$900$k. Which measure best describes a typical sale price?",
+        "options": [
+          "The median, $\\$200$k, because the $\\$900$k sale pulls the mean up",
+          "The mean, $\\$336$k, because it uses every sale",
+          "The range, $\\$720$k, because it shows the spread",
+          "The mode, because it is always the most reliable"
+        ],
+        "correct_index": 0,
+        "explanation": "The $\\$900$k value is an outlier. The median ignores its size and gives $\\$200$k, which is close to most sales. The mean of $\\$336$k is higher than four of the five sales, so it is misleading.",
+        "misconceptions": [
+          "Believed the mean is best because it uses all values, ignoring the outlier",
+          "Gave a measure of spread instead of a center",
+          "Thought the mode is always best, though no value repeats here"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A shoe store wants to know which size to stock the most of. Which summary of last month's sizes sold answers this best?",
+        "options": [
+          "Mode",
+          "Mean",
+          "Median",
+          "Range"
+        ],
+        "correct_index": 0,
+        "explanation": "The mode is the most common size, which is exactly what the store needs. A mean such as 8.3 might not even be a real shoe size, and the median only gives the middle size.",
+        "misconceptions": [
+          "Chose the mean, which may not be a real size",
+          "Chose the middle size, not the most common",
+          "Chose the range, which only shows how spread out the sizes are"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Scores are $4, 6, 8, 10, 12$. The largest score is changed from $12$ to $40$. What happens?",
+        "options": [
+          "The mean and range change, but the median stays $8$",
+          "The mean, median and range all change",
+          "Only the range changes",
+          "Nothing changes because 4 values are unchanged"
+        ],
+        "correct_index": 0,
+        "explanation": "The mean rises from 8 to 13.6 and the range grows from 8 to 36. The median is the middle value, still 8. Saying the median changes confuses position with size.",
+        "misconceptions": [
+          "Thought the median follows the largest value",
+          "Forgot the mean uses every value, including the changed one",
+          "Thought changing one value cannot move any summary"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Five values have a mean of $20$. A sixth value of $20$ is added. What is the new mean?",
+        "options": [
+          "$20$",
+          "$40$",
+          "$24$",
+          "$16$"
+        ],
+        "correct_index": 0,
+        "explanation": "The total was 100. Adding 20 makes 120, and $120/6=20$. A value equal to the mean leaves the mean unchanged. Choosing 24 treats it as if the mean rose.",
+        "misconceptions": [
+          "Added the new value to the mean instead of recomputing",
+          "Assumed adding a value always raises the mean",
+          "Divided the old total, 100, by 6 without adding the new value"
+        ],
+        "verify": {
+          "expression": "Rational(5*20+20,6)",
+          "options": [
+            "20",
+            "40",
+            "24",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Data: $10, 12, 14, 16, 18$. A new value of $15$ is added. Which statement is true?",
+        "options": [
+          "The range stays $8$ and the median becomes $14.5$",
+          "The range becomes $9$ and the median stays $14$",
+          "The range stays $8$ and the median stays $14$",
+          "The range becomes $5$ and the median becomes $15$"
+        ],
+        "correct_index": 0,
+        "explanation": "15 lies between 10 and 18, so the range stays 8. Six values in order are 10, 12, 14, 15, 16, 18, so the median is $(14+15)/2=14.5$. Saying it stays 14 forgets the middle moves when the count is even.",
+        "misconceptions": [
+          "Thought adding any value increases the range",
+          "Forgot that with 6 values the median is the average of two middles",
+          "Mixed up the new value with the median and range"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[1].text: TI-30XS: data opens the list editor; 2nd + data (stat) has 1-Var Stats",
+    "questions[1].misconceptions: blank note filled; notes matched to options",
+    "questions[2].misconceptions: blank note filled; notes matched to options",
+    "questions[3].misconceptions: blank note filled; notes matched to options"
+  ],
+  "raw_output": {
+    "title": "Choosing and Comparing Data Summaries",
+    "description": "You will be able to pick the best measure of center for a real data set and predict how adding, removing or changing a value changes the mean, median, mode and range.",
+    "emoji": "📊",
+    "cognitive_level": "analysis",
+    "terms": [
+      {
+        "term": "Mean",
+        "definition": "The mean is the sum of all values divided by how many values there are.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Median",
+        "definition": "The median is the middle value when the data are listed in order (or the average of the two middle values).",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Mode",
+        "definition": "The mode is the value that appears most often.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Outlier",
+        "definition": "An outlier is a value that is unusually large or small compared with the rest of the data.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Resistant",
+        "definition": "A summary is resistant if an outlier changes it very little; the median is resistant, the mean is not.",
+        "concept_slug": "math-choose-best-center"
+      },
+      {
+        "term": "Range",
+        "definition": "The range is the largest value minus the smallest value.",
+        "concept_slug": "math-effect-of-changing-data"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Which center fits the data?",
+        "text": "A **measure of center** is one number that describes a typical value. The three common ones are the mean (the sum divided by the count), the median (the middle value in order) and the mode (the most common value).\n\nAn **outlier** is a value far from the others. The mean uses every value, so an outlier pulls it toward the outlier. The median only depends on the middle position, so it barely moves.\n\nHow to choose:\n1. Look for an outlier or a very lopsided set of values.\n2. If there is one, the median usually describes a typical value better.\n3. If the values are fairly even, the mean is good because it uses all the data.\n4. If the data are categories (favorite color, shoe size sold) or the question asks 'what is most common', use the mode."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Salaries with an outlier",
+        "text": "Five employees earn $\\$30{,}000$, $\\$32{,}000$, $\\$34{,}000$, $\\$36{,}000$ and $\\$218{,}000$ (the owner). Which center describes a typical pay best?\n\n1. Mean: the sum is $350{,}000$. Divide by 5: $70{,}000$.\n2. Median: the values are in order. The middle (3rd) value is $34{,}000$.\n3. Compare: $70{,}000$ is higher than four of the five people earn. The owner's pay pulled it up.\n\nAnswer: the median, $\\$34{,}000$, describes a typical pay best. On the TI-30XS, press 2nd, STAT to enter the data in a list, then use 1-Var Stats to see the mean and the median."
+      },
+      {
+        "kind": "explanation",
+        "title": "How changing data changes the summaries",
+        "text": "Reason first, then calculate only if needed.\n\n**Mean:** adding a value above the current mean raises the mean. Adding a value below it lowers it. A value equal to the mean leaves it unchanged. The farther the new value is from the mean, the bigger the change, and the more values there are, the smaller the change.\n\n**Median:** adding or removing a value moves the median only to the next middle position. Making the largest value even larger does not change the median at all.\n\n**Mode:** it changes only if the count of some value changes enough to make it the most common.\n\n**Range:** it changes only if the new value is above the maximum or below the minimum (or if you remove the max or min). A value inside the current spread leaves the range unchanged.\n\nIf every value rises by the same amount, the mean, median and mode rise by that amount, but the range stays the same. If every value is multiplied by $k$, all four are multiplied by $k$ (for $k>0$)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Predict, then check",
+        "text": "Test scores: $70, 75, 80, 85, 90$. The mean is 80, the median is 80 and the range is 20. A student then adds a score of $100$.\n\n1. Mean: 100 is above 80, so the mean rises. Check: sum $=400+100=500$, divided by 6 is about $83.3$.\n2. Median: now 6 values, so average the 3rd and 4th: $(80+85)/2=82.5$. It rose, but less than the mean's change in size terms.\n3. Mode: no value repeats, so there is still no mode.\n4. Range: 100 is a new maximum, so the range becomes $100-70=30$.\n\nAnswer: the mean is about 83.3, the median is 82.5 and the range is 30."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Removing an outlier",
+        "text": "Home prices (thousands): $200, 210, 220, 230, 1000$. The mean is $372$ and the median is $220$. Remove the $1000$.\n\n1. New data: $200, 210, 220, 230$.\n2. Mean: $860/4=215$. It dropped a lot, from 372 to 215.\n3. Median: $(210+220)/2=215$. It moved only from 220 to 215.\n4. Range: from $800$ down to $30$.\n\nAnswer: removing the outlier changes the mean and range greatly and the median slightly."
+      },
+      {
+        "kind": "real_world",
+        "title": "Reading a news headline",
+        "text": "A town reports 'average rent is $\\$2{,}400$'. Most apartments rent for about $\\$1{,}500$, but a few luxury towers rent for over $\\$9{,}000$. The mean was pulled up by those few high values. A renter looking for a typical price should ask for the median, which would be near $\\$1{,}500$. A landlord who wants rents to look high may quote the mean."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Mean, median and mode compared",
+        "text": "| Measure | Best used when | Effect of an outlier | Can it be a non-data value? |\n|---|---|---|---|\n| Mean | Data are fairly even; total matters | Pulled strongly toward it | Yes |\n| Median | Outliers or lopsided data | Barely changes | Sometimes (average of two middles) |\n| Mode | Categories; most common item | Usually none | No, always a data value |\n| Range | Describing total spread | Changes strongly | Yes |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Using the mean with a big outlier.** It gives a number that few values are near. Check for outliers first and prefer the median.\n- **Thinking the median changes when the maximum grows.** The median depends on position, not size, so it stays the same.\n- **Forgetting to sort before finding the median.** Always order the data first.\n- **Saying the range changes whenever a value is added.** It changes only when the new value is outside the current minimum and maximum.\n- **Using the mode for number data without thinking.** The mode may be a rare repeated value that says little about the center. Use it for 'most common' questions.\n- **Assuming adding a value always raises the mean.** It raises it only if the value is above the current mean."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The mean follows outliers, while the median resists them, so use the median when there is an unusually large or small value. To predict a change, ask where the new value sits compared with the mean, the middle and the minimum and maximum."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Mean: sum divided by count; pulled by outliers.\n- Median: middle value; resists outliers.\n- Mode: most common value; best for categories.\n- Use the median for lopsided data with outliers and the mean for even data.\n- Adding a value above the mean raises the mean; below lowers it.\n- The median moves only a little to the next middle position.\n- The range changes only if a new maximum or minimum appears or is removed.\n- Adding the same amount to every value shifts the center but not the range."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "Five houses sold for $\\$180$k, $\\$190$k, $\\$200$k, $\\$210$k and $\\$900$k. Which measure best describes a typical sale price?",
+        "options": [
+          "The median, $\\$200$k, because the $\\$900$k sale pulls the mean up",
+          "The mean, $\\$336$k, because it uses every sale",
+          "The range, $\\$720$k, because it shows the spread",
+          "The mode, because it is always the most reliable"
+        ],
+        "correct_index": 0,
+        "explanation": "The $\\$900$k value is an outlier. The median ignores its size and gives $\\$200$k, which is close to most sales. The mean of $\\$336$k is higher than four of the five sales, so it is misleading.",
+        "misconceptions": [
+          "Believed the mean is best because it uses all values, ignoring the outlier",
+          "Gave a measure of spread instead of a center",
+          "Thought the mode is always best, though no value repeats here"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A shoe store wants to know which size to stock the most of. Which summary of last month's sizes sold answers this best?",
+        "options": [
+          "Mode",
+          "Mean",
+          "Median",
+          "Range"
+        ],
+        "correct_index": 0,
+        "explanation": "The mode is the most common size, which is exactly what the store needs. A mean such as 8.3 might not even be a real shoe size, and the median only gives the middle size.",
+        "misconceptions": [
+          "",
+          "Chose the mean, which may not be a real size",
+          "Chose the middle size, not the most common"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Scores are $4, 6, 8, 10, 12$. The largest score is changed from $12$ to $40$. What happens?",
+        "options": [
+          "The mean and range change, but the median stays $8$",
+          "The mean, median and range all change",
+          "Only the range changes",
+          "Nothing changes because 4 values are unchanged"
+        ],
+        "correct_index": 0,
+        "explanation": "The mean rises from 8 to 13.6 and the range grows from 8 to 36. The median is the middle value, still 8. Saying the median changes confuses position with size.",
+        "misconceptions": [
+          "",
+          "Thought the median follows the largest value",
+          "Forgot the mean uses every value, including the changed one"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Five values have a mean of $20$. A sixth value of $20$ is added. What is the new mean?",
+        "options": [
+          "$20$",
+          "$40$",
+          "$24$",
+          "$16$"
+        ],
+        "correct_index": 0,
+        "explanation": "The total was 100. Adding 20 makes 120, and $120/6=20$. A value equal to the mean leaves the mean unchanged. Choosing 24 treats it as if the mean rose.",
+        "misconceptions": [
+          "",
+          "Added the new value to the mean instead of recomputing",
+          "Divided the old total by 6 without adding the new value, getting about 16.7, and rounded to 16"
+        ],
+        "verify": {
+          "expression": "Rational(5*20+20,6)",
+          "options": [
+            "20",
+            "40",
+            "24",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Data: $10, 12, 14, 16, 18$. A new value of $15$ is added. Which statement is true?",
+        "options": [
+          "The range stays $8$ and the median becomes $14.5$",
+          "The range becomes $9$ and the median stays $14$",
+          "The range stays $8$ and the median stays $14$",
+          "The range becomes $5$ and the median becomes $15$"
+        ],
+        "correct_index": 0,
+        "explanation": "15 lies between 10 and 18, so the range stays 8. Six values in order are 10, 12, 14, 15, 16, 18, so the median is $(14+15)/2=14.5$. Saying it stays 14 forgets the middle moves when the count is even.",
+        "misconceptions": [
+          "Thought adding any value increases the range",
+          "Forgot that with 6 values the median is the average of two middles",
+          "Mixed up the new value with the median and range"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "fa93deb56fe82713633616f32d5e8b9f",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

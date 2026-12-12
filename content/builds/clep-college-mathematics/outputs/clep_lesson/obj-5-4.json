@@ -1,0 +1,271 @@
+{
+  "item": "obj-5-4",
+  "output": {
+    "title": "Similar Figures and Missing Lengths",
+    "description": "You will be able to recognize similar triangles and quadrilaterals, solve proportions for missing lengths, and use the scale factor to compare perimeters and areas.",
+    "emoji": "📐",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "similar figures",
+        "definition": "Shapes with the same angles and sides that are all in the same ratio, so one is a scaled copy of the other.",
+        "concept_slug": "math-similar-figures"
+      },
+      {
+        "term": "corresponding sides",
+        "definition": "Sides in the same position in two similar figures, such as the two shortest sides.",
+        "concept_slug": "math-similar-figures"
+      },
+      {
+        "term": "ratio",
+        "definition": "A comparison of two numbers by division, such as $3:5$ or $\\frac{3}{5}$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-5"
+      },
+      {
+        "term": "proportion",
+        "definition": "An equation saying two ratios are equal, such as $\\frac{a}{b}=\\frac{c}{d}$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-5"
+      },
+      {
+        "term": "cross multiplication",
+        "definition": "Solving a proportion by setting $ad=bc$ for $\\frac{a}{b}=\\frac{c}{d}$.",
+        "concept_slug": "open-openstax-prealgebra-1e-6-5"
+      },
+      {
+        "term": "scale factor",
+        "definition": "The number $k$ you multiply every length of one figure by to get the matching length of the similar figure.",
+        "concept_slug": "math-scale-factor-perimeter-area"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Similar figures",
+        "text": "Two figures are **similar** if they have the same shape but maybe a different size. A photo and its enlarged print are similar. Two conditions must hold: all matching angles are equal, and all matching sides are in the same ratio.\n\n**Corresponding sides** are sides in the same position. In triangles $ABC$ and $DEF$ with $A=D$, $B=E$, $C=F$, side $AB$ matches $DE$, $BC$ matches $EF$, and $AC$ matches $DF$.\n\nHow to check:\n1. Match the angles. The side between two angles matches the side between the same two angles in the other figure.\n2. Divide each side of one figure by its partner. If every ratio is the same number, the figures are similar.\n\nFor triangles, equal angles alone are enough. If two angles match, the third must match too, because angles add to $180^\\circ$. For quadrilaterals you need both: equal angles and proportional sides. A square and a rectangle have equal angles but are usually not similar."
+      },
+      {
+        "kind": "explanation",
+        "title": "Solving proportions",
+        "text": "A **ratio** compares two numbers by division, like $\\frac{3}{5}$. A **proportion** says two ratios are equal: $\\frac{a}{b}=\\frac{c}{d}$.\n\nTo solve a proportion with an unknown $x$:\n1. Cross multiply: $a\\cdot d=b\\cdot c$.\n2. Divide both sides by the number multiplying $x$.\n3. Check that the answer makes sense.\n\nFor word problems, put the same kind of quantity in the same position on both sides, such as miles over inches on each side.\n\nPercent proportions: a percent means out of 100. Write $\\frac{\\text{part}}{\\text{whole}}=\\frac{\\%}{100}$. For \"what is 20% of 60?\", write $\\frac{x}{60}=\\frac{20}{100}$, so $100x=1200$ and $x=12$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Solve a proportion",
+        "text": "Solve $\\frac{x}{12}=\\frac{15}{20}$.\n\n1. Cross multiply: $20x=12\\cdot 15=180$.\n2. Divide by 20: $x=9$.\n3. Check: $\\frac{9}{12}=0.75$ and $\\frac{15}{20}=0.75$. \n\nAnswer: $x=9$. On the TI-30XS you can type $12\\times15\\div20$ and press ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Missing lengths in similar figures",
+        "text": "Because corresponding sides are in the same ratio, you can find a missing side with a proportion.\n\n1. Draw or picture both figures and match the corresponding sides.\n2. Write a proportion with the same figure on top on both sides: $\\frac{\\text{side in figure 1}}{\\text{matching side in figure 2}}=\\frac{\\text{another side in figure 1}}{\\text{its match in figure 2}}$.\n3. Put $x$ for the unknown, cross multiply and solve.\n\nThis works for shadows (a person and a tree in the same sun make similar triangles), maps (map distance and real distance share a scale), and scale drawings."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Similar triangles",
+        "text": "Triangle $ABC$ is similar to triangle $DEF$. $AB=6$, $BC=9$, and $DE=10$. Find $EF$.\n\n1. $AB$ matches $DE$, and $BC$ matches $EF$.\n2. Write $\\frac{6}{10}=\\frac{9}{x}$.\n3. Cross multiply: $6x=90$.\n4. Divide: $x=15$.\n\nAnswer: $EF=15$. Check: scale factor $10\\div6\\approx1.67$, and $9\\times1.67=15$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Shadow problem",
+        "text": "A 5 ft post casts a 4 ft shadow. At the same time a tree casts a 28 ft shadow. How tall is the tree?\n\n1. Sun rays make similar triangles: $\\frac{\\text{height}}{\\text{shadow}}$ is equal for both.\n2. $\\frac{5}{4}=\\frac{h}{28}$.\n3. $4h=140$, so $h=35$.\n\nAnswer: the tree is 35 ft tall."
+      },
+      {
+        "kind": "explanation",
+        "title": "Scale factor, perimeter and area",
+        "text": "The **scale factor** $k$ is the number you multiply lengths by to go from one similar figure to the other: $k=\\frac{\\text{new length}}{\\text{old length}}$.\n\n- Every length, including the perimeter, is multiplied by $k$.\n- Area is multiplied by $k^2$, because area is length times length.\n\nSo if $k=3$, perimeter is 3 times bigger and area is 9 times bigger. If $k=\\frac12$, perimeter is half and area is one quarter. You need the perimeter and area ideas: perimeter adds the sides, and a rectangle's area is base times height."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Perimeter and area with a scale factor",
+        "text": "Rectangle A is 4 by 6. Rectangle B is similar, and its short side is 10. Compare them.\n\n1. Scale factor: $k=\\frac{10}{4}=2.5$.\n2. Rectangle B's long side: $6\\times2.5=15$.\n3. Perimeters: A is $2(4+6)=20$, B is $2(10+15)=50$. Check: $20\\times2.5=50$.\n4. Areas: A is $24$, B is $150$. Check: $24\\times2.5^2=24\\times6.25=150$.\n\nAnswer: perimeter is 2.5 times larger, and area is 6.25 times larger."
+      },
+      {
+        "kind": "real_world",
+        "title": "Reading a map",
+        "text": "A map shows two towns 3.5 inches apart. The scale says 2 inches = 50 miles. Write $\\frac{2}{50}=\\frac{3.5}{x}$. Then $2x=175$ and $x=87.5$. The towns are 87.5 miles apart."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Scaling summary",
+        "text": "| Quantity | Multiplied by | If $k=3$ |\n|---|---|---|\n| Side lengths | $k$ | 3 times |\n| Perimeter | $k$ | 3 times |\n| Area | $k^2$ | 9 times |\n| Angles | unchanged | same |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Matching the wrong sides.** Pairing a short side with a long side gives a wrong answer. Match by the angles at the ends of each side.\n- **Flipping one ratio.** Keep the same figure on top on both sides.\n- **Doubling the area when lengths double.** Area goes up by $k^2$, so doubling lengths makes area 4 times bigger.\n- **Assuming equal angles make quadrilaterals similar.** Check the sides too.\n- **Mixing units.** Use the same units on both sides of a proportion, or keep matching units in the same position."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "Similar figures have equal angles and sides in the same ratio, so a proportion of corresponding sides finds any missing length. Lengths and perimeters scale by $k$, and areas scale by $k^2$."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Similar figures: equal angles and proportional corresponding sides.\n- Solve a proportion by cross multiplying and dividing.\n- Keep corresponding sides in matching positions in the proportion.\n- Use proportions for shadows, maps and scale drawings.\n- Scale factor $k$: perimeter $\\times k$, area $\\times k^2$."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-similar-figures",
+        "prompt": "Triangle $PQR$ has sides 4, 6 and 8. Triangle $XYZ$ has sides 6, 9 and 12. What is true?",
+        "options": [
+          "They are similar, with each side of $XYZ$ being $1.5$ times the matching side",
+          "They are similar, because each side of $XYZ$ is $2$ larger than the matching side",
+          "They are not similar, because the sides are different lengths",
+          "They are not similar, because the sides do not add to the same total"
+        ],
+        "correct_index": 0,
+        "explanation": "$6\\div4=9\\div6=12\\div8=1.5$, so the sides are proportional and the triangles are similar. Adding a fixed amount does not keep the ratios equal.",
+        "misconceptions": [
+          "Compared by adding the same amount rather than multiplying",
+          "Thought similar figures must have equal side lengths",
+          "Thought similar figures must have equal perimeters"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-5",
+        "prompt": "Solve $\\frac{7}{x}=\\frac{21}{30}$.",
+        "options": [
+          "$x=10$",
+          "$x=14$",
+          "$x=90$",
+          "$x=3$"
+        ],
+        "correct_index": 0,
+        "explanation": "Cross multiply: $21x=7\\cdot30=210$, so $x=10$. Choosing 90 comes from multiplying 21 by 30 and dividing by 7, which are the wrong numbers.",
+        "misconceptions": [
+          "Added 7 to get 14 instead of cross multiplying",
+          "Multiplied 3 numbers wrongly: $21\\cdot30\\div7$",
+          "Divided 21 by 7 and ignored 30"
+        ],
+        "verify": {
+          "expression": "7*30/Rational(21)",
+          "options": [
+            "10",
+            "14",
+            "90",
+            "3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-similar-missing-lengths",
+        "prompt": "A 6 ft person casts a 5 ft shadow. At the same time a flagpole casts a 30 ft shadow. How tall is the flagpole?",
+        "options": [
+          "$36$ ft",
+          "$25$ ft",
+          "$5$ ft",
+          "$30$ ft"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\frac{6}{5}=\\frac{h}{30}$, so $5h=180$ and $h=36$. Subtracting gives 25, but similar figures scale by multiplying, not by a fixed amount.",
+        "misconceptions": [
+          "Added the difference of the shadows to the height instead of using a ratio",
+          "Used the shadow ratio upside down and divided",
+          "Repeated the shadow length"
+        ],
+        "verify": {
+          "expression": "6*30/Rational(5)",
+          "options": [
+            "36",
+            "25",
+            "5",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-similar-missing-lengths",
+        "prompt": "Triangles $ABC$ and $DEF$ are similar. $AB=8$ matches $DE=12$. If $BC=10$, what is the matching side $EF$?",
+        "options": [
+          "$15$",
+          "$6.67$",
+          "$14$",
+          "$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\frac{8}{12}=\\frac{10}{x}$, so $8x=120$ and $x=15$. The answer 6.67 comes from flipping the ratio.",
+        "misconceptions": [
+          "Flipped one ratio",
+          "Added the difference 4 to 10",
+          "Copied the side 12"
+        ],
+        "verify": {
+          "expression": "10*12/Rational(8)",
+          "options": [
+            "15",
+            "20/3",
+            "14",
+            "12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-scale-factor-perimeter-area",
+        "prompt": "A small square has side 3 and a similar square has side 9. How many times larger is the area of the big square?",
+        "options": [
+          "$9$",
+          "$3$",
+          "$6$",
+          "$27$"
+        ],
+        "correct_index": 0,
+        "explanation": "$k=9\\div3=3$, and area scales by $k^2=9$. Choosing 3 is the scale factor, which applies to perimeter.",
+        "misconceptions": [
+          "Used $k$ instead of $k^2$ for area",
+          "Added instead of multiplying",
+          "Cubed the scale factor"
+        ],
+        "verify": {
+          "expression": "(9/Rational(3))**2",
+          "options": [
+            "9",
+            "3",
+            "6",
+            "27"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-scale-factor-perimeter-area",
+        "prompt": "A drawing of a room has a perimeter of 20 in and an area of 24 sq in. The real room is 10 times larger in length. What is the real area?",
+        "options": [
+          "$2400$ sq in",
+          "$240$ sq in",
+          "$200$ sq in",
+          "$24000$ sq in"
+        ],
+        "correct_index": 0,
+        "explanation": "Area scales by $k^2=100$, so $24\\times100=2400$. Multiplying by 10 only would be right for perimeter, not area.",
+        "misconceptions": [
+          "Multiplied area by $k$ instead of $k^2$",
+          "Used the perimeter 20 times 10",
+          "Cubed the scale factor"
+        ],
+        "verify": {
+          "expression": "24*10**2",
+          "options": [
+            "2400",
+            "240",
+            "200",
+            "24000"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "27eaece4493840f807c23b5f2b3a2909",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

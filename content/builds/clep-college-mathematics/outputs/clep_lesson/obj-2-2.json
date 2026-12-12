@@ -1,0 +1,502 @@
+{
+  "item": "obj-2-2",
+  "output": {
+    "title": "Permutations and Combinations: Order or Not?",
+    "description": "Decide whether order matters in a counting problem, then use factorials, permutations or combinations, including the nPr and nCr keys, to find the number of outcomes.",
+    "emoji": "🎲",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Factorial",
+        "definition": "The product of a whole number n and every positive whole number below it, written $n!$, with $0!=1$.",
+        "concept_slug": "alg-factorials-permutations"
+      },
+      {
+        "term": "Permutation",
+        "definition": "An arrangement of items in which the order matters, counted by $P(n,r)=\\frac{n!}{(n-r)!}$.",
+        "concept_slug": "alg-factorials-permutations"
+      },
+      {
+        "term": "Combination",
+        "definition": "A selection of items in which the order does not matter, counted by $C(n,r)=\\frac{n!}{r!(n-r)!}$.",
+        "concept_slug": "alg-combinations"
+      },
+      {
+        "term": "Binomial coefficient",
+        "definition": "Another name for $C(n,r)$, read \"n choose r\", which appears as an entry in Pascal's triangle.",
+        "concept_slug": "alg-combinations"
+      },
+      {
+        "term": "Swap test",
+        "definition": "A check where you swap two chosen items; if the outcome changes, order matters, and if not, it does not.",
+        "concept_slug": "math-order-matters-decision"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Factorials and permutations",
+        "text": "A **factorial** multiplies a whole number by every smaller positive whole number down to 1. We write it $n!$.\n\n$$5! = 5\\cdot4\\cdot3\\cdot2\\cdot1 = 120$$\n\nBy definition, $0! = 1$.\n\nA **permutation** is an arrangement where order matters, such as a first, second and third place. The number of ways to arrange $r$ items chosen from $n$ different items is:\n\n$$P(n,r)=\\frac{n!}{(n-r)!}$$\n\nSteps:\n1. Find $n$ (items available) and $r$ (spots to fill).\n2. Compute $n!$ and $(n-r)!$.\n3. Divide.\n\nShortcut: $P(n,r)$ is $r$ numbers multiplied, starting at $n$ and counting down. For example $P(7,3)=7\\cdot6\\cdot5$. Arranging all $n$ items gives $P(n,n)=n!$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Race finishes",
+        "text": "Eight runners race. How many ways can gold, silver and bronze go to three different runners?\n\n1. Order matters (gold is not silver), so use $P(8,3)$.\n2. $P(8,3)=\\frac{8!}{5!}=8\\cdot7\\cdot6$.\n3. $8\\cdot7=56$, and $56\\cdot6=336$.\n\nAnswer: 336 ways.\n\nOn the TI-30XS: press 8, then **prb**, choose **nPr**, press 3, then **enter**. The display shows 336."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combinations and binomial coefficients",
+        "text": "A **combination** is a selection where order does not matter, like picking a team. Each group of $r$ items can be arranged in $r!$ ways, and a combination counts that group only once. So we divide those repeats out:\n\n$$C(n,r)=\\frac{n!}{r!\\,(n-r)!}$$\n\nSteps:\n1. Find $n$ and $r$.\n2. Compute $P(n,r)$.\n3. Divide by $r!$.\n\nThe number $C(n,r)$ is also called the **binomial coefficient** \"n choose r\". These are the numbers in Pascal's triangle: row $n$, position $r$ (counting from 0). For instance, row 4 is 1, 4, 6, 4, 1, so $C(4,2)=6$. Also $C(n,r)=C(n,n-r)$, and $C(n,0)=C(n,n)=1$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Choosing a committee",
+        "text": "A club has 10 members. How many different 4-person committees can be chosen?\n\n1. Committee members have no ranks, so order does not matter. Use $C(10,4)$.\n2. $C(10,4)=\\frac{10\\cdot9\\cdot8\\cdot7}{4!}=\\frac{5040}{24}$.\n3. $5040\\div24=210$.\n\nAnswer: 210 committees.\n\nOn the TI-30XS: press 10, then **prb**, choose **nCr**, press 4, then **enter**. The display shows 210."
+      },
+      {
+        "kind": "explanation",
+        "title": "Deciding: does order matter?",
+        "text": "Most exam errors come from choosing the wrong method. Use the **swap test**: imagine two chosen items trade places. Does the result become a different outcome?\n\n1. If yes, order matters: use permutations $P(n,r)$.\n2. If no, order does not matter: use combinations $C(n,r)$.\n\nClue words for order: president and vice president, first/second/third, arrangement, line up, password, code, schedule. Clue words for no order: committee, team, group, hand of cards, choose, select, pick a sample.\n\nSome problems have two parts. Treat each part on its own and multiply the counts."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Two-part problem",
+        "text": "From 6 men and 5 women, a group of 2 men and 3 women is chosen. How many groups are possible?\n\n1. A group has no order, so use combinations for each part.\n2. Men: $C(6,2)=\\frac{6\\cdot5}{2}=15$.\n3. Women: $C(5,3)=\\frac{5\\cdot4\\cdot3}{6}=10$.\n4. Both choices happen together, so multiply: $15\\cdot10=150$.\n\nAnswer: 150 groups."
+      },
+      {
+        "kind": "real_world",
+        "title": "Lottery versus locker",
+        "text": "A lottery asks you to pick 5 numbers from 40, and the order you pick them in does not matter. That is $C(40,5)=658{,}008$ possible tickets. A locker code with 3 different digits from 0 to 9 does depend on order, so there are $P(10,3)=10\\cdot9\\cdot8=720$ codes. The same kind of choosing gives very different counts depending on whether order matters."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Permutations versus combinations",
+        "text": "| | Permutation | Combination |\n|---|---|---|\n| Order matters? | Yes | No |\n| Formula | $\\frac{n!}{(n-r)!}$ | $\\frac{n!}{r!(n-r)!}$ |\n| Calculator key | nPr | nCr |\n| Example | Gold, silver, bronze | Committee of 3 |\n| Relationship | $P(n,r)=r!\\cdot C(n,r)$ | $C(n,r)=\\frac{P(n,r)}{r!}$ |\n| Size | Larger or equal | Smaller or equal |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Using the wrong method.** Picking a committee with nPr gives too many. Run the swap test before computing.\n- **Forgetting $0!=1$.** Writing $0!=0$ breaks $C(n,n)=1$. Remember that $0!=1$.\n- **Computing $(n-r)!$ as $n!-r!$.** Subtract first, then take the factorial: $(8-3)!=5!$.\n- **Expanding full factorials by hand.** Cancel instead: $\\frac{8!}{5!}=8\\cdot7\\cdot6$.\n- **Adding instead of multiplying for two-part choices.** When both choices happen together, multiply.\n- **Entering $n$ and $r$ in the wrong order on the calculator.** Type $n$ first, then the key, then $r$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Ask first: if two chosen items swap places, is it a different outcome? If yes use $P(n,r)$, and if no use $C(n,r)$. Combinations are permutations divided by $r!$ because they ignore ordering."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $n!$ multiplies $n$ down to 1, and $0!=1$.\n- $P(n,r)=\\frac{n!}{(n-r)!}$ counts ordered arrangements.\n- $C(n,r)=\\frac{n!}{r!(n-r)!}$ counts unordered selections and equals the binomial coefficient in Pascal's triangle.\n- Use the swap test to choose between them.\n- Multiply counts for separate parts of one problem.\n- On the TI-30XS, use **prb** for nPr and nCr."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "Five friends compete, and a first-place and a second-place prize go to two different people. How many outcomes are possible?",
+        "options": [
+          "20",
+          "10",
+          "25",
+          "120"
+        ],
+        "correct_index": 0,
+        "explanation": "Order matters, so $P(5,2)=5\\cdot4=20$. The answer 10 is $C(5,2)$, which ignores who gets first and who gets second.",
+        "misconceptions": [
+          "Used combinations although the prizes differ",
+          "Squared 5 by allowing the same person to win twice",
+          "Computed $5!$ instead of choosing only 2 places"
+        ],
+        "verify": {
+          "expression": "factorial(5)/factorial(3)",
+          "options": [
+            "20",
+            "10",
+            "25",
+            "120"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-combinations",
+        "prompt": "How many different 3-card hands can be dealt from 7 different cards, if the order of the cards does not matter?",
+        "options": [
+          "210",
+          "35",
+          "21",
+          "343"
+        ],
+        "correct_index": 1,
+        "explanation": "$C(7,3)=\\frac{7\\cdot6\\cdot5}{3!}=\\frac{210}{6}=35$. The answer 210 is $P(7,3)$, which forgets to divide by $3!$.",
+        "misconceptions": [
+          "Used the permutation formula and forgot to divide by $3!$",
+          "Picked $7\\cdot3$",
+          "Cubed 7"
+        ],
+        "verify": {
+          "expression": "binomial(7,3)",
+          "options": [
+            "210",
+            "35",
+            "21",
+            "343"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "Which situation should be counted with a combination?",
+        "options": [
+          "Choosing a president, treasurer and secretary from 9 people",
+          "Choosing 3 of 9 people to serve on a committee",
+          "Arranging 3 of 9 books on a shelf in a row",
+          "Making a 3-digit code from 9 different digits"
+        ],
+        "correct_index": 1,
+        "explanation": "Committee members hold no special roles, so swapping two gives the same committee. The three officer jobs, shelf positions and code digits all change when swapped.",
+        "misconceptions": [
+          "Treated offices as unordered although each job is different",
+          "Ignored that shelf positions are different",
+          "Ignored that digit positions in a code differ"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A class of 12 students elects a 4-person committee with no roles. How many committees are possible?",
+        "options": [
+          "48",
+          "11,880",
+          "495",
+          "20,736"
+        ],
+        "correct_index": 2,
+        "explanation": "Order does not matter, so $C(12,4)=\\frac{12\\cdot11\\cdot10\\cdot9}{24}=495$. The answer 11,880 is $P(12,4)$, which counts each committee 24 times.",
+        "misconceptions": [
+          "Multiplied 12 by 4",
+          "Used permutations although committee order is irrelevant",
+          "Computed $12^4$"
+        ],
+        "verify": {
+          "expression": "binomial(12,4)",
+          "options": [
+            "48",
+            "11880",
+            "495",
+            "20736"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "What is the value of $\\frac{6!}{4!}$?",
+        "options": [
+          "2",
+          "1.5",
+          "720",
+          "30"
+        ],
+        "correct_index": 3,
+        "explanation": "$\\frac{6!}{4!}=6\\cdot5=30$, since the $4\\cdot3\\cdot2\\cdot1$ part cancels. Answer 2 subtracts the numbers as if $\\frac{6!}{4!}=(6-4)!$ were true.",
+        "misconceptions": [
+          "Thought the factorials simplify to $(6-4)!$",
+          "Divided 6 by 4",
+          "Computed $6!$ and ignored the denominator"
+        ],
+        "verify": {
+          "expression": "factorial(6)/factorial(4)",
+          "options": [
+            "2",
+            "Rational(3,2)",
+            "720",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A menu has 5 salads and 4 soups. How many ways can you choose 2 different salads and 1 soup, with no order among the dishes?",
+        "options": [
+          "14",
+          "40",
+          "20",
+          "80"
+        ],
+        "correct_index": 1,
+        "explanation": "Salads: $C(5,2)=10$. Soups: $C(4,1)=4$. Multiply: $10\\cdot4=40$. The answer 80 uses order for the salads, which does not matter here.",
+        "misconceptions": [
+          "Added the counts instead of multiplying",
+          "Chose only one salad: $5\\cdot4$",
+          "Counted order for the salads: $P(5,2)\\cdot4$"
+        ],
+        "verify": {
+          "expression": "binomial(5,2)*binomial(4,1)",
+          "options": [
+            "14",
+            "40",
+            "20",
+            "80"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[5].explanation: P(5,2) x 4 = 80",
+    "questions[5].options: 120 and 90 matched no real mistake",
+    "questions[5].misconceptions: misconceptions matched to their options",
+    "questions[5].verify.options: matches the corrected options"
+  ],
+  "raw_output": {
+    "title": "Permutations and Combinations: Order or Not?",
+    "description": "Decide whether order matters in a counting problem, then use factorials, permutations or combinations, including the nPr and nCr keys, to find the number of outcomes.",
+    "emoji": "🎲",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Factorial",
+        "definition": "The product of a whole number n and every positive whole number below it, written $n!$, with $0!=1$.",
+        "concept_slug": "alg-factorials-permutations"
+      },
+      {
+        "term": "Permutation",
+        "definition": "An arrangement of items in which the order matters, counted by $P(n,r)=\\frac{n!}{(n-r)!}$.",
+        "concept_slug": "alg-factorials-permutations"
+      },
+      {
+        "term": "Combination",
+        "definition": "A selection of items in which the order does not matter, counted by $C(n,r)=\\frac{n!}{r!(n-r)!}$.",
+        "concept_slug": "alg-combinations"
+      },
+      {
+        "term": "Binomial coefficient",
+        "definition": "Another name for $C(n,r)$, read \"n choose r\", which appears as an entry in Pascal's triangle.",
+        "concept_slug": "alg-combinations"
+      },
+      {
+        "term": "Swap test",
+        "definition": "A check where you swap two chosen items; if the outcome changes, order matters, and if not, it does not.",
+        "concept_slug": "math-order-matters-decision"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Factorials and permutations",
+        "text": "A **factorial** multiplies a whole number by every smaller positive whole number down to 1. We write it $n!$.\n\n$$5! = 5\\cdot4\\cdot3\\cdot2\\cdot1 = 120$$\n\nBy definition, $0! = 1$.\n\nA **permutation** is an arrangement where order matters, such as a first, second and third place. The number of ways to arrange $r$ items chosen from $n$ different items is:\n\n$$P(n,r)=\\frac{n!}{(n-r)!}$$\n\nSteps:\n1. Find $n$ (items available) and $r$ (spots to fill).\n2. Compute $n!$ and $(n-r)!$.\n3. Divide.\n\nShortcut: $P(n,r)$ is $r$ numbers multiplied, starting at $n$ and counting down. For example $P(7,3)=7\\cdot6\\cdot5$. Arranging all $n$ items gives $P(n,n)=n!$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Race finishes",
+        "text": "Eight runners race. How many ways can gold, silver and bronze go to three different runners?\n\n1. Order matters (gold is not silver), so use $P(8,3)$.\n2. $P(8,3)=\\frac{8!}{5!}=8\\cdot7\\cdot6$.\n3. $8\\cdot7=56$, and $56\\cdot6=336$.\n\nAnswer: 336 ways.\n\nOn the TI-30XS: press 8, then **prb**, choose **nPr**, press 3, then **enter**. The display shows 336."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combinations and binomial coefficients",
+        "text": "A **combination** is a selection where order does not matter, like picking a team. Each group of $r$ items can be arranged in $r!$ ways, and a combination counts that group only once. So we divide those repeats out:\n\n$$C(n,r)=\\frac{n!}{r!\\,(n-r)!}$$\n\nSteps:\n1. Find $n$ and $r$.\n2. Compute $P(n,r)$.\n3. Divide by $r!$.\n\nThe number $C(n,r)$ is also called the **binomial coefficient** \"n choose r\". These are the numbers in Pascal's triangle: row $n$, position $r$ (counting from 0). For instance, row 4 is 1, 4, 6, 4, 1, so $C(4,2)=6$. Also $C(n,r)=C(n,n-r)$, and $C(n,0)=C(n,n)=1$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Choosing a committee",
+        "text": "A club has 10 members. How many different 4-person committees can be chosen?\n\n1. Committee members have no ranks, so order does not matter. Use $C(10,4)$.\n2. $C(10,4)=\\frac{10\\cdot9\\cdot8\\cdot7}{4!}=\\frac{5040}{24}$.\n3. $5040\\div24=210$.\n\nAnswer: 210 committees.\n\nOn the TI-30XS: press 10, then **prb**, choose **nCr**, press 4, then **enter**. The display shows 210."
+      },
+      {
+        "kind": "explanation",
+        "title": "Deciding: does order matter?",
+        "text": "Most exam errors come from choosing the wrong method. Use the **swap test**: imagine two chosen items trade places. Does the result become a different outcome?\n\n1. If yes, order matters: use permutations $P(n,r)$.\n2. If no, order does not matter: use combinations $C(n,r)$.\n\nClue words for order: president and vice president, first/second/third, arrangement, line up, password, code, schedule. Clue words for no order: committee, team, group, hand of cards, choose, select, pick a sample.\n\nSome problems have two parts. Treat each part on its own and multiply the counts."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Two-part problem",
+        "text": "From 6 men and 5 women, a group of 2 men and 3 women is chosen. How many groups are possible?\n\n1. A group has no order, so use combinations for each part.\n2. Men: $C(6,2)=\\frac{6\\cdot5}{2}=15$.\n3. Women: $C(5,3)=\\frac{5\\cdot4\\cdot3}{6}=10$.\n4. Both choices happen together, so multiply: $15\\cdot10=150$.\n\nAnswer: 150 groups."
+      },
+      {
+        "kind": "real_world",
+        "title": "Lottery versus locker",
+        "text": "A lottery asks you to pick 5 numbers from 40, and the order you pick them in does not matter. That is $C(40,5)=658{,}008$ possible tickets. A locker code with 3 different digits from 0 to 9 does depend on order, so there are $P(10,3)=10\\cdot9\\cdot8=720$ codes. The same kind of choosing gives very different counts depending on whether order matters."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Permutations versus combinations",
+        "text": "| | Permutation | Combination |\n|---|---|---|\n| Order matters? | Yes | No |\n| Formula | $\\frac{n!}{(n-r)!}$ | $\\frac{n!}{r!(n-r)!}$ |\n| Calculator key | nPr | nCr |\n| Example | Gold, silver, bronze | Committee of 3 |\n| Relationship | $P(n,r)=r!\\cdot C(n,r)$ | $C(n,r)=\\frac{P(n,r)}{r!}$ |\n| Size | Larger or equal | Smaller or equal |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Using the wrong method.** Picking a committee with nPr gives too many. Run the swap test before computing.\n- **Forgetting $0!=1$.** Writing $0!=0$ breaks $C(n,n)=1$. Remember that $0!=1$.\n- **Computing $(n-r)!$ as $n!-r!$.** Subtract first, then take the factorial: $(8-3)!=5!$.\n- **Expanding full factorials by hand.** Cancel instead: $\\frac{8!}{5!}=8\\cdot7\\cdot6$.\n- **Adding instead of multiplying for two-part choices.** When both choices happen together, multiply.\n- **Entering $n$ and $r$ in the wrong order on the calculator.** Type $n$ first, then the key, then $r$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Ask first: if two chosen items swap places, is it a different outcome? If yes use $P(n,r)$, and if no use $C(n,r)$. Combinations are permutations divided by $r!$ because they ignore ordering."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $n!$ multiplies $n$ down to 1, and $0!=1$.\n- $P(n,r)=\\frac{n!}{(n-r)!}$ counts ordered arrangements.\n- $C(n,r)=\\frac{n!}{r!(n-r)!}$ counts unordered selections and equals the binomial coefficient in Pascal's triangle.\n- Use the swap test to choose between them.\n- Multiply counts for separate parts of one problem.\n- On the TI-30XS, use **prb** for nPr and nCr."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "Five friends compete, and a first-place and a second-place prize go to two different people. How many outcomes are possible?",
+        "options": [
+          "20",
+          "10",
+          "25",
+          "120"
+        ],
+        "correct_index": 0,
+        "explanation": "Order matters, so $P(5,2)=5\\cdot4=20$. The answer 10 is $C(5,2)$, which ignores who gets first and who gets second.",
+        "misconceptions": [
+          "Used combinations although the prizes differ",
+          "Squared 5 by allowing the same person to win twice",
+          "Computed $5!$ instead of choosing only 2 places"
+        ],
+        "verify": {
+          "expression": "factorial(5)/factorial(3)",
+          "options": [
+            "20",
+            "10",
+            "25",
+            "120"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-combinations",
+        "prompt": "How many different 3-card hands can be dealt from 7 different cards, if the order of the cards does not matter?",
+        "options": [
+          "210",
+          "35",
+          "21",
+          "343"
+        ],
+        "correct_index": 1,
+        "explanation": "$C(7,3)=\\frac{7\\cdot6\\cdot5}{3!}=\\frac{210}{6}=35$. The answer 210 is $P(7,3)$, which forgets to divide by $3!$.",
+        "misconceptions": [
+          "Used the permutation formula and forgot to divide by $3!$",
+          "Picked $7\\cdot3$",
+          "Cubed 7"
+        ],
+        "verify": {
+          "expression": "binomial(7,3)",
+          "options": [
+            "210",
+            "35",
+            "21",
+            "343"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "Which situation should be counted with a combination?",
+        "options": [
+          "Choosing a president, treasurer and secretary from 9 people",
+          "Choosing 3 of 9 people to serve on a committee",
+          "Arranging 3 of 9 books on a shelf in a row",
+          "Making a 3-digit code from 9 different digits"
+        ],
+        "correct_index": 1,
+        "explanation": "Committee members hold no special roles, so swapping two gives the same committee. The three officer jobs, shelf positions and code digits all change when swapped.",
+        "misconceptions": [
+          "Treated offices as unordered although each job is different",
+          "Ignored that shelf positions are different",
+          "Ignored that digit positions in a code differ"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A class of 12 students elects a 4-person committee with no roles. How many committees are possible?",
+        "options": [
+          "48",
+          "11,880",
+          "495",
+          "20,736"
+        ],
+        "correct_index": 2,
+        "explanation": "Order does not matter, so $C(12,4)=\\frac{12\\cdot11\\cdot10\\cdot9}{24}=495$. The answer 11,880 is $P(12,4)$, which counts each committee 24 times.",
+        "misconceptions": [
+          "Multiplied 12 by 4",
+          "Used permutations although committee order is irrelevant",
+          "Computed $12^4$"
+        ],
+        "verify": {
+          "expression": "binomial(12,4)",
+          "options": [
+            "48",
+            "11880",
+            "495",
+            "20736"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "What is the value of $\\frac{6!}{4!}$?",
+        "options": [
+          "2",
+          "1.5",
+          "720",
+          "30"
+        ],
+        "correct_index": 3,
+        "explanation": "$\\frac{6!}{4!}=6\\cdot5=30$, since the $4\\cdot3\\cdot2\\cdot1$ part cancels. Answer 2 subtracts the numbers as if $\\frac{6!}{4!}=(6-4)!$ were true.",
+        "misconceptions": [
+          "Thought the factorials simplify to $(6-4)!$",
+          "Divided 6 by 4",
+          "Computed $6!$ and ignored the denominator"
+        ],
+        "verify": {
+          "expression": "factorial(6)/factorial(4)",
+          "options": [
+            "2",
+            "Rational(3,2)",
+            "720",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A menu has 5 salads and 4 soups. How many ways can you choose 2 different salads and 1 soup, with no order among the dishes?",
+        "options": [
+          "14",
+          "40",
+          "90",
+          "120"
+        ],
+        "correct_index": 1,
+        "explanation": "Salads: $C(5,2)=10$. Soups: $C(4,1)=4$. Multiply: $10\\cdot4=40$. The answer 120 uses order for the salads, which does not matter here.",
+        "misconceptions": [
+          "Added or mixed up the counts",
+          "Computed $C(5,2)\\cdot C(4,1)$ incorrectly as 90 by using wrong values",
+          "Used $P(5,2)\\cdot C(4,1)$ with order counted for salads"
+        ],
+        "verify": {
+          "expression": "binomial(5,2)*binomial(4,1)",
+          "options": [
+            "14",
+            "40",
+            "90",
+            "120"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "37483e63f498432abd3aa03875672f2b",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

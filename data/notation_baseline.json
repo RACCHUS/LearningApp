@@ -3,6 +3,9 @@
   "counts": {
     "clep_college_algebra.yaml": {
       "plain_math": 398
+    },
+    "clep_college_mathematics.yaml": {
+      "plain_math": 38
     }
   }
 }

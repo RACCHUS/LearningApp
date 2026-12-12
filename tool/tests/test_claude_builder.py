@@ -452,6 +452,58 @@ class LessonCheckTest(unittest.TestCase):
         broken["sections"][0]["text"] = "Pay $5 now and the rest later$ ok"
         self.assertTrue(any("words would show as math" in p for p in self.problems(broken)))
 
+    def test_rounded_keys_and_new_functions(self):
+        rounded = self.question("math-a", options=["$8.24\\%$", "$8.00\\%$", "$2.00\\%$", "$8.30\\%$"],
+                                verify={"expression": "((1+Rational(8,100)/4)**4-1)*100", "options": ["8.2432", "8", "2", "8.3"]})
+        self.assertEqual(self.problems(self.lesson(questions=[rounded, self.question("math-b")])), [])
+        wrong = dict(rounded, options=["$8.25\\%$", "$8.00\\%$", "$2.00\\%$", "$8.30\\%$"])
+        self.assertTrue(any("keyed option does not equal" in p for p in self.problems(
+            self.lesson(questions=[wrong, self.question("math-b")]))))
+        twin = dict(rounded, options=["$8.24\\%$", "$8.2\\%$", "$2.00\\%$", "$8.30\\%$"])
+        self.assertTrue(any("another option also rounds" in p for p in self.problems(
+            self.lesson(questions=[twin, self.question("math-b")]))))
+        # The pilot's real error: 90 degrees keyed where the answer is 45.
+        sector = self.question("math-a", options=["$45^\\circ$", "$180^\\circ$", "$60^\\circ$", "$90^\\circ$"], correct_index=3,
+                               verify={"expression": "360*Rational(8,64)", "options": ["45", "180", "60", "90"]})
+        self.assertTrue(any("keyed option does not equal" in p for p in self.problems(
+            self.lesson(questions=[sector, self.question("math-b")]))))
+        self.assertEqual([cb._sympy_value(t) for t in ("abs(4-11)", "gcd(60,90)", "lcm(8,12)")], [7, 30, 24])
+        with self.assertRaises(ValueError):
+            cb._sympy_value("len(divisors(20))")
+
+    def test_option_length_as_seen(self):
+        def length_problems(options):
+            q = self.question("math-a", options=options, verify=None)
+            return [p for p in self.problems(self.lesson(questions=[q, self.question("math-b")])) if "lengths" in p]
+        self.assertEqual(length_problems(["$x=3$", "$x=-3$", "$x=15$", "$x=\\frac{15}{7}$"]), [])
+        self.assertEqual(length_problems(["Infinitely many", "One", "None", "Two"]), [])
+        self.assertTrue(length_problems(["4,725", "4,752 plus 1 is 4,753", "3,820", "5,126"]))
+        self.assertTrue(length_problems(["The mean is $0$", "All values are equal", "Half the values are negative",
+                                         "There is only one tall bar and others are short"]))
+
+    def test_what_the_learner_sees(self):
+        def found(**changes):
+            q = self.question("math-a", verify=None, **changes)
+            return self.problems(self.lesson(questions=[q, self.question("math-b")]))
+        # The batch's real faults: equal fractions shown as two options, a blank note, a cut-off option.
+        self.assertTrue(any("options 0 and 1 show the same number" in p for p in found(
+            options=["$\\frac{2}{15}$", "$\\frac{6}{45}$", "$\\frac{4}{10}$", "$\\frac{1}{3}$"])))
+        self.assertTrue(any("show the same number" in p for p in found(options=["$t=8$", "$t=5$", "$8$", "$t=10$"])))
+        self.assertTrue(any("misconception is blank" in p for p in found(misconceptions=["", "y", "z"])))
+        self.assertTrue(any("ends with '...'" in p for p in found(options=["Roll a 2; roll a 5 or 6...", "b", "c", "d"])))
+        self.assertEqual(found(options=["$9$", "$6$", "$7$", "$10$"]), [], "property questions need no SymPy")
+        self.assertEqual([str(cb.option_number(t)) for t in ("$\\tfrac73$", "$-\\frac{4}{3}$", "$x = -2.5$", "11 ft")],
+                         ["7/3", "-4/3", "-5/2", "None"])
+
+    def test_tables_and_drafting(self):
+        self.assertEqual(cb.table_pipe_problems("| $P(A|B)$ | x |"), ["P(A|B)"])
+        self.assertEqual(cb.table_pipe_problems("| Jacket ($\\$10$ profit) | $25\\%$ |"), [])
+        self.assertEqual(cb.table_pipe_problems("| $P(A\\mid B)$ | $\\lvert x\\rvert$ |"), [])
+        self.assertEqual(cb.table_pipe_problems("Outside a table $|x|$ is fine."), [])
+        self.assertTrue(cb.DRAFT_REMARK.search("C(10,2)=45... wait, the box"))
+        self.assertTrue(cb.DRAFT_REMARK.search("Wait: 1/8 of 360 is 45"))
+        self.assertFalse(cb.DRAFT_REMARK.search("The average wait time is 5 minutes."))
+
     def test_repair_per_question(self):
         out = self.lesson(questions=[self.question("math-a", misconceptions=["", "x", "y", "z"]), self.question("math-b")])
         self.assertEqual(cb.repair_output(cb.find_pack("clep_lesson"), out),
@@ -469,6 +521,46 @@ class LessonCheckTest(unittest.TestCase):
             self.assertIn("OpenStax", item["inputs"]["reference"])
         pilot = cb.load_items(build / "inputs/clep_lesson_pilot.yaml")
         self.assertTrue(all(p in items for p in pilot))
+
+
+class CorrectionsTest(unittest.TestCase):
+    OUTPUT = {"sections": [{"title": "Recap", "text": "x is 41.15 km"}], "terms": [{"term": "EE key", "definition": "d"}],
+              "questions": [{"options": ["a", "b"], "correct_index": 1, "verify": {"expression": "1", "options": []}}]}
+
+    def test_apply_text_and_fields(self):
+        out = copy.deepcopy(self.OUTPUT)
+        notes, problems = cb.apply_corrections(out, [
+            {"batch": "abc", "at": "sections[title=Recap].text", "find": "41.15", "replace": "42.16", "reason": "r1"},
+            {"batch": "abc", "at": "questions[0].correct_index", "set": 0, "reason": "r2"},
+            {"batch": "abc", "at": "questions[0].verify.expression", "set": "2", "reason": "r3"},
+            {"batch": "abc", "at": "terms[term=EE key].term", "set": "x10^n key", "reason": "r4"},
+        ], "abc-123")
+        self.assertEqual(problems, [])
+        self.assertEqual(len(notes), 4)
+        self.assertEqual(out["sections"][0]["text"], "x is 42.16 km")
+        self.assertEqual((out["questions"][0]["correct_index"], out["questions"][0]["verify"]["expression"]), (0, "2"))
+        self.assertEqual(out["terms"][0]["term"], "x10^n key")
+
+    def test_stale_or_other_batch(self):
+        out = copy.deepcopy(self.OUTPUT)
+        notes, problems = cb.apply_corrections(out, [{"batch": "zzz", "at": "questions[0].correct_index", "set": 0}], "abc")
+        self.assertTrue(notes[0].startswith("skipped"))
+        self.assertEqual(out["questions"][0]["correct_index"], 1, "a regenerated item keeps its own text")
+        _, problems = cb.apply_corrections(out, [{"batch": "abc", "at": "sections[0].text", "find": "nowhere", "replace": "x"}], "abc")
+        self.assertTrue(problems and "no longer applies" in problems[0])
+
+    def test_college_math_corrections_reproduce_the_saved_lessons(self):
+        build = ROOT / "content/builds/clep-college-mathematics"
+        corrections = cb.load_corrections(build, "clep_lesson")
+        self.assertTrue(corrections)
+        for item, entries in corrections.items():
+            record = json.loads((build / "outputs/clep_lesson" / f"{item}.json").read_text(encoding="utf-8"))
+            self.assertEqual(record["status"], "accepted", item)
+            fixed = copy.deepcopy(record["raw_output"])
+            cb.repair_output(cb.find_pack("clep_lesson"), fixed)
+            notes, problems = cb.apply_corrections(fixed, entries, record["provenance"]["batch"])
+            self.assertEqual(problems, [], item)
+            self.assertEqual(fixed, record["output"], item)
 
 
 class _Handler(http.server.BaseHTTPRequestHandler):

@@ -1,0 +1,203 @@
+{
+  "item": "obj-1-7",
+  "output": {
+    "title": "Symmetry: x-axis, y-axis and Origin",
+    "description": "You will be able to test an equation or graph for x-axis, y-axis or origin symmetry, and use symmetry to find points and rule out answer choices.",
+    "emoji": "🪞",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Even function",
+        "definition": "A function where f(-x) = f(x) for every x, so its graph is symmetric about the y-axis.",
+        "concept_slug": "alg-function-symmetry"
+      },
+      {
+        "term": "Odd function",
+        "definition": "A function where f(-x) = -f(x) for every x, so its graph is symmetric about the origin.",
+        "concept_slug": "alg-function-symmetry"
+      },
+      {
+        "term": "Symmetry",
+        "definition": "A graph has symmetry when a flip or turn leaves it looking exactly the same.",
+        "concept_slug": "alg-function-symmetry"
+      },
+      {
+        "term": "Symmetry about the x-axis",
+        "definition": "The graph is unchanged when flipped over the x-axis; (x, y) on it means (x, -y) is on it.",
+        "concept_slug": "math-symmetry-tests"
+      },
+      {
+        "term": "Symmetry about the origin",
+        "definition": "The graph is unchanged when turned half a circle about (0, 0); (x, y) on it means (-x, -y) is on it.",
+        "concept_slug": "math-symmetry-tests"
+      },
+      {
+        "term": "Mirror-image point",
+        "definition": "The matching point you get by reflecting a point across an axis or through the origin.",
+        "concept_slug": "math-use-symmetry"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Even and odd functions",
+        "text": "A graph has **symmetry** if a flip or turn leaves it looking the same. Two kinds come from functions.\n\nAn **even function** satisfies $f(-x)=f(x)$. Its graph is a mirror image across the y-axis. An **odd function** satisfies $f(-x)=-f(x)$. Its graph looks the same after a half-turn about the origin.\n\nTo test a function:\n1. Write $f(-x)$ by replacing every $x$ with $(-x)$. Use parentheses.\n2. Simplify.\n3. If you get $f(x)$, it is even. If you get $-f(x)$, it is odd. Otherwise it is neither.\n\nMost functions are neither even nor odd."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test three functions",
+        "text": "Test $f(x)=x^2+3$, $g(x)=x^3-x$ and $h(x)=x^2+x$.\n\n1. $f(-x)=(-x)^2+3=x^2+3=f(x)$. So $f$ is even.\n2. $g(-x)=(-x)^3-(-x)=-x^3+x=-(x^3-x)=-g(x)$. So $g$ is odd.\n3. $h(-x)=x^2-x$. This is not $h(x)$, and $-h(x)=-x^2-x$ is not it either. So $h$ is neither.\n\nAnswer: $f$ even, $g$ odd, $h$ neither."
+      },
+      {
+        "kind": "explanation",
+        "title": "Testing equations for symmetry",
+        "text": "Now use equations in $x$ and $y$, not only functions. Replace the variables and see if the equation stays the same.\n\n1. **x-axis symmetry:** replace $y$ with $-y$. Same equation? Then yes.\n2. **y-axis symmetry:** replace $x$ with $-x$. Same equation? Then yes.\n3. **Origin symmetry:** replace both, $x$ with $-x$ and $y$ with $-y$. Same equation? Then yes.\n\nOn a graph, look for a mirror across the x-axis (top matches bottom), across the y-axis (left matches right), or a half-turn match through the origin.\n\nA function graph can have x-axis symmetry only in a special case: $y=0$. Otherwise a point $(x,y)$ and $(x,-y)$ would give one input two outputs. A sideways parabola such as $x=y^2$ is symmetric about the x-axis, but it is not a function."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test an equation",
+        "text": "Test $x=y^2-4$ and $xy=6$.\n\nFor $x=y^2-4$:\n1. Replace $y$ with $-y$: $x=(-y)^2-4=y^2-4$. Unchanged, so x-axis symmetry.\n2. Replace $x$ with $-x$: $-x=y^2-4$. Changed, so no y-axis symmetry.\n3. Replace both: $-x=y^2-4$. Changed, so no origin symmetry.\n\nFor $xy=6$:\n1. $y\\to -y$ gives $-xy=6$. Changed.\n2. $x\\to -x$ gives $-xy=6$. Changed.\n3. Both: $(-x)(-y)=xy=6$. Unchanged, so origin symmetry only.\n\nAnswer: $x=y^2-4$ has x-axis symmetry; $xy=6$ has origin symmetry."
+      },
+      {
+        "kind": "explanation",
+        "title": "Using symmetry to find points and rule out choices",
+        "text": "A **mirror-image point** is the matching point forced by a symmetry.\n\n1. x-axis symmetry: $(a,b)$ gives $(a,-b)$.\n2. y-axis symmetry: $(a,b)$ gives $(-a,b)$.\n3. Origin symmetry: $(a,b)$ gives $(-a,-b)$.\n\nIf a graph has two of the three symmetries, it has the third too.\n\nTo rule out answer choices, check each graph or table against the symmetry. If the graph is symmetric about the y-axis and a choice has $(2,5)$ but not $(-2,5)$, remove that choice."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Find missing points",
+        "text": "A graph is symmetric about the origin and contains $(3,-2)$ and $(-1,4)$. Find two more points.\n\n1. Change both signs of $(3,-2)$: $(-3,2)$.\n2. Change both signs of $(-1,4)$: $(1,-4)$.\n\nAnswer: $(-3,2)$ and $(1,-4)$ are on the graph."
+      },
+      {
+        "kind": "real_world",
+        "title": "Checking a table of data",
+        "text": "A designer says a logo outline is symmetric about the y-axis. The table lists $(2,7)$, $(-2,7)$, $(5,1)$ and $(-5,-1)$. The pair $(5,1)$ and $(-5,-1)$ would need $(-5,1)$ for y-axis symmetry. So the last point is an error, and it should be $(-5,1)$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Symmetry at a glance",
+        "text": "| Symmetry | Test | Point rule | Function example |\n|---|---|---|---|\n| x-axis | replace $y$ with $-y$ | $(a,b)\\to(a,-b)$ | none, except $y=0$ |\n| y-axis (even) | $f(-x)=f(x)$ | $(a,b)\\to(-a,b)$ | $x^2$ |\n| origin (odd) | $f(-x)=-f(x)$ | $(a,b)\\to(-a,-b)$ | $x^3$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Calling $x^2+x$ even.** It has an even part and an odd part. Check the whole $f(-x)$, which is neither.\n- **Forgetting parentheses.** $(-x)^2=x^2$, but $-x^2$ is different. Always write $(-x)$.\n- **Thinking odd means odd powers only.** $x^3+1$ is not odd, since $f(-x)=-x^3+1$. A constant breaks it.\n- **Mixing up the point rules.** y-axis symmetry flips only the x sign; x-axis symmetry flips only the y sign.\n- **Testing only one point.** Symmetry must hold for every point, not just one pair."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Replace $x$ with $-x$ for the y-axis, $y$ with $-y$ for the x-axis, and both for the origin; if the equation is unchanged, the symmetry holds. Then each point $(a,b)$ gives a mirror partner you can use to find points or reject choices."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Even: $f(-x)=f(x)$, y-axis symmetry.\n- Odd: $f(-x)=-f(x)$, origin symmetry.\n- Most functions are neither.\n- Equation tests: $y\\to-y$ for x-axis, $x\\to-x$ for y-axis, both for origin.\n- A function graph has x-axis symmetry only when $y=0$.\n- Mirror points: $(a,-b)$, $(-a,b)$, $(-a,-b)$.\n- Use these to find missing points and eliminate choices."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-function-symmetry",
+        "prompt": "Which statement is true about $f(x)=x^3+2x$?",
+        "options": [
+          "It is odd, because $f(-x)=-f(x)$",
+          "It is even, because $f(-x)=f(x)$",
+          "It is neither, because it has two terms",
+          "It is even, because it has a $2x$ term"
+        ],
+        "correct_index": 0,
+        "explanation": "$f(-x)=(-x)^3+2(-x)=-x^3-2x=-f(x)$, so it is odd. It is not even, since the signs all change.",
+        "misconceptions": [
+          "Thought $f(-x)$ gives back $f(x)$",
+          "Assumed two terms means neither",
+          "Judged by a single term instead of computing $f(-x)$"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-symmetry-tests",
+        "prompt": "Which equation has y-axis symmetry?",
+        "options": [
+          "$y=x^2-5$",
+          "$y=x^3$",
+          "$x=y^2$",
+          "$y=x+1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Replacing $x$ with $-x$ in $y=x^2-5$ gives the same equation. $y=x^3$ changes to $y=-x^3$, so it is not y-axis symmetric.",
+        "misconceptions": [
+          "Chose an odd function with origin symmetry",
+          "Chose an equation with x-axis symmetry",
+          "Chose a line, which has no such symmetry"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-symmetry-tests",
+        "prompt": "The equation $x^2+y^2=9$ has which symmetry?",
+        "options": [
+          "x-axis only",
+          "Origin only",
+          "y-axis only",
+          "x-axis, y-axis and origin"
+        ],
+        "correct_index": 3,
+        "explanation": "Replacing $x$ with $-x$, $y$ with $-y$, or both leaves the equation unchanged, so all three hold. Choosing one only means you stopped after one test.",
+        "misconceptions": [
+          "Stopped after testing $y\\to-y$",
+          "Stopped after testing both signs",
+          "Stopped after testing $x\\to-x$"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the y-axis and contains $(4,-3)$. Which point must also be on it?",
+        "options": [
+          "$(-4,3)$",
+          "$(4,3)$",
+          "$(-3,4)$",
+          "$(-4,-3)$"
+        ],
+        "correct_index": 3,
+        "explanation": "For y-axis symmetry only the x sign changes, giving $(-4,-3)$. $(-4,3)$ would come from origin symmetry.",
+        "misconceptions": [
+          "Changed both signs, which is origin symmetry",
+          "Changed only the y sign, which is x-axis symmetry",
+          "Swapped the coordinates"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the origin and contains $(2,5)$. Which graph feature could rule out a choice?",
+        "options": [
+          "It lacks the point $(-2,-5)$",
+          "It lacks the point $(-2,5)$",
+          "It lacks the point $(2,-5)$",
+          "It lacks the point $(5,2)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Origin symmetry requires $(-2,-5)$, so a graph without it cannot match. The other points are not required by origin symmetry.",
+        "misconceptions": [
+          "Used the y-axis mirror rule",
+          "Used the x-axis mirror rule",
+          "Swapped coordinates, which is symmetry about $y=x$"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "df45ca6b61bc6d1ec2af80e7c37e813e",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

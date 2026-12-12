@@ -1,0 +1,394 @@
+{
+  "item": "obj-7-1",
+  "output": {
+    "title": "Sorting Numbers: Integers to Real Numbers",
+    "description": "Classify a number as natural, whole, integer, rational, irrational or real, and judge statements about these groups.",
+    "emoji": "🔢",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Natural numbers",
+        "definition": "The counting numbers 1, 2, 3, and so on.",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Whole numbers",
+        "definition": "The natural numbers together with 0.",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Integers",
+        "definition": "The whole numbers and their negatives: ..., -2, -1, 0, 1, 2, ...",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Rational number",
+        "definition": "A number that can be written as a fraction $\\frac{a}{b}$ of two integers with $b\\neq 0$.",
+        "concept_slug": "math-rational-irrational-decimals"
+      },
+      {
+        "term": "Irrational number",
+        "definition": "A real number that cannot be written as a fraction; its decimal never ends and never repeats.",
+        "concept_slug": "math-rational-irrational-decimals"
+      },
+      {
+        "term": "Real numbers",
+        "definition": "All rational and irrational numbers together; every point on the number line.",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Counterexample",
+        "definition": "One example that shows a statement is false.",
+        "concept_slug": "math-number-set-statements"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The families of numbers",
+        "text": "Numbers are sorted into groups, and each group sits inside a bigger one.\n\n1. **Natural numbers**: 1, 2, 3, ... (counting numbers).\n2. **Whole numbers**: 0, 1, 2, 3, ... (natural numbers plus 0).\n3. **Integers**: ..., -2, -1, 0, 1, 2, ... (whole numbers plus their negatives).\n4. **Rational numbers**: any number that can be written as $\\frac{a}{b}$ with $a$ and $b$ integers and $b\\neq 0$.\n5. **Irrational numbers**: real numbers that cannot be written that way.\n6. **Real numbers**: all rational and irrational numbers.\n\nThe groups are nested: natural $\\subset$ whole $\\subset$ integers $\\subset$ rational $\\subset$ real. Irrational numbers are also real, but they are outside the rational group. No number is both rational and irrational."
+      },
+      {
+        "kind": "explanation",
+        "title": "Rational or irrational: look at the decimal",
+        "text": "A rational number has a decimal that either **ends** (terminates) or **repeats** forever in a pattern. Examples: $\\frac{1}{4}=0.25$ (ends), $\\frac{1}{3}=0.333\\ldots$ (repeats), $-7 = \\frac{-7}{1}$.\n\nAn irrational number has a decimal that **never ends and never repeats**. Examples: $\\pi = 3.14159\\ldots$ and $\\sqrt{2}=1.41421\\ldots$\n\nTo classify a number:\n1. Is it a fraction of integers, or a decimal that ends or repeats? Then it is rational.\n2. Is it the square root of a perfect square (like $\\sqrt{49}=7$)? Then it is a whole number, so rational.\n3. Is it the square root of a positive integer that is not a perfect square (like $\\sqrt{5}$)? Then it is irrational.\n4. Is it $\\pi$? Irrational.\n\nWatch out: $0.121212\\ldots$ repeats, so it is rational. A decimal like $0.101001000100001\\ldots$ has a growing pattern that never repeats, so it is irrational."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Classify each number",
+        "text": "Classify $-3$, $0.75$, $\\sqrt{36}$, $\\sqrt{10}$, $0.\\overline{27}$.\n\n1. $-3$ is an integer. It is also rational and real, but not whole or natural.\n2. $0.75$ ends, so it equals $\\frac{3}{4}$: rational, not an integer.\n3. $\\sqrt{36}=6$: natural, whole, integer, rational and real.\n4. $\\sqrt{10}$: 10 is not a perfect square, so it is irrational (and real).\n5. $0.\\overline{27}$ repeats, so it is rational.\n\nOn the TI-30XS, press 2nd then $x^2$ (the $\\sqrt{}$ key), then 36, then ENTER to see 6. For $\\sqrt{10}$ you get 3.162277..., which is only an approximation of an endless decimal."
+      },
+      {
+        "kind": "explanation",
+        "title": "Judging statements about number groups",
+        "text": "Statements often say \"every\", \"some\" or \"no\". Use the nested sets.\n\n1. To show \"every\" statement is true, check that the group fits inside the other (for example, every integer is rational because $5=\\frac{5}{1}$).\n2. To show a statement is false, find one **counterexample**. \"Every rational number is an integer\" is false because $\\frac{1}{2}$ is rational but not an integer.\n3. \"Some\" statements need only one example that works.\n\nA calculator shows only a few digits, so do not decide from the screen. A decimal that looks like it ends may be cut off."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test a statement",
+        "text": "Is this true? \"The sum of two irrational numbers is always irrational.\"\n\n1. Try $\\sqrt{2}$ and $-\\sqrt{2}$, both irrational.\n2. Their sum is $0$, which is rational.\n3. This one counterexample shows the statement is false."
+      },
+      {
+        "kind": "real_world",
+        "title": "Measuring a circle",
+        "text": "A worker cuts a round table top with diameter 2 ft. The edge length is $2\\pi$ ft. Since $\\pi$ is irrational, the exact length can never be written as a fraction or finished decimal. The worker uses $3.14$ or $\\frac{22}{7}$, both rational approximations, which is close enough for cutting."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Number groups side by side",
+        "text": "| Group | Examples | Not in the group |\n|---|---|---|\n| Natural | 1, 7, 50 | 0, -2, 0.5 |\n| Whole | 0, 4 | -3, 1/2 |\n| Integer | -5, 0, 8 | 2.5 |\n| Rational | 1/2, -0.3, $0.\\overline{6}$, 9 | $\\sqrt{3}$, $\\pi$ |\n| Irrational | $\\sqrt{2}$, $\\pi$ | 0.5, $\\sqrt{16}$ |\n| Real | all of the above | $\\sqrt{-4}$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Calling every square root irrational.** $\\sqrt{25}=5$ is rational. Only roots of non-perfect squares are irrational.\n- **Thinking a long decimal is irrational.** $0.123123123\\ldots$ repeats, so it is rational. Look for a repeat or an end.\n- **Thinking fractions are not real or not rational when they are negative.** $-\\frac{2}{3}$ is rational.\n- **Treating $\\frac{22}{7}$ as equal to $\\pi$.** It is only a close rational approximation.\n- **Using the calculator screen to decide.** It rounds. Use the rules.\n- **Saying a number is in only one group.** 6 is natural, whole, integer, rational and real."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The sets are nested: natural, whole, integers, rational, real, with irrational numbers as the real numbers left over. A decimal that ends or repeats is rational; one that never ends or repeats is irrational. One counterexample disproves an \"every\" statement."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Natural: 1, 2, 3...; whole adds 0; integers add negatives.\n- Rational numbers are fractions of integers; decimals end or repeat.\n- Irrational numbers (like $\\pi$, $\\sqrt{2}$) never end or repeat.\n- $\\sqrt{}$ of a perfect square is rational; of a non-perfect square is irrational.\n- Rational and irrational together make the real numbers.\n- Test statements with examples and counterexamples."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-real-number-subsets",
+        "prompt": "Which group is the smallest one that contains $-8$?",
+        "options": [
+          "Integers",
+          "Whole numbers",
+          "Natural numbers",
+          "Irrational numbers"
+        ],
+        "correct_index": 0,
+        "explanation": "$-8$ is a negative whole-number value, so it is an integer. Whole and natural numbers do not include negatives, so they are too small; and it is not irrational.",
+        "misconceptions": [
+          "Thought whole numbers include negatives",
+          "Thought natural numbers include negatives",
+          "Thought negative numbers are irrational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "Which of these numbers is irrational?",
+        "options": [
+          "$\\sqrt{20}$",
+          "$\\sqrt{25}$",
+          "$0.\\overline{45}$",
+          "$-\\frac{7}{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "20 is not a perfect square, so $\\sqrt{20}$ never ends or repeats. $\\sqrt{25}=5$ is rational, and the other two are a repeating decimal and a fraction.",
+        "misconceptions": [
+          "Thought every square root is irrational",
+          "Thought a repeating decimal is irrational",
+          "Thought a negative fraction is irrational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "Which decimal is rational?",
+        "options": [
+          "$0.2323\\ldots$ (the 23 repeats forever)",
+          "$3.14159265\\ldots$ (the digits of $\\pi$)",
+          "$1.41421356\\ldots$ (the digits of $\\sqrt{2}$)",
+          "$0.1010010001\\ldots$ (one more zero each time)"
+        ],
+        "correct_index": 0,
+        "explanation": "The block 23 repeats, so it equals $\\frac{23}{99}$. The others never repeat, so they are irrational.",
+        "misconceptions": [
+          "Thought it was irrational because it never ends",
+          "Thought it was irrational because it is not a whole number",
+          "Thought any pattern makes a number rational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which statement is true?",
+        "options": [
+          "Every integer is a rational number.",
+          "Every rational number is an integer.",
+          "Some irrational numbers are rational.",
+          "Every real number is rational."
+        ],
+        "correct_index": 0,
+        "explanation": "An integer $n$ equals $\\frac{n}{1}$, so it is rational. The statement that every rational is an integer fails for $\\frac{1}{2}$.",
+        "misconceptions": [
+          "Reversed the nesting of integers and rational numbers",
+          "Thought the groups can overlap",
+          "Ignored irrational numbers inside the reals"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which number is a counterexample to \"Every real number is a fraction of two integers\"?",
+        "options": [
+          "$\\pi$",
+          "$0.75$",
+          "$-4$",
+          "$\\sqrt{49}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\pi$ is real but irrational, so it is not a fraction of integers. The others are $\\frac{3}{4}$, $\\frac{-4}{1}$ and $7$.",
+        "misconceptions": [
+          "Thought a decimal cannot be a fraction",
+          "Thought a negative cannot be a fraction",
+          "Thought every square root is irrational"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[2].text: TI-30XS: square root is 2nd + x^2",
+    "sections[6].text: LaTeX outside $...$ shows as raw backslashes"
+  ],
+  "raw_output": {
+    "title": "Sorting Numbers: Integers to Real Numbers",
+    "description": "Classify a number as natural, whole, integer, rational, irrational or real, and judge statements about these groups.",
+    "emoji": "🔢",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Natural numbers",
+        "definition": "The counting numbers 1, 2, 3, and so on.",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Whole numbers",
+        "definition": "The natural numbers together with 0.",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Integers",
+        "definition": "The whole numbers and their negatives: ..., -2, -1, 0, 1, 2, ...",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Rational number",
+        "definition": "A number that can be written as a fraction $\\frac{a}{b}$ of two integers with $b\\neq 0$.",
+        "concept_slug": "math-rational-irrational-decimals"
+      },
+      {
+        "term": "Irrational number",
+        "definition": "A real number that cannot be written as a fraction; its decimal never ends and never repeats.",
+        "concept_slug": "math-rational-irrational-decimals"
+      },
+      {
+        "term": "Real numbers",
+        "definition": "All rational and irrational numbers together; every point on the number line.",
+        "concept_slug": "alg-real-number-subsets"
+      },
+      {
+        "term": "Counterexample",
+        "definition": "One example that shows a statement is false.",
+        "concept_slug": "math-number-set-statements"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The families of numbers",
+        "text": "Numbers are sorted into groups, and each group sits inside a bigger one.\n\n1. **Natural numbers**: 1, 2, 3, ... (counting numbers).\n2. **Whole numbers**: 0, 1, 2, 3, ... (natural numbers plus 0).\n3. **Integers**: ..., -2, -1, 0, 1, 2, ... (whole numbers plus their negatives).\n4. **Rational numbers**: any number that can be written as $\\frac{a}{b}$ with $a$ and $b$ integers and $b\\neq 0$.\n5. **Irrational numbers**: real numbers that cannot be written that way.\n6. **Real numbers**: all rational and irrational numbers.\n\nThe groups are nested: natural $\\subset$ whole $\\subset$ integers $\\subset$ rational $\\subset$ real. Irrational numbers are also real, but they are outside the rational group. No number is both rational and irrational."
+      },
+      {
+        "kind": "explanation",
+        "title": "Rational or irrational: look at the decimal",
+        "text": "A rational number has a decimal that either **ends** (terminates) or **repeats** forever in a pattern. Examples: $\\frac{1}{4}=0.25$ (ends), $\\frac{1}{3}=0.333\\ldots$ (repeats), $-7 = \\frac{-7}{1}$.\n\nAn irrational number has a decimal that **never ends and never repeats**. Examples: $\\pi = 3.14159\\ldots$ and $\\sqrt{2}=1.41421\\ldots$\n\nTo classify a number:\n1. Is it a fraction of integers, or a decimal that ends or repeats? Then it is rational.\n2. Is it the square root of a perfect square (like $\\sqrt{49}=7$)? Then it is a whole number, so rational.\n3. Is it the square root of a positive integer that is not a perfect square (like $\\sqrt{5}$)? Then it is irrational.\n4. Is it $\\pi$? Irrational.\n\nWatch out: $0.121212\\ldots$ repeats, so it is rational. A decimal like $0.101001000100001\\ldots$ has a growing pattern that never repeats, so it is irrational."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Classify each number",
+        "text": "Classify $-3$, $0.75$, $\\sqrt{36}$, $\\sqrt{10}$, $0.\\overline{27}$.\n\n1. $-3$ is an integer. It is also rational and real, but not whole or natural.\n2. $0.75$ ends, so it equals $\\frac{3}{4}$: rational, not an integer.\n3. $\\sqrt{36}=6$: natural, whole, integer, rational and real.\n4. $\\sqrt{10}$: 10 is not a perfect square, so it is irrational (and real).\n5. $0.\\overline{27}$ repeats, so it is rational.\n\nOn the TI-30XS, press $\\sqrt{}$ then 36 then ENTER to see 6. For $\\sqrt{10}$ you get 3.162277..., which is only an approximation of an endless decimal."
+      },
+      {
+        "kind": "explanation",
+        "title": "Judging statements about number groups",
+        "text": "Statements often say \"every\", \"some\" or \"no\". Use the nested sets.\n\n1. To show \"every\" statement is true, check that the group fits inside the other (for example, every integer is rational because $5=\\frac{5}{1}$).\n2. To show a statement is false, find one **counterexample**. \"Every rational number is an integer\" is false because $\\frac{1}{2}$ is rational but not an integer.\n3. \"Some\" statements need only one example that works.\n\nA calculator shows only a few digits, so do not decide from the screen. A decimal that looks like it ends may be cut off."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test a statement",
+        "text": "Is this true? \"The sum of two irrational numbers is always irrational.\"\n\n1. Try $\\sqrt{2}$ and $-\\sqrt{2}$, both irrational.\n2. Their sum is $0$, which is rational.\n3. This one counterexample shows the statement is false."
+      },
+      {
+        "kind": "real_world",
+        "title": "Measuring a circle",
+        "text": "A worker cuts a round table top with diameter 2 ft. The edge length is $2\\pi$ ft. Since $\\pi$ is irrational, the exact length can never be written as a fraction or finished decimal. The worker uses $3.14$ or $\\frac{22}{7}$, both rational approximations, which is close enough for cutting."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Number groups side by side",
+        "text": "| Group | Examples | Not in the group |\n|---|---|---|\n| Natural | 1, 7, 50 | 0, -2, 0.5 |\n| Whole | 0, 4 | -3, 1/2 |\n| Integer | -5, 0, 8 | 2.5 |\n| Rational | 1/2, -0.3, 0.\\overline{6}, 9 | $\\sqrt{3}$, $\\pi$ |\n| Irrational | $\\sqrt{2}$, $\\pi$ | 0.5, $\\sqrt{16}$ |\n| Real | all of the above | $\\sqrt{-4}$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Calling every square root irrational.** $\\sqrt{25}=5$ is rational. Only roots of non-perfect squares are irrational.\n- **Thinking a long decimal is irrational.** $0.123123123\\ldots$ repeats, so it is rational. Look for a repeat or an end.\n- **Thinking fractions are not real or not rational when they are negative.** $-\\frac{2}{3}$ is rational.\n- **Treating $\\frac{22}{7}$ as equal to $\\pi$.** It is only a close rational approximation.\n- **Using the calculator screen to decide.** It rounds. Use the rules.\n- **Saying a number is in only one group.** 6 is natural, whole, integer, rational and real."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The sets are nested: natural, whole, integers, rational, real, with irrational numbers as the real numbers left over. A decimal that ends or repeats is rational; one that never ends or repeats is irrational. One counterexample disproves an \"every\" statement."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Natural: 1, 2, 3...; whole adds 0; integers add negatives.\n- Rational numbers are fractions of integers; decimals end or repeat.\n- Irrational numbers (like $\\pi$, $\\sqrt{2}$) never end or repeat.\n- $\\sqrt{}$ of a perfect square is rational; of a non-perfect square is irrational.\n- Rational and irrational together make the real numbers.\n- Test statements with examples and counterexamples."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-real-number-subsets",
+        "prompt": "Which group is the smallest one that contains $-8$?",
+        "options": [
+          "Integers",
+          "Whole numbers",
+          "Natural numbers",
+          "Irrational numbers"
+        ],
+        "correct_index": 0,
+        "explanation": "$-8$ is a negative whole-number value, so it is an integer. Whole and natural numbers do not include negatives, so they are too small; and it is not irrational.",
+        "misconceptions": [
+          "Thought whole numbers include negatives",
+          "Thought natural numbers include negatives",
+          "Thought negative numbers are irrational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "Which of these numbers is irrational?",
+        "options": [
+          "$\\sqrt{20}$",
+          "$\\sqrt{25}$",
+          "$0.\\overline{45}$",
+          "$-\\frac{7}{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "20 is not a perfect square, so $\\sqrt{20}$ never ends or repeats. $\\sqrt{25}=5$ is rational, and the other two are a repeating decimal and a fraction.",
+        "misconceptions": [
+          "Thought every square root is irrational",
+          "Thought a repeating decimal is irrational",
+          "Thought a negative fraction is irrational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "Which decimal is rational?",
+        "options": [
+          "$0.2323\\ldots$ (the 23 repeats forever)",
+          "$3.14159265\\ldots$ (the digits of $\\pi$)",
+          "$1.41421356\\ldots$ (the digits of $\\sqrt{2}$)",
+          "$0.1010010001\\ldots$ (one more zero each time)"
+        ],
+        "correct_index": 0,
+        "explanation": "The block 23 repeats, so it equals $\\frac{23}{99}$. The others never repeat, so they are irrational.",
+        "misconceptions": [
+          "Thought it was irrational because it never ends",
+          "Thought it was irrational because it is not a whole number",
+          "Thought any pattern makes a number rational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which statement is true?",
+        "options": [
+          "Every integer is a rational number.",
+          "Every rational number is an integer.",
+          "Some irrational numbers are rational.",
+          "Every real number is rational."
+        ],
+        "correct_index": 0,
+        "explanation": "An integer $n$ equals $\\frac{n}{1}$, so it is rational. The statement that every rational is an integer fails for $\\frac{1}{2}$.",
+        "misconceptions": [
+          "Reversed the nesting of integers and rational numbers",
+          "Thought the groups can overlap",
+          "Ignored irrational numbers inside the reals"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which number is a counterexample to \"Every real number is a fraction of two integers\"?",
+        "options": [
+          "$\\pi$",
+          "$0.75$",
+          "$-4$",
+          "$\\sqrt{49}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\pi$ is real but irrational, so it is not a fraction of integers. The others are $\\frac{3}{4}$, $\\frac{-4}{1}$ and $7$.",
+        "misconceptions": [
+          "Thought a decimal cannot be a fraction",
+          "Thought a negative cannot be a fraction",
+          "Thought every square root is irrational"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "18acd03ddd5c9024d76b6ea05355cc39",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

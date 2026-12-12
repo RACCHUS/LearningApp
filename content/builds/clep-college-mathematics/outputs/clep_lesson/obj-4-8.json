@@ -1,0 +1,253 @@
+{
+  "item": "obj-4-8",
+  "output": {
+    "title": "Present and Future Value of Money",
+    "description": "Find what a deposit grows to, how much to deposit now to reach a goal, and how long or what rate is needed.",
+    "emoji": "💰",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Principal",
+        "definition": "The amount of money you deposit or borrow at the start, also called present value.",
+        "concept_slug": "math-future-value"
+      },
+      {
+        "term": "Future value",
+        "definition": "The amount a deposit grows to after interest has been added for some time.",
+        "concept_slug": "math-future-value"
+      },
+      {
+        "term": "Compounding periods per year",
+        "definition": "The number of times per year interest is added to the balance, written as $n$.",
+        "concept_slug": "math-future-value"
+      },
+      {
+        "term": "Present value",
+        "definition": "The amount you must deposit now to reach a chosen future amount.",
+        "concept_slug": "math-present-value"
+      },
+      {
+        "term": "Logarithm",
+        "definition": "The tool that brings a variable out of an exponent so you can solve for time.",
+        "concept_slug": "math-solve-time-rate-financial"
+      },
+      {
+        "term": "Doubling time",
+        "definition": "The time it takes for money to grow to twice its starting amount.",
+        "concept_slug": "math-solve-time-rate-financial"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Future value: how much will it grow to?",
+        "text": "The **principal** $P$ is the money you start with. The **future value** $A$ is what it becomes later. The rate $r$ is written as a decimal (5% is $0.05$) and $t$ is time in years.\n\nChoose the formula by how interest is paid:\n1. Simple interest (paid only on the starting amount): $A = P(1 + rt)$\n2. Compound interest ($n$ times per year): $A = P\\left(1+\\frac{r}{n}\\right)^{nt}$\n3. Continuous compounding: $A = Pe^{rt}$\n\nCommon values of $n$: yearly 1, semiannual 2, quarterly 4, monthly 12, daily 365."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Future value with monthly compounding",
+        "text": "Deposit $\\$3000$ at 6% compounded monthly for 5 years.\n1. $P=3000$, $r=0.06$, $n=12$, $t=5$.\n2. $A = 3000(1+0.06/12)^{60} = 3000(1.005)^{60}$.\n3. $(1.005)^{60}\\approx 1.34885$.\n4. $A \\approx 3000 \\times 1.34885 = 4046.55$.\nCalculator: 3000 × ( 1.005 ) ^ 60 enter.\nAnswer: about $\\$4046.55$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Present value: how much to put in now?",
+        "text": "**Present value** is the deposit needed today to reach a goal. Start with the future value formula and divide to get $P$ alone.\n1. Compound: $P = \\dfrac{A}{\\left(1+\\frac{r}{n}\\right)^{nt}}$\n2. Simple: $P = \\dfrac{A}{1+rt}$\n3. Continuous: $P = Ae^{-rt}$\n\nThe present value is always less than the goal when the rate is positive."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Saving for a goal",
+        "text": "You want $\\$10000$ in 8 years. The account pays 4% compounded quarterly.\n1. $A=10000$, $r=0.04$, $n=4$, $t=8$, so $nt=32$.\n2. $P = 10000/(1.01)^{32}$.\n3. $(1.01)^{32}\\approx 1.3749$.\n4. $P \\approx 10000/1.3749 \\approx 7273$.\nCalculator: 10000 ÷ ( 1.01 ) ^ 32 enter.\nAnswer: about $\\$7273$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Solving for time or rate",
+        "text": "To find **time**, isolate the power, then take a logarithm.\n1. Divide both sides by $P$ to get $(1+r/n)^{nt}=A/P$.\n2. Take the log of both sides: $nt\\,\\ln(1+r/n)=\\ln(A/P)$.\n3. Divide: $t=\\dfrac{\\ln(A/P)}{n\\ln(1+r/n)}$.\n\nFor continuous growth: $t=\\dfrac{\\ln(A/P)}{r}$.\n\nTo find **rate**, isolate the power and take a root:\n1. $(1+r/n)^{nt}=A/P$.\n2. $1+r/n=(A/P)^{1/(nt)}$.\n3. $r = n\\left[(A/P)^{1/(nt)}-1\\right]$.\n\n**Doubling time** means $A/P=2$, so use $\\ln 2\\approx0.693$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Time to double and rate needed",
+        "text": "Time: how long for money to double at 5% compounded yearly?\n1. $(1.05)^t=2$.\n2. $t=\\ln 2/\\ln 1.05 = 0.6931/0.04879\\approx 14.2$ years.\nCalculator: ln(2) ÷ ln(1.05) enter.\n\nRate: $\\$2000$ grows to $\\$2800$ in 6 years, compounded yearly.\n1. $(1+r)^6=1.4$.\n2. $1+r=1.4^{1/6}\\approx1.0577$.\n3. $r\\approx0.0577$, about 5.77%.\nCalculator: 1.4 ^ ( 1 ÷ 6 ) enter."
+      },
+      {
+        "kind": "real_world",
+        "title": "Planning a car purchase",
+        "text": "You want $\\$6000$ for a down payment in 3 years. A savings account pays 3% compounded monthly. Then $P=6000/(1.0025)^{36}$. Since $(1.0025)^{36}\\approx1.0941$, $P\\approx\\$5484$. Depositing about $\\$5484$ today reaches your goal."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Formulas side by side",
+        "text": "| Type | Future value | Present value | Solve for time |\n|---|---|---|---|\n| Simple | $P(1+rt)$ | $A/(1+rt)$ | $t=(A/P-1)/r$ |\n| Compound | $P(1+r/n)^{nt}$ | $A/(1+r/n)^{nt}$ | $\\ln(A/P)/[n\\ln(1+r/n)]$ |\n| Continuous | $Pe^{rt}$ | $Ae^{-rt}$ | $\\ln(A/P)/r$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $r=5$ instead of $0.05$. Always change the percent to a decimal.\n- Forgetting to divide the rate by $n$ or to multiply $t$ by $n$. Rate per period is $r/n$ and periods are $nt$.\n- Multiplying by the growth factor to find present value. Divide instead.\n- Taking the log of only part of the equation. Isolate the power first.\n- Pressing $\\ln 2/\\ln 1+r$ without brackets. Use $\\ln(1.05)$ as one step.\n- Rounding the growth factor too early. Keep all digits on the calculator."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Future value multiplies by a growth factor; present value divides by the same factor. To find time use logs, and to find rate use a root, after isolating the power."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Simple: $A=P(1+rt)$; compound: $A=P(1+r/n)^{nt}$; continuous: $A=Pe^{rt}$.\n- Present value: divide the goal by the growth factor.\n- Time: isolate the power, then use logs.\n- Rate: isolate the power, then take the $nt$-th root and subtract 1.\n- Doubling time uses $A/P=2$."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-future-value",
+        "prompt": "You deposit $\\$2000$ at 4% compounded quarterly for 3 years. Which expression gives the future value?",
+        "options": [
+          "$2000(1.01)^{12}$",
+          "$2000(1.04)^{12}$",
+          "$2000(1.01)^{3}$",
+          "$2000(1.04)^{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Quarterly means $n=4$, so rate per period is $0.04/4=0.01$ and periods are $4\\times3=12$. Using 1.04 forgets to divide the rate by 4.",
+        "misconceptions": [
+          "Forgot to divide the rate by 4",
+          "Used 3 periods instead of 12 with a 1% rate",
+          "Used yearly compounding"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-future-value",
+        "prompt": "$\\$500$ earns 6% simple interest for 4 years. What is the future value?",
+        "options": [
+          "$\\$620$",
+          "$\\$120$",
+          "$\\$631$",
+          "$\\$524$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A=500(1+0.06\\cdot4)=500(1.24)=620$. The 120 is only the interest, not the total amount.",
+        "misconceptions": [
+          "Gave only the interest",
+          "Used compound interest",
+          "Used one year of interest only"
+        ],
+        "verify": {
+          "expression": "500*(1+Rational(6,100)*4)",
+          "options": [
+            "620",
+            "120",
+            "631",
+            "524"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-present-value",
+        "prompt": "How much must you deposit now at 5% compounded yearly to have $\\$5000$ in 2 years?",
+        "options": [
+          "$\\$4535$",
+          "$\\$4500$",
+          "$\\$5512$",
+          "$\\$4762$"
+        ],
+        "correct_index": 0,
+        "explanation": "$P=5000/(1.05)^2=5000/1.1025\\approx4535$. Choosing 4762 uses only one year of discounting.",
+        "misconceptions": [
+          "Subtracted 10% of the goal",
+          "Multiplied instead of divided",
+          "Divided by 1.05 only once"
+        ],
+        "verify": {
+          "expression": "5000/Rational(105,100)**2",
+          "options": [
+            "4535.15",
+            "4500",
+            "5512.5",
+            "4761.9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-present-value",
+        "prompt": "A goal of $\\$8000$ in 5 years, with continuous compounding at 3%. Which gives the deposit?",
+        "options": [
+          "$8000e^{-0.15}$",
+          "$8000e^{0.15}$",
+          "$8000/(1.03)^{5}$",
+          "$8000e^{-3\\cdot5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Continuous present value is $P=Ae^{-rt}$ with $rt=0.15$. Using $e^{0.15}$ would give a future value instead.",
+        "misconceptions": [
+          "Multiplied by the growth factor",
+          "Used the yearly compound formula",
+          "Used 3 instead of 0.03"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "About how many years for money to double at 7% compounded yearly?",
+        "options": [
+          "$10.2$",
+          "$14.3$",
+          "$7.0$",
+          "$0.1$"
+        ],
+        "correct_index": 0,
+        "explanation": "$t=\\ln2/\\ln1.07=0.6931/0.06766\\approx10.2$. Dividing 100 by 7 gives about 14.3, which is not the exact answer.",
+        "misconceptions": [
+          "Divided 100 by 7",
+          "Used the rate itself as the time",
+          "Inverted the logs"
+        ],
+        "verify": {
+          "expression": "log(2)/log(Rational(107,100))",
+          "options": [
+            "10.24",
+            "14.29",
+            "7",
+            "0.1"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "$\\$1000$ grows to $\\$1500$ in 5 years, compounded yearly. What is the yearly rate?",
+        "options": [
+          "$8.4\\%$",
+          "$10\\%$",
+          "$50\\%$",
+          "$7.5\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "$(1+r)^5=1.5$, so $1+r=1.5^{1/5}\\approx1.0845$ and $r\\approx8.4\\%$. Choosing 10% divides the 50% growth by 5 and ignores compounding.",
+        "misconceptions": [
+          "Divided 50% by 5",
+          "Used total growth as the rate",
+          "Used simple interest"
+        ],
+        "verify": {
+          "expression": "(Rational(3,2)**Rational(1,5)-1)*100",
+          "options": [
+            "8.45",
+            "10",
+            "50",
+            "7.5"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "2d3caa808dac0b3f1ce1a5173042e687",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

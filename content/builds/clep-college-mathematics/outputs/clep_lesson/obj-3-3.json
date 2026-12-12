@@ -1,0 +1,216 @@
+{
+  "item": "obj-3-3",
+  "output": {
+    "title": "Histograms and Scatterplots",
+    "description": "Read histograms and scatterplots to count values, describe shape and relationships, and pick the best graph for a data set.",
+    "emoji": "📊",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "histogram",
+        "definition": "A graph with touching bars that shows how many values fall in each range of numbers.",
+        "concept_slug": "math-read-histogram"
+      },
+      {
+        "term": "interval",
+        "definition": "A range of values, such as 10 to 19, that one histogram bar covers.",
+        "concept_slug": "math-read-histogram"
+      },
+      {
+        "term": "skewed",
+        "definition": "A shape with a long tail on one side, so the data stretch out in that direction.",
+        "concept_slug": "math-read-histogram"
+      },
+      {
+        "term": "scatterplot",
+        "definition": "A graph that shows each pair of values as one point.",
+        "concept_slug": "math-read-scatterplot"
+      },
+      {
+        "term": "positive association",
+        "definition": "A pattern where points rise from left to right, so both quantities increase together.",
+        "concept_slug": "math-read-scatterplot"
+      },
+      {
+        "term": "negative association",
+        "definition": "A pattern where points fall from left to right, so one quantity goes up as the other goes down.",
+        "concept_slug": "math-read-scatterplot"
+      },
+      {
+        "term": "distribution",
+        "definition": "The way data values are spread out across their possible range.",
+        "concept_slug": "math-choose-graph-type"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Reading a histogram",
+        "text": "A **histogram** shows how many values fall in each range. Each range is an **interval**, and the height of its bar is the count. The bars touch because the intervals run one right after another.\n\n1. Find the interval on the bottom axis.\n2. Read the bar height on the side axis. That is how many values are in that interval.\n3. To find a total, add the heights of the bars you need.\n\nTo describe the shape, look at the peaks. **Symmetric** means the left and right sides look like mirror images. **Skewed right** means a long tail toward the high numbers. **Skewed left** means a long tail toward the low numbers. A graph with two high bars separated by a dip has two peaks."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Counting from a histogram",
+        "text": "A histogram of quiz scores has these bar heights: 0-9: 2, 10-19: 5, 20-29: 9, 30-39: 4. How many scores are 20 or more, and how many scores are there in all?\n\n1. Scores of 20 or more are in the bars 20-29 and 30-39.\n2. Add: $9+4=13$.\n3. For the total, add all bars: $2+5+9+4=20$.\n\nAnswer: 13 scores are 20 or more, and there are 20 scores in all. The tallest bar is 20-29, so most scores are there."
+      },
+      {
+        "kind": "explanation",
+        "title": "Reading a scatterplot",
+        "text": "A **scatterplot** shows pairs of values. Each point has an $x$ value (across) and a $y$ value (up). A point at $(3, 70)$ means $x=3$ and $y=70$.\n\n1. Read a point by going across to its $x$ value, then up to its $y$ value.\n2. Look at the overall direction of the points from left to right.\n3. Points that rise show a **positive association**. Points that fall show a **negative association**. Points with no direction show no clear pattern.\n\nThe closer the points sit to a line, the stronger the pattern. Be careful: two things moving together does not prove one causes the other. A third factor may affect both."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Describing a scatterplot",
+        "text": "A scatterplot shows hours of study ($x$) and test score ($y$). The points are $(1,55)$, $(2,60)$, $(3,68)$, $(4,75)$, $(5,82)$.\n\n1. As $x$ goes from 1 to 5, $y$ goes from 55 to 82.\n2. The $y$ values always rise as $x$ rises.\n3. So the association is positive.\n\nAnswer: more study hours go with higher scores. This shows association, not proof that studying alone causes the scores."
+      },
+      {
+        "kind": "explanation",
+        "title": "Choosing the best graph",
+        "text": "Match the graph to the question you want to answer.\n\n1. **Bar graph**: compare amounts across categories.\n2. **Line graph**: show change over time.\n3. **Circle graph**: show parts of a whole, such as shares of a budget.\n4. **Histogram**: show how numbers are spread across ranges (the distribution).\n5. **Scatterplot**: show whether two number quantities are related.\n\nAsk: Is it categories, time, parts of a whole, spread of one quantity, or two quantities together?"
+      },
+      {
+        "kind": "worked_example",
+        "title": "Picking a graph",
+        "text": "Which graph fits: the height and weight of 30 people, to see if taller people weigh more?\n\n1. There are two number quantities for each person.\n2. The question is about a relationship.\n3. That calls for a scatterplot.\n\nAnswer: scatterplot. A histogram would show only one quantity, such as heights alone."
+      },
+      {
+        "kind": "real_world",
+        "title": "A shop owner's data",
+        "text": "A cafe owner records daily temperature and iced drinks sold. A scatterplot shows points rising from left to right. That is a positive association: hotter days go with more sales. She can stock more ice on hot days. She would use a line graph to see sales month by month, and a histogram to see how many days had 0-49, 50-99, or 100-149 sales."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Graph types compared",
+        "text": "| Graph | Best for | Example |\n|---|---|---|\n| Bar | Comparing categories | Sales by store |\n| Line | Change over time | Monthly rent |\n| Circle | Parts of a whole | Budget shares |\n| Histogram | Spread of one set of numbers | Ages in ranges |\n| Scatterplot | Link between two quantities | Age and income |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Reading a bar as a value, not a count.** In a histogram the height is how many values are in the range, not the value itself. Check the side axis label.\n- **Forgetting to add bars.** For \"how many are at least 20\", add every bar from 20 up.\n- **Mixing up skew direction.** Skew is named for the long tail, not the tall bar. A tail toward high numbers is skewed right.\n- **Claiming cause.** A pattern in a scatterplot shows association only.\n- **Using a histogram for two quantities.** A histogram shows one quantity; use a scatterplot for two.\n- **Confusing bar graphs and histograms.** Histogram bars touch and show number ranges; bar graph bars show categories."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "A histogram counts values in ranges and shows the shape of one data set. A scatterplot shows how two quantities go together, but never proves cause. Pick the graph that matches the question."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Histogram bar height is the count in that interval; add bars for totals.\n- Describe shape as symmetric, skewed right, skewed left, or by its peaks.\n- A scatterplot point is an $(x, y)$ pair.\n- Rising points mean positive, falling points mean negative, and no direction means no pattern.\n- Association is not proof of cause.\n- Bar: categories. Line: time. Circle: parts of a whole. Histogram: distribution. Scatterplot: relationship."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-read-histogram",
+        "prompt": "A histogram of ages has bar heights 6 (0-9), 10 (10-19), 8 (20-29), 4 (30-39). How many people are 20 or older?",
+        "options": [
+          "$12$",
+          "$8$",
+          "$18$",
+          "$28$"
+        ],
+        "correct_index": 0,
+        "explanation": "Add the bars for 20-29 and 30-39: 8 + 4 = 12. Choosing 8 uses only one bar.",
+        "misconceptions": [
+          "Used only the 20-29 bar",
+          "Added the 0-9 and 10-19 bars instead",
+          "Added all four bars"
+        ],
+        "verify": {
+          "expression": "8+4",
+          "options": [
+            "12",
+            "8",
+            "18",
+            "28"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-histogram",
+        "prompt": "A histogram has its tallest bars on the left and a long tail stretching toward large values. How is it best described?",
+        "options": [
+          "Skewed right",
+          "Skewed left",
+          "Symmetric",
+          "Skewed down"
+        ],
+        "correct_index": 0,
+        "explanation": "Skew is named by the long tail. The tail goes toward large values on the right, so it is skewed right. Skewed left would put the tail on the low side.",
+        "misconceptions": [
+          "Named the skew by where the tall bars are",
+          "Thought equal sides would show a tail",
+          "Used a term that does not describe histogram shape"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-read-scatterplot",
+        "prompt": "A scatterplot of car age ($x$) and resale price ($y$) has points falling from left to right. What does this show?",
+        "options": [
+          "Older cars tend to have lower prices",
+          "Older cars tend to have higher prices",
+          "Car age causes the price to fall",
+          "There is no pattern"
+        ],
+        "correct_index": 0,
+        "explanation": "Falling points mean a negative association: as age rises, price tends to fall. Saying age causes the fall claims more than a scatterplot can prove.",
+        "misconceptions": [
+          "Reversed the direction of the pattern",
+          "Treated association as proof of cause",
+          "Ignored the clear downward direction"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-graph-type",
+        "prompt": "A manager wants to see whether hours of overtime and number of errors are related for 40 workers. Which graph fits best?",
+        "options": [
+          "Scatterplot",
+          "Circle graph",
+          "Histogram",
+          "Bar graph"
+        ],
+        "correct_index": 0,
+        "explanation": "There are two number quantities for each worker, and the question is about a relationship, so use a scatterplot. A histogram shows just one quantity.",
+        "misconceptions": [
+          "Used a part-of-whole graph for a relationship",
+          "Used a one-quantity graph for two quantities",
+          "Used a category graph for number pairs"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-graph-type",
+        "prompt": "A school wants to show how its yearly budget is split among teachers, buildings and supplies. Which graph fits best?",
+        "options": [
+          "Circle graph",
+          "Line graph",
+          "Scatterplot",
+          "Histogram"
+        ],
+        "correct_index": 0,
+        "explanation": "A circle graph shows parts of a whole, which is what a budget split is. A line graph shows change over time, which is not asked here.",
+        "misconceptions": [
+          "Chose a graph for change over time",
+          "Chose a graph for two quantities",
+          "Chose a graph for spread of numbers"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "7ff35c68d0c46841991d5e15aa8063a8",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

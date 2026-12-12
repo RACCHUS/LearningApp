@@ -8,10 +8,14 @@ import 'package:markdown/markdown.dart' as md;
 /// Curriculum lessons and imported open textbook sections write math this
 /// way. Pandoc's rule keeps money as text: no space just inside either `$`,
 /// and a closing `$` cannot be followed by a digit, so "$5 and $10" stays
-/// text while "$12$" and "$2x+3$" are math.
+/// text while "$12$" and "$2x+3$" are math. Inside math, `\$` is a dollar
+/// sign as in LaTeX, so money can be math too: "$\$30$" shows "$30".
 class InlineMathSyntax extends md.InlineSyntax {
   InlineMathSyntax()
-    : super(r'\$\$(?!\s)([^$]+?)(?<!\s)\$\$|\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)');
+    : super(
+        r'\$\$(?!\s)((?:\\\$|[^$])+?)(?<!\s)\$\$'
+        r'|\$(?!\s)((?:\\\$|[^$\n])+?)(?<!\s)\$(?!\d)',
+      );
 
   @override
   bool onMatch(md.InlineParser parser, Match match) {

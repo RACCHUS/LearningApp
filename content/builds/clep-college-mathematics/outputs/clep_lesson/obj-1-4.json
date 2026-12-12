@@ -1,0 +1,233 @@
+{
+  "item": "obj-1-4",
+  "output": {
+    "title": "Formulas, Tables, Graphs and Words",
+    "description": "Match a function's formula, table, graph and description, read intercepts and rising or falling parts, and explain them in context.",
+    "emoji": "📈",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Linear function",
+        "definition": "A function whose graph is a straight line, written $f(x)=mx+b$.",
+        "concept_slug": "math-basic-function-graphs"
+      },
+      {
+        "term": "Exponential function",
+        "definition": "A function like $f(x)=a\\cdot b^x$ where the input is in the exponent, giving growth if $b>1$ and decay if $0<b<1$.",
+        "concept_slug": "math-basic-function-graphs"
+      },
+      {
+        "term": "Piecewise function",
+        "definition": "A function made of different formulas on different input intervals.",
+        "concept_slug": "math-basic-function-graphs"
+      },
+      {
+        "term": "End behavior",
+        "definition": "What the graph does as $x$ gets very large or very negative.",
+        "concept_slug": "math-match-function-forms"
+      },
+      {
+        "term": "y-intercept",
+        "definition": "The point where the graph crosses the y-axis, found by computing $f(0)$.",
+        "concept_slug": "alg-function-intercepts"
+      },
+      {
+        "term": "x-intercept",
+        "definition": "A point where the graph meets the x-axis, found by solving $f(x)=0$.",
+        "concept_slug": "alg-function-intercepts"
+      },
+      {
+        "term": "Local maximum or minimum",
+        "definition": "A peak or valley of the graph: the highest or lowest output among nearby inputs.",
+        "concept_slug": "alg-extrema-intervals"
+      },
+      {
+        "term": "Increasing / decreasing",
+        "definition": "A function is increasing on an interval if the graph rises left to right, and decreasing if it falls.",
+        "concept_slug": "alg-extrema-intervals"
+      },
+      {
+        "term": "Input and output",
+        "definition": "The input is the quantity you choose or plug in; the output is the quantity the function gives back.",
+        "concept_slug": "math-function-context-meaning"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Shapes of basic graphs",
+        "text": "A graph shows every input $x$ (across) with its output $f(x)$ (up). Each function type has a typical shape.\n\n- Linear, $f(x)=mx+b$: a straight line. Slope $m$ is positive if it rises, negative if it falls. $b$ is where it crosses the y-axis.\n- Quadratic (parabola), $f(x)=ax^2+bx+c$: a U shape if $a>0$, an upside-down U if $a<0$.\n- Cubic, like $x^3$: an S shape that goes down on one end and up on the other.\n- Square root, $\\sqrt{x}$: starts at a point and curves gently upward to the right. It stops on the left.\n- Exponential, $a\\cdot b^x$: with $b>1$ it grows faster and faster; with $0<b<1$ it decays toward the x-axis but never touches it. It crosses the y-axis at $a$.\n- Logarithmic, $\\log x$: rises slowly, is only defined for $x>0$, and has a vertical wall at the y-axis. It crosses the x-axis at $x=1$.\n- Piecewise: separate pieces, each with its own formula. An open dot means the endpoint is not included; a closed dot means it is. Pieces may join or jump."
+      },
+      {
+        "kind": "explanation",
+        "title": "Matching forms",
+        "text": "To match a formula, table and graph, do not guess. Test a few things.\n\n1. Compute $f(0)$ and one or two other values from the formula.\n2. Check those points in the table or on the graph.\n3. Check the pattern: equal steps in $x$ with equal changes in $y$ means linear. Equal steps in $x$ with outputs multiplied by the same number means exponential.\n4. Check end behavior: where does the graph go far left and far right?\n\nOne wrong point rules out a match. Words match too: \"starts at 50 and loses 10% each year\" means exponential decay with $a=50$, $b=0.9$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Which table matches?",
+        "text": "Which table matches $f(x)=2\\cdot 3^x$?\n\nTable A: $x=0,1,2$ gives $y=2,5,8$.\nTable B: $x=0,1,2$ gives $y=2,6,18$.\n\nStep 1: $f(0)=2\\cdot 1=2$. Both agree.\nStep 2: $f(1)=2\\cdot 3=6$. Table A says 5, so A fails.\nStep 3: $f(2)=2\\cdot 9=18$. Table B matches.\n\nAnswer: Table B. Its outputs are multiplied by 3 each step, the sign of exponential growth. Table A adds 3 each time, which is linear."
+      },
+      {
+        "kind": "explanation",
+        "title": "Intercepts",
+        "text": "The y-intercept is where the graph crosses the y-axis. Here $x=0$, so compute $f(0)$. A function has at most one.\n\nAn x-intercept is where the graph touches the x-axis. Here $f(x)=0$, so set the formula equal to 0 and solve. These $x$ values are called real zeros. A function can have none, one, or many.\n\nSteps: 1. For y, substitute $x=0$. 2. For x, set $f(x)=0$ and solve."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding intercepts",
+        "text": "Find the intercepts of $f(x)=x^2-x-6$.\n\nStep 1: $f(0)=-6$. The y-intercept is $(0,-6)$.\nStep 2: Solve $x^2-x-6=0$. Factor: $(x-3)(x+2)=0$.\nStep 3: $x=3$ or $x=-2$.\n\nAnswer: y-intercept $(0,-6)$; x-intercepts $(3,0)$ and $(-2,0)$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Increasing, decreasing and extrema",
+        "text": "Read a graph from left to right. If it goes up, the function is increasing there. If it goes down, it is decreasing. Formally, increasing means $f(a)<f(b)$ whenever $a<b$ in the interval; decreasing means $f(a)>f(b)$.\n\nA local maximum is a peak: the graph goes up, then down. A local minimum is a valley: down, then up. Give intervals using $x$ values, not $y$ values."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Reading a parabola",
+        "text": "For $f(x)=(x-2)^2+1$, find the minimum and where it increases or decreases.\n\nStep 1: A square is never negative, so the smallest value is when $(x-2)^2=0$, at $x=2$.\nStep 2: Then $f(2)=1$. The local (and lowest) minimum is $1$ at $x=2$.\nStep 3: Check: $f(1)=2$, $f(2)=1$, $f(3)=2$. It falls then rises.\n\nAnswer: decreasing for $x<2$, increasing for $x>2$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Meaning in context",
+        "text": "In a real problem, say what the input and output are, with units. Write $f(3)=40$ as: \"when the input (3 units) is used, the output is 40 units.\"\n\n- The y-intercept is the output at input 0: the starting amount.\n- An x-intercept is the input where the output is 0.\n- Increasing means the output grows as the input grows; decreasing means it shrinks.\n- A peak is the greatest value reached, such as the highest height."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Context example",
+        "text": "$h(t)=-16t^2+64t$ gives a ball's height in feet after $t$ seconds. Interpret $h(1)=48$ and the x-intercepts.\n\nStep 1: $h(1)=-16+64=48$. After 1 second the ball is 48 feet high.\nStep 2: Solve $-16t(t-4)=0$, so $t=0$ or $t=4$.\nStep 3: $t=0$ is the launch, and $t=4$ is when it lands.\n\nAnswer: the ball is 48 ft high at 1 s, and it is in the air from 0 to 4 s. The graph rises until $t=2$ (the peak, $h(2)=64$ ft), then falls."
+      },
+      {
+        "kind": "real_world",
+        "title": "A phone plan",
+        "text": "A plan costs $C(g)=20+5g$ dollars for $g$ gigabytes of data. The graph is a rising line. The y-intercept $C(0)=20$ means you pay $\\$20$ with no data used. The slope 5 means each extra gigabyte adds $\\$5$. $C(4)=40$ means 4 GB costs $\\$40$. The line is increasing because more data always costs more."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Function types at a glance",
+        "text": "| Type | Example | Shape | Table clue |\n|---|---|---|---|\n| Linear | $2x+1$ | Straight line | Same change in $y$ each step |\n| Quadratic | $x^2$ | U shape | Changes in $y$ keep changing, symmetric |\n| Cubic | $x^3$ | S shape | Ends go opposite ways |\n| Square root | $\\sqrt{x}$ | Half-curve to the right | Starts at one point, slows |\n| Exponential | $2^x$ | Fast rise or fall to axis | $y$ multiplied each step |\n| Logarithmic | $\\log x$ | Slow rise, wall at $x=0$ | Only $x>0$ |\n| Piecewise | different rules | Joined or broken pieces | Rule changes at a cutoff |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Mixing up intercepts: the y-intercept uses $x=0$; x-intercepts use $f(x)=0$. Always say which variable you set.\n- Matching on one point only. Several graphs can share a point, so check at least two.\n- Calling an exponential graph linear because it rises. Check whether outputs are multiplied or added.\n- Giving increasing intervals in $y$ values. Intervals use $x$ values.\n- Reading the graph right to left, which reverses rising and falling.\n- Leaving out units when interpreting $f(3)=40$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "Each function type has a recognizable shape, and you match forms by testing a few points, the intercepts and the growth pattern. In context, always name the input, the output and their units."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Know the shapes: line, parabola, cubic, square root, exponential, logarithmic, piecewise.\n- Match forms by testing $f(0)$, a few values, growth pattern and end behavior.\n- y-intercept: $f(0)$. x-intercepts: solve $f(x)=0$.\n- Read left to right: rising is increasing, falling is decreasing; peaks and valleys are local extrema.\n- Interpret $f(a)=b$ with units, and read intercepts and trends in context."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-basic-function-graphs",
+        "prompt": "Which function has a graph that starts high on the left, falls quickly, then flattens toward the x-axis without touching it?",
+        "options": [
+          "$f(x)=5\\cdot 0.5^x$",
+          "$f(x)=5\\cdot 2^x$",
+          "$f(x)=\\sqrt{x}$",
+          "$f(x)=5-x$"
+        ],
+        "correct_index": 0,
+        "explanation": "A base between 0 and 1 gives exponential decay, which approaches the x-axis. $5\\cdot 2^x$ is growth, which rises instead.",
+        "misconceptions": [
+          "Chose exponential growth, the opposite direction",
+          "Thought square root falls toward the axis",
+          "Chose a line, which keeps falling and crosses the axis"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-match-function-forms",
+        "prompt": "A table shows $x=0,1,2,3$ with $y=4,7,10,13$. Which formula matches?",
+        "options": [
+          "$f(x)=3x+4$",
+          "$f(x)=4\\cdot 3^x$",
+          "$f(x)=4x+3$",
+          "$f(x)=x^2+4$"
+        ],
+        "correct_index": 0,
+        "explanation": "Outputs rise by 3 each step and start at 4, so $f(x)=3x+4$. $4\\cdot 3^x$ would give 12 at $x=1$.",
+        "misconceptions": [
+          "Saw the 3 and treated it as a multiplier",
+          "Swapped slope and starting value",
+          "Assumed a parabola from a rising table"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "What are the x-intercepts of $f(x)=x^2-9$?",
+        "options": [
+          "$x=3$ and $x=-3$",
+          "$x=-9$",
+          "$x=9$ and $x=-9$",
+          "$x=3$ only"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $x^2-9=0$, so $x^2=9$ and $x=\\pm3$. Choosing $-9$ confuses the x-intercepts with the y-intercept $f(0)=-9$.",
+        "misconceptions": [
+          "Gave the y-intercept value",
+          "Forgot to take the square root",
+          "Dropped the negative root"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-extrema-intervals",
+        "prompt": "A graph falls from $x=-3$ to $x=1$, then rises from $x=1$ to $x=5$. Which statement is correct?",
+        "options": [
+          "Local minimum at $x=1$; increasing on $1<x<5$",
+          "Local maximum at $x=1$; increasing on $-3<x<1$",
+          "Local minimum at $x=1$; increasing on $-3<x<1$",
+          "Local maximum at $x=5$; decreasing on $1<x<5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Down then up makes a valley (minimum) at $x=1$, and it rises on $1<x<5$. The third option has the correct minimum but reverses the direction of travel.",
+        "misconceptions": [
+          "Called a valley a peak and reversed the direction",
+          "Correct minimum but read the intervals backward",
+          "Used the endpoint as a peak and reversed the slope"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$C(d)$ is the cost in dollars of renting a car for $d$ days, and $C(3)=135$. What does this mean?",
+        "options": [
+          "Renting for 3 days costs $\\$135$",
+          "Renting for 135 days costs $\\$3$",
+          "The cost rises $\\$135$ per day",
+          "The rental costs $\\$45$ per day for 3 days"
+        ],
+        "correct_index": 0,
+        "explanation": "The input $3$ is days and the output $135$ is dollars. The last option's $\\$45$ is a result of dividing, not what the statement says.",
+        "misconceptions": [
+          "Swapped input and output",
+          "Treated the output as a rate",
+          "Added a calculation not stated in the problem"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "bd979fc4effd1263e71058a188583094",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "item": "obj-7-5",
+  "output": {
+    "title": "Absolute Value and Distance",
+    "description": "You will be able to find the absolute value of a number or expression and use it as a distance between two numbers or readings, such as temperatures or elevations.",
+    "emoji": "📏",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "absolute value",
+        "definition": "The absolute value of a number is its distance from zero on the number line, written $|x|$, and it is never negative.",
+        "concept_slug": "alg-absolute-value-definition"
+      },
+      {
+        "term": "piecewise definition",
+        "definition": "A rule that uses one formula for some inputs and a different formula for others, like $|x|=x$ when $x\\ge 0$ and $|x|=-x$ when $x<0$.",
+        "concept_slug": "alg-absolute-value-definition"
+      },
+      {
+        "term": "distance between two points",
+        "definition": "The distance between $a$ and $b$ on the number line is $|a-b|$, which equals $|b-a|$.",
+        "concept_slug": "alg-distance-real-line"
+      },
+      {
+        "term": "difference of readings",
+        "definition": "The size of the gap between two measurements, found as $|a-b|$ and given with units.",
+        "concept_slug": "math-absolute-value-real-situations"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What absolute value means",
+        "text": "The **absolute value** of a number is how far it is from $0$ on the number line. Distance is never negative, so absolute value is never negative. We write it as $|x|$.\n\nFor example, $5$ is 5 steps from zero, and $-5$ is also 5 steps from zero. So $|5|=5$ and $|-5|=5$.\n\nThe **piecewise definition** gives two rules:\n\n$$|x|=\\begin{cases}x & \\text{if } x\\ge 0\\\\ -x & \\text{if } x<0\\end{cases}$$\n\nSteps to find $|x|$:\n1. Look at the number inside the bars.\n2. If it is zero or positive, keep it.\n3. If it is negative, change its sign (the opposite of a negative is positive).\n\nIf there is an expression inside, first work it out, then apply the rules. So $|3-8|=|-5|=5$. A minus sign in front of the bars stays outside: $-|4|=-4$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Evaluating absolute values",
+        "text": "Find $|-7|+|3|-|{-2}|$ and $|2-9|$.\n\nStep 1: $|-7|=7$ because $-7$ is negative, so we use $-(-7)=7$.\nStep 2: $|3|=3$.\nStep 3: $|-2|=2$.\nStep 4: $7+3-2=8$.\n\nFor $|2-9|$: first $2-9=-7$, then $|-7|=7$.\n\nAnswers: $8$ and $7$.\n\nOn the TI-30XS, press the math key, choose abs(, then type the number, e.g. abs(2-9) gives 7."
+      },
+      {
+        "kind": "explanation",
+        "title": "Distance between two numbers",
+        "text": "The **distance** between two points $a$ and $b$ on the number line is the size of the gap between them. The formula is:\n\n$$d(a,b)=|a-b|=|b-a|$$\n\nSteps:\n1. Subtract one number from the other (either order).\n2. Take the absolute value of the result.\n\nThe order does not matter because $a-b$ and $b-a$ are opposites, and opposites have the same absolute value.\n\nAbsolute value also writes ranges briefly. $|x-3|<2$ means $x$ is less than 2 units from 3, so $1<x<5$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Distance between points",
+        "text": "Find the distance between $-4$ and $9$.\n\nStep 1: Subtract: $9-(-4)=9+4=13$.\nStep 2: Absolute value: $|13|=13$.\n\nCheck the other order: $|-4-9|=|-13|=13$. Same.\n\nAnswer: $13$ units.\n\nSecond example: which numbers are within 2 of $3$? Write $|x-3|\\le 2$, giving $1\\le x\\le 5$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Absolute value in real situations",
+        "text": "Many real questions ask \"how far apart?\" or \"what is the difference?\" without caring about direction. Use $|a-b|$ for these.\n\nSteps:\n1. Write down the two readings, with their signs.\n2. Subtract one from the other.\n3. Take the absolute value.\n4. Write the answer with units (degrees, feet, dollars)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Temperature difference",
+        "text": "At night the temperature is $-12^\\circ$F. At noon it is $9^\\circ$F. How many degrees apart are they?\n\nStep 1: $9-(-12)=21$.\nStep 2: $|21|=21$.\n\nAnswer: $21$ degrees F.\n\nOn the TI-30XS: abs(9 - (-12)) gives 21. Use the (-) key for the negative sign."
+      },
+      {
+        "kind": "real_world",
+        "title": "Elevation of a hike",
+        "text": "A hiker starts at a lake $150$ feet below sea level (elevation $-150$ ft) and climbs to a camp at $420$ feet above sea level. The climb is $|420-(-150)|=|570|=570$ feet. If she then goes to a cave at $-30$ ft, the distance from camp to cave is $|-30-420|=450$ feet. Absolute value gives a length, never a negative one."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Key rules side by side",
+        "text": "| Idea | Rule | Example |\n|---|---|---|\n| Absolute value, $x\\ge0$ | $\\lvert x\\rvert=x$ | $\\lvert 6\\rvert=6$ |\n| Absolute value, $x<0$ | $\\lvert x\\rvert=-x$ | $\\lvert -6\\rvert=6$ |\n| Distance | $\\lvert a-b\\rvert=\\lvert b-a\\rvert$ | $\\lvert 2-10\\rvert=8$ |\n| Minus outside | $-\\lvert x\\rvert$ is never positive | $-\\lvert -3\\rvert=-3$ |\n| Real situation | $\\lvert a-b\\rvert$ with units | $\\lvert -5-8\\rvert=13$ degrees |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Thinking $|-5|=-5$.** Absolute value is never negative. Negative inside means flip the sign.\n- **Making every number negative-proof by dropping the sign inside sums.** $|3-8|$ is $5$, not $11$. Work out the inside first.\n- **Using $|a|+|b|$ for distance.** Distance between $-4$ and $9$ is $|9-(-4)|=13$, and subtracting a negative means adding.\n- **Ignoring a minus outside the bars.** $-|-3|=-3$, not $3$.\n- **Forgetting units.** Say 21 degrees, not just 21."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Absolute value is distance from zero, so it is never negative: keep non-negative numbers, flip negative ones. The distance between any two numbers is $|a-b|$, and in real situations give it with units."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $|x|=x$ if $x\\ge0$ and $|x|=-x$ if $x<0$.\n- Work out the expression inside the bars first.\n- $|x|$ is the distance from $0$ and is never negative.\n- Distance between $a$ and $b$ is $|a-b|=|b-a|$.\n- $|x-c|<r$ means $x$ is within $r$ of $c$.\n- For temperatures and elevations, subtract, take absolute value, and add units."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "What is the value of $|4-11|$?",
+        "options": [
+          "$7$",
+          "$-7$",
+          "$15$",
+          "$-15$"
+        ],
+        "correct_index": 0,
+        "explanation": "$4-11=-7$, and the absolute value of $-7$ is $7$. The option $-7$ forgets that absolute value is never negative.",
+        "misconceptions": [
+          "Left the negative sign after taking absolute value",
+          "Added 4 and 11 ignoring the subtraction",
+          "Added and kept a negative sign"
+        ],
+        "verify": {
+          "expression": "abs(4-11)",
+          "options": [
+            "7",
+            "-7",
+            "15",
+            "-15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "What is the value of $-|-9|+|2|$?",
+        "options": [
+          "$-7$",
+          "$11$",
+          "$7$",
+          "$-11$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|-9|=9$, so $-|-9|=-9$. Then $-9+2=-7$. Choosing $11$ ignores the minus sign outside the bars.",
+        "misconceptions": [
+          "Made the outer minus sign disappear and used 9",
+          "Swapped the signs: $9-2$",
+          "Made both terms negative"
+        ],
+        "verify": {
+          "expression": "-abs(-9)+abs(2)",
+          "options": [
+            "-7",
+            "11",
+            "7",
+            "-11"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "What is the distance between $-6$ and $5$ on the number line?",
+        "options": [
+          "$11$",
+          "$1$",
+          "$-11$",
+          "$30$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|5-(-6)|=|11|=11$. Choosing $1$ comes from subtracting $6$ from $5$ as if $-6$ were $6$.",
+        "misconceptions": [
+          "Treated -6 as 6 and subtracted",
+          "Gave a negative distance",
+          "Multiplied the numbers"
+        ],
+        "verify": {
+          "expression": "abs(5-(-6))",
+          "options": [
+            "11",
+            "1",
+            "-11",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A submarine is at $-85$ meters and a boat is at $+3$ meters relative to sea level. How far apart are they vertically?",
+        "options": [
+          "$88$ meters",
+          "$82$ meters",
+          "$-88$ meters",
+          "$255$ meters"
+        ],
+        "correct_index": 0,
+        "explanation": "$|3-(-85)|=88$ meters. Choosing $82$ subtracts $3$ from $85$, which ignores that one is below and the other above sea level.",
+        "misconceptions": [
+          "Subtracted the sizes instead of adding across zero",
+          "Gave a negative distance",
+          "Multiplied the readings"
+        ],
+        "verify": {
+          "expression": "abs(3-(-85))",
+          "options": [
+            "88",
+            "82",
+            "-88",
+            "255"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "On Monday the low was $-4^\\circ$F and on Tuesday the low was $-15^\\circ$F. By how many degrees did the low differ?",
+        "options": [
+          "$11$",
+          "$19$",
+          "$-11$",
+          "$60$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|-4-(-15)|=|11|=11$ degrees. Choosing $19$ adds the sizes, which is only right when the numbers are on opposite sides of zero.",
+        "misconceptions": [
+          "Added the two sizes although both are below zero",
+          "Gave a negative difference",
+          "Multiplied the readings"
+        ],
+        "verify": {
+          "expression": "abs(-4-(-15))",
+          "options": [
+            "11",
+            "19",
+            "-11",
+            "60"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[7].text: a bare | splits the table cell",
+    "sections[7].text: a bare | splits the table cell",
+    "sections[7].text: a bare | splits the table cell",
+    "sections[7].text: a bare | splits the table cell; -|x| is 0 when x = 0",
+    "sections[7].text: a bare | splits the table cell",
+    "questions[1].explanation: ignoring the outer minus gives 11",
+    "questions[1].misconceptions: 9 + 2 gives 11, not 7"
+  ],
+  "raw_output": {
+    "title": "Absolute Value and Distance",
+    "description": "You will be able to find the absolute value of a number or expression and use it as a distance between two numbers or readings, such as temperatures or elevations.",
+    "emoji": "📏",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "absolute value",
+        "definition": "The absolute value of a number is its distance from zero on the number line, written $|x|$, and it is never negative.",
+        "concept_slug": "alg-absolute-value-definition"
+      },
+      {
+        "term": "piecewise definition",
+        "definition": "A rule that uses one formula for some inputs and a different formula for others, like $|x|=x$ when $x\\ge 0$ and $|x|=-x$ when $x<0$.",
+        "concept_slug": "alg-absolute-value-definition"
+      },
+      {
+        "term": "distance between two points",
+        "definition": "The distance between $a$ and $b$ on the number line is $|a-b|$, which equals $|b-a|$.",
+        "concept_slug": "alg-distance-real-line"
+      },
+      {
+        "term": "difference of readings",
+        "definition": "The size of the gap between two measurements, found as $|a-b|$ and given with units.",
+        "concept_slug": "math-absolute-value-real-situations"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What absolute value means",
+        "text": "The **absolute value** of a number is how far it is from $0$ on the number line. Distance is never negative, so absolute value is never negative. We write it as $|x|$.\n\nFor example, $5$ is 5 steps from zero, and $-5$ is also 5 steps from zero. So $|5|=5$ and $|-5|=5$.\n\nThe **piecewise definition** gives two rules:\n\n$$|x|=\\begin{cases}x & \\text{if } x\\ge 0\\\\ -x & \\text{if } x<0\\end{cases}$$\n\nSteps to find $|x|$:\n1. Look at the number inside the bars.\n2. If it is zero or positive, keep it.\n3. If it is negative, change its sign (the opposite of a negative is positive).\n\nIf there is an expression inside, first work it out, then apply the rules. So $|3-8|=|-5|=5$. A minus sign in front of the bars stays outside: $-|4|=-4$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Evaluating absolute values",
+        "text": "Find $|-7|+|3|-|{-2}|$ and $|2-9|$.\n\nStep 1: $|-7|=7$ because $-7$ is negative, so we use $-(-7)=7$.\nStep 2: $|3|=3$.\nStep 3: $|-2|=2$.\nStep 4: $7+3-2=8$.\n\nFor $|2-9|$: first $2-9=-7$, then $|-7|=7$.\n\nAnswers: $8$ and $7$.\n\nOn the TI-30XS, press the math key, choose abs(, then type the number, e.g. abs(2-9) gives 7."
+      },
+      {
+        "kind": "explanation",
+        "title": "Distance between two numbers",
+        "text": "The **distance** between two points $a$ and $b$ on the number line is the size of the gap between them. The formula is:\n\n$$d(a,b)=|a-b|=|b-a|$$\n\nSteps:\n1. Subtract one number from the other (either order).\n2. Take the absolute value of the result.\n\nThe order does not matter because $a-b$ and $b-a$ are opposites, and opposites have the same absolute value.\n\nAbsolute value also writes ranges briefly. $|x-3|<2$ means $x$ is less than 2 units from 3, so $1<x<5$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Distance between points",
+        "text": "Find the distance between $-4$ and $9$.\n\nStep 1: Subtract: $9-(-4)=9+4=13$.\nStep 2: Absolute value: $|13|=13$.\n\nCheck the other order: $|-4-9|=|-13|=13$. Same.\n\nAnswer: $13$ units.\n\nSecond example: which numbers are within 2 of $3$? Write $|x-3|\\le 2$, giving $1\\le x\\le 5$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Absolute value in real situations",
+        "text": "Many real questions ask \"how far apart?\" or \"what is the difference?\" without caring about direction. Use $|a-b|$ for these.\n\nSteps:\n1. Write down the two readings, with their signs.\n2. Subtract one from the other.\n3. Take the absolute value.\n4. Write the answer with units (degrees, feet, dollars)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Temperature difference",
+        "text": "At night the temperature is $-12^\\circ$F. At noon it is $9^\\circ$F. How many degrees apart are they?\n\nStep 1: $9-(-12)=21$.\nStep 2: $|21|=21$.\n\nAnswer: $21$ degrees F.\n\nOn the TI-30XS: abs(9 - (-12)) gives 21. Use the (-) key for the negative sign."
+      },
+      {
+        "kind": "real_world",
+        "title": "Elevation of a hike",
+        "text": "A hiker starts at a lake $150$ feet below sea level (elevation $-150$ ft) and climbs to a camp at $420$ feet above sea level. The climb is $|420-(-150)|=|570|=570$ feet. If she then goes to a cave at $-30$ ft, the distance from camp to cave is $|-30-420|=450$ feet. Absolute value gives a length, never a negative one."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Key rules side by side",
+        "text": "| Idea | Rule | Example |\n|---|---|---|\n| Absolute value, $x\\ge0$ | $|x|=x$ | $|6|=6$ |\n| Absolute value, $x<0$ | $|x|=-x$ | $|-6|=6$ |\n| Distance | $|a-b|=|b-a|$ | $|2-10|=8$ |\n| Minus outside | $-|x|$ is negative | $-|-3|=-3$ |\n| Real situation | $|a-b|$ with units | $|-5-8|=13$ degrees |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Thinking $|-5|=-5$.** Absolute value is never negative. Negative inside means flip the sign.\n- **Making every number negative-proof by dropping the sign inside sums.** $|3-8|$ is $5$, not $11$. Work out the inside first.\n- **Using $|a|+|b|$ for distance.** Distance between $-4$ and $9$ is $|9-(-4)|=13$, and subtracting a negative means adding.\n- **Ignoring a minus outside the bars.** $-|-3|=-3$, not $3$.\n- **Forgetting units.** Say 21 degrees, not just 21."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Absolute value is distance from zero, so it is never negative: keep non-negative numbers, flip negative ones. The distance between any two numbers is $|a-b|$, and in real situations give it with units."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $|x|=x$ if $x\\ge0$ and $|x|=-x$ if $x<0$.\n- Work out the expression inside the bars first.\n- $|x|$ is the distance from $0$ and is never negative.\n- Distance between $a$ and $b$ is $|a-b|=|b-a|$.\n- $|x-c|<r$ means $x$ is within $r$ of $c$.\n- For temperatures and elevations, subtract, take absolute value, and add units."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "What is the value of $|4-11|$?",
+        "options": [
+          "$7$",
+          "$-7$",
+          "$15$",
+          "$-15$"
+        ],
+        "correct_index": 0,
+        "explanation": "$4-11=-7$, and the absolute value of $-7$ is $7$. The option $-7$ forgets that absolute value is never negative.",
+        "misconceptions": [
+          "Left the negative sign after taking absolute value",
+          "Added 4 and 11 ignoring the subtraction",
+          "Added and kept a negative sign"
+        ],
+        "verify": {
+          "expression": "abs(4-11)",
+          "options": [
+            "7",
+            "-7",
+            "15",
+            "-15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "What is the value of $-|-9|+|2|$?",
+        "options": [
+          "$-7$",
+          "$11$",
+          "$7$",
+          "$-11$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|-9|=9$, so $-|-9|=-9$. Then $-9+2=-7$. Choosing $7$ ignores the minus sign outside the bars.",
+        "misconceptions": [
+          "Made the outer minus sign disappear and used 9",
+          "Treated both terms as positive: 9+2",
+          "Made both terms negative"
+        ],
+        "verify": {
+          "expression": "-abs(-9)+abs(2)",
+          "options": [
+            "-7",
+            "11",
+            "7",
+            "-11"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "What is the distance between $-6$ and $5$ on the number line?",
+        "options": [
+          "$11$",
+          "$1$",
+          "$-11$",
+          "$30$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|5-(-6)|=|11|=11$. Choosing $1$ comes from subtracting $6$ from $5$ as if $-6$ were $6$.",
+        "misconceptions": [
+          "Treated -6 as 6 and subtracted",
+          "Gave a negative distance",
+          "Multiplied the numbers"
+        ],
+        "verify": {
+          "expression": "abs(5-(-6))",
+          "options": [
+            "11",
+            "1",
+            "-11",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A submarine is at $-85$ meters and a boat is at $+3$ meters relative to sea level. How far apart are they vertically?",
+        "options": [
+          "$88$ meters",
+          "$82$ meters",
+          "$-88$ meters",
+          "$255$ meters"
+        ],
+        "correct_index": 0,
+        "explanation": "$|3-(-85)|=88$ meters. Choosing $82$ subtracts $3$ from $85$, which ignores that one is below and the other above sea level.",
+        "misconceptions": [
+          "Subtracted the sizes instead of adding across zero",
+          "Gave a negative distance",
+          "Multiplied the readings"
+        ],
+        "verify": {
+          "expression": "abs(3-(-85))",
+          "options": [
+            "88",
+            "82",
+            "-88",
+            "255"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "On Monday the low was $-4^\\circ$F and on Tuesday the low was $-15^\\circ$F. By how many degrees did the low differ?",
+        "options": [
+          "$11$",
+          "$19$",
+          "$-11$",
+          "$60$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|-4-(-15)|=|11|=11$ degrees. Choosing $19$ adds the sizes, which is only right when the numbers are on opposite sides of zero.",
+        "misconceptions": [
+          "Added the two sizes although both are below zero",
+          "Gave a negative difference",
+          "Multiplied the readings"
+        ],
+        "verify": {
+          "expression": "abs(-4-(-15))",
+          "options": [
+            "11",
+            "19",
+            "-11",
+            "60"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "0dcc9292fe80ab5643d58382d74cf2eb",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

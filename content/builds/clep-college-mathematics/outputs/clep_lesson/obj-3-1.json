@@ -1,0 +1,411 @@
+{
+  "item": "obj-3-1",
+  "output": {
+    "title": "Reading Tables, Bar Graphs and Line Graphs",
+    "description": "You will be able to pick exact values from tables and graphs, compare amounts, and find changes and trends over time.",
+    "emoji": "📊",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Table",
+        "definition": "A grid of rows and columns that lists values so you can look them up exactly.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Bar graph",
+        "definition": "A graph that uses the height or length of bars to show and compare amounts for different categories.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Line graph",
+        "definition": "A graph that connects points with line segments to show how a value changes over time.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Scale",
+        "definition": "The numbers along an axis, which tell you how much each step or gridline is worth.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Axis label",
+        "definition": "The words beside an axis that say what is measured and in which units.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Change",
+        "definition": "The new reading minus the old reading; it is positive for a rise and negative for a fall.",
+        "concept_slug": "math-trends-changes"
+      },
+      {
+        "term": "Trend",
+        "definition": "The overall direction of values over time: rising, falling or steady.",
+        "concept_slug": "math-trends-changes"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Reading tables, bar graphs and line graphs",
+        "text": "A **table** lists values in rows and columns. To read it: 1. Read the title and the units. 2. Find the row you want. 3. Find the column you want. 4. Read the value where they meet.\n\nA **bar graph** shows categories, such as months or stores, each with a bar. The **scale** is the set of numbers on the side. Read across from the top of the bar to the scale. If the bar ends between two gridlines, estimate the value halfway between them.\n\nA **line graph** shows a value over time. The time is along the bottom. Find the time, go up to the point, then go across to the scale.\n\nAlways check the **axis labels** and units first. A scale might count by 5s, 10s or 1,000s, and the units might be dollars, or thousands of dollars. To compare amounts, read both values and then say which is larger, or find how many times larger it is."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Example: a table look-up and comparison",
+        "text": "Table: Books sold (in hundreds)\n\n| Month | Store A | Store B |\n|---|---|---|\n| Jan | 12 | 9 |\n| Feb | 15 | 14 |\n| Mar | 11 | 16 |\n\nHow many more books did Store B sell than Store A in March?\n\n1. Row March, column Store B: 16 hundred.\n2. Row March, column Store A: 11 hundred.\n3. Subtract: $16-11=5$ hundred.\n\nAnswer: 500 books. The units are hundreds, so $5$ means $500$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Changes and trends over time",
+        "text": "A **change** is the new value minus the old value. $$\\text{change}=\\text{new}-\\text{old}$$ A positive answer means a rise. A negative answer means a fall. Zero means no change.\n\nA **trend** is the overall direction. If the line goes up as time passes, the trend is rising. If it goes down, it is falling. If it stays level, it is steady. A line that goes up and down may have a rising trend overall.\n\nFor multi-step questions: 1. Read each value you need. 2. Write down what each one means. 3. Do the subtraction, addition or comparison the question asks for. 4. Give the answer with its units."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Example: change from a line graph",
+        "text": "A line graph of a town's population (in thousands) shows these points: 2010: 40, 2015: 46, 2020: 43.\n\n1. Change 2010 to 2015: $46-40=6$, a rise of 6 thousand.\n2. Change 2015 to 2020: $43-46=-3$, a fall of 3 thousand.\n3. Overall 2010 to 2020: $43-40=3$, so a rise of 3 thousand.\n\nAnswer: the population rose 6,000, then fell 3,000. Overall it rose by 3,000. A calculator is not needed, but to check, press 43 − 40 ENTER on the TI-30XS."
+      },
+      {
+        "kind": "real_world",
+        "title": "Real life: checking a phone bill",
+        "text": "A bar graph shows your monthly data use in GB: Jan 4, Feb 6, Mar 9, Apr 8. Your plan allows 7 GB. In which months did you go over? Read each bar and compare with 7: March (9) and April (8). In March you went over by $9-7=2$ GB."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Which display for which job",
+        "text": "| Display | Best for | How to read a value |\n|---|---|---|\n| Table | Exact values | Row meets column |\n| Bar graph | Comparing categories | Top of bar across to scale |\n| Line graph | Change over time | Point up from time, across to scale |\n| Change | New minus old | Positive = rise, negative = fall |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Ignoring units.** A value of 5 in thousands is 5,000. Always read the labels.\n- **Misreading the scale.** If gridlines count by 10s, one step is not 1. Check what each gridline is worth.\n- **Subtracting in the wrong order.** Change is new minus old. Reversing it flips a rise into a fall.\n- **Reading the wrong row or column.** Run a finger along the row and column until they meet.\n- **Judging the trend from two points only.** Look at the whole line before saying rising or falling."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Read the title, labels, units and scale before reading any value. Change equals new minus old, and the trend is the overall direction of the line."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Tables give exact values where a row and column meet.\n- Bar graphs compare categories by bar height against the scale.\n- Line graphs show change over time.\n- Check units and the scale step first.\n- Change = new − old; positive is a rise, negative is a fall.\n- For multi-step questions, read each value, then calculate, and include units."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A table shows Store A sold 11 hundred books and Store B sold 16 hundred in March. How many more books did Store B sell?",
+        "options": [
+          "500",
+          "5",
+          "2,700",
+          "1,600"
+        ],
+        "correct_index": 0,
+        "explanation": "$16-11=5$ hundred, which is 500 books. Answering 5 forgets that the units are hundreds.",
+        "misconceptions": [
+          "Forgot the units are hundreds",
+          "Added the two values instead of subtracting",
+          "Gave only Store B's amount"
+        ],
+        "verify": {
+          "expression": "(16-11)*100",
+          "options": [
+            "500",
+            "5",
+            "2700",
+            "1600"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "On a bar graph, the scale counts by 20s. A bar ends halfway between the 60 and 80 gridlines. What is its value?",
+        "options": [
+          "70",
+          "65",
+          "75",
+          "60"
+        ],
+        "correct_index": 0,
+        "explanation": "Halfway between 60 and 80 is 70. Choosing 65 reads the halfway point between 60 and 70, as if the gridlines were 10 apart; they are 20 apart.",
+        "misconceptions": [
+          "Assumed a step of 10 was split in half wrongly",
+          "Guessed 75 without finding the midpoint",
+          "Read the lower gridline only"
+        ],
+        "verify": {
+          "expression": "(60+80)/2",
+          "options": [
+            "70",
+            "65",
+            "75",
+            "60"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows 40 thousand people in 2010 and 46 thousand in 2015, then 43 thousand in 2020. What is the change from 2015 to 2020, in thousands?",
+        "options": [
+          "$-3$",
+          "$3$",
+          "$6$",
+          "$-6$"
+        ],
+        "correct_index": 0,
+        "explanation": "New minus old: $43-46=-3$, a fall of 3 thousand. Answering 3 loses the direction of the change.",
+        "misconceptions": [
+          "Ignored that it is a fall",
+          "Used the change from 2010 to 2015",
+          "Used the wrong sign and size"
+        ],
+        "verify": {
+          "expression": "43-46",
+          "options": [
+            "-3",
+            "3",
+            "6",
+            "-6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "Monthly data use in GB was Jan 4, Feb 6, Mar 9, Apr 8. The plan allows 7 GB. How many GB over the limit in total across the months that went over?",
+        "options": [
+          "3",
+          "2",
+          "1",
+          "27"
+        ],
+        "correct_index": 0,
+        "explanation": "March is over by $9-7=2$ and April by $8-7=1$. The total is 3 GB. Answering 2 counts only March.",
+        "misconceptions": [
+          "Counted only March",
+          "Counted only April",
+          "Added all four months"
+        ],
+        "verify": {
+          "expression": "(9-7)+(8-7)",
+          "options": [
+            "3",
+            "2",
+            "1",
+            "27"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[1].explanation: the stated reason did not give 65"
+  ],
+  "raw_output": {
+    "title": "Reading Tables, Bar Graphs and Line Graphs",
+    "description": "You will be able to pick exact values from tables and graphs, compare amounts, and find changes and trends over time.",
+    "emoji": "📊",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Table",
+        "definition": "A grid of rows and columns that lists values so you can look them up exactly.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Bar graph",
+        "definition": "A graph that uses the height or length of bars to show and compare amounts for different categories.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Line graph",
+        "definition": "A graph that connects points with line segments to show how a value changes over time.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Scale",
+        "definition": "The numbers along an axis, which tell you how much each step or gridline is worth.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Axis label",
+        "definition": "The words beside an axis that say what is measured and in which units.",
+        "concept_slug": "math-read-table-bar-line"
+      },
+      {
+        "term": "Change",
+        "definition": "The new reading minus the old reading; it is positive for a rise and negative for a fall.",
+        "concept_slug": "math-trends-changes"
+      },
+      {
+        "term": "Trend",
+        "definition": "The overall direction of values over time: rising, falling or steady.",
+        "concept_slug": "math-trends-changes"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Reading tables, bar graphs and line graphs",
+        "text": "A **table** lists values in rows and columns. To read it: 1. Read the title and the units. 2. Find the row you want. 3. Find the column you want. 4. Read the value where they meet.\n\nA **bar graph** shows categories, such as months or stores, each with a bar. The **scale** is the set of numbers on the side. Read across from the top of the bar to the scale. If the bar ends between two gridlines, estimate the value halfway between them.\n\nA **line graph** shows a value over time. The time is along the bottom. Find the time, go up to the point, then go across to the scale.\n\nAlways check the **axis labels** and units first. A scale might count by 5s, 10s or 1,000s, and the units might be dollars, or thousands of dollars. To compare amounts, read both values and then say which is larger, or find how many times larger it is."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Example: a table look-up and comparison",
+        "text": "Table: Books sold (in hundreds)\n\n| Month | Store A | Store B |\n|---|---|---|\n| Jan | 12 | 9 |\n| Feb | 15 | 14 |\n| Mar | 11 | 16 |\n\nHow many more books did Store B sell than Store A in March?\n\n1. Row March, column Store B: 16 hundred.\n2. Row March, column Store A: 11 hundred.\n3. Subtract: $16-11=5$ hundred.\n\nAnswer: 500 books. The units are hundreds, so $5$ means $500$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Changes and trends over time",
+        "text": "A **change** is the new value minus the old value. $$\\text{change}=\\text{new}-\\text{old}$$ A positive answer means a rise. A negative answer means a fall. Zero means no change.\n\nA **trend** is the overall direction. If the line goes up as time passes, the trend is rising. If it goes down, it is falling. If it stays level, it is steady. A line that goes up and down may have a rising trend overall.\n\nFor multi-step questions: 1. Read each value you need. 2. Write down what each one means. 3. Do the subtraction, addition or comparison the question asks for. 4. Give the answer with its units."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Example: change from a line graph",
+        "text": "A line graph of a town's population (in thousands) shows these points: 2010: 40, 2015: 46, 2020: 43.\n\n1. Change 2010 to 2015: $46-40=6$, a rise of 6 thousand.\n2. Change 2015 to 2020: $43-46=-3$, a fall of 3 thousand.\n3. Overall 2010 to 2020: $43-40=3$, so a rise of 3 thousand.\n\nAnswer: the population rose 6,000, then fell 3,000. Overall it rose by 3,000. A calculator is not needed, but to check, press 43 − 40 ENTER on the TI-30XS."
+      },
+      {
+        "kind": "real_world",
+        "title": "Real life: checking a phone bill",
+        "text": "A bar graph shows your monthly data use in GB: Jan 4, Feb 6, Mar 9, Apr 8. Your plan allows 7 GB. In which months did you go over? Read each bar and compare with 7: March (9) and April (8). In March you went over by $9-7=2$ GB."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Which display for which job",
+        "text": "| Display | Best for | How to read a value |\n|---|---|---|\n| Table | Exact values | Row meets column |\n| Bar graph | Comparing categories | Top of bar across to scale |\n| Line graph | Change over time | Point up from time, across to scale |\n| Change | New minus old | Positive = rise, negative = fall |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Ignoring units.** A value of 5 in thousands is 5,000. Always read the labels.\n- **Misreading the scale.** If gridlines count by 10s, one step is not 1. Check what each gridline is worth.\n- **Subtracting in the wrong order.** Change is new minus old. Reversing it flips a rise into a fall.\n- **Reading the wrong row or column.** Run a finger along the row and column until they meet.\n- **Judging the trend from two points only.** Look at the whole line before saying rising or falling."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Read the title, labels, units and scale before reading any value. Change equals new minus old, and the trend is the overall direction of the line."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Tables give exact values where a row and column meet.\n- Bar graphs compare categories by bar height against the scale.\n- Line graphs show change over time.\n- Check units and the scale step first.\n- Change = new − old; positive is a rise, negative is a fall.\n- For multi-step questions, read each value, then calculate, and include units."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "A table shows Store A sold 11 hundred books and Store B sold 16 hundred in March. How many more books did Store B sell?",
+        "options": [
+          "500",
+          "5",
+          "2,700",
+          "1,600"
+        ],
+        "correct_index": 0,
+        "explanation": "$16-11=5$ hundred, which is 500 books. Answering 5 forgets that the units are hundreds.",
+        "misconceptions": [
+          "Forgot the units are hundreds",
+          "Added the two values instead of subtracting",
+          "Gave only Store B's amount"
+        ],
+        "verify": {
+          "expression": "(16-11)*100",
+          "options": [
+            "500",
+            "5",
+            "2700",
+            "1600"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-read-table-bar-line",
+        "prompt": "On a bar graph, the scale counts by 20s. A bar ends halfway between the 60 and 80 gridlines. What is its value?",
+        "options": [
+          "70",
+          "65",
+          "75",
+          "60"
+        ],
+        "correct_index": 0,
+        "explanation": "Halfway between 60 and 80 is 70. Choosing 65 treats the gap as 10 between gridlines, but the gridlines are 20 apart.",
+        "misconceptions": [
+          "Assumed a step of 10 was split in half wrongly",
+          "Guessed 75 without finding the midpoint",
+          "Read the lower gridline only"
+        ],
+        "verify": {
+          "expression": "(60+80)/2",
+          "options": [
+            "70",
+            "65",
+            "75",
+            "60"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "A line graph shows 40 thousand people in 2010 and 46 thousand in 2015, then 43 thousand in 2020. What is the change from 2015 to 2020, in thousands?",
+        "options": [
+          "$-3$",
+          "$3$",
+          "$6$",
+          "$-6$"
+        ],
+        "correct_index": 0,
+        "explanation": "New minus old: $43-46=-3$, a fall of 3 thousand. Answering 3 loses the direction of the change.",
+        "misconceptions": [
+          "Ignored that it is a fall",
+          "Used the change from 2010 to 2015",
+          "Used the wrong sign and size"
+        ],
+        "verify": {
+          "expression": "43-46",
+          "options": [
+            "-3",
+            "3",
+            "6",
+            "-6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-trends-changes",
+        "prompt": "Monthly data use in GB was Jan 4, Feb 6, Mar 9, Apr 8. The plan allows 7 GB. How many GB over the limit in total across the months that went over?",
+        "options": [
+          "3",
+          "2",
+          "1",
+          "27"
+        ],
+        "correct_index": 0,
+        "explanation": "March is over by $9-7=2$ and April by $8-7=1$. The total is 3 GB. Answering 2 counts only March.",
+        "misconceptions": [
+          "Counted only March",
+          "Counted only April",
+          "Added all four months"
+        ],
+        "verify": {
+          "expression": "(9-7)+(8-7)",
+          "options": [
+            "3",
+            "2",
+            "1",
+            "27"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "00e9d8ae4caff9026ddfdeccd0ca277c",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "item": "obj-4-7",
+  "output": {
+    "title": "Effective Annual Rate, APR, and Comparing Offers",
+    "description": "Convert a nominal rate with any compounding into an effective annual rate, explain what APR reports, and pick the better loan or savings offer.",
+    "emoji": "🏦",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Nominal rate",
+        "definition": "The yearly interest rate as stated, before the effect of compounding is counted.",
+        "concept_slug": "math-effective-annual-rate"
+      },
+      {
+        "term": "Compounding periods per year (n)",
+        "definition": "The number of times per year that interest is added to the balance.",
+        "concept_slug": "math-effective-annual-rate"
+      },
+      {
+        "term": "Effective annual rate (EAR)",
+        "definition": "The single yearly rate that gives the same growth as the nominal rate compounded n times a year.",
+        "concept_slug": "math-effective-annual-rate"
+      },
+      {
+        "term": "Continuous compounding",
+        "definition": "The limit of compounding more and more often, which gives growth factor $e^r$ in one year.",
+        "concept_slug": "math-effective-annual-rate"
+      },
+      {
+        "term": "APR",
+        "definition": "The annual percentage rate, a yearly borrowing cost stated by the lender as a nominal rate.",
+        "concept_slug": "math-apr-meaning"
+      },
+      {
+        "term": "Yield",
+        "definition": "The actual percent a savings account earns in one year, which is the effective rate.",
+        "concept_slug": "math-compare-offers"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Effective annual rate",
+        "text": "A **nominal rate** is the rate a bank states, such as 6% per year. If interest is added more than once a year, you earn interest on interest, so you really earn a bit more than 6%.\n\nThe **effective annual rate (EAR)** is the true yearly growth rate. With nominal rate $r$ (as a decimal) and $n$ compounding periods a year:\n\n$$\\text{EAR}=\\left(1+\\frac{r}{n}\\right)^n-1$$\n\nSteps:\n1. Change the percent to a decimal.\n2. Divide $r$ by $n$.\n3. Add 1, then raise to the power $n$.\n4. Subtract 1 and write as a percent.\n\nFor **continuous compounding**, use $\\text{EAR}=e^r-1$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Monthly compounding",
+        "text": "Find the EAR for 6% compounded monthly.\n\n1. $r=0.06$, $n=12$, so $r/n=0.005$.\n2. $(1.005)^{12}\\approx 1.06168$.\n3. Subtract 1: $0.06168$.\n\nAnswer: about $6.17\\%$.\n\nCalculator: press 1.005, then the $x^y$ key (^), 12, Enter, then subtract 1."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Continuous compounding",
+        "text": "Find the EAR for 5% compounded continuously.\n\n1. $r=0.05$.\n2. $e^{0.05}\\approx1.05127$.\n3. Subtract 1: $0.05127$.\n\nAnswer: about $5.13\\%$.\n\nCalculator: press 2nd, then $e^x$, then 0.05, Enter, then subtract 1."
+      },
+      {
+        "kind": "explanation",
+        "title": "What APR reports",
+        "text": "The **APR** (annual percentage rate) is the yearly cost of borrowing, stated as a rate by the lender. For a loan with interest added monthly, the APR is usually the monthly rate times 12. That makes it a nominal rate.\n\nBecause it does not include compounding, the effective rate is higher whenever compounding is more often than yearly. A credit card with 18% APR compounded monthly has a monthly rate of $0.18/12=0.015$. Its EAR is $(1.015)^{12}-1\\approx19.56\\%$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "From APR to effective rate",
+        "text": "A card has a 24% APR with interest added monthly. What is the real yearly rate?\n\n1. Monthly rate: $0.24/12=0.02$.\n2. $(1.02)^{12}\\approx1.26824$.\n3. Subtract 1: $0.26824$.\n\nAnswer: about $26.82\\%$, higher than the stated 24%."
+      },
+      {
+        "kind": "explanation",
+        "title": "Comparing offers",
+        "text": "Offers can use different compounding, so compare them on the same basis.\n\n1. Convert each offer to its effective annual rate.\n2. For savings, choose the **higher** effective rate (yield).\n3. For loans, choose the **lower** effective rate.\n\nA higher nominal rate does not always win. Compounding can change the order when rates are close."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Which savings account?",
+        "text": "Bank A pays 4.00% compounded daily. Bank B pays 4.05% compounded yearly. Which is better?\n\n1. A: $(1+0.04/365)^{365}-1\\approx0.04081$, or $4.08\\%$.\n2. B: the EAR is just $4.05\\%$.\n3. $4.08\\%>4.05\\%$.\n\nAnswer: Bank A is better, even though its stated rate is lower."
+      },
+      {
+        "kind": "real_world",
+        "title": "Choosing a loan",
+        "text": "You are offered a loan at 9.0% compounded monthly and another at 9.1% compounded yearly. The first has EAR $(1.0075)^{12}-1\\approx9.38\\%$. The second is $9.10\\%$. The second loan costs less per year, so choose it even though 9.1 is the bigger number."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rates side by side",
+        "text": "| Rate | What it is | Includes compounding? |\n|---|---|---|\n| Nominal rate | Stated yearly rate | No |\n| APR | Lender's stated yearly borrowing rate | Usually no |\n| EAR / yield | True yearly growth rate | Yes |\n| Formula | $(1+r/n)^n-1$ | Continuous: $e^r-1$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Comparing nominal rates directly. Different compounding makes them unfair to compare. Convert to EAR first.\n- Forgetting to subtract 1. $(1.005)^{12}=1.0617$ is a growth factor, not a rate.\n- Not dividing $r$ by $n$. Use $r/n$ inside the parentheses.\n- Choosing the higher rate for a loan. Borrowers want the lower effective rate.\n- Entering 6 instead of 0.06. Always change the percent to a decimal."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "The effective annual rate shows the true yearly growth after compounding, so it is the fair way to compare offers. Higher is better for savings, and lower is better for loans."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- EAR $=(1+r/n)^n-1$; continuous: $e^r-1$.\n- Compounding more often makes the EAR larger than the nominal rate.\n- APR is a stated nominal yearly borrowing rate and usually does not include compounding.\n- Convert offers to EAR before comparing.\n- Savings: pick the higher yield. Loans: pick the lower rate."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "What is the effective annual rate for 8% compounded quarterly?",
+        "options": [
+          "$8.24\\%$",
+          "$8.00\\%$",
+          "$2.00\\%$",
+          "$8.30\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Quarterly rate is 0.02, so $(1.02)^4-1\\approx0.0824$, or 8.24%. Choosing 8% ignores compounding.",
+        "misconceptions": [
+          "Said the nominal rate is the effective rate",
+          "Gave the quarterly rate",
+          "Used 12 periods instead of 4"
+        ],
+        "verify": {
+          "expression": "((1+Rational(8,100)/4)**4-1)*100",
+          "options": [
+            "8.2432",
+            "8",
+            "2",
+            "8.3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "Which expression gives the effective annual rate for 5% compounded continuously?",
+        "options": [
+          "$e^{0.05}-1$",
+          "$(1.05)^{12}-1$",
+          "$e^{5}-1$",
+          "$0.05e-1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Continuous compounding uses $e^r-1$ with $r=0.05$. Using $e^5$ forgets to change 5% to a decimal.",
+        "misconceptions": [
+          "Used a monthly formula",
+          "Used 5 instead of 0.05",
+          "Multiplied by e instead of using it as a base"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-apr-meaning",
+        "prompt": "A card has 12% APR with interest added monthly. Its effective annual rate is closest to which value?",
+        "options": [
+          "$12.68\\%$",
+          "$12.00\\%$",
+          "$1.00\\%$",
+          "$13.50\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Monthly rate is 0.01, so $(1.01)^{12}-1\\approx0.1268$. The APR is stated without counting interest on interest, so 12% is too low.",
+        "misconceptions": [
+          "Treated APR as the effective rate",
+          "Gave the monthly rate",
+          "Added a made-up extra amount"
+        ],
+        "verify": {
+          "expression": "((1+Rational(12,100)/12)**12-1)*100",
+          "options": [
+            "12.6825",
+            "12",
+            "1",
+            "13.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "Savings A pays 3.0% compounded monthly. Savings B pays 3.02% compounded yearly. Which has the higher yield?",
+        "options": [
+          "A, about 3.04%",
+          "B, because 3.02 is larger than 3.0",
+          "They are equal",
+          "B, about 3.04%"
+        ],
+        "correct_index": 0,
+        "explanation": "A has EAR $(1.0025)^{12}-1\\approx3.04\\%$, which beats B's 3.02%. Choosing B compares nominal rates only.",
+        "misconceptions": [
+          "Compared nominal rates only",
+          "Assumed compounding makes no difference",
+          "Mixed up which offer earns 3.04%"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "Loan X is 6% compounded monthly (EAR 6.17%). Loan Y is 6.1% compounded yearly. Which should a borrower choose?",
+        "options": [
+          "Loan Y, because 6.10% is lower than 6.17%",
+          "Loan X, because 6% is lower than 6.1%",
+          "Loan X, because it is compounded more often",
+          "Loan Y, because yearly is always worse"
+        ],
+        "correct_index": 0,
+        "explanation": "Borrowers want the lower effective rate, and Y at 6.10% is lower than X at 6.17%. Choosing X compares the nominal rates only.",
+        "misconceptions": [
+          "Compared nominal rates only",
+          "Thought more compounding helps a borrower",
+          "Thought the yearly option is always worse"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "3a86338fecdbe4f9d8e99b68e63216fa",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

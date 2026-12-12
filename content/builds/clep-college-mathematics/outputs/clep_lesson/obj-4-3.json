@@ -1,0 +1,299 @@
+{
+  "item": "obj-4-3",
+  "output": {
+    "title": "Markups, Discounts and Sales Tax",
+    "description": "Find selling prices, sale prices and totals with tax, combine several steps, and work backward to an original price or rate.",
+    "emoji": "🏷️",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Markup",
+        "definition": "The amount a seller adds to the cost, usually given as a percent of the cost.",
+        "concept_slug": "math-markup-price"
+      },
+      {
+        "term": "Selling price",
+        "definition": "The price the customer pays before tax, equal to cost plus markup.",
+        "concept_slug": "math-markup-price"
+      },
+      {
+        "term": "Discount",
+        "definition": "The amount taken off the original price, usually given as a percent of the original price.",
+        "concept_slug": "math-discount-price"
+      },
+      {
+        "term": "Sale price",
+        "definition": "The price after the discount is taken off.",
+        "concept_slug": "math-discount-price"
+      },
+      {
+        "term": "Successive discounts",
+        "definition": "Two or more discounts applied one after another, each to the latest price.",
+        "concept_slug": "math-multiple-discounts"
+      },
+      {
+        "term": "Single equivalent discount",
+        "definition": "The one discount rate that gives the same final price as the successive discounts.",
+        "concept_slug": "math-multiple-discounts"
+      },
+      {
+        "term": "Sales tax",
+        "definition": "A percent of the price that is added at the register.",
+        "concept_slug": "math-sales-tax-total"
+      },
+      {
+        "term": "Combined factor",
+        "definition": "The product of all the price factors, such as 0.80 and 1.06, used in one step.",
+        "concept_slug": "math-work-backward-price"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Markup and selling price",
+        "text": "A store buys an item at a **cost** and adds a **markup**, a percent of the cost. The result is the **selling price**.\n\n1. Change the rate to a decimal: $25\\%=0.25$.\n2. Markup $=$ cost $\\times$ rate.\n3. Selling price $=$ cost $+$ markup.\n\nShortcut: selling price $=$ cost $\\times(1+\\text{rate})$. A 25% markup means multiply by $1.25$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding a selling price",
+        "text": "A shop pays $\\$40$ for a jacket and marks it up 35%.\n\n1. Markup: $40\\times0.35=14$.\n2. Selling price: $40+14=54$.\n\nCheck with the shortcut: $40\\times1.35=54$.\n\nAnswer: $\\$54$. On the TI-30XS press 40 × 1.35 enter."
+      },
+      {
+        "kind": "explanation",
+        "title": "Discounts and sale price",
+        "text": "A **discount** is a percent of the original price that is taken off. The **sale price** is what is left.\n\n1. Discount $=$ original $\\times$ rate.\n2. Sale price $=$ original $-$ discount.\n\nShortcut: sale price $=$ original $\\times(1-\\text{rate})$. For 30% off, multiply by $0.70$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding a sale price",
+        "text": "A $\\$120$ coat is 30% off.\n\n1. Discount: $120\\times0.30=36$.\n2. Sale price: $120-36=84$.\n\nShortcut: $120\\times0.70=84$.\n\nAnswer: $\\$84$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Successive discounts",
+        "text": "When there are two discounts, the second applies to the already reduced price. So you multiply the price factors. You do not add the percents.\n\n1. Turn each discount into a factor: 20% off is $0.80$, 10% off is $0.90$.\n2. Multiply: $0.80\\times0.90=0.72$.\n3. The single equivalent discount is $1-0.72=0.28$, or 28%, not 30%."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Two discounts",
+        "text": "A $\\$200$ TV is 20% off, then an extra 10% off the sale price.\n\n1. After 20%: $200\\times0.80=160$.\n2. After 10%: $160\\times0.90=144$.\n\nOne step: $200\\times0.72=144$.\n\nAnswer: $\\$144$, which equals 28% off in total."
+      },
+      {
+        "kind": "explanation",
+        "title": "Sales tax and total price",
+        "text": "**Sales tax** is a percent of the price, added at the register.\n\n1. Tax $=$ price $\\times$ tax rate.\n2. Total $=$ price $+$ tax, or price $\\times(1+\\text{rate})$.\n\nIn a shopping problem, take the discounts first. Then add tax to the discounted price."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Discount then tax",
+        "text": "A $\\$50$ pair of shoes is 20% off, and sales tax is 8%.\n\n1. Sale price: $50\\times0.80=40$.\n2. Tax: $40\\times0.08=3.20$.\n3. Total: $40+3.20=43.20$.\n\nAnswer: $\\$43.20$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Working backward",
+        "text": "If you know the final price, divide by the combined factor to get the original.\n\n1. Write each step as a factor: markup 25% is $1.25$, discount 20% is $0.80$, tax 6% is $1.06$.\n2. Multiply the factors together.\n3. Original $=$ final price $\\div$ combined factor.\n\nTo find an unknown rate from two prices: rate $=\\dfrac{\\text{change}}{\\text{original}}$. The change is the difference between the two prices."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Backward and rate problems",
+        "text": "**A.** A sale price of $\\$68$ is after 15% off. Find the original.\n\n1. Factor: $1-0.15=0.85$.\n2. Original: $68\\div0.85=80$.\n\nAnswer: $\\$80$.\n\n**B.** An item costing $\\$60$ sells for $\\$75$. Find the markup rate.\n\n1. Markup: $75-60=15$.\n2. Rate: $15\\div60=0.25$.\n\nAnswer: 25% of cost."
+      },
+      {
+        "kind": "real_world",
+        "title": "Checking a receipt",
+        "text": "You pay $\\$31.80$ for a lamp, and the tax rate is 6%. What was the price before tax?\n\nThe total is price $\\times1.06$. So price $=31.80\\div1.06=30$. The lamp cost $\\$30$ and the tax was $\\$1.80$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Factors at a glance",
+        "text": "| Situation | Factor | Example |\n|---|---|---|\n| Markup $r$ on cost | $1+r$ | 40% gives $1.40$ |\n| Discount $r$ | $1-r$ | 40% gives $0.60$ |\n| Sales tax $r$ | $1+r$ | 7% gives $1.07$ |\n| Two discounts | multiply factors | $0.80\\times0.90=0.72$ |\n| Work backward | divide by factor | $68\\div0.85=80$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Adding discounts: 20% then 10% is 28% off, not 30%. The second discount applies to a smaller price.\n- Taking a percent of the wrong price: markup uses the cost, and a discount uses the original price.\n- Working backward by taking the percent off the final price. Divide by the factor instead. For example, $68\\div0.85$, not $68+15\\%$ of 68.\n- Adding tax before the discount. Discount first, then tax, unless the problem says otherwise.\n- Finding a rate by dividing by the new price. Divide by the starting price."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Turn every step into a factor: $1+r$ for markup and tax, $1-r$ for a discount. Multiply the factors going forward, and divide by the product going backward."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Selling price $=$ cost $\\times(1+\\text{markup rate})$.\n- Sale price $=$ original $\\times(1-\\text{discount rate})$.\n- Successive discounts multiply their factors, so they are not added.\n- Total $=$ price $\\times(1+\\text{tax rate})$, and tax goes on the discounted price.\n- To work backward, divide by the combined factor.\n- To find a rate, divide the change by the original."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-markup-price",
+        "prompt": "A store buys a lamp for $\\$80$ and uses a 40% markup on cost. What is the selling price?",
+        "options": [
+          "$\\$112$",
+          "$\\$32$",
+          "$\\$120$",
+          "$\\$128$"
+        ],
+        "correct_index": 0,
+        "explanation": "Markup is $80\\times0.40=32$, so the price is $80+32=112$. Choosing $\\$32$ gives only the markup amount.",
+        "misconceptions": [
+          "Gave only the markup amount",
+          "Added 40 dollars to cost, not 40 percent",
+          "Multiplied cost by 1.6 instead of 1.4"
+        ],
+        "verify": {
+          "expression": "80*Rational(14,10)",
+          "options": [
+            "112",
+            "32",
+            "120",
+            "128"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-discount-price",
+        "prompt": "A $\\$150$ bike is on sale for 30% off. What is the sale price?",
+        "options": [
+          "$\\$45$",
+          "$\\$120$",
+          "$\\$105$",
+          "$\\$195$"
+        ],
+        "correct_index": 2,
+        "explanation": "Multiply by $0.70$: $150\\times0.70=105$. Choosing $\\$45$ gives the discount, not the price after it.",
+        "misconceptions": [
+          "Gave the discount amount only",
+          "Subtracted 30 dollars instead of 30 percent",
+          "Added the discount to the price"
+        ],
+        "verify": {
+          "expression": "150*Rational(7,10)",
+          "options": [
+            "45",
+            "120",
+            "105",
+            "195"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiple-discounts",
+        "prompt": "A $\\$250$ item is 20% off, then 20% off the new price. What is the final price?",
+        "options": [
+          "$\\$150$",
+          "$\\$160$",
+          "$\\$100$",
+          "$\\$200$"
+        ],
+        "correct_index": 1,
+        "explanation": "$250\\times0.80\\times0.80=160$. Treating it as 40% off gives $\\$150$, but the second 20% is taken from a smaller price.",
+        "misconceptions": [
+          "Added the discounts to make 40% off",
+          "Took only one 20% discount from the price",
+          "Subtracted 20% twice from the original"
+        ],
+        "verify": {
+          "expression": "250*Rational(8,10)*Rational(8,10)",
+          "options": [
+            "150",
+            "160",
+            "100",
+            "200"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sales-tax-total",
+        "prompt": "A $\\$90$ jacket is 10% off and sales tax is 5%. What is the total?",
+        "options": [
+          "$\\$85.05$",
+          "$\\$94.50$",
+          "$\\$81.00$",
+          "$\\$99.45$"
+        ],
+        "correct_index": 0,
+        "explanation": "Sale price is $90\\times0.90=81$. With tax: $81\\times1.05=85.05$. Choosing $\\$81.00$ leaves out the tax.",
+        "misconceptions": [
+          "Left out the tax",
+          "Added tax but ignored the discount",
+          "Added 10% and 5% instead of discounting"
+        ],
+        "verify": {
+          "expression": "90*Rational(9,10)*Rational(105,100)",
+          "options": [
+            "Rational(8505,100)",
+            "Rational(9450,100)",
+            "81",
+            "Rational(9945,100)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-work-backward-price",
+        "prompt": "After a 20% discount, a sweater costs $\\$48$. What was the original price?",
+        "options": [
+          "$\\$57.60$",
+          "$\\$38.40$",
+          "$\\$60$",
+          "$\\$68$"
+        ],
+        "correct_index": 2,
+        "explanation": "The factor is $0.80$, so original $=48\\div0.80=60$. Choosing $\\$57.60$ adds 20% of 48 to the sale price, which uses the wrong base.",
+        "misconceptions": [
+          "Added 20% of the sale price to it",
+          "Subtracted 20% from the sale price",
+          "Added 20 dollars to the sale price"
+        ],
+        "verify": {
+          "expression": "48/Rational(8,10)",
+          "options": [
+            "Rational(5760,100)",
+            "Rational(3840,100)",
+            "60",
+            "68"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-work-backward-price",
+        "prompt": "A shop pays $\\$50$ for a toy and sells it for $\\$65$. What is the markup rate on cost?",
+        "options": [
+          "$23\\%$",
+          "$15\\%$",
+          "$130\\%$",
+          "$30\\%$"
+        ],
+        "correct_index": 3,
+        "explanation": "Markup is $65-50=15$, and $15\\div50=0.30$, or 30%. Choosing 23% divides by the selling price instead of the cost.",
+        "misconceptions": [
+          "Divided by the selling price",
+          "Gave the dollar markup as a percent",
+          "Divided selling price by cost"
+        ],
+        "verify": {
+          "expression": "(65-50)*100/Rational(50)",
+          "options": [
+            "Rational(1500,65)",
+            "15",
+            "130",
+            "30"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "ea0a5b60be4db9d263eaaf38048ff589",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

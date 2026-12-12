@@ -1,0 +1,212 @@
+{
+  "item": "obj-2-6",
+  "output": {
+    "title": "Expected Value: Is the Game Worth It?",
+    "description": "Learn to find the expected value of a game or decision and use it to tell whether it is fair or worth playing.",
+    "emoji": "🎲",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Expected value",
+        "definition": "The long-run average result, found by multiplying each outcome's value by its probability and adding.",
+        "concept_slug": "math-expected-value"
+      },
+      {
+        "term": "Outcome",
+        "definition": "One possible result of a game or event, such as winning a prize or losing your bet.",
+        "concept_slug": "math-expected-value"
+      },
+      {
+        "term": "Net gain",
+        "definition": "What you win minus what you paid to play; it is negative if you lose money.",
+        "concept_slug": "math-expected-value"
+      },
+      {
+        "term": "Fair game",
+        "definition": "A game whose expected value is 0, so nobody has an edge in the long run.",
+        "concept_slug": "math-fair-game-decision"
+      },
+      {
+        "term": "Cost to play",
+        "definition": "The price paid to enter a game, which must be compared with the expected winnings.",
+        "concept_slug": "math-fair-game-decision"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What expected value means",
+        "text": "An **outcome** is one possible result. Each outcome has a value (money won or lost) and a probability (how likely it is). The **expected value** (EV) is the average result per play if you repeated the game many, many times.\n\nSteps:\n1. List every outcome.\n2. Write each value as a **net** amount (gain minus cost; losses are negative).\n3. Write each probability. They should add to 1.\n4. Multiply value by probability for each outcome.\n5. Add the products.\n\n$$EV = x_1p_1 + x_2p_2 + \\cdots + x_np_n$$\n\nThe EV does not have to be a possible result of one play. It is a long-run average."
+      },
+      {
+        "kind": "worked_example",
+        "title": "A ticket game",
+        "text": "You pay $\\$2$ to roll a fair die. If you roll a 6, you get $\\$9$ back. Otherwise you get nothing. Find the EV of net gain.\n\n1. Roll a 6: net gain $9-2=7$, probability $\\frac{1}{6}$.\n2. Roll 1 to 5: net gain $-2$, probability $\\frac{5}{6}$.\n3. Multiply and add:\n$$EV = 7\\cdot\\frac16 + (-2)\\cdot\\frac56 = \\frac{7-10}{6} = -\\frac12$$\n\nAnswer: $-\\$0.50$. On average you lose 50 cents per play.\n\nOn the TI-30XS, press: 7 ÷ 6 + ( (-) 2 ) × 5 ÷ 6 ENTER. Use the (-) key for negatives."
+      },
+      {
+        "kind": "explanation",
+        "title": "Fair games and decisions",
+        "text": "A **fair game** has $EV = 0$. If $EV>0$ the game favors you. If $EV<0$ it favors the house.\n\nYou can also compare the expected prize with the **cost to play**:\n$$\\text{net EV} = \\text{expected prize} - \\text{cost}$$\n\nFor decisions between options, find the EV of each and choose the higher one (when money is the only goal). A fair price for a game is the expected prize."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Is the raffle worth it?",
+        "text": "A raffle sells 500 tickets at $\\$5$ each. One prize is $\\$1000$. You buy one ticket.\n\n1. Win: net $1000-5=995$, probability $\\frac{1}{500}$.\n2. Lose: net $-5$, probability $\\frac{499}{500}$.\n3. $EV = \\frac{995 - 5\\cdot 499}{500} = \\frac{995-2495}{500} = -3$.\n\nAnswer: $EV=-\\$3$, so it is not fair and favors the organizer. A fair ticket price would be $\\frac{1000}{500}=\\$2$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Insurance",
+        "text": "A $\\$300$ yearly phone-protection plan covers a $\\$600$ repair. Suppose the chance you need the repair is $0.1$. Expected repair cost is $600(0.1)=\\$60$. You pay $\\$300$ to avoid an expected $\\$60$, so on average the plan costs you $\\$240$. Insurers earn money this way. Still, people may buy insurance to avoid a rare large loss, even with negative EV."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Reading the EV",
+        "text": "| EV of net gain | Meaning | Decision by money alone |\n|---|---|---|\n| Positive | Favors you; you win on average | Worth playing |\n| Zero | Fair game | No average gain or loss |\n| Negative | Favors the house; you lose on average | Not worth playing |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Forgetting the cost.** A $\\$9$ prize on a $\\$2$ ticket is a net gain of $\\$7$. Always use net values, or subtract the cost at the end.\n- **Losses not negative.** A loss must be a negative number.\n- **Averaging values without probabilities.** $\\frac{7+(-2)}{2}$ is wrong when outcomes are not equally likely.\n- **Thinking EV is what happens next play.** It is a long-run average, not a promise for one game.\n- **Probabilities that do not add to 1.** Check that you listed every outcome."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Expected value is the sum of (net value × probability) over all outcomes. Zero means fair, positive favors you, and negative favors the house."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- List outcomes, net values and probabilities.\n- Multiply each value by its probability and add.\n- EV is a long-run average per play.\n- $EV=0$ means a fair game.\n- Compare expected prize with cost to decide if it is worth it.\n- For choices, pick the option with the higher EV."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "You pay $\\$1$ to flip a fair coin. Heads pays you $\\$3$ back; tails pays nothing. What is the expected net gain per play?",
+        "options": [
+          "$\\$0.50$",
+          "$\\$1.50$",
+          "$\\$2.00$",
+          "$-\\$0.50$"
+        ],
+        "correct_index": 0,
+        "explanation": "Heads: net $+2$, tails: net $-1$. $EV=2(0.5)+(-1)(0.5)=0.5$. The $1.50$ is the expected prize before subtracting the cost.",
+        "misconceptions": [
+          "Gave the expected prize without subtracting cost",
+          "Used the net gain of heads only, ignoring probability",
+          "Made the sign wrong"
+        ],
+        "verify": {
+          "expression": "2*Rational(1,2)-1*Rational(1,2)",
+          "options": [
+            "Rational(1,2)",
+            "Rational(3,2)",
+            "2",
+            "-Rational(1,2)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "A spinner gives $\\$10$ with probability $0.2$, $\\$4$ with probability $0.3$, and $\\$0$ otherwise. What is the expected value of the prize?",
+        "options": [
+          "$\\$3.20$",
+          "$\\$7.00$",
+          "$\\$2.00$",
+          "$\\$14.00$"
+        ],
+        "correct_index": 0,
+        "explanation": "$10(0.2)+4(0.3)+0(0.5)=2+1.2=3.2$. Adding the prizes and ignoring probabilities gives 14, which is wrong.",
+        "misconceptions": [
+          "Averaged 10 and 4 without probabilities",
+          "Used only the $\\$10$ outcome",
+          "Added the prize values"
+        ],
+        "verify": {
+          "expression": "10*Rational(2,10)+4*Rational(3,10)",
+          "options": [
+            "Rational(16,5)",
+            "7",
+            "2",
+            "14"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "A game costs $\\$4$ to play and the expected prize is $\\$3$. What is the expected net value, and who is favored?",
+        "options": [
+          "$-\\$1$; the house is favored",
+          "$+\\$1$; you are favored",
+          "$\\$0$; the game is fair",
+          "$-\\$3$; the house is favored"
+        ],
+        "correct_index": 0,
+        "explanation": "Net EV is $3-4=-1$, so you lose $\\$1$ per play on average and the house is favored. A positive $1$ comes from subtracting in the wrong order.",
+        "misconceptions": [
+          "Subtracted in the wrong order",
+          "Thought different amounts could still be fair",
+          "Ignored the prize and used a wrong value"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "A raffle has 200 tickets and one $\\$100$ prize. What ticket price makes the raffle fair?",
+        "options": [
+          "$\\$0.50$",
+          "$\\$2.00$",
+          "$\\$100.00$",
+          "$\\$0.005$"
+        ],
+        "correct_index": 0,
+        "explanation": "Expected prize is $100\\cdot\\frac1{200}=0.5$. A fair price equals the expected prize. $\\$2$ would be wrong because it favors the organizer.",
+        "misconceptions": [
+          "Divided in the wrong direction or inverted the odds",
+          "Used the full prize as the price",
+          "Misplaced the decimal"
+        ],
+        "verify": {
+          "expression": "100*Rational(1,200)",
+          "options": [
+            "Rational(1,2)",
+            "2",
+            "100",
+            "Rational(1,200)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "Option A gives $\\$50$ for sure. Option B gives $\\$120$ with probability $0.4$ and $\\$0$ otherwise. Which has the higher expected value, and what is it?",
+        "options": [
+          "B, with $\\$48$",
+          "A, with $\\$50$ since it is certain",
+          "B, with $\\$120$",
+          "A and B are equal at $\\$50$"
+        ],
+        "correct_index": 1,
+        "explanation": "B: $120(0.4)=48$, which is less than A's $50$. So A has the higher EV. Choosing B because of its large prize ignores the probability.",
+        "misconceptions": [
+          "Compared 48 to 50 backwards",
+          "Used the prize without its probability",
+          "Assumed the options tie"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "b94a0ee637355700ec396dac294746b1",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

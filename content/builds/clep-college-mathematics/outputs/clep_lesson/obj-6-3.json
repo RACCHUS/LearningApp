@@ -1,0 +1,228 @@
+{
+  "item": "obj-6-3",
+  "output": {
+    "title": "Valid Arguments and Equivalent Statements",
+    "description": "Use truth tables and standard forms to decide whether a conclusion follows and whether two statements are equivalent, including arguments written in everyday words.",
+    "emoji": "🧠",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Equivalent statements",
+        "definition": "Two statements that have the same truth value in every possible case.",
+        "concept_slug": "math-logical-equivalence"
+      },
+      {
+        "term": "Contrapositive",
+        "definition": "For \"if p, then q\", the statement \"if not q, then not p\", which is always equivalent to the original.",
+        "concept_slug": "math-logical-equivalence"
+      },
+      {
+        "term": "De Morgan's laws",
+        "definition": "The rules that $\\sim(p\\land q)$ is equivalent to $\\sim p\\lor\\sim q$, and $\\sim(p\\lor q)$ is equivalent to $\\sim p\\land\\sim q$.",
+        "concept_slug": "math-logical-equivalence"
+      },
+      {
+        "term": "Premise",
+        "definition": "A statement in an argument that is assumed to be true.",
+        "concept_slug": "math-valid-arguments"
+      },
+      {
+        "term": "Valid argument",
+        "definition": "An argument whose conclusion must be true whenever all the premises are true.",
+        "concept_slug": "math-valid-arguments"
+      },
+      {
+        "term": "Modus ponens",
+        "definition": "The valid form: if p then q; p; therefore q.",
+        "concept_slug": "math-standard-argument-forms"
+      },
+      {
+        "term": "Modus tollens",
+        "definition": "The valid form: if p then q; not q; therefore not p.",
+        "concept_slug": "math-standard-argument-forms"
+      },
+      {
+        "term": "Affirming the conclusion",
+        "definition": "The invalid form: if p then q; q; therefore p.",
+        "concept_slug": "math-standard-argument-forms"
+      },
+      {
+        "term": "Symbolic form",
+        "definition": "An argument rewritten with letters for simple statements and symbols for not, and, or, and if-then.",
+        "concept_slug": "math-translate-arguments"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Equivalent statements",
+        "text": "Two statements are **equivalent** if they have the same truth value in every case. To test this, build a truth table for both and compare their columns. If the columns match in every row, they are equivalent.\n\nSome equivalences are worth knowing:\n1. Contrapositive: $p\\to q$ is equivalent to $\\sim q\\to\\sim p$.\n2. De Morgan: $\\sim(p\\land q)\\equiv\\sim p\\lor\\sim q$.\n3. De Morgan: $\\sim(p\\lor q)\\equiv\\sim p\\land\\sim q$.\n4. Conditional as \"or\": $p\\to q\\equiv\\sim p\\lor q$.\n\nThe converse ($q\\to p$) and inverse ($\\sim p\\to\\sim q$) are NOT equivalent to $p\\to q$. They are equivalent to each other."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test an equivalence",
+        "text": "Are $p\\to q$ and $\\sim p\\lor q$ equivalent?\n1. Row TT: $p\\to q$ is T. $\\sim p\\lor q$ is F or T = T.\n2. Row TF: $p\\to q$ is F. $\\sim p\\lor q$ is F or F = F.\n3. Row FT: $p\\to q$ is T. $\\sim p\\lor q$ is T.\n4. Row FF: $p\\to q$ is T. $\\sim p\\lor q$ is T.\nThe columns match in all four rows, so they are equivalent."
+      },
+      {
+        "kind": "explanation",
+        "title": "Valid arguments",
+        "text": "An **argument** has premises (statements assumed true) and a conclusion. It is **valid** if the conclusion must be true whenever all premises are true. Validity is about the form of the reasoning, not whether the conclusion is true in real life.\n\nTruth table test:\n1. Write each premise and the conclusion as columns.\n2. Find the rows where ALL premises are true.\n3. If the conclusion is true in every such row, the argument is valid. If even one such row has a false conclusion, it is invalid.\n\nAn argument can have a true conclusion and still be invalid. It can also have a false conclusion and be valid, if a premise is false."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test an argument with a table",
+        "text": "Premises: $p\\to q$ and $q$. Conclusion: $p$. Is it valid?\n1. Rows with both premises true: $q$ must be T. Row TT: $p\\to q$ T, $q$ T. Row FT: $p\\to q$ T, $q$ T.\n2. In row TT the conclusion $p$ is T. In row FT the conclusion $p$ is F.\n3. Row FT has true premises and a false conclusion.\nThe argument is invalid."
+      },
+      {
+        "kind": "explanation",
+        "title": "Standard argument forms",
+        "text": "Truth tables take time, so learn these forms:\n\n**Valid**\n- Modus ponens: $p\\to q$, $p$, so $q$.\n- Modus tollens: $p\\to q$, $\\sim q$, so $\\sim p$.\n- Chain (syllogism): $p\\to q$, $q\\to r$, so $p\\to r$.\n- Disjunctive: $p\\lor q$, $\\sim p$, so $q$.\n\n**Invalid**\n- Affirming the conclusion: $p\\to q$, $q$, so $p$.\n- Denying the hypothesis: $p\\to q$, $\\sim p$, so $\\sim q$.\n\nMatch the argument to a form. If it fits a valid form, it is valid. If it fits an invalid form, it is invalid."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Name the form",
+        "text": "\"If it rains, the game is cancelled. The game was not cancelled. So it did not rain.\"\n1. Let $p$ = it rains, $q$ = the game is cancelled.\n2. Premises: $p\\to q$ and $\\sim q$. Conclusion: $\\sim p$.\n3. This is modus tollens.\nThe argument is valid."
+      },
+      {
+        "kind": "explanation",
+        "title": "Translating everyday arguments",
+        "text": "To turn words into logic:\n1. Find the simple statements (no connectives inside) and give each a letter.\n2. Replace connectives: \"not\" is $\\sim$, \"and\" and \"but\" are $\\land$, \"or\" is $\\lor$, \"if... then\" is $\\to$.\n3. Watch for disguised conditionals: \"$q$ if $p$\" means $p\\to q$. \"$p$ only if $q$\" means $p\\to q$. \"Unless $p$, $q$\" is often $\\sim p\\to q$.\n4. Write the premises and conclusion, then match a form or test with a table.\n\nWords like \"therefore\" and \"so\" signal the conclusion."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Translate and judge",
+        "text": "\"I will pass only if I study. I passed. Therefore I studied.\"\n1. Let $p$ = I pass, $q$ = I study.\n2. \"Only if\" gives $p\\to q$. Second premise: $p$. Conclusion: $q$.\n3. This is modus ponens.\nThe argument is valid."
+      },
+      {
+        "kind": "real_world",
+        "title": "Reading a store promise",
+        "text": "A sign says: \"If you spend $\\$50$, shipping is free.\" Your friend got free shipping, so she says she must have spent $\\$50$. Let $p$ = spend $\\$50$, $q$ = free shipping. She uses $p\\to q$ and $q$ to conclude $p$, which is affirming the conclusion. It is invalid, since a coupon could also give free shipping."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Forms side by side",
+        "text": "| Form | Premises | Conclusion | Valid? |\n|---|---|---|---|\n| Modus ponens | $p\\to q$, $p$ | $q$ | Yes |\n| Modus tollens | $p\\to q$, $\\sim q$ | $\\sim p$ | Yes |\n| Chain | $p\\to q$, $q\\to r$ | $p\\to r$ | Yes |\n| Affirming the conclusion | $p\\to q$, $q$ | $p$ | No |\n| Denying the hypothesis | $p\\to q$, $\\sim p$ | $\\sim q$ | No |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Calling an argument valid because the conclusion is true. Validity depends on the form, not on facts.\n- Treating the converse or inverse as equivalent to $p\\to q$. Only the contrapositive is.\n- Distributing negation wrongly: $\\sim(p\\land q)$ is NOT $\\sim p\\land\\sim q$. Change the connective too.\n- Reading \"$p$ only if $q$\" as $q\\to p$. It is $p\\to q$.\n- Checking all rows of a validity table. Only rows where every premise is true matter."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Equivalent statements match in every row of a truth table, and the contrapositive and De Morgan's laws give equivalences. An argument is valid only if true premises force a true conclusion, whatever the real-world facts are."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Equivalent statements have identical truth tables.\n- $p\\to q\\equiv\\sim q\\to\\sim p\\equiv\\sim p\\lor q$.\n- De Morgan's laws swap and/or when negating.\n- Valid means true premises always give a true conclusion.\n- Modus ponens, modus tollens, and chains are valid.\n- Affirming the conclusion and denying the hypothesis are invalid.\n- Translate by naming simple statements and finding the connectives."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-logical-equivalence",
+        "prompt": "Which statement is equivalent to \"It is not true that I have a cat and a dog\"?",
+        "options": [
+          "I have no cat or I have no dog",
+          "I have no cat and I have no dog",
+          "I have a cat or I have a dog",
+          "I have a cat and I have no dog"
+        ],
+        "correct_index": 0,
+        "explanation": "By De Morgan, $\\sim(p\\land q)\\equiv\\sim p\\lor\\sim q$. The \"and\" becomes \"or\". The second option keeps \"and\", which is too strong.",
+        "misconceptions": [
+          "Negated each part but kept \"and\"",
+          "Dropped the negation entirely",
+          "Negated only one part"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-valid-arguments",
+        "prompt": "An argument has true premises, a true conclusion, and a form in which some row has true premises and a false conclusion. What is true of it?",
+        "options": [
+          "It is invalid despite the true conclusion",
+          "It is valid because the conclusion is true",
+          "It is valid because the premises are true",
+          "It is invalid because the premises are true"
+        ],
+        "correct_index": 0,
+        "explanation": "A row with true premises and a false conclusion shows the form is invalid. A true conclusion in real life does not make the form valid.",
+        "misconceptions": [
+          "Thinks a true conclusion proves validity",
+          "Thinks true premises alone prove validity",
+          "Thinks true premises cause invalidity"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-argument-forms",
+        "prompt": "\"If I miss the bus, I am late. I am late. So I missed the bus.\" What is this argument?",
+        "options": [
+          "Invalid, affirming the conclusion",
+          "Valid, modus ponens",
+          "Valid, modus tollens",
+          "Invalid, denying the hypothesis"
+        ],
+        "correct_index": 0,
+        "explanation": "It has $p\\to q$, $q$, so $p$. That is affirming the conclusion, which is invalid because I could be late for another reason.",
+        "misconceptions": [
+          "Confused with modus ponens",
+          "Confused with modus tollens",
+          "Mixed up the two invalid forms"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-translate-arguments",
+        "prompt": "\"You get a refund only if you have a receipt.\" With $r$ = refund and $s$ = receipt, which is the symbolic form?",
+        "options": [
+          "$r\\to s$",
+          "$s\\to r$",
+          "$r\\land s$",
+          "$\\sim r\\to\\sim s$"
+        ],
+        "correct_index": 0,
+        "explanation": "\"$p$ only if $q$\" means $p\\to q$, so $r\\to s$. The option $s\\to r$ is the converse and says a receipt guarantees a refund.",
+        "misconceptions": [
+          "Reversed the order",
+          "Read it as \"and\"",
+          "Used the inverse"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-argument-forms",
+        "prompt": "Premises: \"If it is a square, it has four sides.\" \"This shape does not have four sides.\" Which conclusion must follow?",
+        "options": [
+          "It is not a square",
+          "It is a square",
+          "It has four sides",
+          "Nothing follows"
+        ],
+        "correct_index": 0,
+        "explanation": "This is modus tollens: $p\\to q$, $\\sim q$, so $\\sim p$. Nothing-follows is tempting but the contrapositive forces the conclusion.",
+        "misconceptions": [
+          "Reversed the direction of the conclusion",
+          "Contradicted the second premise",
+          "Thought a denied conclusion tells nothing"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "1f771c7d205fa5ce1bf4528dbe2c473b",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

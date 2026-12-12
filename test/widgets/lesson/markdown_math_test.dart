@@ -75,6 +75,25 @@ void main() {
     expect(find.textContaining(r'$5 and $10'), findsOneWidget);
   });
 
+  testWidgets('an escaped dollar inside math is money, not the end of the math', (tester) async {
+    await pumpMarkdown(
+      tester,
+      r'A gym charges a $\$30$ fee plus $\$15$ a month; after $3$ months, '
+      r'$300(1.1)^3\approx\$399.30$.',
+    );
+    expect(find.byType(Math), findsNWidgets(4));
+    // Each piece parses as LaTeX (\$ is LaTeX's dollar sign).
+    final errors = tester.widgetList<Math>(find.byType(Math)).map((m) => m.parseError);
+    expect(errors, everyElement(isNull));
+    expect(find.textContaining(r'$$'), findsNothing);
+  });
+
+  testWidgets('an escaped dollar outside math stays a plain dollar sign', (tester) async {
+    await pumpMarkdown(tester, r'It costs \$5 or $x$ dollars.');
+    expect(find.byType(Math), findsOneWidget);
+    expect(find.textContaining(r'\$5'), findsNothing);
+  });
+
   testWidgets('broken LaTeX shows its source instead of an error', (tester) async {
     await pumpMarkdown(tester, r'Bad: $\frac{1$ here.');
     expect(tester.takeException(), isNull);

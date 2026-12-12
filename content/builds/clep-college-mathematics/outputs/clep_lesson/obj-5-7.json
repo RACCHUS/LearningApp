@@ -1,0 +1,361 @@
+{
+  "item": "obj-5-7",
+  "output": {
+    "title": "Sector Area and Arc Length",
+    "description": "You will be able to find the area and arc length of a sector from its central angle and radius, and to work backward to find an unknown angle or radius.",
+    "emoji": "🍕",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "sector",
+        "definition": "A slice of a circle bounded by two radii and the arc between them.",
+        "concept_slug": "math-sector-area"
+      },
+      {
+        "term": "central angle",
+        "definition": "The angle at the center of a circle between the two radii of a sector, measured in degrees.",
+        "concept_slug": "math-sector-area"
+      },
+      {
+        "term": "arc length",
+        "definition": "The distance along the curved edge of a sector.",
+        "concept_slug": "math-arc-length"
+      },
+      {
+        "term": "fraction of the circle",
+        "definition": "The central angle divided by 360, which tells how much of the whole circle the sector uses.",
+        "concept_slug": "math-sector-unknown-angle"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Sector area: a slice of the circle",
+        "text": "A **sector** is a slice of a circle, like a pizza slice. Its **central angle** is the angle at the center, between the two straight edges (radii).\n\nA full circle turns 360 degrees. So a sector with angle $\\theta$ uses the fraction $\\frac{\\theta}{360}$ of the circle.\n\n1. Find the fraction $\\frac{\\theta}{360}$.\n2. Find the whole circle area $\\pi r^2$.\n3. Multiply them.\n\n$$A=\\frac{\\theta}{360}\\times\\pi r^2$$"
+      },
+      {
+        "kind": "worked_example",
+        "title": "Area of a pizza slice",
+        "text": "A pizza has radius 9 inches. One slice has a central angle of 45 degrees. Find its area.\n\n1. Fraction: $\\frac{45}{360}=\\frac18$.\n2. Whole circle: $\\pi\\times 9^2=81\\pi$.\n3. Slice: $\\frac18\\times 81\\pi=\\frac{81\\pi}{8}\\approx 31.8$.\n\nAnswer: about 31.8 square inches. On the TI-30XS press: 45 ÷ 360 × π × 9 x² ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Arc length: the curved edge",
+        "text": "**Arc length** is the distance along the curve of the sector. It uses the same fraction, but of the circumference $2\\pi r$ (the distance around the whole circle).\n\n1. Find the fraction $\\frac{\\theta}{360}$.\n2. Find the circumference $2\\pi r$.\n3. Multiply them.\n\n$$L=\\frac{\\theta}{360}\\times 2\\pi r$$\nArea is in square units. Length is in plain units."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Length of a curved path",
+        "text": "A garden path curves along a circle of radius 20 feet through a central angle of 90 degrees. How long is the path?\n\n1. Fraction: $\\frac{90}{360}=\\frac14$.\n2. Circumference: $2\\pi\\times 20=40\\pi$.\n3. Path: $\\frac14\\times 40\\pi=10\\pi\\approx 31.4$.\n\nAnswer: about 31.4 feet."
+      },
+      {
+        "kind": "explanation",
+        "title": "Finding the angle or radius",
+        "text": "Sometimes the area or length is given and the angle is missing. Use the formula and solve for the fraction first.\n\n1. Divide the given sector area by $\\pi r^2$ (or the arc length by $2\\pi r$). This gives the fraction $\\frac{\\theta}{360}$.\n2. Multiply that fraction by 360 to get $\\theta$.\n\nTo find a missing radius, put the known angle fraction into the formula and solve for $r$. For area, solve $r^2$ and then take the square root."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Find the angle from area",
+        "text": "A sprinkler waters a sector of radius 10 feet. The watered area is $25\\pi$ square feet. Find the central angle.\n\n1. Whole circle: $\\pi\\times 10^2=100\\pi$.\n2. Fraction: $\\frac{25\\pi}{100\\pi}=\\frac14$.\n3. Angle: $\\frac14\\times 360=90$.\n\nAnswer: 90 degrees."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Find the radius from arc length",
+        "text": "A sector with a 60 degree angle has arc length $4\\pi$ cm. Find the radius.\n\n1. Fraction: $\\frac{60}{360}=\\frac16$.\n2. Write: $\\frac16\\times 2\\pi r=4\\pi$, so $\\frac{\\pi r}{3}=4\\pi$.\n3. Divide by $\\pi$: $\\frac r3=4$, so $r=12$.\n\nAnswer: 12 cm."
+      },
+      {
+        "kind": "real_world",
+        "title": "Sprinkler coverage",
+        "text": "A lawn sprinkler reaches 12 feet and turns through 120 degrees. The fraction is $\\frac13$. The lawn area watered is $\\frac13\\times\\pi\\times 144=48\\pi\\approx 150.8$ square feet. That tells you how much grass one sprinkler covers, so you know how many sprinklers to buy."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Area versus arc length",
+        "text": "| Quantity | Whole circle | Sector formula | Units |\n|---|---|---|---|\n| Area | $\\pi r^2$ | $\\frac{\\theta}{360}\\pi r^2$ | square |\n| Arc length | $2\\pi r$ | $\\frac{\\theta}{360}2\\pi r$ | plain |\n| Angle from area | | $\\theta=360\\times\\frac{A}{\\pi r^2}$ | degrees |\n| Angle from length | | $\\theta=360\\times\\frac{L}{2\\pi r}$ | degrees |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Mixing the formulas.** Using $2\\pi r$ for area gives a length, not an area. Area has $r^2$ and length has $r$ only.\n- **Using the diameter.** The formulas need the radius. If you are given a diameter, halve it first.\n- **Forgetting the fraction.** The whole circle is not the answer. Always multiply by $\\frac{\\theta}{360}$.\n- **Flipping the fraction.** Use angle over 360, not 360 over angle.\n- **Forgetting to multiply by 360 at the end** when finding an angle. The division gives only a fraction."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "A sector is the fraction $\\frac{\\theta}{360}$ of a circle. Multiply that fraction by the circle's area for sector area, or by the circumference for arc length. To find an unknown angle, divide to get the fraction and multiply by 360."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Sector fraction: $\\frac{\\theta}{360}$.\n- Sector area: $\\frac{\\theta}{360}\\pi r^2$.\n- Arc length: $\\frac{\\theta}{360}2\\pi r$.\n- Unknown angle: divide by the whole-circle value, then multiply by 360.\n- Unknown radius: put the fraction into the formula and solve.\n- Use the radius, not the diameter."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A sector has radius 6 cm and a central angle of 60 degrees. What is its area?",
+        "options": [
+          "$6\\pi$ square cm",
+          "$12\\pi$ square cm",
+          "$36\\pi$ square cm",
+          "$2\\pi$ square cm"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is 60/360 = 1/6 and the circle area is 36π, so the sector is 6π. Choosing 2π comes from using 2πr, a length formula, instead of πr².",
+        "misconceptions": [
+          "Used the circumference formula 2πr instead of πr²",
+          "Forgot to multiply by the fraction of the circle",
+          "Used the circumference with the fraction, giving a length"
+        ],
+        "verify": {
+          "expression": "Rational(60,360)*pi*6**2",
+          "options": [
+            "6*pi",
+            "12*pi",
+            "36*pi",
+            "2*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-arc-length",
+        "prompt": "A curved path is an arc of a circle with radius 15 m and central angle 120 degrees. What is its length?",
+        "options": [
+          "$20\\pi$ m",
+          "$10\\pi$ m",
+          "$75\\pi$ m",
+          "$30\\pi$ m"
+        ],
+        "correct_index": 1,
+        "explanation": "The fraction is 120/360 = 1/3 and the circumference is 30π, so the arc is 10π m. Choosing 75π comes from using the area formula, which gives square units.",
+        "misconceptions": [
+          "Used the whole circumference 30π times 2/3",
+          "Used the area formula πr² with the fraction",
+          "Forgot to multiply by the fraction"
+        ],
+        "verify": {
+          "expression": "Rational(120,360)*2*pi*15",
+          "options": [
+            "20*pi",
+            "10*pi",
+            "75*pi",
+            "30*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A sector of a circle with radius 8 has area $8\\pi$. What is its central angle?",
+        "options": [
+          "$45^\\circ$",
+          "$180^\\circ$",
+          "$60^\\circ$",
+          "$90^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "The whole circle has area $64\\pi$, so the sector is $\\frac{8\\pi}{64\\pi}=\\frac{1}{8}$ of it, and $\\frac{1}{8}$ of $360^\\circ$ is $45^\\circ$. Choosing $90^\\circ$ takes a quarter of the circle instead of an eighth.",
+        "misconceptions": [
+          "Took half the circle",
+          "Divided 360 by 6 instead of 8",
+          "Took a quarter of the circle instead of an eighth"
+        ],
+        "verify": {
+          "expression": "360*Rational(8,64)",
+          "options": [
+            "45",
+            "180",
+            "60",
+            "90"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[2].correct_index: wrong key: 8 pi / 64 pi = 1/8 of 360 = 45 degrees",
+    "questions[2].misconceptions: matches the corrected key",
+    "questions[2].explanation: drafting remark removed"
+  ],
+  "raw_output": {
+    "title": "Sector Area and Arc Length",
+    "description": "You will be able to find the area and arc length of a sector from its central angle and radius, and to work backward to find an unknown angle or radius.",
+    "emoji": "🍕",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "sector",
+        "definition": "A slice of a circle bounded by two radii and the arc between them.",
+        "concept_slug": "math-sector-area"
+      },
+      {
+        "term": "central angle",
+        "definition": "The angle at the center of a circle between the two radii of a sector, measured in degrees.",
+        "concept_slug": "math-sector-area"
+      },
+      {
+        "term": "arc length",
+        "definition": "The distance along the curved edge of a sector.",
+        "concept_slug": "math-arc-length"
+      },
+      {
+        "term": "fraction of the circle",
+        "definition": "The central angle divided by 360, which tells how much of the whole circle the sector uses.",
+        "concept_slug": "math-sector-unknown-angle"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Sector area: a slice of the circle",
+        "text": "A **sector** is a slice of a circle, like a pizza slice. Its **central angle** is the angle at the center, between the two straight edges (radii).\n\nA full circle turns 360 degrees. So a sector with angle $\\theta$ uses the fraction $\\frac{\\theta}{360}$ of the circle.\n\n1. Find the fraction $\\frac{\\theta}{360}$.\n2. Find the whole circle area $\\pi r^2$.\n3. Multiply them.\n\n$$A=\\frac{\\theta}{360}\\times\\pi r^2$$"
+      },
+      {
+        "kind": "worked_example",
+        "title": "Area of a pizza slice",
+        "text": "A pizza has radius 9 inches. One slice has a central angle of 45 degrees. Find its area.\n\n1. Fraction: $\\frac{45}{360}=\\frac18$.\n2. Whole circle: $\\pi\\times 9^2=81\\pi$.\n3. Slice: $\\frac18\\times 81\\pi=\\frac{81\\pi}{8}\\approx 31.8$.\n\nAnswer: about 31.8 square inches. On the TI-30XS press: 45 ÷ 360 × π × 9 x² ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Arc length: the curved edge",
+        "text": "**Arc length** is the distance along the curve of the sector. It uses the same fraction, but of the circumference $2\\pi r$ (the distance around the whole circle).\n\n1. Find the fraction $\\frac{\\theta}{360}$.\n2. Find the circumference $2\\pi r$.\n3. Multiply them.\n\n$$L=\\frac{\\theta}{360}\\times 2\\pi r$$\nArea is in square units. Length is in plain units."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Length of a curved path",
+        "text": "A garden path curves along a circle of radius 20 feet through a central angle of 90 degrees. How long is the path?\n\n1. Fraction: $\\frac{90}{360}=\\frac14$.\n2. Circumference: $2\\pi\\times 20=40\\pi$.\n3. Path: $\\frac14\\times 40\\pi=10\\pi\\approx 31.4$.\n\nAnswer: about 31.4 feet."
+      },
+      {
+        "kind": "explanation",
+        "title": "Finding the angle or radius",
+        "text": "Sometimes the area or length is given and the angle is missing. Use the formula and solve for the fraction first.\n\n1. Divide the given sector area by $\\pi r^2$ (or the arc length by $2\\pi r$). This gives the fraction $\\frac{\\theta}{360}$.\n2. Multiply that fraction by 360 to get $\\theta$.\n\nTo find a missing radius, put the known angle fraction into the formula and solve for $r$. For area, solve $r^2$ and then take the square root."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Find the angle from area",
+        "text": "A sprinkler waters a sector of radius 10 feet. The watered area is $25\\pi$ square feet. Find the central angle.\n\n1. Whole circle: $\\pi\\times 10^2=100\\pi$.\n2. Fraction: $\\frac{25\\pi}{100\\pi}=\\frac14$.\n3. Angle: $\\frac14\\times 360=90$.\n\nAnswer: 90 degrees."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Find the radius from arc length",
+        "text": "A sector with a 60 degree angle has arc length $4\\pi$ cm. Find the radius.\n\n1. Fraction: $\\frac{60}{360}=\\frac16$.\n2. Write: $\\frac16\\times 2\\pi r=4\\pi$, so $\\frac{\\pi r}{3}=4\\pi$.\n3. Divide by $\\pi$: $\\frac r3=4$, so $r=12$.\n\nAnswer: 12 cm."
+      },
+      {
+        "kind": "real_world",
+        "title": "Sprinkler coverage",
+        "text": "A lawn sprinkler reaches 12 feet and turns through 120 degrees. The fraction is $\\frac13$. The lawn area watered is $\\frac13\\times\\pi\\times 144=48\\pi\\approx 150.8$ square feet. That tells you how much grass one sprinkler covers, so you know how many sprinklers to buy."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Area versus arc length",
+        "text": "| Quantity | Whole circle | Sector formula | Units |\n|---|---|---|---|\n| Area | $\\pi r^2$ | $\\frac{\\theta}{360}\\pi r^2$ | square |\n| Arc length | $2\\pi r$ | $\\frac{\\theta}{360}2\\pi r$ | plain |\n| Angle from area | | $\\theta=360\\times\\frac{A}{\\pi r^2}$ | degrees |\n| Angle from length | | $\\theta=360\\times\\frac{L}{2\\pi r}$ | degrees |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Mixing the formulas.** Using $2\\pi r$ for area gives a length, not an area. Area has $r^2$ and length has $r$ only.\n- **Using the diameter.** The formulas need the radius. If you are given a diameter, halve it first.\n- **Forgetting the fraction.** The whole circle is not the answer. Always multiply by $\\frac{\\theta}{360}$.\n- **Flipping the fraction.** Use angle over 360, not 360 over angle.\n- **Forgetting to multiply by 360 at the end** when finding an angle. The division gives only a fraction."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "A sector is the fraction $\\frac{\\theta}{360}$ of a circle. Multiply that fraction by the circle's area for sector area, or by the circumference for arc length. To find an unknown angle, divide to get the fraction and multiply by 360."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Sector fraction: $\\frac{\\theta}{360}$.\n- Sector area: $\\frac{\\theta}{360}\\pi r^2$.\n- Arc length: $\\frac{\\theta}{360}2\\pi r$.\n- Unknown angle: divide by the whole-circle value, then multiply by 360.\n- Unknown radius: put the fraction into the formula and solve.\n- Use the radius, not the diameter."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A sector has radius 6 cm and a central angle of 60 degrees. What is its area?",
+        "options": [
+          "$6\\pi$ square cm",
+          "$12\\pi$ square cm",
+          "$36\\pi$ square cm",
+          "$2\\pi$ square cm"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is 60/360 = 1/6 and the circle area is 36π, so the sector is 6π. Choosing 2π comes from using 2πr, a length formula, instead of πr².",
+        "misconceptions": [
+          "Used the circumference formula 2πr instead of πr²",
+          "Forgot to multiply by the fraction of the circle",
+          "Used the circumference with the fraction, giving a length"
+        ],
+        "verify": {
+          "expression": "Rational(60,360)*pi*6**2",
+          "options": [
+            "6*pi",
+            "12*pi",
+            "36*pi",
+            "2*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-arc-length",
+        "prompt": "A curved path is an arc of a circle with radius 15 m and central angle 120 degrees. What is its length?",
+        "options": [
+          "$20\\pi$ m",
+          "$10\\pi$ m",
+          "$75\\pi$ m",
+          "$30\\pi$ m"
+        ],
+        "correct_index": 1,
+        "explanation": "The fraction is 120/360 = 1/3 and the circumference is 30π, so the arc is 10π m. Choosing 75π comes from using the area formula, which gives square units.",
+        "misconceptions": [
+          "Used the whole circumference 30π times 2/3",
+          "Used the area formula πr² with the fraction",
+          "Forgot to multiply by the fraction"
+        ],
+        "verify": {
+          "expression": "Rational(120,360)*2*pi*15",
+          "options": [
+            "20*pi",
+            "10*pi",
+            "75*pi",
+            "30*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A sector of a circle with radius 8 has area $8\\pi$. What is its central angle?",
+        "options": [
+          "$45^\\circ$",
+          "$180^\\circ$",
+          "$60^\\circ$",
+          "$90^\\circ$"
+        ],
+        "correct_index": 3,
+        "explanation": "The whole circle is 64π, so the fraction is 8π/64π = 1/8, and 1/8 of 360 is 45 degrees. Wait: 1/8 of 360 is 45, so check the options again.",
+        "misconceptions": [
+          "Divided 360 by 8 incorrectly",
+          "Used the radius as the fraction",
+          "Halved the circle"
+        ],
+        "verify": {
+          "expression": "360*Rational(8,64)",
+          "options": [
+            "45",
+            "180",
+            "60",
+            "90"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "5866e0c2e493f2c1b8134c2ad7451bc4",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

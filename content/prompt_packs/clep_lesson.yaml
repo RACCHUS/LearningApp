@@ -175,4 +175,7 @@ output_schema:
   required: [title, description, emoji, cognitive_level, terms, sections, questions]
   additionalProperties: false
 checks:
-- lesson: {max_questions: 6, option_length_ratio: 3.0}
+# Option lengths are compared as the learner sees them (LaTeX removed), and only
+# a gap of 16 or more characters counts, so short math answers such as "$x=3$"
+# and "$x=\\frac{15}{7}$" are not failed for their markup.
+- lesson: {max_questions: 6, option_length_ratio: 3.0, option_length_floor: 16}
